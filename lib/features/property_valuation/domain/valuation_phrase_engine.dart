@@ -823,7 +823,7 @@ class ValuationPhraseEngine {
 
       // ── Floor Plan ──
       case 'scan_floor_plan':
-        return const ['Floor plan scanned during the valuation inspection.'];
+        return _k('VB.scan_floor_plan.SCANNED') == null ? const [] : [_k('VB.scan_floor_plan.SCANNED')!];
 
       default:
         return const [];
@@ -2052,23 +2052,31 @@ class ValuationPhraseEngine {
     final meter = _val(answers, 'actv_damp_meter');
     if (meter.isNotEmpty) {
       if (meter == 'Damp Found') {
-        phrases.add(
-            'Moisture readings were taken with a calibrated electronic moisture meter at representative points '
-            'to the internal faces of external walls. Elevated moisture levels were detected.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_damp_meter.LEGACY_FOUND_METER'),
+              _k('VB.val_damp_meter.LEGACY_FOUND_ELEVATED'),
+            ]));
         final loc = _val(answers, 'et_damp_found');
         if (loc.isNotEmpty) {
-          phrases.add('Elevated readings were noted at $loc. '
-              'Further investigation by a specialist damp surveyor is recommended to establish the cause, extent, '
-              'and appropriate remedial treatment for the dampness identified.');
+          _put(
+              phrases,
+              joinSentences([
+                _k('VB.val_damp_meter.LEGACY_FOUND_LOCATION', {'{LOCATION}': loc}),
+                _k('VB.val_damp_meter.LEGACY_FOUND_SPECIALIST'),
+              ]));
         }
       } else if (meter.toLowerCase() == 'no damp') {
-        phrases.add(
-            'Moisture readings were taken with a calibrated electronic moisture meter at representative points '
-            'to the internal faces of external walls at both ground and upper floor levels where accessible. '
-            'At the time of my inspection, the readings obtained were within acceptable parameters, '
-            'and no visible signs of dampness, staining, or efflorescence were observed.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_damp_meter.LEGACY_NO_DAMP_METER'),
+              _k('VB.val_damp_meter.LEGACY_NO_DAMP_RESULT'),
+            ]));
       } else {
-        phrases.add('Damp meter readings indicated: ${_say(answers, 'actv_damp_meter').toLowerCase()}.');
+        _put(phrases,
+            _k('VB.val_damp_meter.LEGACY_OTHER', {'{READING}': _say(answers, 'actv_damp_meter').toLowerCase()}));
       }
     }
     _addConditionNotes(phrases, answers, 'actv_condition_damp', 'et_notes_damp',
@@ -2090,11 +2098,13 @@ class ValuationPhraseEngine {
     });
     _addOther(items, answers, 'cb_other_375', 'et_other_835');
     if (items.isNotEmpty) {
-      phrases.add(
-          'Evidence of ${_toWords(items)} was noted during the inspection. '
-          'This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric. '
-          'A specialist timber and damp report is strongly recommended before exchange of contracts '
-          'to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_timber_defects.EVIDENCE', {'{LIST}': _toWords(items)}),
+            _k('VB.val_timber_defects.SERIOUS'),
+            _k('VB.val_timber_defects.SPECIALIST'),
+          ]));
     }
     _addConditionNotes(
         phrases, answers, 'actv_condition_timber', 'et_notes_timber',
@@ -2118,10 +2128,12 @@ class ValuationPhraseEngine {
     });
     _addOther(material, answers, 'cb_other_194', 'et_other_423');
     if (material.isNotEmpty) {
-      phrases.add(
-          'Where visible, the electrical wiring is ${_toWords(material)}. '
-          'Only a limited visual inspection of the electrical installation was possible, '
-          'as the majority of the wiring is concealed within the building fabric.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_electric_material.WIRING', {'{LIST}': _toWords(material)}),
+            _k('VB.val_electric_material.WIRING_LIMITED'),
+          ]));
     }
     _addConditionNotes(
         phrases, answers, 'actv_condition_electric', 'et_notes_electric',
@@ -2142,9 +2154,12 @@ class ValuationPhraseEngine {
     });
     _addOther(age, answers, 'cb_other_550', 'et_other_199');
     if (age.isNotEmpty) {
-      phrases.add('The electrical installation appears ${_toWords(age)}. '
-          'A current Electrical Installation Condition Report (EICR), carried out by a competent electrician registered '
-          'with an appropriate Part P scheme, should be obtained to confirm the safety and adequacy of the installation.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_electric_material.AGE', {'{LIST}': _toWords(age)}),
+            _k('VB.val_electric_material.AGE_EICR'),
+          ]));
     }
     _addConditionNotes(phrases, answers, 'actv_age_condition', 'et_age_notes',
         component: 'electrical system age');
@@ -2158,16 +2173,22 @@ class ValuationPhraseEngine {
     final supply = _val(answers, 'actv_gas_supply');
     if (supply.isNotEmpty) {
       if (supply.toLowerCase() == 'mains') {
-        phrases.add('The property is connected to mains gas supply. '
-            'The gas installation was not tested as part of this inspection. '
-            'A current Gas Safety Certificate, issued by a Gas Safe registered engineer, '
-            'should be obtained to confirm the safety and adequacy of the installation.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_gas.MAINS'),
+              _k('VB.val_gas.MAINS_NOT_TESTED'),
+              _k('VB.val_gas.MAINS_CERTIFICATE'),
+            ]));
       } else if (supply.toLowerCase() == 'none') {
-        phrases.add(
-            'The property does not have a gas supply connected at the present time.');
+        _put(phrases, _k('VB.val_gas.NONE'));
       } else {
-        phrases.add('The gas supply is ${_say(answers, 'actv_gas_supply').toLowerCase()}. '
-            'A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_gas.OTHER', {'{SUPPLY}': _say(answers, 'actv_gas_supply').toLowerCase()}),
+              _k('VB.val_gas.OTHER_CERTIFICATE'),
+            ]));
       }
     }
     _addConditionNotes(phrases, answers, 'actv_condition_gas', 'et_notes_gas',
@@ -2181,15 +2202,26 @@ class ValuationPhraseEngine {
     final supply = _val(answers, 'actv_water_supply');
     if (supply.isNotEmpty) {
       if (supply.toLowerCase() == 'mains') {
-        phrases.add('The property is connected to mains water supply. '
-            'The water supply system was not tested as part of this inspection.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_water.MAINS'),
+              _k('VB.val_water.MAINS_NOT_TESTED'),
+            ]));
       } else if (supply.toLowerCase() == 'private') {
-        phrases.add('The property is served by a private water supply. '
-            'Your legal adviser should confirm the adequacy, quality, and any regulatory requirements '
-            'associated with the private supply, including water testing and maintenance obligations.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_water.PRIVATE'),
+              _k('VB.val_water.PRIVATE_LEGAL'),
+            ]));
       } else {
-        phrases.add('The water supply is ${_say(answers, 'actv_water_supply').toLowerCase()}. '
-            'Your legal adviser should confirm the terms and adequacy of this supply.');
+        _put(
+            phrases,
+            joinSentences([
+              _k('VB.val_water.OTHER', {'{SUPPLY}': _say(answers, 'actv_water_supply').toLowerCase()}),
+              _k('VB.val_water.OTHER_LEGAL'),
+            ]));
       }
     }
     _addConditionNotes(
@@ -2231,29 +2263,27 @@ class ValuationPhraseEngine {
     _addOther(fuelSources, answers, 'cb_other_657', 'et_other_301');
 
     if (fuelSources.isNotEmpty) {
-      phrases.add(
-          'The hot water and central heating system is fuelled by ${_toWords(fuelSources)}.');
+      _put(phrases, _k('VB.val_hot_water_central_heating.FUEL', {'{LIST}': _toWords(fuelSources)}));
     }
     if (heatingTypes.isNotEmpty) {
-      phrases.add(
-          'Heat is distributed throughout the property by ${_toWords(heatingTypes)}.');
+      _put(phrases, _k('VB.val_hot_water_central_heating.HEAT', {'{LIST}': _toWords(heatingTypes)}));
     }
     if (coverageTypes.isNotEmpty) {
       final coverage = coverageTypes.first;
       if (coverage == 'none') {
-        phrases.add(
-            'No central heating system is installed within the property at the present time.');
+        _put(phrases, _k('VB.val_hot_water_central_heating.NO_HEATING'));
       } else {
-        phrases.add(
-            'The system provides $coverage central heating coverage to the accommodation.');
+        _put(phrases, _k('VB.val_hot_water_central_heating.COVERAGE', {'{COVERAGE}': coverage}));
       }
     }
     if (phrases.isNotEmpty) {
-      phrases.add(
-          'The heating system was not tested as part of this inspection. '
-          'A current service record should be obtained to confirm the system has been regularly maintained. '
-          'The boiler and associated system should be serviced annually by a suitably qualified engineer '
-          'in accordance with the manufacturer\'s instructions and current regulations.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_hot_water_central_heating.NOT_TESTED'),
+            _k('VB.val_hot_water_central_heating.SERVICE_RECORD'),
+            _k('VB.val_hot_water_central_heating.SERVICED_ANNUALLY'),
+          ]));
     }
     _addConditionNotes(
         phrases, answers, 'actv_condition_hw_ch', 'et_notes_hw_ch',
@@ -2265,17 +2295,20 @@ class ValuationPhraseEngine {
   List<String> _smokeDetectors(Map<String, String> answers) {
     final phrases = <String>[];
     if (_isChecked(answers['cb_mains_powered'])) {
-      phrases.add(
-          'Mains-powered smoke detectors were noted to be installed within the property. '
-          'The detectors should be tested regularly in accordance with the manufacturer\'s guidelines '
-          'and replaced in accordance with the recommended service life. '
-          'Carbon monoxide detectors should also be installed where gas or solid fuel appliances are present.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_smoke_detectors.MAINS_NOTED'),
+            _k('VB.val_smoke_detectors.MAINS_TESTING'),
+            _k('VB.val_smoke_detectors.MAINS_CO'),
+          ]));
     } else {
-      phrases.add(
-          'I was unable to confirm the presence of mains-powered smoke detectors within the property. '
-          'It is strongly recommended that appropriate smoke detectors are installed on every floor, '
-          'along with carbon monoxide detectors where gas or solid fuel appliances are present, '
-          'in accordance with current Building Regulations and fire safety guidance.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.val_smoke_detectors.NOT_CONFIRMED'),
+            _k('VB.val_smoke_detectors.NOT_CONFIRMED_RECOMMEND'),
+          ]));
     }
     _addRemarks(phrases, answers, 'et_general_remarks_smoke');
     return phrases;
@@ -2289,14 +2322,15 @@ class ValuationPhraseEngine {
     final phrases = <String>[];
     final condition = _val(answers, 'actv_overall_condition');
     if (condition.isNotEmpty) {
-      phrases.add(
-          'Having regard to the age, type, and style of the property, and based upon my thorough inspection, '
-          '${_conditionPhrase(condition, component: 'overall condition of the property')}');
+      _put(
+          phrases,
+          _k('VB.overall_condition.OVERALL_CONDITION', {
+            '{CONDITION}': _conditionPhrase(condition, component: 'overall condition of the property'),
+          }, const {'{CONDITION}'}));
     }
     final restrictions = _val(answers, 'et_restrictions');
     if (restrictions.isNotEmpty) {
-      phrases.add(
-          'The following restrictions or matters that may affect the value or use of the property should be noted: $restrictions');
+      _put(phrases, _k('VB.overall_condition.RESTRICTIONS', {'{RESTRICTIONS}': restrictions}));
     }
     return phrases;
   }
@@ -2312,56 +2346,49 @@ class ValuationPhraseEngine {
     if (purchasePrice.isNotEmpty) {
       // Client sentence (13 Nov 2026): amount in figures and words.
       final amount = formatPriceBracketed(purchasePrice).replaceAll('[', '(').replaceAll(']', ')');
-      phrases.add(
-          'Based on an analysis of recent comparable sales for similar properties in the locality, '
-          'the agreed purchase price of $amount appears reasonable in current market conditions.');
+      _put(phrases, _k('VB.valuation.PURCHASE_PRICE', {'{AMOUNT}': amount}));
     }
     final estimatedValue = _val(answers, 'et_estimated_value');
     if (estimatedValue.isNotEmpty) {
-      phrases.add(
-          'The pre-inspection estimated value provided to us was ${_formatMoney(estimatedValue)}.');
+      _put(phrases, _k('VB.valuation.ESTIMATED_VALUE', {'{AMOUNT}': _formatMoney(estimatedValue)}));
     }
 
     if (_isChecked(answers['cb_open_market_value'])) {
-      phrases.add(
-          'In my opinion, the open market value of the property, subject to the assumptions, '
-          'special assumptions, and conditions set out in this report, '
-          'is considered to be adequate security for the proposed mortgage advance. '
-          'The valuation opinion is provided for the stated purpose and remains subject to the '
-          'assumptions, special assumptions, and limiting conditions in this report.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.valuation.OPEN_MARKET_VALUE'),
+            _k('VB.valuation.OPEN_MARKET_VALUE_PURPOSE'),
+          ]));
     }
 
     final share = _val(answers, 'et_value_of_share');
     if (share.isNotEmpty) {
-      phrases.add(
-          'The value attributable to the applicant\'s share of the property is assessed at ${_formatMoney(share)}.');
+      _put(phrases, _k('VB.valuation.SHARE_VALUE', {'{AMOUNT}': _formatMoney(share)}));
     }
 
     final pct = _val(answers, 'et_share');
     if (pct.isNotEmpty) {
-      phrases.add(
-          'The applicant\'s share represents $pct% of the whole property.');
+      _put(phrases, _k('VB.valuation.SHARE_PERCENT', {'{PERCENT}': pct}));
     }
 
     final afterWorks = _val(answers, 'et_after_works_value');
     if (afterWorks.isNotEmpty) {
-      phrases.add(
-          'The estimated market value of the property following satisfactory completion '
-          'of the recommended essential repair works is ${_formatMoney(afterWorks)}.');
+      _put(phrases, _k('VB.valuation.AFTER_WORKS', {'{AMOUNT}': _formatMoney(afterWorks)}));
     }
 
     final retention = _val(answers, 'et_retention');
     if (retention.isNotEmpty) {
-      phrases.add(
-          'A retention of ${_formatMoney(retention)} is recommended to cover the cost of the essential repair works '
-          'identified in this report. The retention should not be released until satisfactory completion '
-          'of the works has been confirmed.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.valuation.RETENTION', {'{AMOUNT}': _formatMoney(retention)}),
+            _k('VB.valuation.RETENTION_RELEASE'),
+          ]));
     }
 
     if (_isChecked(answers['cb_suitable_security'])) {
-      phrases.add(
-          'In my opinion, the property provides suitable security for mortgage lending purposes, '
-          'subject to the conditions and recommendations set out in this report.');
+      _put(phrases, _k('VB.valuation.SUITABLE_SECURITY'));
     }
 
     final reinstatement = _val(answers, 'et_reinstatement_value');
@@ -2371,14 +2398,16 @@ class ValuationPhraseEngine {
           .replaceFirst('.00 [', ' [')
           .replaceAll('[', '(')
           .replaceAll(']', ')');
-      phrases.add(
-          'The reinstatement cost of your home represents the estimated cost of completely rebuilding the property '
-          'if it is destroyed, for example, by fire. This figure differs from the market value of the property, '
-          'as it relates solely to the cost of materials and labour required to reconstruct the building to its '
-          'current form. The estimated reinstatement cost for this property is $amount.');
+      _put(
+          phrases,
+          joinSentences([
+            _k('VB.valuation.REINSTATEMENT_DEFINITION'),
+            _k('VB.valuation.REINSTATEMENT_DIFFERS'),
+            _k('VB.valuation.REINSTATEMENT_ESTIMATE', {'{AMOUNT}': amount}),
+          ]));
     }
     if (_isChecked(answers['cb_higher_reinstatement'])) {
-      phrases.add('The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.');
+      _put(phrases, _k('VB.valuation.HIGHER_REINSTATEMENT'));
     }
 
     return phrases;

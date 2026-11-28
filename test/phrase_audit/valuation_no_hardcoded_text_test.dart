@@ -59,9 +59,15 @@ void main() {
       for (final m in RegExp(r"_k\(\s*'(VB\.[A-Za-z0-9_.]+)'").allMatches(src)) m.group(1)!,
       for (final m in RegExp(r"ValuationRule\(\s*'[a-z0-9_]+',\s*'([a-z0-9_]+)',\s*'([A-Z0-9_]+)'").allMatches(src)) 'VB.${m.group(1)}.${m.group(2)}',
     };
-    // Keys built from a variable (`_k('VB.$screen.X')`) are listed here so they count as used.
+    // A key built from a variable, `_k('VB.$screenId.CONCERNS', ...)`, is used for every bank key that ends in that
+    // SUB; its bank keys must all exist (checked below against the screens that use it).
+    final dynamicSubs = <String>{
+      for (final m in RegExp(r"'VB\.\$[A-Za-z0-9_]+\.([A-Z0-9_]+)'").allMatches(src)) m.group(1)!,
+    };
     final dynamicUse = <String>{
       for (final m in RegExp(r"'(VB\.[A-Za-z0-9_.]+)'").allMatches(src)) m.group(1)!,
+      for (final k in inBank)
+        if (dynamicSubs.contains(k.split('.').last)) k,
     };
     final missing = used.where((k) => !inBank.contains(k)).toList()..sort();
     expect(missing, isEmpty, reason: 'the engine asks for keys the bank does not have');

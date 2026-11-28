@@ -5341,6 +5341,312 @@
       "screenId": "val_external_joinery",
       "text": "The windows were inspected from both the interior and exterior of the property where accessible.",
       "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_FOUND_METER": {
+      "screenId": "val_damp_meter",
+      "text": "Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces of external walls.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_FOUND_ELEVATED": {
+      "screenId": "val_damp_meter",
+      "text": "Elevated moisture levels were detected.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_FOUND_LOCATION": {
+      "screenId": "val_damp_meter",
+      "text": "Elevated readings were noted at {LOCATION}.",
+      "allowedTokens": [
+        "{LOCATION}"
+      ]
+    },
+    "VB.val_damp_meter.LEGACY_FOUND_SPECIALIST": {
+      "screenId": "val_damp_meter",
+      "text": "Further investigation by a specialist damp surveyor is recommended to establish the cause, extent, and appropriate remedial treatment for the dampness identified.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_NO_DAMP_METER": {
+      "screenId": "val_damp_meter",
+      "text": "Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces of external walls at both ground and upper floor levels where accessible.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_NO_DAMP_RESULT": {
+      "screenId": "val_damp_meter",
+      "text": "At the time of my inspection, the readings obtained were within acceptable parameters, and no visible signs of dampness, staining, or efflorescence were observed.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.LEGACY_OTHER": {
+      "screenId": "val_damp_meter",
+      "text": "Damp meter readings indicated: {READING}.",
+      "allowedTokens": [
+        "{READING}"
+      ]
+    },
+    "VB.val_timber_defects.EVIDENCE": {
+      "screenId": "val_timber_defects",
+      "text": "Evidence of {LIST} was noted during the inspection.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_timber_defects.SERIOUS": {
+      "screenId": "val_timber_defects",
+      "text": "This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric.",
+      "allowedTokens": []
+    },
+    "VB.val_timber_defects.SPECIALIST": {
+      "screenId": "val_timber_defects",
+      "text": "A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.",
+      "allowedTokens": []
+    },
+    "VB.val_electric_material.WIRING": {
+      "screenId": "val_electric_material",
+      "text": "Where visible, the electrical wiring is {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_electric_material.WIRING_LIMITED": {
+      "screenId": "val_electric_material",
+      "text": "Only a limited visual inspection of the electrical installation was possible, as the majority of the wiring is concealed within the building fabric.",
+      "allowedTokens": []
+    },
+    "VB.val_electric_material.AGE": {
+      "screenId": "val_electric_material",
+      "text": "The electrical installation appears {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_electric_material.AGE_EICR": {
+      "screenId": "val_electric_material",
+      "text": "A current Electrical Installation Condition Report (EICR), carried out by a competent electrician registered with an appropriate Part P scheme, should be obtained to confirm the safety and adequacy of the installation.",
+      "allowedTokens": []
+    },
+    "VB.val_gas.MAINS": {
+      "screenId": "val_gas",
+      "text": "The property is connected to mains gas supply.",
+      "allowedTokens": []
+    },
+    "VB.val_gas.MAINS_NOT_TESTED": {
+      "screenId": "val_gas",
+      "text": "The gas installation was not tested as part of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_gas.MAINS_CERTIFICATE": {
+      "screenId": "val_gas",
+      "text": "A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained to confirm the safety and adequacy of the installation.",
+      "allowedTokens": []
+    },
+    "VB.val_gas.NONE": {
+      "screenId": "val_gas",
+      "text": "The property does not have a gas supply connected at the present time.",
+      "allowedTokens": []
+    },
+    "VB.val_gas.OTHER": {
+      "screenId": "val_gas",
+      "text": "The gas supply is {SUPPLY}.",
+      "allowedTokens": [
+        "{SUPPLY}"
+      ]
+    },
+    "VB.val_gas.OTHER_CERTIFICATE": {
+      "screenId": "val_gas",
+      "text": "A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained.",
+      "allowedTokens": []
+    },
+    "VB.val_water.MAINS": {
+      "screenId": "val_water",
+      "text": "The property is connected to mains water supply.",
+      "allowedTokens": []
+    },
+    "VB.val_water.MAINS_NOT_TESTED": {
+      "screenId": "val_water",
+      "text": "The water supply system was not tested as part of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_water.PRIVATE": {
+      "screenId": "val_water",
+      "text": "The property is served by a private water supply.",
+      "allowedTokens": []
+    },
+    "VB.val_water.PRIVATE_LEGAL": {
+      "screenId": "val_water",
+      "text": "Your legal adviser should confirm the adequacy, quality, and any regulatory requirements associated with the private supply, including water testing and maintenance obligations.",
+      "allowedTokens": []
+    },
+    "VB.val_water.OTHER": {
+      "screenId": "val_water",
+      "text": "The water supply is {SUPPLY}.",
+      "allowedTokens": [
+        "{SUPPLY}"
+      ]
+    },
+    "VB.val_water.OTHER_LEGAL": {
+      "screenId": "val_water",
+      "text": "Your legal adviser should confirm the terms and adequacy of this supply.",
+      "allowedTokens": []
+    },
+    "VB.val_hot_water_central_heating.FUEL": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The hot water and central heating system is fuelled by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_hot_water_central_heating.HEAT": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "Heat is distributed throughout the property by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_hot_water_central_heating.NO_HEATING": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "No central heating system is installed within the property at the present time.",
+      "allowedTokens": []
+    },
+    "VB.val_hot_water_central_heating.COVERAGE": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The system provides {COVERAGE} central heating coverage to the accommodation.",
+      "allowedTokens": [
+        "{COVERAGE}"
+      ]
+    },
+    "VB.val_hot_water_central_heating.NOT_TESTED": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The heating system was not tested as part of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_hot_water_central_heating.SERVICE_RECORD": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "A current service record should be obtained to confirm the system has been regularly maintained.",
+      "allowedTokens": []
+    },
+    "VB.val_hot_water_central_heating.SERVICED_ANNUALLY": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The boiler and associated system should be serviced annually by a suitably qualified engineer in accordance with the manufacturer's instructions and current regulations.",
+      "allowedTokens": []
+    },
+    "VB.val_smoke_detectors.MAINS_NOTED": {
+      "screenId": "val_smoke_detectors",
+      "text": "Mains-powered smoke detectors were noted to be installed within the property.",
+      "allowedTokens": []
+    },
+    "VB.val_smoke_detectors.MAINS_TESTING": {
+      "screenId": "val_smoke_detectors",
+      "text": "The detectors should be tested regularly in accordance with the manufacturer's guidelines and replaced in accordance with the recommended service life.",
+      "allowedTokens": []
+    },
+    "VB.val_smoke_detectors.MAINS_CO": {
+      "screenId": "val_smoke_detectors",
+      "text": "Carbon monoxide detectors should also be installed where gas or solid fuel appliances are present.",
+      "allowedTokens": []
+    },
+    "VB.val_smoke_detectors.NOT_CONFIRMED": {
+      "screenId": "val_smoke_detectors",
+      "text": "I was unable to confirm the presence of mains-powered smoke detectors within the property.",
+      "allowedTokens": []
+    },
+    "VB.val_smoke_detectors.NOT_CONFIRMED_RECOMMEND": {
+      "screenId": "val_smoke_detectors",
+      "text": "It is strongly recommended that appropriate smoke detectors are installed on every floor, along with carbon monoxide detectors where gas or solid fuel appliances are present, in accordance with current Building Regulations and fire safety guidance.",
+      "allowedTokens": []
+    },
+    "VB.overall_condition.OVERALL_CONDITION": {
+      "screenId": "overall_condition",
+      "text": "Having regard to the age, type, and style of the property, and based upon my thorough inspection, {CONDITION}",
+      "allowedTokens": [
+        "{CONDITION}"
+      ]
+    },
+    "VB.valuation.PURCHASE_PRICE": {
+      "screenId": "valuation",
+      "text": "Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of {AMOUNT} appears reasonable in current market conditions.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.ESTIMATED_VALUE": {
+      "screenId": "valuation",
+      "text": "The pre-inspection estimated value provided to us was {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.OPEN_MARKET_VALUE": {
+      "screenId": "valuation",
+      "text": "In my opinion, the open market value of the property, subject to the assumptions, special assumptions, and conditions set out in this report, is considered to be adequate security for the proposed mortgage advance.",
+      "allowedTokens": []
+    },
+    "VB.valuation.OPEN_MARKET_VALUE_PURPOSE": {
+      "screenId": "valuation",
+      "text": "The valuation opinion is provided for the stated purpose and remains subject to the assumptions, special assumptions, and limiting conditions in this report.",
+      "allowedTokens": []
+    },
+    "VB.valuation.SHARE_VALUE": {
+      "screenId": "valuation",
+      "text": "The value attributable to the applicant's share of the property is assessed at {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.SHARE_PERCENT": {
+      "screenId": "valuation",
+      "text": "The applicant's share represents {PERCENT}% of the whole property.",
+      "allowedTokens": [
+        "{PERCENT}"
+      ]
+    },
+    "VB.valuation.AFTER_WORKS": {
+      "screenId": "valuation",
+      "text": "The estimated market value of the property following satisfactory completion of the recommended essential repair works is {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.RETENTION": {
+      "screenId": "valuation",
+      "text": "A retention of {AMOUNT} is recommended to cover the cost of the essential repair works identified in this report.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.RETENTION_RELEASE": {
+      "screenId": "valuation",
+      "text": "The retention should not be released until satisfactory completion of the works has been confirmed.",
+      "allowedTokens": []
+    },
+    "VB.valuation.SUITABLE_SECURITY": {
+      "screenId": "valuation",
+      "text": "In my opinion, the property provides suitable security for mortgage lending purposes, subject to the conditions and recommendations set out in this report.",
+      "allowedTokens": []
+    },
+    "VB.valuation.REINSTATEMENT_DEFINITION": {
+      "screenId": "valuation",
+      "text": "The reinstatement cost of your home represents the estimated cost of completely rebuilding the property if it is destroyed, for example, by fire.",
+      "allowedTokens": []
+    },
+    "VB.valuation.REINSTATEMENT_DIFFERS": {
+      "screenId": "valuation",
+      "text": "This figure differs from the market value of the property, as it relates solely to the cost of materials and labour required to reconstruct the building to its current form.",
+      "allowedTokens": []
+    },
+    "VB.valuation.REINSTATEMENT_ESTIMATE": {
+      "screenId": "valuation",
+      "text": "The estimated reinstatement cost for this property is {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.valuation.HIGHER_REINSTATEMENT": {
+      "screenId": "valuation",
+      "text": "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.",
+      "allowedTokens": []
+    },
+    "VB.scan_floor_plan.SCANNED": {
+      "screenId": "scan_floor_plan",
+      "text": "Floor plan scanned during the valuation inspection.",
+      "allowedTokens": []
     }
   }
 }
