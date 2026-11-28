@@ -78,6 +78,10 @@ class ValuationPhraseCatalog {
   factory ValuationPhraseCatalog.fromRawJson(String raw) =>
       ValuationPhraseCatalog.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 
+  /// Bank text of a bank-driven sentence (`VB.<screen>.<SUB>`). Null when the bank has no such key; an empty
+  /// string when the sentence was switched off in the portal.
+  String? textOf(String key) => templates[key]?.text;
+
   String? matchTemplateId(String text) {
     final normalized = _normalise(text);
     for (final template in templates.values) {
@@ -96,12 +100,17 @@ class ValuationPhraseTemplate {
     required this.text,
     this.screenId,
     this.allowedTokens = const <String>[],
+    this.retired = false,
   });
 
   final String id;
   final String text;
   final String? screenId;
   final List<String> allowedTokens;
+
+  /// Old whole-sentence entry kept in the bank only so existing phones and uploads keep working. No sentence is
+  /// built from it; the admin portal hides it.
+  final bool retired;
 
   factory ValuationPhraseTemplate.fromJson(
     String id,
@@ -114,6 +123,7 @@ class ValuationPhraseTemplate {
         allowedTokens: (json['allowedTokens'] as List<dynamic>? ?? const [])
             .map((token) => token.toString())
             .toList(growable: false),
+        retired: json['retired'] == true,
       );
 
   bool matches(String normalizedText) {

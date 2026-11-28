@@ -23,7 +23,7 @@ Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New key
 | Step | Status | Commit | Checks and proof |
 |---|---|---|---|
 | M0 baseline golden + docs | DONE 28 Nov | see git log | `test/phrase_audit/valuation_golden_test.dart` + `tmp/valuation-bank-migration/baseline.json.gz` (47 screens, 59,239 answer sets; compare run twice = 0 differ, ~5 min; `GOLDEN_UPDATE=1` rewrites). Valuation suite 161 tests green. Report baseline: `tmp/valuation-bank-migration/baseline_report_text.txt` (+ a17 PDF/Word PNGs in `tmp/client-edits-2026-11-17/out`) |
-| M1 framework | TODO | | |
+| M1 framework | DONE 28 Nov | see git log | `valuation_verbatim.dart` (`ValuationToken`, `ValuationRule`, `renderValuationRule`, `joinSentences`), `valuation_verbatim_spec.dart` (`kValuationRules`, engine asks by rule id so screen order and legacy gates stay in the engine), catalog `retired` + `textOf`, engine `_rule()`. Own interpreter, not shared with Inspection (Valuation prints Other in lower case, no uPVC rewrite: sharing would have changed Inspection). Test `valuation_verbatim_test.dart` (12): ticks order, Other, dropdown, text/fallback/cap/constant/computed, optional token, IS_ARE, missing/empty/whitespace/nbsp key = nothing, unknown token = nothing, 3-sentence block with cleared middle = single spaces (safeguard 1), retired/empty entries parse (safeguard 2, part 1). Test caught a bug: dropdown Other with no typed words printed 'other' (fixed). Golden still 0 differ |
 | M2 condition blocks | TODO | | |
 | M3 boilerplate + numeric | TODO | | |
 | M4 list sentences (4 commits) | TODO | | |
@@ -35,7 +35,7 @@ Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New key
 | M10 live publish / deploy / APK v18 | WAIT for user | | |
 
 ## NEXT ACTION
-M1: framework (shared token helper, ValuationRule + interpreter, key scheme, empty/whitespace-safe joining, empty-bank test).
+M2: condition blocks (7 wordings x 3 sentence keys, ~30 screens). Safeguard 2 part 2 (run the real v17 code against a bank with retired + empty entries) is done in M7 with a git worktree of 6746ead.
 
 ## Gotchas
 - Mixed CRLF/LF files; use Write for scripts with backslashes; flutter tests: use `--no-pub` if pub is slow.
@@ -44,5 +44,6 @@ M1: framework (shared token helper, ValuationRule + interpreter, key scheme, emp
 - Web E2E harness notes: memory `surveyscriber-web-e2e-harness`.
 
 ## Log
+- 28 Nov 2026: M1 done.
 - 28 Nov 2026: M0 done (golden baseline 59,239 cases deterministic; valuation suite green).
 - 28 Nov 2026: plan locked, progress file created.

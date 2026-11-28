@@ -2,6 +2,8 @@ import '../../../core/utils/number_to_words.dart';
 import '../../property_inspection/domain/models/inspection_models.dart';
 import '../../property_inspection/domain/option_labels.dart';
 import 'valuation_phrase_catalog.dart';
+import 'valuation_verbatim.dart';
+import 'valuation_verbatim_spec.dart';
 
 /// Live-preview phrase engine for Valuation screens.
 ///
@@ -33,6 +35,21 @@ class ValuationPhraseEngine {
   Map<String, String> get phraseTexts => _catalog.texts;
 
   ValuationPhraseCatalog get catalog => _catalog;
+
+  /// The sentence of bank-driven rule [id], or null when the bank text is missing, empty or switched off, or a
+  /// needed value is not answered. [values] fills tokens the engine works out itself.
+  String? _rule(String id, Map<String, String> answers, {Map<String, String> values = const {}}) {
+    final rule = kValuationRules[id];
+    assert(rule != null, 'Unknown valuation rule $id');
+    if (rule == null) return null;
+    return renderValuationRule(
+      rule: rule,
+      bankText: _catalog.textOf,
+      answers: answers,
+      say: OptionLabels.say,
+      values: values,
+    );
+  }
 
   // ─── public entry point ──────────────────────────────────────────────
 
