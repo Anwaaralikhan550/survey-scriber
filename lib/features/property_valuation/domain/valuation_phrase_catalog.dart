@@ -19,6 +19,10 @@ class ValuationPhraseCatalog {
 
   bool get isApproved => reviewStatus.toLowerCase() == 'approved';
 
+  /// The bank that ships inside the app, kept once it has been read. The engine falls back to it when it is built
+  /// before the published bank is ready, so a report or a saved answer never goes without its sentences.
+  static ValuationPhraseCatalog? bundledCache;
+
   /// Kept for the existing engine API and compatibility with older callers.
   Map<String, String> get texts => Map.unmodifiable({
         for (final entry in templates.entries) entry.key: entry.value.text,

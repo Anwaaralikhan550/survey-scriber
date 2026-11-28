@@ -12,6 +12,7 @@ import 'core/constants/app_constants.dart';
 import 'core/storage/storage_service.dart';
 import 'core/utils/logger.dart';
 import 'features/media/data/services/media_storage_service.dart';
+import 'features/property_valuation/presentation/providers/valuation_providers.dart';
 import 'features/settings/presentation/providers/preferences_provider.dart';
 import 'features/signature/presentation/providers/signature_provider.dart';
 
@@ -99,6 +100,10 @@ Future<void> _initializeApp() async {
     if (!kIsWeb) SignaturePreviewService.instance.init().catchError((Object e, StackTrace st) {
       AppLogger.e('SignaturePreviewService init failed: $e', e, st);
       return null;
+    }),
+    loadBundledValuationBank().catchError((Object e, StackTrace st) {
+      AppLogger.e('Valuation bank preload failed: $e', e, st);
+      return '';
     }),
     SharedPreferences.getInstance().then((sp) {
       sharedPreferences = sp;

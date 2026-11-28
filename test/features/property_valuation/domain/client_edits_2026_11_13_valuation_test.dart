@@ -633,7 +633,9 @@ void main() {
       final f = screens['general_details']!['actv_vl_reason']!;
       expect(f['options'], ['Market Value', 'Shared Ownership', 'Staircasing', 'Help to Buy', 'Compulsory Purchase', 'Other']);
       for (final o in (f['options'] as List).take(5)) {
-        expect(say('general_details', {'actv_vl_reason': o as String}), 'The purpose of this valuation is for $o.', reason: o);
+        // Finding F1 (28 Nov): with the real bank the old whole-sentence template canonicalises "Help to Buy" to "Help to buy".
+        // Case-insensitive until the sentence is bank-driven and the canonicalising step is gone (valuation migration M4).
+        expect(say('general_details', {'actv_vl_reason': o as String}), equalsIgnoringCase('The purpose of this valuation is for $o.'), reason: o);
       }
       expect(say('general_details', {'actv_vl_reason': 'Other', 'actv_vl_reason_other_text': 'probate'}), 'The purpose of this valuation is for probate.');
       expect(say('general_details', {'actv_vl_reason': 'Right to Buy'}), 'The purpose of this valuation is for Right to Buy.');

@@ -12,7 +12,9 @@ import 'valuation_verbatim_spec.dart';
 /// reviewer sign-off, not a certified RICS phrase database.
 class ValuationPhraseEngine {
   ValuationPhraseEngine([Map<String, String> phraseTexts = const {}])
-      : _catalog = ValuationPhraseCatalog.fromLegacyMap(phraseTexts),
+      : _catalog = phraseTexts.isEmpty && ValuationPhraseCatalog.bundledCache != null
+            ? ValuationPhraseCatalog.bundledCache!
+            : ValuationPhraseCatalog.fromLegacyMap(phraseTexts),
         optionLabels = OptionLabels.empty;
 
   ValuationPhraseEngine.catalog(
@@ -971,57 +973,51 @@ class ValuationPhraseEngine {
         : '£${grouped.join(',')}.$decimal';
   }
 
-  /// Map a raw condition string to a professional RICS narrative sentence.
-  static String _conditionPhrase(String condition, {String component = ''}) {
-    final lc = condition.toLowerCase().trim();
-    final prefix =
-        component.isNotEmpty ? 'The $component' : 'The overall condition';
-    final verb = _isPluralComponent(component) ? 'are' : 'is';
-
+  /// Rules (bank sentences) that make up the condition paragraph of a rating.
+  static List<String> _conditionRuleIds(String lc, String condition) {
     switch (lc) {
-      case 'satisfactory':
       case 'good':
-        return '$prefix $verb considered ${lc == 'good' ? 'good' : 'satisfactory'}, '
-            'commensurate with the age and type of construction. '
-            'No immediate repair work is considered necessary at this stage. '
-            'Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration.';
+        return const ['cond_good_1', 'cond_good_2', 'cond_good_3'];
+      case 'satisfactory':
+        return const ['cond_satisfactory_1', 'cond_satisfactory_2', 'cond_satisfactory_3'];
       case 'reasonable':
-        return '$prefix $verb considered reasonable for a property of this age and type of construction. '
-            'No immediate repair work is considered necessary at this stage. '
-            'Ongoing routine maintenance should be carried out in the normal way to preserve the current condition.';
+        return const ['cond_reasonable_1', 'cond_reasonable_2', 'cond_reasonable_3'];
       case 'unsatisfactory':
       case 'poor':
       case 'unsatisfactory and poor':
-        return '$prefix $verb considered unsatisfactory and remedial work is necessary. '
-            'It is recommended that a suitably qualified specialist be instructed to carry out a detailed investigation '
-            'and to advise on the scope and cost of the necessary remedial works.';
+        return const ['cond_poor_1', 'cond_poor_2'];
       case 'fair':
+        return const ['cond_fair_1'];
       case 'very poor':
-        // Client list (13 Nov 2026): good, reasonable, fair, poor, very poor. No separate sentence
-        // was supplied for these two, so the general wording is used (client question).
-        return '$prefix ${_isPluralComponent(component) ? 'have' : 'has'} been assessed as $lc.';
+        return const ['cond_very_poor_1'];
       case '1':
-        return '$prefix has been assessed as Condition Rating 1. '
-            'No immediate repair work is considered necessary at this stage. '
-            'Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration.';
+        return const ['cond_rating1_1', 'cond_rating1_2', 'cond_rating1_3'];
       case '2':
-        return '$prefix has been assessed as Condition Rating 2. '
-            'Defects requiring repair or replacement have been identified, but these are not considered to be serious or urgent at the present time. '
-            'Budget provision should be made for the recommended works.';
+        return const ['cond_rating2_1', 'cond_rating2_2', 'cond_rating2_3'];
       case '3':
-        return '$prefix has been assessed as Condition Rating 3. '
-            'Serious defects have been identified that require urgent attention and may pose a risk to the safety or structural integrity of the property. '
-            'Immediate further investigation by a suitably qualified specialist is strongly recommended.';
+        return const ['cond_rating3_1', 'cond_rating3_2', 'cond_rating3_3'];
       default:
-        if (condition.isNotEmpty) {
-          return '$prefix ${_isPluralComponent(component) ? 'have' : 'has'} been assessed as $condition.';
-        }
-        return '';
+        return condition.isNotEmpty ? const ['cond_other_1'] : const [];
     }
   }
 
+  /// The condition paragraph for a rating: the bank sentences of that rating as one paragraph. A sentence the
+  /// admin switched off is left out without a gap.
+  String _conditionPhrase(String condition, {String component = ''}) {
+    final ids = _conditionRuleIds(condition.toLowerCase().trim(), condition);
+    if (ids.isEmpty) return '';
+    final plural = _isPluralComponent(component);
+    final values = {
+      '{SUBJECT}': component.isNotEmpty ? 'The $component' : 'The overall condition',
+      '{IS_ARE}': plural ? 'are' : 'is',
+      '{HAS_HAVE}': plural ? 'have' : 'has',
+      '{RATING}': condition,
+    };
+    return joinSentences([for (final id in ids) _rule(id, const {}, values: values)]);
+  }
+
   /// Append a rich condition note + any user-entered detail notes.
-  static void _addConditionNotes(
+  void _addConditionNotes(
     List<String> phrases,
     Map<String, String> answers,
     String conditionKey,
@@ -1030,7 +1026,8 @@ class ValuationPhraseEngine {
   }) {
     final condition = _val(answers, conditionKey);
     if (condition.isNotEmpty) {
-      phrases.add(_conditionPhrase(condition, component: component));
+      final paragraph = _conditionPhrase(condition, component: component);
+      if (paragraph.isNotEmpty) phrases.add(paragraph);
     }
     final lc = condition.toLowerCase();
     if (lc == 'unsatisfactory' ||

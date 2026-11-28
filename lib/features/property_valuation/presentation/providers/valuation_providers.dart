@@ -84,6 +84,18 @@ final valuationChildScreensProvider =
   },
 );
 
+/// Reads the bank that ships with the app and keeps it for [ValuationPhraseCatalog.bundledCache]. Called at start-up,
+/// so the engine already has its wording before the published bank has been read.
+Future<String> loadBundledValuationBank() async {
+  final raw = await rootBundle.loadString('assets/property_valuation/phrase_texts.json');
+  try {
+    ValuationPhraseCatalog.bundledCache = ValuationPhraseCatalog.fromRawJson(raw);
+  } on Object catch (e) {
+    debugPrint('[valuationBundledBank] Unreadable bundled bank: $e');
+  }
+  return raw;
+}
+
 final valuationPhraseCatalogProvider =
     FutureProvider<ValuationPhraseCatalog>((ref) async {
   final sync = ref.watch(phraseBankSyncProvider);
@@ -97,8 +109,7 @@ final valuationPhraseCatalogProvider =
     }
   }));
 
-  Future<String> bundled() =>
-      rootBundle.loadString('assets/property_valuation/phrase_texts.json');
+  Future<String> bundled() => loadBundledValuationBank();
 
   // Wording added after the last publish fills what the published bank lacks.
   Future<ValuationPhraseCatalog?> parse(String? raw) async {

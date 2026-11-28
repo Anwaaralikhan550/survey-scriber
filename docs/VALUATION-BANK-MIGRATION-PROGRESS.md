@@ -24,7 +24,7 @@ Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New key
 |---|---|---|---|
 | M0 baseline golden + docs | DONE 28 Nov | see git log | `test/phrase_audit/valuation_golden_test.dart` + `tmp/valuation-bank-migration/baseline.json.gz` (47 screens, 59,239 answer sets; compare run twice = 0 differ, ~5 min; `GOLDEN_UPDATE=1` rewrites). Valuation suite 161 tests green. Report baseline: `tmp/valuation-bank-migration/baseline_report_text.txt` (+ a17 PDF/Word PNGs in `tmp/client-edits-2026-11-17/out`) |
 | M1 framework | DONE 28 Nov | see git log | `valuation_verbatim.dart` (`ValuationToken`, `ValuationRule`, `renderValuationRule`, `joinSentences`), `valuation_verbatim_spec.dart` (`kValuationRules`, engine asks by rule id so screen order and legacy gates stay in the engine), catalog `retired` + `textOf`, engine `_rule()`. Own interpreter, not shared with Inspection (Valuation prints Other in lower case, no uPVC rewrite: sharing would have changed Inspection). Test `valuation_verbatim_test.dart` (12): ticks order, Other, dropdown, text/fallback/cap/constant/computed, optional token, IS_ARE, missing/empty/whitespace/nbsp key = nothing, unknown token = nothing, 3-sentence block with cleared middle = single spaces (safeguard 1), retired/empty entries parse (safeguard 2, part 1). Test caught a bug: dropdown Other with no typed words printed 'other' (fixed). Golden still 0 differ |
-| M2 condition blocks | TODO | | |
+| M2 condition blocks | DONE 28 Nov | see git log | 23 bank keys `VB.condition.*` (GOOD/SATISFACTORY/REASONABLE 3 each, POOR 2, FAIR 1, VERY_POOR 1, RATING1/2/3 3 each, OTHER 1) via `tool/valuation_bank/m2_condition.py`; 23 rules in `valuation_verbatim_spec.dart`; engine `_conditionPhrase` builds the paragraph from the rating's keys with `joinSentences` (~30 screens + overall condition). Golden 59,239 cases 0 differ. `valuation_bank_conditions_test.dart` (15): 7 wordings singular/plural, every one of the ~30 condition screens Good/Poor, clear middle sentence = single space, whitespace-only = cleared (3 places), clear all = no paragraph, edit one, empty-bank = nothing, unknown token = sentence dropped. Hazard found and fixed: an engine built before the published bank loaded would print no condition text (export and saved answers). Bundled bank is now read at start-up (`loadBundledValuationBank` in main) and `ValuationPhraseCatalog.bundledCache` backs `ValuationPhraseEngine()`; `test/flutter_test_config.dart` does the same for tests. Suites green: property_valuation, report_export, report_editing, phrase audit, property_inspection, tool (4709 pass) |
 | M3 boilerplate + numeric | TODO | | |
 | M4 list sentences (4 commits) | TODO | | |
 | M5 per-option canned blocks | TODO | | |
@@ -35,7 +35,10 @@ Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New key
 | M10 live publish / deploy / APK v18 | WAIT for user | | |
 
 ## NEXT ACTION
-M2: condition blocks (7 wordings x 3 sentence keys, ~30 screens). Safeguard 2 part 2 (run the real v17 code against a bank with retired + empty entries) is done in M7 with a git worktree of 6746ead.
+M3: boilerplate (d) + numeric (e): fixed tails, Limitations standard paragraph, price/reinstatement sentences. Safeguard 2 part 2 (run the real v17 code against a bank with retired + empty entries) is done in M7 with a git worktree of 6746ead.
+
+## Findings (not in the client's list, found by the migration)
+- F1: with the real bank the engine prints "Help to buy" instead of the client's "Help to Buy": `_cleanupPhrases` swaps a sentence for a bank template that matches case-insensitively (old whole-sentence entries). Tests hid it because they ran with an empty bank. Fix: remove that canonicalising step once the sentences are bank-driven (M4); the golden then shows the deliberate case differences, reviewed one by one. `client_edits_2026_11_13_valuation_test.dart` Purpose test is case-insensitive until then.
 
 ## Gotchas
 - Mixed CRLF/LF files; use Write for scripts with backslashes; flutter tests: use `--no-pub` if pub is slow.
@@ -44,6 +47,7 @@ M2: condition blocks (7 wordings x 3 sentence keys, ~30 screens). Safeguard 2 pa
 - Web E2E harness notes: memory `surveyscriber-web-e2e-harness`.
 
 ## Log
+- 28 Nov 2026: M2 done.
 - 28 Nov 2026: M1 done.
 - 28 Nov 2026: M0 done (golden baseline 59,239 cases deterministic; valuation suite green).
 - 28 Nov 2026: plan locked, progress file created.
