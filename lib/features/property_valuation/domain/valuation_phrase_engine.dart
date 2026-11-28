@@ -53,6 +53,11 @@ class ValuationPhraseEngine {
     );
   }
 
+  /// Bank sentence [key] with the [values] filled in; null when it is switched off, missing or a value is empty.
+  /// Tokens in [optional] may be empty (they are removed).
+  String? _k(String key, [Map<String, String> values = const {}, Set<String> optional = const {}]) =>
+      fillValuationTemplate(_catalog.textOf(key), values, optional: optional);
+
   // ─── public entry point ──────────────────────────────────────────────
 
   List<String> buildPhrases(String screenId, Map<String, String> answers) {
@@ -293,98 +298,94 @@ class ValuationPhraseEngine {
 
   /// The client's own sentences for the Outside Property elements.
   List<String> _clientLead(String screenId, Map<String, String> a) {
+    // One bank sentence, or nothing when it is switched off.
+    List<String> one(String? s) => s == null ? const [] : [s];
     switch (screenId) {
       case 'val_pitched_roof':
         final l = _clientList(a, _roofIds, otherCb: 'cb_r_other', otherText: 'et_r_other_text');
-        return l.isEmpty ? const [] : ['The roof covering is formed in $l.'];
+        return l.isEmpty ? const [] : one(_k('VB.val_pitched_roof.ROOF_COVERING', {'{LIST}': l}));
       case 'val_flat_roof':
         final l = _clientList(a, _flatRoofIds, otherCb: 'cb_fr_other', otherText: 'et_fr_other_text');
-        return l.isEmpty ? const [] : ['The flat roof covering is formed in $l.'];
+        return l.isEmpty ? const [] : one(_k('VB.val_flat_roof.FLAT_ROOF_COVERING', {'{LIST}': l}));
       case 'val_other_roof':
         final l = _clientList(a, _otherRoofIds, otherCb: 'cb_or_other', otherText: 'et_or_other_text');
         if (l.isEmpty) return const [];
         final name = _val(a, 'et_other_roof_name');
-        final subject = name.isEmpty ? 'The other roof' : _capitalizeFirst(name);
-        return ['$subject covering is formed in $l.'];
+        return one(name.isEmpty
+            ? _k('VB.val_other_roof.COVERING', {'{LIST}': l})
+            : _k('VB.val_other_roof.COVERING_NAMED', {'{NAME}': _capitalizeFirst(name), '{LIST}': l}));
       case 'val_rainwater_goods':
         // Client 17 Nov: "and associated fittings" is part of the sentence, not a tick.
         final items = _checkedLabels(a, _rainwaterMaterialIds, _rainwaterIds);
         _addOther(items, a, 'cb_rw_other', 'et_rw_other_text');
         items.addAll(_checkedLabels(a, const ['cb_rw_gutters', 'cb_rw_down', 'cb_rw_hoppers'], _rainwaterIds));
-        return items.isEmpty ? const [] : ['The rainwater goods comprise ${items.join(', ')}, and associated fittings.'];
+        return items.isEmpty ? const [] : one(_k('VB.val_rainwater_goods.COMPRISE', {'{LIST}': items.join(', ')}));
       case 'val_chimney_stacks':
         final built = _clientList(a, _chimneyIds, otherCb: 'cb_ch_other', otherText: 'et_ch_other_text');
         final appear = _clientList(a, _chimneyAppear);
         if (built.isNotEmpty) {
-          return [
-            'The property is installed with chimney stack(s) of $built construction'
-                '${appear.isEmpty ? '' : ' and the chimney stack(s) appear $appear'}.'
-          ];
+          return one(appear.isEmpty
+              ? _k('VB.val_chimney_stacks.BUILT', {'{BUILT}': built})
+              : _k('VB.val_chimney_stacks.BUILT_APPEAR', {'{BUILT}': built, '{APPEAR}': appear}));
         }
-        return appear.isEmpty ? const [] : ['The chimney stack(s) appear $appear.'];
+        return appear.isEmpty ? const [] : one(_k('VB.val_chimney_stacks.APPEAR', {'{APPEAR}': appear}));
       case 'val_walls_type':
         final l = _clientList(a, _wallIds, otherCb: 'cb_w_other', otherText: 'et_w_other_text');
-        return l.isEmpty ? const [] : ['External walls: The external walls are constructed of $l.'];
+        return l.isEmpty ? const [] : one(_k('VB.val_walls_type.EXTERNAL_WALLS', {'{LIST}': l}));
       case 'val_external_joinery':
         final prefix = _clientList(a, _windowPrefix);
         final rest = _clientList(a, _windowIds, otherCb: 'cb_wn_other', otherText: 'et_wn_other_text');
         final words = [if (prefix.isNotEmpty) prefix.replaceAll(' and ', ' '), if (rest.isNotEmpty) rest].join(' ');
-        return words.isEmpty ? const [] : ['The windows are formed of $words.'];
+        return words.isEmpty ? const [] : one(_k('VB.val_external_joinery.WINDOWS', {'{LIST}': words}));
       case 'val_garage':
         final items = _checkedLabels(a, _garageIds.keys.toList(), _garageIds);
         if (_isChecked(a['cb_g_other']) && _val(a, 'et_g_other_text').isNotEmpty) {
           final t = _val(a, 'et_g_other_text').toLowerCase();
-          items.add('${_article(t)} $t garage(s)');
+          final item = _k('VB.val_garage.OTHER_GARAGE', {'{ARTICLE}': _article(t), '{TEXT}': t});
+          if (item != null) items.add(item);
         }
-        return items.isEmpty ? const [] : ['The property incorporates ${_toWords(items)}.'];
+        return items.isEmpty ? const [] : one(_k('VB.val_garage.INCORPORATES', {'{LIST}': _toWords(items)}));
       case 'val_outbuildings':
         final items = _checkedLabels(a, _outbuildingIds.keys.toList(), _outbuildingIds);
         if (_isChecked(a['cb_o_other']) && _val(a, 'et_o_other_text').isNotEmpty) {
           final t = _val(a, 'et_o_other_text').toLowerCase();
           items.add('${_article(t)} $t');
         }
-        return items.isEmpty ? const [] : ['The property incorporates ${_toWords(items)}.'];
+        return items.isEmpty ? const [] : one(_k('VB.val_outbuildings.INCORPORATES', {'{LIST}': _toWords(items)}));
       case 'val_roof_space':
         final l = _clientList(a, _roofStructureIds, otherCb: 'cb_rs_other', otherText: 'et_rs_other_text');
-        return l.isEmpty ? const [] : ['The roof structure is formed in $l.'];
+        return l.isEmpty ? const [] : one(_k('VB.val_roof_space.ROOF_STRUCTURE', {'{LIST}': l}));
       case 'val_walls_internal':
         final l = _clientList(a, _internalWallIds, otherCb: 'cb_wi_other', otherText: 'et_wi_other_text');
-        return l.isEmpty ? const [] : ['The walls are formed in $l.'];
+        return l.isEmpty ? const [] : one(_k('VB.val_walls_internal.WALLS', {'{LIST}': l}));
       case 'val_electric_material':
         final l = _clientList(a, _elecMeterIds, otherCb: 'cb_em_other', otherText: 'et_em_other_text');
         return [
-          if (l.isNotEmpty)
-            'There is a mains electricity supply connected to the property, and the meter unit is located $l.',
-          if (_isChecked(a['cb_em_dated'])) 'The meter unit is dated.',
+          if (l.isNotEmpty) ...one(_k('VB.val_electric_material.MAINS_METER', {'{LIST}': l})),
+          if (_isChecked(a['cb_em_dated'])) ...one(_k('VB.val_electric_material.METER_DATED')),
         ];
       case 'val_limitations':
         return [
-          'The inspection of the grounds was visual only. Underground services, buried structures, and concealed defects '
-              'could not be inspected or confirmed as part of this inspection.',
-          if (_isChecked(a['cb_lim_no_restrictions']))
-            'No inspection restrictions: There were no unusual restrictions affecting my inspection of the grounds '
-                'within the apparent ownership of the property.',
-          if (_isChecked(a['cb_lim_no_rear_access']))
-            'Restricted access: Access to the rear or external elevations of the property was not available. '
-                'Consequently, I was unable to inspect or comment on the condition or composition of the rear grounds. '
-                'Comments are limited to those external areas that were visible and accessible at the time of the inspection.',
+          ...one(_k('VB.val_limitations.VISUAL_ONLY')),
+          if (_isChecked(a['cb_lim_no_restrictions'])) ...one(_k('VB.val_limitations.NO_RESTRICTIONS')),
+          if (_isChecked(a['cb_lim_no_rear_access'])) ...one(_k('VB.val_limitations.NO_REAR_ACCESS')),
         ];
       case 'val_oil_lpg':
         final fuel = _checkedLabels(a, _oilFuelIds.keys.toList(), _oilFuelIds).join(' / ');
         if (fuel.isEmpty) return const [];
         final tank = _clientList(a, _oilTankIds, otherCb: 'cb_ot_other', otherText: 'et_ot_other_text');
         final where = _clientList(a, _oilWhereIds, otherCb: 'cb_ol_other', otherText: 'et_ol_other_text');
-        return [
-          'The property is served by an $fuel heating system'
-              '${tank.isEmpty ? '' : ' with ${_article(tank)} $tank fuel storage tank(s)'}'
-              '${where.isEmpty ? '' : ' located at the $where'}.',
-        ];
+        final tankText = tank.isEmpty ? '' : '${_article(tank)} $tank';
+        if (tank.isEmpty && where.isEmpty) return one(_k('VB.val_oil_lpg.SERVED', {'{FUEL}': fuel}));
+        if (where.isEmpty) return one(_k('VB.val_oil_lpg.SERVED_TANK', {'{FUEL}': fuel, '{TANK}': tankText}));
+        if (tank.isEmpty) return one(_k('VB.val_oil_lpg.SERVED_WHERE', {'{FUEL}': fuel, '{WHERE}': where}));
+        return one(_k('VB.val_oil_lpg.SERVED_TANK_WHERE', {'{FUEL}': fuel, '{TANK}': tankText, '{WHERE}': where}));
       case 'val_hot_water_central_heating':
         final heat = _clientList(a, _heatingIds, otherCb: 'cb_h_other', otherText: 'et_h_other_text');
         final water = _clientList(a, _hotWaterIds, otherCb: 'cb_hw_other', otherText: 'et_hw_other_text');
         return [
-          if (heat.isNotEmpty) 'The property is heated by $heat.',
-          if (water.isNotEmpty) 'The hot water is provided by $water.',
+          if (heat.isNotEmpty) ...one(_k('VB.val_hot_water_central_heating.HEATED', {'{LIST}': heat})),
+          if (water.isNotEmpty) ...one(_k('VB.val_hot_water_central_heating.HOT_WATER', {'{LIST}': water})),
         ];
       default:
         return const [];
@@ -394,13 +395,14 @@ class ValuationPhraseEngine {
   /// Screens whose whole output changes with the client's wording (null = use the usual path).
   List<String>? _clientOverride(String screenId, Map<String, String> a) {
     const conditions = {'good', 'reasonable', 'fair', 'poor', 'very poor'};
+    List<String> one(String? s) => s == null ? const [] : [s];
     if (screenId == 'val_decorations_ext' &&
         !_hasAny(a, const ['cb_lead_de', 'cb_paint_de', 'cb_stain_de', 'cb_other_895'])) {
       final phrases = <String>[];
       final c = _val(a, 'actv_condition_dec_ext');
       if (conditions.contains(c.toLowerCase())) {
-        phrases.add('Where visible, the walls appear in ${_say(a, 'actv_condition_dec_ext').toLowerCase()} condition, '
-            'consistent with their age and type of construction.');
+        phrases.addAll(one(_k('VB.val_decorations_ext.WALLS_APPEAR',
+            {'{CONDITION}': _say(a, 'actv_condition_dec_ext').toLowerCase()})));
         final lc = c.toLowerCase();
         if (lc == 'fair' || lc == 'poor' || lc == 'very poor') {
           final n = _val(a, 'et_notes_dec_ext');
@@ -423,7 +425,7 @@ class ValuationPhraseEngine {
         ])) {
       final phrases = <String>[];
       final l = _clientList(a, _floorIds, otherCb: 'cb_f_other', otherText: 'et_f_other_text');
-      if (l.isNotEmpty) phrases.add('Floors are of $l.');
+      if (l.isNotEmpty) phrases.addAll(one(_k('VB.val_floor_ext.FLOORS', {'{LIST}': l})));
       _addConditionNotes(phrases, a, 'actv_condition_floor_ext', 'et_notes_floor_ext', component: 'floors');
       _addRemarks(phrases, a, 'et_general_remarks_floor_ext');
       return phrases;
@@ -433,7 +435,9 @@ class ValuationPhraseEngine {
       final where = _clientList(a, _kitchenWhere, otherCb: 'cb_k_loc_other', otherText: 'et_k_loc_other_text');
       final what = _clientList(a, _worktopIds, otherCb: 'cb_k_other', otherText: 'et_k_other_text');
       if (what.isNotEmpty) {
-        phrases.add('The ${where.isEmpty ? '' : '$where '}worktops comprise $what.');
+        phrases.addAll(one(where.isEmpty
+            ? _k('VB.val_kitchen.WORKTOPS', {'{WHAT}': what})
+            : _k('VB.val_kitchen.WORKTOPS_WHERE', {'{WHERE}': where, '{WHAT}': what})));
       }
       _addConditionNotes(phrases, a, 'actv_condition_kitchen', 'et_notes_kitchen', component: 'kitchen');
       _addRemarks(phrases, a, 'et_general_remarks_kitchen');
@@ -442,7 +446,7 @@ class ValuationPhraseEngine {
     if (screenId == 'val_bathroom') {
       final phrases = <String>[];
       final l = _clientList(a, _bathroomIds, otherCb: 'cb_b_other', otherText: 'et_b_other_text');
-      if (l.isNotEmpty) phrases.add('The property incorporates $l.');
+      if (l.isNotEmpty) phrases.addAll(one(_k('VB.val_bathroom.INCORPORATES', {'{LIST}': l})));
       _addConditionNotes(phrases, a, 'actv_condition_bathroom', 'et_notes_bathroom', component: 'bathroom');
       _addRemarks(phrases, a, 'et_general_remarks_bathroom');
       return phrases;
@@ -453,19 +457,18 @@ class ValuationPhraseEngine {
       if (meter.isNotEmpty) {
         if (meter == 'Damp Found') {
           final where = _clientList(a, _dampWhere, otherCb: 'cb_dw_other', otherText: 'et_dw_other_text');
-          phrases.add(where.isEmpty
-              ? 'Moisture readings were taken with a calibrated electronic moisture meter at representative points '
-                  'to the internal faces of external walls. Elevated moisture levels were detected.'
-              : 'Elevated moisture readings were recorded to sections of the wall surfaces in $where.');
+          final block = where.isEmpty
+              ? joinSentences([_k('VB.val_damp_meter.READINGS_TAKEN'), _k('VB.val_damp_meter.ELEVATED_DETECTED')])
+              : (_k('VB.val_damp_meter.ELEVATED_WHERE', {'{LIST}': where}) ?? '');
+          if (block.isNotEmpty) phrases.add(block);
           final source = _clientList(a, _dampSource, otherCb: 'cb_ds_other', otherText: 'et_ds_other_text');
-          if (source.isNotEmpty) phrases.add('Dampness is suspected to be caused by $source.');
+          if (source.isNotEmpty) phrases.addAll(one(_k('VB.val_damp_meter.SUSPECTED_CAUSE', {'{LIST}': source})));
         } else if (meter.toLowerCase() == 'no damp') {
-          phrases.add('Moisture readings were taken with a calibrated electronic moisture meter at representative points '
-              'to the internal faces of external walls at both ground and upper floor levels where accessible. '
-              'At the time of my inspection, the readings obtained were within acceptable parameters, '
-              'and no visible signs of dampness, staining, or efflorescence were observed.');
+          final s = joinSentences([_k('VB.val_damp_meter.NO_DAMP_READINGS'), _k('VB.val_damp_meter.NO_DAMP_ACCEPTABLE')]);
+          if (s.isNotEmpty) phrases.add(s);
         } else {
-          phrases.add('Damp meter readings indicated: ${_say(a, 'actv_damp_meter').toLowerCase()}.');
+          phrases.addAll(one(_k('VB.val_damp_meter.READINGS_INDICATED',
+              {'{READING}': _say(a, 'actv_damp_meter').toLowerCase()})));
         }
       }
       _addConditionNotes(phrases, a, 'actv_condition_damp', 'et_notes_damp', component: 'dampness');
@@ -477,7 +480,7 @@ class ValuationPhraseEngine {
       if (l.isNotEmpty) {
         final usual = _buildPhrasesLegacy(screenId, a);
         return [
-          'There is a mains gas connection to the property, and the meter unit is located $l.',
+          ...one(_k('VB.val_gas.MAINS_METER', {'{LIST}': l})),
           ...usual.skip(1),
         ];
       }
@@ -486,30 +489,31 @@ class ValuationPhraseEngine {
       final l = _clientList(a, _stopcockIds, otherCb: 'cb_sc_other', otherText: 'et_sc_other_text');
       if (l.isNotEmpty) {
         final usual = _buildPhrasesLegacy(screenId, a);
+        final lead = joinSentences([_k('VB.val_water.MAINS_SUPPLY'), _k('VB.val_water.STOPCOCK', {'{LIST}': l})]);
         return [
-          'There is an independent mains water supply to the property. The stopcock within the property is located $l.',
+          if (lead.isNotEmpty) lead,
           ...usual.skip(1),
         ];
       }
     }
     if (screenId == 'overall_condition' &&
         const {'reasonable', 'reasonable with repair'}.contains(_val(a, 'actv_overall_condition').toLowerCase())) {
-      final phrases = <String>[
-        'I am pleased to advise you that this property is believed to be in reasonable condition '
-            'consistent with the age and type of construction.'
-            '${_val(a, 'actv_overall_condition').toLowerCase() == 'reasonable with repair' ? ' You should be prepared to cover the costs and accept the inconvenience of dealing with any repairs or improvement works reported.' : ''}',
-      ];
+      final pleased = joinSentences([
+        _k('VB.overall_condition.PLEASED_REASONABLE'),
+        if (_val(a, 'actv_overall_condition').toLowerCase() == 'reasonable with repair')
+          _k('VB.overall_condition.REPAIR_NOTE'),
+      ]);
+      final phrases = <String>[if (pleased.isNotEmpty) pleased];
       final restrictions = _val(a, 'et_restrictions');
       if (restrictions.isNotEmpty) {
-        phrases.add(
-            'The following restrictions or matters that may affect the value or use of the property should be noted: $restrictions');
+        phrases.addAll(one(_k('VB.overall_condition.RESTRICTIONS', {'{RESTRICTIONS}': restrictions})));
       }
       return phrases;
     }
     // Significant Valuation Consideration (client file, 13 Nov 2026, second version).
+    // Each screen's lead-in sentence is the bank key VB.<screen>.CONCERNS with {LIST}.
     const significant = {
       'val_sv_roof': (
-        'The following are the additional roof related valuation concerns:',
         {
           'cb_svr_structural': 'Poor Structural Condition',
           'cb_svr_covering': 'Old/Dilapidated Roof Covering',
@@ -519,7 +523,6 @@ class ValuationPhraseEngine {
         'et_svr_other_text',
       ),
       'val_sv_cladding': (
-        'The following are the additional external wall cladding related valuation concerns:',
         {
           'cb_svc_ews1': 'No Compliant Fire Inspection Form (EWS1)',
           'cb_svc_remediation': 'EWS1 Remediation Required',
@@ -529,7 +532,6 @@ class ValuationPhraseEngine {
         'et_svc_other_text',
       ),
       'val_sv_movement': (
-        'The following are the additional building movement related valuation concerns:',
         {
           'cb_svm_structural': 'Structural Movement',
           'cb_svm_subsidence': 'Subsidence',
@@ -540,7 +542,6 @@ class ValuationPhraseEngine {
         'et_svm_other_text',
       ),
       'val_sv_damp': (
-        'The following are the additional damp related valuation concerns:',
         {
           'cb_svd_penetrating': 'Significant Penetrating Damp',
           'cb_svd_rising': 'Rising Damp',
@@ -549,7 +550,6 @@ class ValuationPhraseEngine {
         'et_svd_other_text',
       ),
       'val_sv_timber': (
-        'The following are the additional timber defects related valuation concerns:',
         {
           'cb_svt_insects': 'Wood-boring Insects',
           'cb_svt_rot': 'Extensive Dry Rot',
@@ -561,15 +561,16 @@ class ValuationPhraseEngine {
     };
     final sv = significant[screenId];
     if (sv != null) {
-      final items = _checkedLabels(a, sv.$2.keys.toList(), sv.$2);
-      if (_isChecked(a[sv.$3]) && _val(a, sv.$4).isNotEmpty) items.add(_val(a, sv.$4));
-      return items.isEmpty ? const [] : ['${sv.$1} ${_toWords(items)}.'];
+      final items = _checkedLabels(a, sv.$1.keys.toList(), sv.$1);
+      if (_isChecked(a[sv.$2]) && _val(a, sv.$3).isNotEmpty) items.add(_val(a, sv.$3));
+      return items.isEmpty ? const [] : one(_k('VB.$screenId.CONCERNS', {'{LIST}': _toWords(items)}));
     }
     if (screenId == 'val_sv_other') {
       final notes = _val(a, 'et_sv_other_notes');
       if (notes.isEmpty) return const [];
       final end = notes.trimRight();
-      return ['Other valuation concerns include: $end${RegExp(r'[.!?]$').hasMatch(end) ? '' : '.'}'];
+      return one(_k('VB.val_sv_other.OTHER_CONCERNS',
+          {'{NOTES}': '$end${RegExp(r'[.!?]$').hasMatch(end) ? '' : '.'}'}));
     }
     return null;
   }

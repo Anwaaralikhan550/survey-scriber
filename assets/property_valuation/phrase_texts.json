@@ -4338,6 +4338,342 @@
         "{RATING}",
         "{SUBJECT}"
       ]
+    },
+    "VB.val_pitched_roof.ROOF_COVERING": {
+      "screenId": "val_pitched_roof",
+      "text": "The roof covering is formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_flat_roof.FLAT_ROOF_COVERING": {
+      "screenId": "val_flat_roof",
+      "text": "The flat roof covering is formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_other_roof.COVERING": {
+      "screenId": "val_other_roof",
+      "text": "The other roof covering is formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_other_roof.COVERING_NAMED": {
+      "screenId": "val_other_roof",
+      "text": "{NAME} covering is formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}",
+        "{NAME}"
+      ]
+    },
+    "VB.val_rainwater_goods.COMPRISE": {
+      "screenId": "val_rainwater_goods",
+      "text": "The rainwater goods comprise {LIST}, and associated fittings.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_chimney_stacks.BUILT_APPEAR": {
+      "screenId": "val_chimney_stacks",
+      "text": "The property is installed with chimney stack(s) of {BUILT} construction and the chimney stack(s) appear {APPEAR}.",
+      "allowedTokens": [
+        "{APPEAR}",
+        "{BUILT}"
+      ]
+    },
+    "VB.val_chimney_stacks.BUILT": {
+      "screenId": "val_chimney_stacks",
+      "text": "The property is installed with chimney stack(s) of {BUILT} construction.",
+      "allowedTokens": [
+        "{BUILT}"
+      ]
+    },
+    "VB.val_chimney_stacks.APPEAR": {
+      "screenId": "val_chimney_stacks",
+      "text": "The chimney stack(s) appear {APPEAR}.",
+      "allowedTokens": [
+        "{APPEAR}"
+      ]
+    },
+    "VB.val_walls_type.EXTERNAL_WALLS": {
+      "screenId": "val_walls_type",
+      "text": "External walls: The external walls are constructed of {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_external_joinery.WINDOWS": {
+      "screenId": "val_external_joinery",
+      "text": "The windows are formed of {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_garage.OTHER_GARAGE": {
+      "screenId": "val_garage",
+      "text": "{ARTICLE} {TEXT} garage(s)",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{TEXT}"
+      ]
+    },
+    "VB.val_garage.INCORPORATES": {
+      "screenId": "val_garage",
+      "text": "The property incorporates {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_outbuildings.INCORPORATES": {
+      "screenId": "val_outbuildings",
+      "text": "The property incorporates {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_roof_space.ROOF_STRUCTURE": {
+      "screenId": "val_roof_space",
+      "text": "The roof structure is formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_walls_internal.WALLS": {
+      "screenId": "val_walls_internal",
+      "text": "The walls are formed in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_electric_material.MAINS_METER": {
+      "screenId": "val_electric_material",
+      "text": "There is a mains electricity supply connected to the property, and the meter unit is located {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_electric_material.METER_DATED": {
+      "screenId": "val_electric_material",
+      "text": "The meter unit is dated.",
+      "allowedTokens": []
+    },
+    "VB.val_limitations.VISUAL_ONLY": {
+      "screenId": "val_limitations",
+      "text": "The inspection of the grounds was visual only. Underground services, buried structures, and concealed defects could not be inspected or confirmed as part of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_limitations.NO_RESTRICTIONS": {
+      "screenId": "val_limitations",
+      "text": "No inspection restrictions: There were no unusual restrictions affecting my inspection of the grounds within the apparent ownership of the property.",
+      "allowedTokens": []
+    },
+    "VB.val_limitations.NO_REAR_ACCESS": {
+      "screenId": "val_limitations",
+      "text": "Restricted access: Access to the rear or external elevations of the property was not available. Consequently, I was unable to inspect or comment on the condition or composition of the rear grounds. Comments are limited to those external areas that were visible and accessible at the time of the inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_oil_lpg.SERVED": {
+      "screenId": "val_oil_lpg",
+      "text": "The property is served by an {FUEL} heating system.",
+      "allowedTokens": [
+        "{FUEL}"
+      ]
+    },
+    "VB.val_oil_lpg.SERVED_TANK": {
+      "screenId": "val_oil_lpg",
+      "text": "The property is served by an {FUEL} heating system with {TANK} fuel storage tank(s).",
+      "allowedTokens": [
+        "{FUEL}",
+        "{TANK}"
+      ]
+    },
+    "VB.val_oil_lpg.SERVED_WHERE": {
+      "screenId": "val_oil_lpg",
+      "text": "The property is served by an {FUEL} heating system located at the {WHERE}.",
+      "allowedTokens": [
+        "{FUEL}",
+        "{WHERE}"
+      ]
+    },
+    "VB.val_oil_lpg.SERVED_TANK_WHERE": {
+      "screenId": "val_oil_lpg",
+      "text": "The property is served by an {FUEL} heating system with {TANK} fuel storage tank(s) located at the {WHERE}.",
+      "allowedTokens": [
+        "{FUEL}",
+        "{TANK}",
+        "{WHERE}"
+      ]
+    },
+    "VB.val_hot_water_central_heating.HEATED": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The property is heated by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_hot_water_central_heating.HOT_WATER": {
+      "screenId": "val_hot_water_central_heating",
+      "text": "The hot water is provided by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_decorations_ext.WALLS_APPEAR": {
+      "screenId": "val_decorations_ext",
+      "text": "Where visible, the walls appear in {CONDITION} condition, consistent with their age and type of construction.",
+      "allowedTokens": [
+        "{CONDITION}"
+      ]
+    },
+    "VB.val_floor_ext.FLOORS": {
+      "screenId": "val_floor_ext",
+      "text": "Floors are of {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_kitchen.WORKTOPS": {
+      "screenId": "val_kitchen",
+      "text": "The worktops comprise {WHAT}.",
+      "allowedTokens": [
+        "{WHAT}"
+      ]
+    },
+    "VB.val_kitchen.WORKTOPS_WHERE": {
+      "screenId": "val_kitchen",
+      "text": "The {WHERE} worktops comprise {WHAT}.",
+      "allowedTokens": [
+        "{WHAT}",
+        "{WHERE}"
+      ]
+    },
+    "VB.val_bathroom.INCORPORATES": {
+      "screenId": "val_bathroom",
+      "text": "The property incorporates {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_damp_meter.READINGS_TAKEN": {
+      "screenId": "val_damp_meter",
+      "text": "Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces of external walls.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.ELEVATED_DETECTED": {
+      "screenId": "val_damp_meter",
+      "text": "Elevated moisture levels were detected.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.ELEVATED_WHERE": {
+      "screenId": "val_damp_meter",
+      "text": "Elevated moisture readings were recorded to sections of the wall surfaces in {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_damp_meter.SUSPECTED_CAUSE": {
+      "screenId": "val_damp_meter",
+      "text": "Dampness is suspected to be caused by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_damp_meter.NO_DAMP_READINGS": {
+      "screenId": "val_damp_meter",
+      "text": "Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces of external walls at both ground and upper floor levels where accessible.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.NO_DAMP_ACCEPTABLE": {
+      "screenId": "val_damp_meter",
+      "text": "At the time of my inspection, the readings obtained were within acceptable parameters, and no visible signs of dampness, staining, or efflorescence were observed.",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.READINGS_INDICATED": {
+      "screenId": "val_damp_meter",
+      "text": "Damp meter readings indicated: {READING}.",
+      "allowedTokens": [
+        "{READING}"
+      ]
+    },
+    "VB.val_gas.MAINS_METER": {
+      "screenId": "val_gas",
+      "text": "There is a mains gas connection to the property, and the meter unit is located {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_water.MAINS_SUPPLY": {
+      "screenId": "val_water",
+      "text": "There is an independent mains water supply to the property.",
+      "allowedTokens": []
+    },
+    "VB.val_water.STOPCOCK": {
+      "screenId": "val_water",
+      "text": "The stopcock within the property is located {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.overall_condition.PLEASED_REASONABLE": {
+      "screenId": "overall_condition",
+      "text": "I am pleased to advise you that this property is believed to be in reasonable condition consistent with the age and type of construction.",
+      "allowedTokens": []
+    },
+    "VB.overall_condition.REPAIR_NOTE": {
+      "screenId": "overall_condition",
+      "text": "You should be prepared to cover the costs and accept the inconvenience of dealing with any repairs or improvement works reported.",
+      "allowedTokens": []
+    },
+    "VB.overall_condition.RESTRICTIONS": {
+      "screenId": "overall_condition",
+      "text": "The following restrictions or matters that may affect the value or use of the property should be noted: {RESTRICTIONS}",
+      "allowedTokens": [
+        "{RESTRICTIONS}"
+      ]
+    },
+    "VB.val_sv_roof.CONCERNS": {
+      "screenId": "val_sv_roof",
+      "text": "The following are the additional roof related valuation concerns: {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_sv_cladding.CONCERNS": {
+      "screenId": "val_sv_cladding",
+      "text": "The following are the additional external wall cladding related valuation concerns: {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_sv_movement.CONCERNS": {
+      "screenId": "val_sv_movement",
+      "text": "The following are the additional building movement related valuation concerns: {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_sv_damp.CONCERNS": {
+      "screenId": "val_sv_damp",
+      "text": "The following are the additional damp related valuation concerns: {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_sv_timber.CONCERNS": {
+      "screenId": "val_sv_timber",
+      "text": "The following are the additional timber defects related valuation concerns: {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_sv_other.OTHER_CONCERNS": {
+      "screenId": "val_sv_other",
+      "text": "Other valuation concerns include: {NOTES}",
+      "allowedTokens": [
+        "{NOTES}"
+      ]
     }
   }
 }
