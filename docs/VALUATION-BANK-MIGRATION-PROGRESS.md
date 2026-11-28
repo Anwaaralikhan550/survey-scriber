@@ -1,0 +1,48 @@
+# Valuation bank migration: progress + handover (READ FIRST in a new context)
+
+**Status: PLAN LOCKED 28 Nov 2026 (user approved, M0-M9 now; M10 live parts wait for the user).** Do not add, drop or shrink a step without the user's say-so. Full plan: `docs/VALUATION-BANK-MIGRATION-PLAN.md`.
+
+## Why
+Client (28 Nov): (1) valuation has a separate sentence per option instead of one sentence with the ticked options filled in (Inspection style), hard to edit; (2) sentences that do not apply were cancelled by the client but still print in the build; (3) client cannot find the remote edit link generator.
+Facts found: valuation sentences are hard-coded in `lib/features/property_valuation/domain/valuation_phrase_engine.dart`; the bank `assets/property_valuation/phrase_texts.json` (773 templates, 31 with tokens) never drives the text. Portal edits to it do nothing. Live server has no valuation report and no client edit.
+Edit link: survey overview options > "Edit on a computer" > Generate link.
+
+## Rules (non-negotiable)
+1. No step skipped, no weaker check. DONE only when tests pass and proof was looked at.
+2. Wording stays the current valuation wording (13/17/23 Nov). Nothing invented.
+3. Golden baseline (M0): after every step the engine output must be byte-identical to `tmp/valuation-bank-migration/baseline.json.gz` except differences the plan lists. Run `flutter test test/phrase_audit/valuation_golden_test.dart`.
+4. Push, APK, live bank publish, server deploy ONLY when the user says so (user: hold live publish / deploy / APK v18 until they confirm; client may send an Inspection-import list).
+5. Update this table BEFORE each commit. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+6. User's 3 safeguards: (a) empty or whitespace-only bank text = sentence suppressed and filtered cleanly before joining (no double spaces, stray punctuation, blank lines in PDF/Word; tested); (b) check in code that `retired: true` and `text: ""` entries in the live valuation bank cannot break JSON parsing/sync on older APKs (v17 and earlier); (c) portal Valuation tab treats whitespace-only as empty and shows a "Hidden in report" badge.
+7. Old surveys keep the old wording (legacy code in its own file with tests).
+
+## Design (short)
+Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New keys `VB.<screenId>.<SUB>`. New `valuation_verbatim_spec.dart` = `kValuationRules` + interpreter reusing `VerbatimToken` and the shared token helpers. Missing or empty key = no sentence. Condition wording = 7 wordings x 3 sentences as separate keys. Old `VAL_DRAFT_*` entries stay in the bank marked `retired` (backend refuses an upload that loses more than half the entries). Older APKs ignore new keys.
+
+## Progress table
+| Step | Status | Commit | Checks and proof |
+|---|---|---|---|
+| M0 baseline golden + docs | DONE 28 Nov | see git log | `test/phrase_audit/valuation_golden_test.dart` + `tmp/valuation-bank-migration/baseline.json.gz` (47 screens, 59,239 answer sets; compare run twice = 0 differ, ~5 min; `GOLDEN_UPDATE=1` rewrites). Valuation suite 161 tests green. Report baseline: `tmp/valuation-bank-migration/baseline_report_text.txt` (+ a17 PDF/Word PNGs in `tmp/client-edits-2026-11-17/out`) |
+| M1 framework | TODO | | |
+| M2 condition blocks | TODO | | |
+| M3 boilerplate + numeric | TODO | | |
+| M4 list sentences (4 commits) | TODO | | |
+| M5 per-option canned blocks | TODO | | |
+| M6 legacy answers | TODO | | |
+| M7 portal + backend | TODO | | |
+| M8 gates | TODO | | |
+| M9 client issues (cancel sentences, edit link) | TODO | | |
+| M10 live publish / deploy / APK v18 | WAIT for user | | |
+
+## NEXT ACTION
+M1: framework (shared token helper, ValuationRule + interpreter, key scheme, empty/whitespace-safe joining, empty-bank test).
+
+## Gotchas
+- Mixed CRLF/LF files; use Write for scripts with backslashes; flutter tests: use `--no-pub` if pub is slow.
+- Audit harness: `test/phrase_audit/phrase_permutation_audit_test.dart` (`buildPermutations` is top-level and reusable).
+- Report fonts for report tests: `tmp/valuation_export_app_documents`.
+- Web E2E harness notes: memory `surveyscriber-web-e2e-harness`.
+
+## Log
+- 28 Nov 2026: M0 done (golden baseline 59,239 cases deterministic; valuation suite green).
+- 28 Nov 2026: plan locked, progress file created.
