@@ -32,6 +32,7 @@ String? _render(
     );
 
 void main() {
+  fillTemplateTests();
   group('tokens', () {
     test('ticks are joined "a, b and c" in the order of the rule, not the order ticked', () {
       const bank = {'VB.val_x.COVER': 'The roof covering is formed in {LIST}.'};
@@ -142,6 +143,24 @@ void main() {
       expect(catalog.textOf('VB.val_x.MISSING'), isNull);
       expect(catalog.templates['VAL_DRAFT_0001']!.retired, isTrue);
       expect(catalog.templates['VB.val_x.COVER']!.retired, isFalse);
+    });
+  });
+}
+
+void fillTemplateTests() {
+  group('fillValuationTemplate', () {
+    test('fills tokens, tidies, and drops the sentence when a value is empty', () {
+      expect(fillValuationTemplate('The roof is formed in {LIST}.', {'{LIST}': 'clay tiles'}), 'The roof is formed in clay tiles.');
+      expect(fillValuationTemplate('The roof is formed in {LIST}.', {'{LIST}': ''}), isNull);
+      expect(fillValuationTemplate('The roof is formed in {LIST}.', {'{LIST}': '  '}), isNull);
+    });
+    test('optional token removed without a gap; missing, blank and unknown-token text print nothing', () {
+      expect(fillValuationTemplate('The {WHERE} worktops comprise {WHAT}.', {'{WHERE}': '', '{WHAT}': 'granite'}, optional: {'{WHERE}'}),
+          'The worktops comprise granite.');
+      expect(fillValuationTemplate(null, {}), isNull);
+      expect(fillValuationTemplate('  ', {}), isNull);
+      expect(fillValuationTemplate('Fixed sentence.', {}), 'Fixed sentence.');
+      expect(fillValuationTemplate('Fixed {NOPE}.', {}), isNull);
     });
   });
 }

@@ -175,3 +175,24 @@ String joinSentences(Iterable<String?> sentences) => [
       for (final s in sentences)
         if (s != null && _tidy(s).isNotEmpty) _tidy(s),
     ].join(' ');
+
+/// The sentence of bank text [text] with each `{TOKEN}` of [values] filled in, or null when there is nothing to print.
+///
+/// Null when the text is missing or blank (switched off in the portal), when a value that is not in [optional] is
+/// empty, or when a token the code does not know is left in the text (a typing slip in the portal).
+String? fillValuationTemplate(
+  String? text,
+  Map<String, String> values, {
+  Set<String> optional = const {},
+}) {
+  var out = text ?? '';
+  if (out.trim().isEmpty) return null;
+  for (final entry in values.entries) {
+    final v = entry.value.trim();
+    if (v.isEmpty && !optional.contains(entry.key)) return null;
+    out = out.replaceAll(entry.key, v);
+  }
+  out = _tidy(out);
+  if (out.isEmpty || _leftOver.hasMatch(out)) return null;
+  return out;
+}
