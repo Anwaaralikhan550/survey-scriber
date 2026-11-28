@@ -4,6 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { entriesOf, applyEdit, isTemplatesBank, entryCount, API_TYPE } = require('./public/bank-logic.js');
+const BankLogic = require('./public/bank-logic.js');
 const { BASELINE } = require('./server.js');
 
 const REPO = path.resolve(__dirname, '..', '..');
@@ -432,4 +433,61 @@ test('both real trees: every option word of the client lists is found in one tab
   assert.deepStrictEqual(missing, []);
   const n = TLs.countMatches(val, 'clay tiles');
   assert.ok(n.ticks > 0 || n.dropdowns > 0);
+});
+
+// ── Valuation bank-driven sentences (28 Nov 2026): hiding a sentence, retired entries, new keys from the app ──
+test('an empty or whitespace-only text hides the sentence: allowed without override, tokens stay on record', () => {
+  const raw = { meta: {}, templates: { T1: { screenId: 'condition', text: '{SUBJECT} {IS_ARE} good.', allowedTokens: ['{IS_ARE}', '{SUBJECT}'] } } };
+  for (const blank of ['', '   ', '\n\t ', ' ']) {
+    const r = applyEdit(raw, 'T1', blank);
+    assert.strictEqual(r.status, 200, JSON.stringify(blank));
+    assert.strictEqual(r.body.hidden, true);
+    assert.strictEqual(raw.templates.T1.text, '');
+    assert.deepStrictEqual(entriesOf(raw)[0].tokens, ['{IS_ARE}', '{SUBJECT}'], 'the placeholders stay locked while hidden');
+    raw.templates.T1.text = '{SUBJECT} {IS_ARE} good.';
+  }
+  assert.ok(BankLogic.isBlank('    '));
+  assert.ok(!BankLogic.isBlank(' x '));
+});
+
+test('bringing a hidden sentence back needs its placeholders; the wrong ones are refused', () => {
+  const raw = { meta: {}, templates: { T1: { screenId: 'c', text: '', allowedTokens: ['{LIST}'] } } };
+  assert.strictEqual(applyEdit(raw, 'T1', 'Formed in clay.').status, 409);
+  assert.strictEqual(raw.templates.T1.text, '');
+  assert.strictEqual(applyEdit(raw, 'T1', 'Formed in {LIST}.').status, 200);
+  assert.strictEqual(raw.templates.T1.text, 'Formed in {LIST}.');
+  assert.strictEqual(raw.templates.T1.screenId, 'c');
+});
+
+test('retired entries are kept in the bank but not listed; the server count still includes them', () => {
+  const raw = { meta: {}, templates: { A: { text: 'One.' }, OLD: { text: 'Old whole sentence.', retired: true } } };
+  assert.strictEqual(BankLogic.visibleEntries(raw).length, 1);
+  assert.strictEqual(entriesOf(raw).length, 2);
+  assert.strictEqual(entryCount(raw), 2);
+  const r = applyEdit(raw, 'A', 'Two.');
+  assert.strictEqual(raw.templates.OLD.retired, true, 'an edit never drops the retired flag of another entry');
+  assert.strictEqual(r.status, 200);
+  applyEdit(raw, 'OLD', 'Edited old.');
+  assert.strictEqual(raw.templates.OLD.retired, true, 'editing keeps the flag');
+});
+
+test('keys the app added after the last publish fill a published valuation bank; a published key is never touched', () => {
+  const published = { meta: { v: 1 }, templates: { A: { text: 'Edited by the client.' }, B: { text: '' } } };
+  const baseline = { meta: { v: 2 }, templates: { A: { text: 'App wording.' }, B: { text: 'App B.' }, C: { text: 'New C.' } } };
+  const f = BankLogic.fillMissing(published, baseline);
+  assert.strictEqual(f.added, 1);
+  assert.strictEqual(f.raw.templates.A.text, 'Edited by the client.');
+  assert.strictEqual(f.raw.templates.B.text, '', 'a hidden sentence stays hidden');
+  assert.strictEqual(f.raw.templates.C.text, 'New C.');
+  assert.deepStrictEqual(f.raw.meta, { v: 1 });
+  assert.strictEqual(BankLogic.fillMissing({ a: 'x' }, { a: 'y', b: 'z' }).added, 0, 'inspection bank is left alone');
+});
+
+test('the real valuation bank: retired old sentences are hidden, bank-driven ones are listed', () => {
+  const raw = load('assets/property_valuation/phrase_texts.json');
+  const all = entriesOf(raw);
+  const shown = BankLogic.visibleEntries(raw);
+  assert.ok(shown.length >= 23, 'condition keys at least');
+  assert.ok(shown.every((e) => !e.retired));
+  assert.ok(all.every((e) => typeof e.value === 'string'));
 });

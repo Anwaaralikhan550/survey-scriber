@@ -1623,9 +1623,13 @@ export class ConfigService {
         throw new BadRequestException('valuation_phrases must contain a "templates" object');
       }
       for (const [id, t] of Object.entries(templates as Record<string, unknown>)) {
-        const text = (t as Record<string, unknown> | null)?.['text'];
-        if (typeof text !== 'string' || text.trim() === '') {
-          throw new BadRequestException(`Template "${id}" must have a non-empty "text" string`);
+        const entry = t as Record<string, unknown> | null;
+        // An empty text is allowed: it switches that sentence off in the report (the app prints nothing for it).
+        if (typeof entry?.['text'] !== 'string') {
+          throw new BadRequestException(`Template "${id}" must have a "text" string (empty switches the sentence off)`);
+        }
+        if (entry['retired'] !== undefined && typeof entry['retired'] !== 'boolean') {
+          throw new BadRequestException(`Template "${id}": "retired" must be true or false`);
         }
       }
     } else {

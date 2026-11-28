@@ -101,8 +101,28 @@ describe('ConfigService - phrase bank publishing (live phrase edits)', () => {
       service.uploadPhraseBank({ bankType: 'valuation_phrases', bank: { meta: {} } }, 'a'),
     ).rejects.toThrow('templates');
     await expect(
-      service.uploadPhraseBank({ bankType: 'valuation_phrases', bank: { templates: { X: { text: '' } } } }, 'a'),
-    ).rejects.toThrow('non-empty');
+      service.uploadPhraseBank({ bankType: 'valuation_phrases', bank: { templates: { X: {} } } }, 'a'),
+    ).rejects.toThrow('"text" string');
+    await expect(
+      service.uploadPhraseBank({ bankType: 'valuation_phrases', bank: { templates: { X: { text: 'a', retired: 'yes' } } } }, 'a'),
+    ).rejects.toThrow('retired');
+  });
+
+  it('valuation: an empty text switches a sentence off and is published as it is; retired entries are kept', async () => {
+    const bank = {
+      meta: { schemaVersion: 1 },
+      templates: {
+        'VB.condition.GOOD_2': { screenId: 'condition', text: '' },
+        'VB.condition.GOOD_3': { screenId: 'condition', text: '   ' },
+        VAL_DRAFT_0001: { screenId: '*', text: 'An old whole sentence.', retired: true },
+      },
+    };
+    const out = await service.uploadPhraseBank({ bankType: 'valuation_phrases', bank }, 'a');
+    expect(out.unchanged).toBe(false);
+    const latest = await service.getLatestPhraseBank('valuation_phrases');
+    expect((latest.bank as any).templates['VB.condition.GOOD_2'].text).toBe('');
+    expect((latest.bank as any).templates['VB.condition.GOOD_3'].text).toBe('   ');
+    expect((latest.bank as any).templates.VAL_DRAFT_0001.retired).toBe(true);
   });
 
   it('refuses a bank that lost more than half of the phrases (wrong/truncated file)', async () => {
