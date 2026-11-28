@@ -476,7 +476,7 @@ class _SurveyAppBar extends ConsumerWidget {
                   'Edit on a computer',
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
-                subtitle: const Text('Make a link to edit this report in a browser'),
+                subtitle: const Text('Remote editor: make a link to edit this report in a web browser'),
                 onTap: () {
                   Navigator.pop(context);
                   context.push(

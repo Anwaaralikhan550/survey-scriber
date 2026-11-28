@@ -289,12 +289,21 @@ class ReportsPage extends ConsumerWidget {
               final survey = state.surveys[index];
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: _ReportCard(
+                child: ReportCard(
                   survey: survey,
                   onTap: () {
                     context.push(Routes.surveyDetailPath(survey.id));
                   },
                   onExport: () => _exportAllReports(context, ref),
+                  onEditOnComputer: () {
+                    context.push(
+                      Routes.surveyDesktopEditingPath(
+                        survey.id,
+                        valuation: survey.type.isValuation,
+                        title: survey.title,
+                      ),
+                    );
+                  },
                 ),
               );
             },
@@ -304,16 +313,21 @@ class ReportsPage extends ConsumerWidget {
       );
 }
 
-class _ReportCard extends StatelessWidget {
-  const _ReportCard({
+/// One finished survey in the Reports list. Besides the export button it has the Remote editor button: the link to
+/// edit this report in a web browser (also under the survey's options menu as "Edit on a computer").
+class ReportCard extends StatelessWidget {
+  const ReportCard({
+    super.key,
     required this.survey,
     this.onTap,
     this.onExport,
+    this.onEditOnComputer,
   });
 
   final Survey survey;
   final VoidCallback? onTap;
   final VoidCallback? onExport;
+  final VoidCallback? onEditOnComputer;
 
   @override
   Widget build(BuildContext context) {
@@ -395,6 +409,26 @@ class _ReportCard extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onEditOnComputer != null) ...[
+                IconButton(
+                  key: const Key('report_edit_on_computer'),
+                  tooltip: 'Edit on a computer (remote editor link)',
+                  onPressed: onEditOnComputer,
+                  icon: Icon(
+                    Icons.computer_rounded,
+                    color: theme.colorScheme.onSurfaceVariant,
+                    size: 22,
+                  ),
+                  style: IconButton.styleFrom(
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    minimumSize: const Size(44, 44),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
               IconButton(
                 onPressed: onExport,
                 icon: Icon(
