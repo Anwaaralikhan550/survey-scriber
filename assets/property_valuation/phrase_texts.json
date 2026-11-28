@@ -4967,6 +4967,380 @@
       "screenId": "accommodation_summary",
       "text": "The gardens were inspected as part of this survey.",
       "allowedTokens": []
+    },
+    "VB.val_pitched_roof.LEGACY_COVERING": {
+      "screenId": "val_pitched_roof",
+      "text": "The main roof is of pitched construction, covered with {MATERIALS} materials, which is a typical covering for a property of this age and construction type.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_pitched_roof.LEGACY_COVERING_INSPECTED": {
+      "screenId": "val_pitched_roof",
+      "text": "The roof surfaces were inspected from ground level using binoculars where necessary to supplement the visual assessment.",
+      "allowedTokens": []
+    },
+    "VB.val_pitched_roof.PARTIAL_VIEW": {
+      "screenId": "val_pitched_roof",
+      "text": "Only a partial view of the roof was possible from ground level due to the height and configuration of the building.",
+      "allowedTokens": []
+    },
+    "VB.val_pitched_roof.PARTIAL_VIEW_SCAFFOLD": {
+      "screenId": "val_pitched_roof",
+      "text": "A more detailed inspection from a scaffold or elevated platform may reveal additional defects not visible from the ground.",
+      "allowedTokens": []
+    },
+    "VB.val_pitched_roof.PARTIAL_VIEW_SPECIALIST": {
+      "screenId": "val_pitched_roof",
+      "text": "A specialist roofing inspection should be considered as part of the property's ongoing maintenance regime.",
+      "allowedTokens": []
+    },
+    "VB.val_pitched_roof.VISIBILITY": {
+      "screenId": "val_pitched_roof",
+      "text": "The visibility from ground level was {VISIBILITY}.",
+      "allowedTokens": [
+        "{VISIBILITY}"
+      ]
+    },
+    "VB.val_pitched_roof.VENTILATION": {
+      "screenId": "val_pitched_roof",
+      "text": "Roof ventilation is provided and appears {VENTILATION}.",
+      "allowedTokens": [
+        "{VENTILATION}"
+      ]
+    },
+    "VB.val_flat_roof.LEGACY_COVERING": {
+      "screenId": "val_flat_roof",
+      "text": "The flat roof covering is of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_flat_roof.LEGACY_LIFESPAN": {
+      "screenId": "val_flat_roof",
+      "text": "Flat roof coverings have a comparatively limited serviceable lifespan and require regular maintenance checks.",
+      "allowedTokens": []
+    },
+    "VB.val_flat_roof.LEGACY_REPAIRS": {
+      "screenId": "val_flat_roof",
+      "text": "Even where the general condition may appear satisfactory, repairs or replacement should be anticipated in the future.",
+      "allowedTokens": []
+    },
+    "VB.val_other_roof.LEGACY_COVERING": {
+      "screenId": "val_other_roof",
+      "text": "The secondary roof is covered with {MATERIALS} materials, which is consistent with the original building specification for a property of this age and type.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_other_roof.LEGACY_COVERING_NAMED": {
+      "screenId": "val_other_roof",
+      "text": "{NAME} is covered with {MATERIALS} materials, which is consistent with the original building specification for a property of this age and type.",
+      "allowedTokens": [
+        "{MATERIALS}",
+        "{NAME}"
+      ]
+    },
+    "VB.val_other_roof.LEGACY_COVERING_INSPECTED": {
+      "screenId": "val_other_roof",
+      "text": "The roof surfaces were inspected from ground level using binoculars where necessary to supplement the visual assessment.",
+      "allowedTokens": []
+    },
+    "VB.val_other_roof.PARTIAL_VIEW": {
+      "screenId": "val_other_roof",
+      "text": "Only a partial view of the secondary roof was possible from ground level due to the height and configuration of the building.",
+      "allowedTokens": []
+    },
+    "VB.val_other_roof.PARTIAL_VIEW_ELEVATED": {
+      "screenId": "val_other_roof",
+      "text": "A more detailed inspection from an elevated position may reveal additional defects not visible from the ground.",
+      "allowedTokens": []
+    },
+    "VB.val_other_roof.VENTILATION": {
+      "screenId": "val_other_roof",
+      "text": "Roof ventilation to the secondary roof is provided and appears {VENTILATION}.",
+      "allowedTokens": [
+        "{VENTILATION}"
+      ]
+    },
+    "VB.val_walls_type.LEGACY_WALLS": {
+      "screenId": "val_walls_type",
+      "text": "The principal external walls comprise {MATERIALS} construction, which is consistent with the original building specification for a property of this age and type.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_walls_type.THICKNESS": {
+      "screenId": "val_walls_type",
+      "text": "The measured wall thickness is approximately {THICKNESS}, which is consistent with the identified construction type.",
+      "allowedTokens": [
+        "{THICKNESS}"
+      ]
+    },
+    "VB.val_walls_type.MOVEMENT_EXAMINED": {
+      "screenId": "val_walls_type",
+      "text": "A careful examination was made of all accessible wall surfaces for evidence of structural movement, including cracking, distortion, bulging, or displacement of masonry.",
+      "allowedTokens": []
+    },
+    "VB.val_walls_type.MOVEMENT_NOTED": {
+      "screenId": "val_walls_type",
+      "text": "Evidence of building movement was noted: {MOVEMENT}.",
+      "allowedTokens": [
+        "{MOVEMENT}"
+      ]
+    },
+    "VB.val_walls_type.MOVEMENT_CONSISTENT": {
+      "screenId": "val_walls_type",
+      "text": "So far as can be seen from this single inspection, the movement appears to be generally consistent with properties of this age and type of construction.",
+      "allowedTokens": []
+    },
+    "VB.val_walls_type.FURTHER_MOVEMENT_RISK": {
+      "screenId": "val_walls_type",
+      "text": "There is considered to be a risk of further progressive movement.",
+      "allowedTokens": []
+    },
+    "VB.val_walls_type.FURTHER_MOVEMENT_ENGINEER": {
+      "screenId": "val_walls_type",
+      "text": "A specialist structural engineer's report is strongly recommended before exchange of contracts to assess the significance of the movement and advise on any necessary remedial measures.",
+      "allowedTokens": []
+    },
+    "VB.val_wall_tie_corrosion.EVIDENCE": {
+      "screenId": "val_wall_tie_corrosion",
+      "text": "Evidence of wall tie corrosion was noted during the inspection, as indicated by horizontal cracking in the mortar bed joints at regular intervals.",
+      "allowedTokens": []
+    },
+    "VB.val_wall_tie_corrosion.SERIOUS": {
+      "screenId": "val_wall_tie_corrosion",
+      "text": "This is a potentially serious structural defect which, if left untreated, may compromise the structural integrity of the external wall leaves.",
+      "allowedTokens": []
+    },
+    "VB.val_wall_tie_corrosion.SPECIALIST": {
+      "screenId": "val_wall_tie_corrosion",
+      "text": "A specialist survey by a qualified wall tie specialist is strongly recommended before exchange of contracts to assess the extent of the corrosion and advise on remedial measures.",
+      "allowedTokens": []
+    },
+    "VB.val_floor_ext.LEGACY_GROUND_FLOOR": {
+      "screenId": "val_floor_ext",
+      "text": "The ground floor is of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_floor_ext.LEGACY_GROUND_FLOOR_COVERINGS": {
+      "screenId": "val_floor_ext",
+      "text": "The floor coverings were not lifted during the inspection, and the condition of the floor structure could only be assessed from the general feel and level of the floors when walked upon.",
+      "allowedTokens": []
+    },
+    "VB.val_floor_ext.LEGACY_UPPER_FLOORS": {
+      "screenId": "val_floor_ext",
+      "text": "The upper floors are of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_floor_ext.LEGACY_UPPER_FLOORS_DEFLECTION": {
+      "screenId": "val_floor_ext",
+      "text": "No significant deflection or unevenness was noted when the floors were walked upon during the inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_sub_floor_vents.ADEQUATE": {
+      "screenId": "val_sub_floor_vents",
+      "text": "Sub-floor ventilation is provided by airbricks at appropriate intervals and appears adequate for the size and configuration of the property.",
+      "allowedTokens": []
+    },
+    "VB.val_sub_floor_vents.ADEQUATE_ESSENTIAL": {
+      "screenId": "val_sub_floor_vents",
+      "text": "Adequate ventilation is essential to prevent the build-up of moisture beneath the floor, which can lead to timber decay and fungal attack.",
+      "allowedTokens": []
+    },
+    "VB.val_sub_floor_vents.INADEQUATE": {
+      "screenId": "val_sub_floor_vents",
+      "text": "Sub-floor ventilation appears inadequate for the size and configuration of the property.",
+      "allowedTokens": []
+    },
+    "VB.val_sub_floor_vents.INADEQUATE_ADVICE": {
+      "screenId": "val_sub_floor_vents",
+      "text": "Additional airbricks or alternative ventilation measures should be installed at the earliest opportunity to reduce the risk of timber decay, fungal attack, and dampness to the sub-floor timbers.",
+      "allowedTokens": []
+    },
+    "VB.val_sub_floor_vents.ASSESSED": {
+      "screenId": "val_sub_floor_vents",
+      "text": "Sub-floor ventilation has been assessed as {ASSESSED}.",
+      "allowedTokens": [
+        "{ASSESSED}"
+      ]
+    },
+    "VB.val_garage.LEGACY_BLOCK": {
+      "screenId": "val_garage",
+      "text": "The property includes a block of garages, which was inspected as part of this survey.",
+      "allowedTokens": []
+    },
+    "VB.val_garage.LEGACY_GARAGE": {
+      "screenId": "val_garage",
+      "text": "The property includes {COUNT} {TYPE} garage, which was inspected as part of this survey.",
+      "allowedTokens": [
+        "{COUNT}",
+        "{TYPE}"
+      ]
+    },
+    "VB.val_outbuildings.LEGACY_OUTBUILDINGS": {
+      "screenId": "val_outbuildings",
+      "text": "The property includes outbuildings comprising {DESC}.",
+      "allowedTokens": [
+        "{DESC}"
+      ]
+    },
+    "VB.val_outbuildings.LEGACY_OUTBUILDINGS_INSPECTED": {
+      "screenId": "val_outbuildings",
+      "text": "The outbuildings were inspected as part of this survey where accessible.",
+      "allowedTokens": []
+    },
+    "VB.val_site.BOUNDARIES": {
+      "screenId": "val_site",
+      "text": "The site boundaries are defined by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_site.BOUNDARIES_INSPECTED": {
+      "screenId": "val_site",
+      "text": "The boundaries were inspected from within the site and from adjacent public areas where accessible.",
+      "allowedTokens": []
+    },
+    "VB.val_site.WELL_DEFINED": {
+      "screenId": "val_site",
+      "text": "The boundaries appear well defined and clearly identifiable on the ground.",
+      "allowedTokens": []
+    },
+    "VB.val_site.WELL_DEFINED_LEGAL": {
+      "screenId": "val_site",
+      "text": "Your legal adviser should confirm the precise extent of the boundaries from the title deeds.",
+      "allowedTokens": []
+    },
+    "VB.val_site.TREES": {
+      "screenId": "val_site",
+      "text": "Trees were noted within root influencing distance of the property.",
+      "allowedTokens": []
+    },
+    "VB.val_site.TREES_TPO": {
+      "screenId": "val_site",
+      "text": "Your legal adviser should confirm whether any Tree Preservation Orders are in place.",
+      "allowedTokens": []
+    },
+    "VB.val_site.TREES_ADVICE": {
+      "screenId": "val_site",
+      "text": "The proximity of the trees may influence the property's foundations and drainage, and specialist arboricultural advice should be obtained if any works to the trees are proposed.",
+      "allowedTokens": []
+    },
+    "VB.val_drainage.SERVED": {
+      "screenId": "val_drainage",
+      "text": "The property is served by {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_drainage.SERVED_NOT_TESTED": {
+      "screenId": "val_drainage",
+      "text": "The drainage system was not tested as part of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_drainage.TEST_REQUIRED": {
+      "screenId": "val_drainage",
+      "text": "A full drainage survey, including a CCTV inspection of the underground pipework, is recommended to confirm the condition, adequacy, and functionality of the system.",
+      "allowedTokens": []
+    },
+    "VB.val_drainage.TEST_REQUIRED_LEGAL": {
+      "screenId": "val_drainage",
+      "text": "Your legal adviser should confirm any shared drainage responsibilities and associated maintenance obligations.",
+      "allowedTokens": []
+    },
+    "VB.val_roof_space.NO_ACCESS": {
+      "screenId": "val_roof_space",
+      "text": "Access to the roof space was not possible at the time of inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_roof_space.NO_ACCESS_ASSESS": {
+      "screenId": "val_roof_space",
+      "text": "Accordingly, the condition of the roof timbers, insulation, water tanks, and any associated pipework could not be assessed.",
+      "allowedTokens": []
+    },
+    "VB.val_roof_space.NO_ACCESS_LIMITATION": {
+      "screenId": "val_roof_space",
+      "text": "This should be considered a limitation of this inspection.",
+      "allowedTokens": []
+    },
+    "VB.val_roof_space.LEGACY_ENTERED": {
+      "screenId": "val_roof_space",
+      "text": "The roof space was entered and inspected where accessible.",
+      "allowedTokens": []
+    },
+    "VB.val_roof_space.LEGACY_STRUCTURE": {
+      "screenId": "val_roof_space",
+      "text": "The roof structure is of {LIST} construction, which is consistent with the original building specification for a property of this age and type.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_roof_space.LIMITED": {
+      "screenId": "val_roof_space",
+      "text": "The inspection of the roof space was limited by {LIST}, which prevented a full examination of all areas.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_roof_space.LIMITED_CONCEALED": {
+      "screenId": "val_roof_space",
+      "text": "Concealed defects may exist in those areas that could not be inspected.",
+      "allowedTokens": []
+    },
+    "VB.val_chimney_breasts.ARE": {
+      "screenId": "val_chimney_breasts",
+      "text": "The chimney breasts within the property are {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.val_chimney_breasts.NO_VENTS_RISK": {
+      "screenId": "val_chimney_breasts",
+      "text": "Where chimney breasts have been sealed without adequate ventilation, there is a significant risk of condensation and dampness accumulating within the redundant flue.",
+      "allowedTokens": []
+    },
+    "VB.val_chimney_breasts.NO_VENTS_GRILLES": {
+      "screenId": "val_chimney_breasts",
+      "text": "Appropriate ventilation grilles should be installed to each sealed fireplace opening to ensure adequate air circulation.",
+      "allowedTokens": []
+    },
+    "VB.val_chimney_breasts.REMOVED": {
+      "screenId": "val_chimney_breasts",
+      "text": "Where chimney breasts have been removed at lower levels, your legal adviser should confirm that Building Regulations approval was obtained for the works and that adequate structural support has been provided to the remaining chimney stack and breast above.",
+      "allowedTokens": []
+    },
+    "VB.val_external_joinery.LEGACY_FRAME_GLAZING": {
+      "screenId": "val_external_joinery",
+      "text": "The windows and external joinery are of {FRAMES} frame construction, {GLAZING}.",
+      "allowedTokens": [
+        "{FRAMES}",
+        "{GLAZING}"
+      ]
+    },
+    "VB.val_external_joinery.LEGACY_FRAME": {
+      "screenId": "val_external_joinery",
+      "text": "The windows and external joinery are of {FRAMES} frame construction.",
+      "allowedTokens": [
+        "{FRAMES}"
+      ]
+    },
+    "VB.val_external_joinery.LEGACY_GLAZING": {
+      "screenId": "val_external_joinery",
+      "text": "The windows and external joinery are of {GLAZING}.",
+      "allowedTokens": [
+        "{GLAZING}"
+      ]
+    },
+    "VB.val_external_joinery.LEGACY_INSPECTED": {
+      "screenId": "val_external_joinery",
+      "text": "The windows were inspected from both the interior and exterior of the property where accessible.",
+      "allowedTokens": []
     }
   }
 }
