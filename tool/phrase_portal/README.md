@@ -13,7 +13,15 @@ No app update, no file editing, no Node process on the server.
 3. Pick the bank (Home Survey or Valuation), search a key or sentence, edit, **Save & publish**.
    - The green status line shows the published version and time.
    - Yellow "Not published yet" means phones still use the bank built into the app;
-     your first save publishes the complete bank (1,256 inspection phrases / 495 valuation templates).
+     your first save publishes the complete bank (1,277 inspection phrases / 235 valuation sentences).
+
+   **Valuation sentences (since 28 Nov 2026)** are bank-driven like the Home Survey ones: one sentence with the ticked
+   options filled in (`{LIST}`, `{SUBJECT}` ...), keys `VB.<screen>.<SUB>`. The wording you save is what the report prints.
+   - **Hide a sentence**: clear its text (or leave only spaces) and save. The list shows **Hidden in report**; the report prints
+     nothing for it and leaves no gap. Its placeholders stay locked so it can be switched back on.
+   - **Restore app wording** puts back the sentence built into the app.
+   - Old whole-sentence entries from before the change are marked *retired*: they are kept for older phones and not listed.
+   - Sentences the app adds in a later release appear in the list automatically and go live with your next save.
 4. **Token lock**: every `{TOKEN}` is a parameter the report fills in. A save that removes or adds
    a token is blocked; tick **Override token lock** only for a deliberate structural change.
 
