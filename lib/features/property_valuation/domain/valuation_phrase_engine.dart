@@ -645,8 +645,7 @@ class ValuationPhraseEngine {
           componentName: 'chimney stacks',
           componentArticle: 'The',
           componentVerb: 'are',
-          descriptionTemplate:
-              '{ARTICLE} {COMPONENT} are of {MATERIALS} construction.',
+          descriptionKey: 'VB.val_chimney_stacks.DESCRIPTION',
           cbIds: ['cb_brick_cs', 'cb_stone_cs', 'cb_rendered_cs'],
           cbLabels: {
             'cb_brick_cs': 'brick',
@@ -671,7 +670,7 @@ class ValuationPhraseEngine {
           componentName: 'damp proof course',
           componentArticle: 'The',
           componentVerb: 'is',
-          descriptionTemplate: '{ARTICLE} {COMPONENT} is of {MATERIALS} type.',
+          descriptionKey: 'VB.val_dpc.DESCRIPTION',
           cbIds: [
             'cb_eng_brick',
             'cb_felt_dpc',
@@ -702,8 +701,7 @@ class ValuationPhraseEngine {
           componentName: 'external decorations',
           componentArticle: 'The',
           componentVerb: 'comprise',
-          descriptionTemplate:
-              '{ARTICLE} {COMPONENT} comprise {MATERIALS} finishes.',
+          descriptionKey: 'VB.val_decorations_ext.DESCRIPTION',
           cbIds: ['cb_lead_de', 'cb_paint_de', 'cb_stain_de'],
           cbLabels: {
             'cb_lead_de': 'lead',
@@ -734,8 +732,7 @@ class ValuationPhraseEngine {
           componentName: 'ceilings',
           componentArticle: 'The',
           componentVerb: 'are',
-          descriptionTemplate:
-              '{ARTICLE} {COMPONENT} are of {MATERIALS} construction.',
+          descriptionKey: 'VB.val_ceilings.DESCRIPTION',
           cbIds: [
             'cb_plasterboard',
             'cb_lath',
@@ -762,8 +759,7 @@ class ValuationPhraseEngine {
           componentName: 'internal walls and partitions',
           componentArticle: 'The',
           componentVerb: 'are',
-          descriptionTemplate:
-              '{ARTICLE} {COMPONENT} are of {MATERIALS} construction.',
+          descriptionKey: 'VB.val_walls_internal.DESCRIPTION',
           cbIds: ['cb_solid_wi', 'cb_stud', 'cb_dry_lined', 'cb_removed_wi'],
           cbLabels: {
             'cb_solid_wi': 'solid',
@@ -789,8 +785,7 @@ class ValuationPhraseEngine {
           componentName: 'internal decorations',
           componentArticle: 'The',
           componentVerb: 'comprise',
-          descriptionTemplate:
-              '{ARTICLE} {COMPONENT} comprise {MATERIALS} finishes throughout.',
+          descriptionKey: 'VB.val_decorations_int.DESCRIPTION',
           cbIds: ['cb_artex', 'cb_paint_di', 'cb_wallpaper'],
           cbLabels: {
             'cb_artex': 'artex textured',
@@ -1103,7 +1098,7 @@ class ValuationPhraseEngine {
     required String componentName,
     String componentArticle = 'The',
     String componentVerb = 'are',
-    String? descriptionTemplate,
+    String? descriptionKey,
     required List<String> cbIds,
     required Map<String, String> cbLabels,
     String? otherCb,
@@ -1118,16 +1113,12 @@ class ValuationPhraseEngine {
       _addOther(items, answers, otherCb, otherText);
     }
     if (items.isNotEmpty) {
-      if (descriptionTemplate != null) {
-        phrases.add(descriptionTemplate
-            .replaceAll('{ARTICLE}', componentArticle)
-            .replaceAll('{COMPONENT}', componentName)
-            .replaceAll('{MATERIALS}', _mixedDescription(items)));
-      } else {
-        phrases.add(
-            '$componentArticle $componentName $componentVerb of ${_mixedDescription(items)} construction, '
-            'which is consistent with the original building specification for a property of this age and type.');
-      }
+      final materials = {'{MATERIALS}': _mixedDescription(items)};
+      final text = descriptionKey != null
+          ? _k(descriptionKey, materials)
+          : _k('VB.common.PID_DESCRIPTION',
+              {'{ARTICLE}': componentArticle, '{COMPONENT}': componentName, '{VERB}': componentVerb, ...materials});
+      if (text != null) phrases.add(text);
     }
     _addConditionNotes(phrases, answers, conditionKey, notesKey,
         component: componentName);
@@ -1141,6 +1132,10 @@ class ValuationPhraseEngine {
 
   List<String> _generalDetails(Map<String, String> answers) {
     final phrases = <String>[];
+    // Adds one bank sentence, or nothing when it is switched off.
+    void put(String? s) {
+      if (s != null && s.isNotEmpty) phrases.add(s);
+    }
 
     final status = _say(answers, 'actv_status');
     final finishes = _say(answers, 'actv_finishes');
@@ -1148,35 +1143,39 @@ class ValuationPhraseEngine {
     if (status.isNotEmpty || finishes.isNotEmpty || carpeted.isNotEmpty) {
       final parts = <String>[];
       if (status.isNotEmpty) {
-        parts.add('was ${status.toLowerCase()}');
+        final p = _k('VB.general_details.AT_INSPECTION_STATUS', {'{STATUS}': status.toLowerCase()});
+        if (p != null) parts.add(p);
       }
       if (finishes.isNotEmpty) {
-        parts.add('had ${finishes.toLowerCase()} finishes');
+        final p = _k('VB.general_details.AT_INSPECTION_FINISHES', {'{FINISHES}': finishes.toLowerCase()});
+        if (p != null) parts.add(p);
       }
       if (carpeted.isNotEmpty) {
-        parts.add('was ${carpeted.toLowerCase()} carpeted throughout');
+        final p = _k('VB.general_details.AT_INSPECTION_CARPETED', {'{CARPETED}': carpeted.toLowerCase()});
+        if (p != null) parts.add(p);
       }
-      phrases.add(
-        'At the time of inspection, the property ${_toWords(parts)}.',
-      );
+      if (parts.isNotEmpty) put(_k('VB.general_details.AT_INSPECTION', {'{LIST}': _toWords(parts)}));
     }
 
     final reason = _val(answers, 'actv_vl_reason');
     if (reason.isNotEmpty && OptionLabels.named(answers, 'actv_vl_reason')) {
-      phrases.add('The purpose of this valuation is for ${_say(answers, 'actv_vl_reason')}.');
+      put(_k('VB.general_details.PURPOSE', {'{REASON}': _say(answers, 'actv_vl_reason')}));
     }
 
     final weather = _say(answers, 'actv_weather');
     if (weather.isNotEmpty) {
-      phrases.add(
-          'At the time of my inspection, the weather conditions were ${weather.toLowerCase()}. '
-          'It should be noted that certain defects may be more or less apparent depending on the prevailing weather conditions at the time of inspection.');
+      put(joinSentences([
+        _k('VB.general_details.WEATHER', {'{WEATHER}': weather.toLowerCase()}),
+        _k('VB.general_details.WEATHER_NOTE'),
+      ]));
     }
 
     final tenure = _say(answers, 'actv_tenure');
     if (tenure.isNotEmpty) {
-      phrases.add('The property is held on a ${tenure.toLowerCase()} basis. '
-          'Your legal adviser should confirm the precise terms and any obligations arising from the tenure.');
+      put(joinSentences([
+        _k('VB.general_details.TENURE', {'{TENURE}': tenure.toLowerCase()}),
+        _k('VB.general_details.TENURE_ADVICE'),
+      ]));
     }
 
     // Property Type + bedrooms in one sentence (client, 13 Nov 2026):
@@ -1189,12 +1188,18 @@ class ValuationPhraseEngine {
       final typeWords = _say(answers, 'actv_type');
       final isOther = type.toLowerCase() == 'other';
       final words = isOther ? typeWords : typeWords.toLowerCase();
-      var text = 'The property is ${_article(words)} $words';
       final bedrooms = _say(answers, 'actv_bedrooms').toLowerCase();
-      if (bedrooms.isNotEmpty) {
-        text += ' providing $bedrooms ${_val(answers, 'actv_bedrooms') == 'One' ? 'bedroom' : 'bedrooms'}';
+      final typeValues = {'{ARTICLE}': _article(words), '{TYPE}': words};
+      if (bedrooms.isEmpty) {
+        put(_k('VB.general_details.PROPERTY_TYPE', typeValues));
+      } else {
+        put(_k(
+          _val(answers, 'actv_bedrooms') == 'One'
+              ? 'VB.general_details.PROPERTY_TYPE_BEDROOM'
+              : 'VB.general_details.PROPERTY_TYPE_BEDROOMS',
+          {...typeValues, '{BEDROOMS}': bedrooms},
+        ));
       }
-      phrases.add('$text.');
     }
 
     // Surveys saved before the single Property Type list keep their old wording.
@@ -1207,10 +1212,10 @@ class ValuationPhraseEngine {
       final typeWords = _say(answers, 'actv_type');
       final leadWord =
           subTypeDescription.isNotEmpty ? subTypeDescription : typeWords;
-      final buf = StringBuffer('The property is ${_article(leadWord)} ');
-      if (subTypeDescription.isNotEmpty) buf.write('$subTypeDescription ');
-      buf.write('${typeWords.toLowerCase()}.');
-      phrases.add(buf.toString());
+      final legacyValues = {'{ARTICLE}': _article(leadWord), '{TYPE}': typeWords.toLowerCase()};
+      put(subTypeDescription.isNotEmpty
+          ? _k('VB.general_details.LEGACY_PROPERTY_SUB_TYPE', {...legacyValues, '{SUBTYPE}': subTypeDescription})
+          : _k('VB.general_details.LEGACY_PROPERTY_TYPE', legacyValues));
     }
 
     if (type == 'Flat') {
@@ -1220,14 +1225,12 @@ class ValuationPhraseEngine {
       if (flatType.isNotEmpty || buildType.isNotEmpty) {
         final isMaisonette = storedFlatType.isNotEmpty && storedFlatType != 'Flat';
         if (isMaisonette && buildType.isNotEmpty) {
-          phrases.add(
-            'The flat is configured as a ${flatType.toLowerCase()} within a ${buildType.toLowerCase()} building.',
-          );
+          put(_k('VB.general_details.FLAT_MAISONETTE_BUILDING',
+              {'{FLAT_TYPE}': flatType.toLowerCase(), '{BUILD_TYPE}': buildType.toLowerCase()}));
         } else if (isMaisonette) {
-          phrases.add('The flat is configured as a ${flatType.toLowerCase()}.');
+          put(_k('VB.general_details.FLAT_MAISONETTE', {'{FLAT_TYPE}': flatType.toLowerCase()}));
         } else if (buildType.isNotEmpty) {
-          phrases
-              .add('The flat is within a ${buildType.toLowerCase()} building.');
+          put(_k('VB.general_details.FLAT_BUILDING', {'{BUILD_TYPE}': buildType.toLowerCase()}));
         }
       }
     }
@@ -1258,8 +1261,7 @@ class ValuationPhraseEngine {
       if (typed.isNotEmpty) built.add(typed.toLowerCase());
     }
     if (built.isNotEmpty) {
-      phrases.add(
-          'The property is believed to be constructed using ${_toWords(built)}.');
+      put(_k('VB.general_details.CONSTRUCTION', {'{LIST}': _toWords(built)}));
     }
 
     // Surveys saved with the earlier Construction ticks keep their old wording.
@@ -1280,25 +1282,25 @@ class ValuationPhraseEngine {
     });
     final systemType = _val(answers, 'et_system_type');
     if (construction.isNotEmpty) {
-      var text = 'The property incorporates non-traditional construction '
-          'including ${_toWords(construction)}';
-      if (systemType.isNotEmpty)
-        text += ', identified as the $systemType system';
-      phrases.add(
-          '$text. Your legal adviser should confirm whether a structural certificate or warranty is available.');
+      final list = {'{LIST}': _toWords(construction)};
+      put(joinSentences([
+        systemType.isEmpty
+            ? _k('VB.general_details.LEGACY_NON_TRADITIONAL', list)
+            : _k('VB.general_details.LEGACY_NON_TRADITIONAL_SYSTEM', {...list, '{SYSTEM}': systemType}),
+        _k('VB.general_details.LEGACY_NON_TRADITIONAL_ADVICE'),
+      ]));
     }
 
     // Year Built (client, 13 Nov 2026): the year, or the period, or "unknown".
     final age = _val(answers, 'et_age');
     final band = _say(answers, 'actv_year_band');
-    const yearTail = 'This assessment is based on available information, the apparent age and style of construction, '
-        'and a visual inspection only. Unless documentary evidence is available, the stated age should be regarded as an approximation.';
+    final yearTail = _k('VB.general_details.YEAR_TAIL');
     if (age.isNotEmpty) {
-      phrases.add('The property is understood to have been built in $age. $yearTail');
+      put(joinSentences([_k('VB.general_details.YEAR_BUILT', {'{YEAR}': age}), yearTail]));
     } else if (_val(answers, 'actv_year_band') == 'Exact construction date unknown') {
-      phrases.add('The exact construction date is unknown. $yearTail');
+      put(joinSentences([_k('VB.general_details.YEAR_UNKNOWN'), yearTail]));
     } else if (band.isNotEmpty) {
-      phrases.add('The property is understood to have been built in $band. $yearTail');
+      put(joinSentences([_k('VB.general_details.YEAR_BUILT', {'{YEAR}': band}), yearTail]));
     }
 
     // Extension (client, 13 Nov 2026): "The property has been extended to provide side, rear, ... accommodation."
@@ -1321,15 +1323,17 @@ class ValuationPhraseEngine {
     });
     // Client 17 Nov: Age of Extension (Date of Extension) is printed inside the Extension sentence.
     final extYear = _val(answers, 'et_age_extension');
-    final extWhen = extYear.isEmpty ? '' : ' in $extYear';
     if (extended.isNotEmpty) {
-      phrases.add('The property has been extended$extWhen to provide ${_toWords(extended)} accommodation.');
+      final list = {'{LIST}': _toWords(extended)};
+      put(extYear.isEmpty
+          ? _k('VB.general_details.EXTENDED', list)
+          : _k('VB.general_details.EXTENDED_WHEN', {...list, '{YEAR}': extYear}));
     } else if (extYear.isNotEmpty) {
-      phrases.add('The property has been extended in $extYear.');
+      put(_k('VB.general_details.EXTENDED_YEAR', {'{YEAR}': extYear}));
     }
 
     if (_isChecked(answers['cb_is_listed_building'])) {
-      phrases.add('The property is understood to be a listed building.');
+      put(_k('VB.general_details.LISTED_BUILDING'));
     }
 
     return phrases;
@@ -1366,8 +1370,8 @@ class ValuationPhraseEngine {
     }
 
     if (rooms.isNotEmpty) {
-      phrases.add(
-          'The property provides accommodation comprising ${_toWords(rooms)}.');
+      final s = _k('VB.no_of_rooms.ACCOMMODATION', {'{LIST}': _toWords(rooms)});
+      if (s != null) phrases.add(s);
     }
     return phrases;
   }
@@ -1391,28 +1395,33 @@ class ValuationPhraseEngine {
       'cb_none': 'no dedicated parking',
     });
     _addOther(parking, answers, 'cb_other_720', 'et_other_792');
+    // Adds one bank sentence, or nothing when it is switched off.
+    void put(String? s) {
+      if (s != null && s.isNotEmpty) phrases.add(s);
+    }
+
     if (parking.contains('no dedicated parking')) {
-      phrases.add('No dedicated off-street parking was noted at the property.');
+      put(_k('VB.accommodation_summary.NO_PARKING'));
     } else if (parking.isNotEmpty) {
-      phrases.add(
-          'Off-street parking is provided by way of ${_toWords(parking)}.');
+      put(_k('VB.accommodation_summary.PARKING', {'{LIST}': _toWords(parking)}));
     }
 
     if (_isChecked(answers['cb_external_outbuildings'])) {
       final desc = _val(answers, 'et_describe');
       if (desc.isNotEmpty) {
-        phrases.add(
-            'The property includes external outbuildings comprising $desc. '
-            'These were inspected as part of this survey where accessible.');
+        put(joinSentences([
+          _k('VB.accommodation_summary.OUTBUILDINGS_DESC', {'{DESC}': desc}),
+          _k('VB.accommodation_summary.OUTBUILDINGS_INSPECTED'),
+        ]));
       } else {
-        phrases.add(
-            'The property includes external outbuildings, which were inspected as part of this survey where accessible.');
+        put(_k('VB.accommodation_summary.OUTBUILDINGS'));
       }
     }
     if (_isChecked(answers['cb_external_garden'])) {
-      phrases.add(
-          'The property benefits from garden areas to the front and/or rear. '
-          'The gardens were inspected as part of this survey.');
+      put(joinSentences([
+        _k('VB.accommodation_summary.GARDEN'),
+        _k('VB.accommodation_summary.GARDEN_INSPECTED'),
+      ]));
     }
 
     return phrases;

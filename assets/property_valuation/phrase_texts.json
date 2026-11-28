@@ -4674,6 +4674,299 @@
       "allowedTokens": [
         "{NOTES}"
       ]
+    },
+    "VB.common.PID_DESCRIPTION": {
+      "screenId": "common",
+      "text": "{ARTICLE} {COMPONENT} {VERB} of {MATERIALS} construction, which is consistent with the original building specification for a property of this age and type.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{COMPONENT}",
+        "{MATERIALS}",
+        "{VERB}"
+      ]
+    },
+    "VB.val_chimney_stacks.DESCRIPTION": {
+      "screenId": "val_chimney_stacks",
+      "text": "The chimney stacks are of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_dpc.DESCRIPTION": {
+      "screenId": "val_dpc",
+      "text": "The damp proof course is of {MATERIALS} type.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_decorations_ext.DESCRIPTION": {
+      "screenId": "val_decorations_ext",
+      "text": "The external decorations comprise {MATERIALS} finishes.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_ceilings.DESCRIPTION": {
+      "screenId": "val_ceilings",
+      "text": "The ceilings are of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_walls_internal.DESCRIPTION": {
+      "screenId": "val_walls_internal",
+      "text": "The internal walls and partitions are of {MATERIALS} construction.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.val_decorations_int.DESCRIPTION": {
+      "screenId": "val_decorations_int",
+      "text": "The internal decorations comprise {MATERIALS} finishes throughout.",
+      "allowedTokens": [
+        "{MATERIALS}"
+      ]
+    },
+    "VB.general_details.AT_INSPECTION": {
+      "screenId": "general_details",
+      "text": "At the time of inspection, the property {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.general_details.AT_INSPECTION_STATUS": {
+      "screenId": "general_details",
+      "text": "was {STATUS}",
+      "allowedTokens": [
+        "{STATUS}"
+      ]
+    },
+    "VB.general_details.AT_INSPECTION_FINISHES": {
+      "screenId": "general_details",
+      "text": "had {FINISHES} finishes",
+      "allowedTokens": [
+        "{FINISHES}"
+      ]
+    },
+    "VB.general_details.AT_INSPECTION_CARPETED": {
+      "screenId": "general_details",
+      "text": "was {CARPETED} carpeted throughout",
+      "allowedTokens": [
+        "{CARPETED}"
+      ]
+    },
+    "VB.general_details.PURPOSE": {
+      "screenId": "general_details",
+      "text": "The purpose of this valuation is for {REASON}.",
+      "allowedTokens": [
+        "{REASON}"
+      ]
+    },
+    "VB.general_details.WEATHER": {
+      "screenId": "general_details",
+      "text": "At the time of my inspection, the weather conditions were {WEATHER}.",
+      "allowedTokens": [
+        "{WEATHER}"
+      ]
+    },
+    "VB.general_details.WEATHER_NOTE": {
+      "screenId": "general_details",
+      "text": "It should be noted that certain defects may be more or less apparent depending on the prevailing weather conditions at the time of inspection.",
+      "allowedTokens": []
+    },
+    "VB.general_details.TENURE": {
+      "screenId": "general_details",
+      "text": "The property is held on a {TENURE} basis.",
+      "allowedTokens": [
+        "{TENURE}"
+      ]
+    },
+    "VB.general_details.TENURE_ADVICE": {
+      "screenId": "general_details",
+      "text": "Your legal adviser should confirm the precise terms and any obligations arising from the tenure.",
+      "allowedTokens": []
+    },
+    "VB.general_details.PROPERTY_TYPE": {
+      "screenId": "general_details",
+      "text": "The property is {ARTICLE} {TYPE}.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{TYPE}"
+      ]
+    },
+    "VB.general_details.PROPERTY_TYPE_BEDROOM": {
+      "screenId": "general_details",
+      "text": "The property is {ARTICLE} {TYPE} providing {BEDROOMS} bedroom.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{BEDROOMS}",
+        "{TYPE}"
+      ]
+    },
+    "VB.general_details.PROPERTY_TYPE_BEDROOMS": {
+      "screenId": "general_details",
+      "text": "The property is {ARTICLE} {TYPE} providing {BEDROOMS} bedrooms.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{BEDROOMS}",
+        "{TYPE}"
+      ]
+    },
+    "VB.general_details.LEGACY_PROPERTY_TYPE": {
+      "screenId": "general_details",
+      "text": "The property is {ARTICLE} {TYPE}.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{TYPE}"
+      ]
+    },
+    "VB.general_details.LEGACY_PROPERTY_SUB_TYPE": {
+      "screenId": "general_details",
+      "text": "The property is {ARTICLE} {SUBTYPE} {TYPE}.",
+      "allowedTokens": [
+        "{ARTICLE}",
+        "{SUBTYPE}",
+        "{TYPE}"
+      ]
+    },
+    "VB.general_details.FLAT_MAISONETTE_BUILDING": {
+      "screenId": "general_details",
+      "text": "The flat is configured as a {FLAT_TYPE} within a {BUILD_TYPE} building.",
+      "allowedTokens": [
+        "{BUILD_TYPE}",
+        "{FLAT_TYPE}"
+      ]
+    },
+    "VB.general_details.FLAT_MAISONETTE": {
+      "screenId": "general_details",
+      "text": "The flat is configured as a {FLAT_TYPE}.",
+      "allowedTokens": [
+        "{FLAT_TYPE}"
+      ]
+    },
+    "VB.general_details.FLAT_BUILDING": {
+      "screenId": "general_details",
+      "text": "The flat is within a {BUILD_TYPE} building.",
+      "allowedTokens": [
+        "{BUILD_TYPE}"
+      ]
+    },
+    "VB.general_details.CONSTRUCTION": {
+      "screenId": "general_details",
+      "text": "The property is believed to be constructed using {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.general_details.LEGACY_NON_TRADITIONAL": {
+      "screenId": "general_details",
+      "text": "The property incorporates non-traditional construction including {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.general_details.LEGACY_NON_TRADITIONAL_SYSTEM": {
+      "screenId": "general_details",
+      "text": "The property incorporates non-traditional construction including {LIST}, identified as the {SYSTEM} system.",
+      "allowedTokens": [
+        "{LIST}",
+        "{SYSTEM}"
+      ]
+    },
+    "VB.general_details.LEGACY_NON_TRADITIONAL_ADVICE": {
+      "screenId": "general_details",
+      "text": "Your legal adviser should confirm whether a structural certificate or warranty is available.",
+      "allowedTokens": []
+    },
+    "VB.general_details.YEAR_BUILT": {
+      "screenId": "general_details",
+      "text": "The property is understood to have been built in {YEAR}.",
+      "allowedTokens": [
+        "{YEAR}"
+      ]
+    },
+    "VB.general_details.YEAR_UNKNOWN": {
+      "screenId": "general_details",
+      "text": "The exact construction date is unknown.",
+      "allowedTokens": []
+    },
+    "VB.general_details.YEAR_TAIL": {
+      "screenId": "general_details",
+      "text": "This assessment is based on available information, the apparent age and style of construction, and a visual inspection only. Unless documentary evidence is available, the stated age should be regarded as an approximation.",
+      "allowedTokens": []
+    },
+    "VB.general_details.EXTENDED_WHEN": {
+      "screenId": "general_details",
+      "text": "The property has been extended in {YEAR} to provide {LIST} accommodation.",
+      "allowedTokens": [
+        "{LIST}",
+        "{YEAR}"
+      ]
+    },
+    "VB.general_details.EXTENDED": {
+      "screenId": "general_details",
+      "text": "The property has been extended to provide {LIST} accommodation.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.general_details.EXTENDED_YEAR": {
+      "screenId": "general_details",
+      "text": "The property has been extended in {YEAR}.",
+      "allowedTokens": [
+        "{YEAR}"
+      ]
+    },
+    "VB.general_details.LISTED_BUILDING": {
+      "screenId": "general_details",
+      "text": "The property is understood to be a listed building.",
+      "allowedTokens": []
+    },
+    "VB.no_of_rooms.ACCOMMODATION": {
+      "screenId": "no_of_rooms",
+      "text": "The property provides accommodation comprising {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.NO_PARKING": {
+      "screenId": "accommodation_summary",
+      "text": "No dedicated off-street parking was noted at the property.",
+      "allowedTokens": []
+    },
+    "VB.accommodation_summary.PARKING": {
+      "screenId": "accommodation_summary",
+      "text": "Off-street parking is provided by way of {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.OUTBUILDINGS_DESC": {
+      "screenId": "accommodation_summary",
+      "text": "The property includes external outbuildings comprising {DESC}.",
+      "allowedTokens": [
+        "{DESC}"
+      ]
+    },
+    "VB.accommodation_summary.OUTBUILDINGS_INSPECTED": {
+      "screenId": "accommodation_summary",
+      "text": "These were inspected as part of this survey where accessible.",
+      "allowedTokens": []
+    },
+    "VB.accommodation_summary.OUTBUILDINGS": {
+      "screenId": "accommodation_summary",
+      "text": "The property includes external outbuildings, which were inspected as part of this survey where accessible.",
+      "allowedTokens": []
+    },
+    "VB.accommodation_summary.GARDEN": {
+      "screenId": "accommodation_summary",
+      "text": "The property benefits from garden areas to the front and/or rear.",
+      "allowedTokens": []
+    },
+    "VB.accommodation_summary.GARDEN_INSPECTED": {
+      "screenId": "accommodation_summary",
+      "text": "The gardens were inspected as part of this survey.",
+      "allowedTokens": []
     }
   }
 }
