@@ -698,6 +698,41 @@ void writeReports({
 // Test entry point
 // ---------------------------------------------------------------------------
 
+/// A valuation paragraph is approved when it is made of sentences that each come from a LIVE bank template (retired
+/// whole-sentence drafts do not count). A bank template may hold one sentence or several, and a paragraph joins the
+/// sentences of several templates, so the paragraph is cut at sentence ends and every piece must be a template filled in.
+bool Function(String) composedValuationMatcher(ValuationPhraseCatalog catalog) {
+  final regexes = <RegExp>[];
+  final fixed = <String>{};
+  for (final t in catalog.templates.values) {
+    if (t.retired || t.text.trim().isEmpty) continue;
+    final r = templateToRegex(t.text);
+    if (r != null) {
+      // A filled-in token never runs across the end of a sentence, so one template cannot swallow an invented sentence.
+      regexes.add(RegExp(r.pattern.replaceAll(r'(.*?)', r'((?:(?![.!?]\s).)*?)')));
+    } else {
+      fixed.add(normalizeForMatch(t.text));
+    }
+  }
+  final cache = <String, bool>{};
+  bool pieceOk(String piece) =>
+      fixed.contains(piece) || regexes.any((r) => r.hasMatch(piece));
+  bool can(String text) {
+    if (text.isEmpty) return true;
+    return cache.putIfAbsent(text, () {
+      if (pieceOk(text)) return true;
+      for (final m in RegExp(r'[.!?](?=\s)').allMatches(text)) {
+        final head = text.substring(0, m.end).trim();
+        final tail = text.substring(m.end).trim();
+        if (tail.isEmpty) continue;
+        if (pieceOk(head) && can(tail)) return true;
+      }
+      return false;
+    });
+  }
+  return (phrase) => can(normalizeForMatch(phrase));
+}
+
 void main() {
   test('ApprovedBank rejects fabricated sentences (matcher sanity guard)', () {
     // Phase 4b added a composite-segment matcher for multi-placeholder
@@ -719,6 +754,22 @@ void main() {
         reason: 'matcher must not approve fabricated text: "$phrase"',
       );
     }
+  });
+
+  test('the valuation matcher accepts bank sentences (also joined) and rejects invented ones', () {
+    final catalog = ValuationPhraseCatalog.fromRawJson(File('assets/property_valuation/phrase_texts.json').readAsStringSync());
+    final ok = composedValuationMatcher(catalog);
+    expect(ok('The roof covering is formed in clay tiles and natural slate.'), isTrue);
+    expect(
+      ok('The kitchen is considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage.'),
+      isTrue,
+    );
+    expect(ok('The roof covering is formed in clay tiles. An invented sentence about the chimney.'), isFalse);
+    expect(ok('A completely invented sentence that no bank entry says.'), isFalse);
+    // A retired whole-sentence draft approves nothing by itself: only the live templates count. (A draft that happens to be
+    // made of live sentences, joined, is still accepted: it is the same wording.)
+    final rejected = catalog.templates.values.where((t) => t.retired && !t.text.contains('{') && !ok(t.text));
+    expect(rejected.length, greaterThan(50), reason: 'many old drafts say things no live template says');
   });
 
   test('phrase permutation audit', () {
@@ -757,8 +808,7 @@ void main() {
       tree: valuationTree,
       buildPhrases: valuationEngine.buildPhrases,
       bank: bank,
-      matchesApproved: (phrase) =>
-          valuationCatalog.matchTemplateId(phrase) != null,
+      matchesApproved: composedValuationMatcher(valuationCatalog),
       isBlocked: (screenId, answers) =>
           ValuationAnswerValidator.validateScreen(screenId, answers).isNotEmpty,
     );

@@ -842,31 +842,14 @@ class ValuationPhraseEngine {
   static String _val(Map<String, String> a, String key) =>
       (a[key] ?? '').trim();
 
-  static String _normaliseForLookup(String text) {
-    return text.replaceAll(RegExp(r'\s+'), ' ').trim().toLowerCase();
-  }
 
+  /// One paragraph per sentence: spaces collapsed, empty ones dropped. The wording itself is never rewritten here;
+  /// it comes from the bank exactly as the admin wrote it.
   List<String> _cleanupPhrases(List<String> phrases) {
-    final approvedByNormalized = <String, String>{
-      for (final value in _catalog.texts.values)
-        if (value.trim().isNotEmpty) _normaliseForLookup(value): value.trim(),
-    };
-
     final cleaned = <String>[];
     for (final phrase in phrases) {
-      var p = phrase.replaceAll(RegExp(r'\s+'), ' ').trim();
-      if (p.isEmpty) continue;
-      p = approvedByNormalized[_normaliseForLookup(p)] ?? p;
-      if (p.contains('property was with ')) {
-        p = p.replaceFirst('property was with ', 'property had ');
-      }
-      if (p.contains('weather conditions were snow.')) {
-        p = p.replaceFirst(
-          'weather conditions were snow.',
-          'weather conditions were snowy.',
-        );
-      }
-      cleaned.add(p);
+      final p = phrase.replaceAll(RegExp(r'\s+'), ' ').trim();
+      if (p.isNotEmpty) cleaned.add(p);
     }
     return cleaned;
   }
@@ -1163,7 +1146,7 @@ class ValuationPhraseEngine {
     final weather = _say(answers, 'actv_weather');
     if (weather.isNotEmpty) {
       put(joinSentences([
-        _k('VB.general_details.WEATHER', {'{WEATHER}': weather.toLowerCase()}),
+        _k('VB.general_details.WEATHER', {'{WEATHER}': weather.toLowerCase() == 'snow' ? 'snowy' : weather.toLowerCase()}),
         _k('VB.general_details.WEATHER_NOTE'),
       ]));
     }

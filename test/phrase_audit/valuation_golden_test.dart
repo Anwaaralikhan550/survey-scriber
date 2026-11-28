@@ -4,6 +4,7 @@
 // sentences the engine printed for each. This test replays them and fails on any difference.
 //
 //   flutter test test/phrase_audit/valuation_golden_test.dart                    compare
+//   GOLDEN_DIFF_OUT=<file> writes every differing case as JSON (for review)
 //   GOLDEN_UPDATE=1 flutter test test/phrase_audit/valuation_golden_test.dart    rewrite the baseline (only for a
 //                                                                                deliberate wording change, reviewed)
 import 'dart:convert';
@@ -19,6 +20,13 @@ import 'phrase_permutation_audit_test.dart' show buildPermutations;
 
 const _baselinePath = 'tmp/valuation-bank-migration/baseline.json.gz';
 const _enginePath = 'lib/features/property_valuation/domain/valuation_phrase_engine.dart';
+
+/// Differences from the pre-migration baseline that were reviewed and accepted. Anything else fails.
+///  - 28 Nov 2026 (finding F1): the old engine swapped a sentence for a bank entry that matched ignoring capitals, so it
+///    printed "Help to buy"; the client's own option name is "Help to Buy" and the bank no longer rewrites wording.
+const _acceptedRewrites = <String, String>{
+  'The purpose of this valuation is for Help to buy.': 'The purpose of this valuation is for Help to Buy.',
+};
 
 ValuationPhraseEngine _engine() => ValuationPhraseEngine.catalog(
       ValuationPhraseCatalog.fromRawJson(File('assets/property_valuation/phrase_texts.json').readAsStringSync()),
@@ -183,11 +191,12 @@ void main() {
     expect(file.existsSync(), isTrue, reason: 'baseline missing: run with GOLDEN_UPDATE=1 once on the old engine');
     final baseline = jsonDecode(utf8.decode(gzip.decode(file.readAsBytesSync()))) as Map<String, dynamic>;
     final diffs = <String>[];
+    final changes = <Map<String, dynamic>>[];
     var checked = 0;
     for (final entry in baseline.entries) {
       for (final row in entry.value as List) {
         final answers = (row[0] as Map).map((k, v) => MapEntry('$k', '$v'));
-        final expected = (row[1] as List).map((e) => '$e').toList();
+        final expected = (row[1] as List).map((e) => _acceptedRewrites['$e'] ?? '$e').toList();
         List<String> got;
         try {
           got = engine.buildPhrases(entry.key, answers);
@@ -197,9 +206,12 @@ void main() {
         checked++;
         if (jsonEncode(got) != jsonEncode(expected)) {
           diffs.add('${entry.key} ${_key(answers)}\n  was: ${jsonEncode(expected)}\n  now: ${jsonEncode(got)}');
+          changes.add({'screen': entry.key, 'answers': answers, 'was': expected, 'now': got});
         }
       }
     }
+    final diffOut = Platform.environment['GOLDEN_DIFF_OUT'];
+    if (diffOut != null) File(diffOut).writeAsStringSync(jsonEncode(changes));
     // ignore: avoid_print
     print('golden: $checked cases checked, ${diffs.length} differ');
     expect(diffs, isEmpty, reason: '${diffs.length} of $checked cases changed; first ones:\n${diffs.take(12).join('\n')}');

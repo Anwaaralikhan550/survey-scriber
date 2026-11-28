@@ -89,6 +89,7 @@ class ValuationPhraseCatalog {
   String? matchTemplateId(String text) {
     final normalized = _normalise(text);
     for (final template in templates.values) {
+      if (template.retired) continue;
       if (template.matches(normalized)) return template.id;
     }
     return null;
