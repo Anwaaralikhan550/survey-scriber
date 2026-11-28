@@ -1,0 +1,123 @@
+// Portal Valuation tab through the real page, on the local backend: hide a sentence, restore it, token lock, retired
+// entries out of sight, keys new in the app merged into a published bank. Each publish is checked on what phones read.
+const L = require('../client-edits-2026-11-04/deep/lib');
+const { check, note, section, sleep, call, apiLogin, portalLogin, nav, toast } = L;
+const fs = require('fs');
+const path = require('path');
+const OUT = path.join(__dirname, 'proof');
+fs.mkdirSync(OUT, { recursive: true });
+
+const bank = JSON.parse(fs.readFileSync('E:/survey-scriber/assets/property_valuation/phrase_texts.json', 'utf8'));
+const KEY = 'VB.condition.GOOD_2';
+const ORIGINAL = bank.templates[KEY].text;
+
+(async () => {
+  const browser = await L.openBrowser();
+  const tok = (await apiLogin('e2e.admin@example.com')).accessToken;
+  const published = async () => (await call('GET', 'config/phrase-bank/valuation_phrases')).data;
+  const page = await L.newPage(browser);
+  await portalLogin(page, 'e2e.admin@example.com');
+
+  section('Valuation tab, nothing published yet (the bank built into the app is shown)');
+  await nav(page, 'valuation');
+  await page.waitForSelector('#list .row');
+  const meta = await page.locator('#listMeta').textContent();
+  check('lists the bank-driven sentences, not the 773 retired drafts', /^2\d\d phrases$/.test(meta.trim()), meta);
+  check('says nothing is published yet', /Not published yet/.test(await page.locator('#bankStatus').textContent()));
+  await page.fill('#search', 'VAL_DRAFT');
+  await sleep(500);
+  check('a retired draft is not listed', /No phrase matches/.test(await page.locator('#list').textContent()));
+  await page.fill('#search', KEY);
+  await sleep(500);
+  await page.locator('#list .row').first().click();
+  check('the editor shows the key and its wording', (await page.locator('#editKey').textContent()) === KEY && (await page.inputValue('#editValue')) === ORIGINAL);
+  check('Restore app wording is offered', await page.locator('#restoreBtn').isVisible());
+  await page.screenshot({ path: path.join(OUT, 'portal_01_editor.png') });
+
+  section('Hide the sentence: empty text, no override needed');
+  await page.fill('#editValue', '');
+  await sleep(300);
+  check('Hidden in report badge shows', await page.locator('#hiddenBadge').isVisible());
+  check('the warning says it is not printed', /NOT printed/.test(await page.locator('#validation').textContent()));
+  check('Save is allowed without Override', await page.locator('#saveBtn').isEnabled() && !(await page.locator('#overrideChk').isChecked()));
+  await page.screenshot({ path: path.join(OUT, 'portal_02_hidden.png') });
+  await page.click('#saveBtn');
+  await page.waitForFunction(() => /LIVE|Saved/.test(document.getElementById('toast').textContent), null, { timeout: 15000 });
+  check('toast says live', /LIVE/.test(await toast(page)), await toast(page));
+  let pub = await published();
+  check('server holds the sentence as empty text', pub.bank.templates[KEY].text === '', JSON.stringify(pub.bank.templates[KEY]));
+  check('the full bank was published (retired entries kept)', Object.values(pub.bank.templates).filter((t) => t.retired).length >= 773, Object.keys(pub.bank.templates).length);
+  check('the placeholders stay on record', JSON.stringify(pub.bank.templates[KEY].allowedTokens || []) === JSON.stringify(bank.templates[KEY].allowedTokens || []));
+
+  section('After a reload the sentence is still hidden; restore app wording');
+  await page.reload();
+  await sleep(1500);
+  await nav(page, 'valuation');
+  await page.waitForSelector('#list .row');
+  await page.fill('#search', KEY);
+  await sleep(500);
+  const row = page.locator('#list .row').first();
+  check('list row shows Hidden in report', /Hidden in report/.test(await row.textContent()));
+  await row.click();
+  check('editor is empty and badge shows', (await page.inputValue('#editValue')) === '' && (await page.locator('#hiddenBadge').isVisible()));
+  await page.click('#restoreBtn');
+  await sleep(300);
+  check('Restore app wording brings the app text back', (await page.inputValue('#editValue')) === ORIGINAL);
+  check('badge gone', !(await page.locator('#hiddenBadge').isVisible()));
+  await page.click('#saveBtn');
+  await page.waitForFunction(() => /LIVE|Already live/.test(document.getElementById('toast').textContent), null, { timeout: 15000 });
+  pub = await published();
+  check('server has the wording again', pub.bank.templates[KEY].text === ORIGINAL);
+
+  section('Token lock still guards a visible sentence; a hidden one keeps its placeholders locked');
+  const KEY2 = 'VB.condition.GOOD_1';
+  const ORIGINAL2 = bank.templates[KEY2].text;
+  await page.fill('#search', KEY2);
+  await sleep(500);
+  await page.locator('#list .row').first().click();
+  check('GOOD_1 shows its placeholders as locked chips', (await page.locator('#tokenChips .chip').count()) >= 2, await page.locator('#tokenChips').textContent());
+  await page.fill('#editValue', 'The kitchen is good.');
+  await sleep(300);
+  check('removing {SUBJECT}/{IS_ARE} is blocked', await page.locator('#saveBtn').isDisabled() && /Removed placeholder/.test(await page.locator('#validation').textContent()));
+  await page.screenshot({ path: path.join(OUT, 'portal_03_token_lock.png') });
+  await page.fill('#editValue', '');
+  await page.click('#saveBtn');
+  await page.waitForFunction(() => /LIVE|Already live/.test(document.getElementById('toast').textContent), null, { timeout: 15000 });
+  pub = await published();
+  check('hidden on the server, placeholders on record', pub.bank.templates[KEY2].text === '' && pub.bank.templates[KEY2].allowedTokens.length >= 2);
+  await sleep(1200);
+  await page.fill('#editValue', 'The kitchen is good.');
+  await sleep(300);
+  check('a hidden sentence cannot come back without its placeholders', await page.locator('#saveBtn').isDisabled());
+  note(`message: ${await page.locator('#validation').textContent()}`);
+  await page.fill('#editValue', ORIGINAL2);
+  await sleep(300);
+  check('the original wording is accepted again', await page.locator('#saveBtn').isEnabled());
+  await page.click('#saveBtn');
+  await page.waitForFunction(() => /LIVE|Already live/.test(document.getElementById('toast').textContent), null, { timeout: 15000 });
+  pub = await published();
+  check('server has GOOD_1 wording again', pub.bank.templates[KEY2].text === ORIGINAL2);
+
+  section('A key new in the app is merged into a published bank');
+  const cur = await published();
+  const trimmed = JSON.parse(JSON.stringify(cur.bank));
+  delete trimmed.templates['VB.condition.RATING3_3'];
+  await sleep(700);
+  const up = await call('POST', 'admin/config/phrase-bank/upload', tok, { bankType: 'valuation_phrases', bank: trimmed });
+  check('upload of a bank lacking one key works', up.status === 201 || up.status === 200, up.status);
+  await page.reload();
+  await sleep(1500);
+  await nav(page, 'valuation');
+  await page.waitForSelector('#list .row');
+  const status = await page.locator('#bankStatus').textContent();
+  check('status line tells about the new sentence from the app', /1 new sentence\(s\) from the app/.test(status), status);
+  await page.fill('#search', 'RATING3_3');
+  await sleep(500);
+  check('and the key is listed', (await page.locator('#list .row').count()) === 1);
+  await page.screenshot({ path: path.join(OUT, 'portal_04_new_key_status.png') });
+
+  const errs = page.ss.errors.concat(page.ss.consoleErrors.filter((e) => !/favicon|401|404/.test(e)));
+  check('no page errors', errs.length === 0, errs.join(' | '));
+  await browser.close();
+  L.finish();
+})().catch((e) => { console.error('SCRIPT ERROR', e); process.exit(1); });
