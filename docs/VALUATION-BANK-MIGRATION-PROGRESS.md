@@ -29,13 +29,16 @@ Bank shape stays `{meta,templates:{KEY:{screenId,text,allowedTokens}}}`. New key
 | M4 list sentences (4 commits) | TODO | | |
 | M5 per-option canned blocks | TODO | | |
 | M6 legacy answers | TODO | | |
-| M7 portal + backend | TODO | | |
+| M7 portal + backend | PART DONE 28 Nov (rest after M8) | 265fdc4 | Backend `validatePhraseBank`: valuation text may be empty (sentence off), `retired` must be boolean; spec test (+2) green. Portal: whitespace-only = hidden, 'Hidden in report' badge in list + editor, placeholders stay locked while hidden (allowedTokens), Restore app wording button, retired entries not listed (still counted for the server's shrink guard), keys new in the app merged into a published valuation bank (status line says so); portal tests 43 pass (+5). Still to do at the end: pins in test.js, README count, UI check in a real browser against the local backend |
 | M8 gates | TODO | | |
-| M9 client issues (cancel sentences, edit link) | TODO | | |
+| M9 client issues (cancel sentences, edit link) | PART DONE 28 Nov (edit link) | 72961c0 | Edit link: Reports list card has a computer button (tooltip 'Edit on a computer (remote editor link)') beside export; options menu subtitle says 'Remote editor: ...'; `ReportCard` public; test `test/features/reports/report_card_edit_link_test.dart` (4). Cancel-sentences proof (switch off in portal -> report) after M8 |
 | M10 live publish / deploy / APK v18 | WAIT for user | | |
 
 ## NEXT ACTION
 M3: boilerplate (d) + numeric (e): fixed tails, Limitations standard paragraph, price/reinstatement sentences. Safeguard 2 part 2 (run the real v17 code against a bank with retired + empty entries) is done in M7 with a git worktree of 6746ead.
+
+## Safeguard 2 proof (older APKs)
+v17 code (git worktree `E:\sv-v17` at 6746ead, test `test/v17_compat_test.dart` there, copy of the golden test) run against the NEW bank file with 300 entries marked `retired:true`, every third VB sentence empty, every fifth whitespace-only, an unknown extra key and an unknown extra field, passed through the app's own `fillMissingPhrasesRaw`: JSON parses, no exception, 59,239 cases 0 differ from the baseline (28 Nov). Re-run with the FINAL bank before any publish: `NEW_BANK=<file> flutter test test/v17_compat_test.dart --no-pub` in that worktree. Remove the worktree at the end (`git worktree remove ../sv-v17 --force`).
 
 ## Findings (not in the client's list, found by the migration)
 - F1: with the real bank the engine prints "Help to buy" instead of the client's "Help to Buy": `_cleanupPhrases` swaps a sentence for a bank template that matches case-insensitively (old whole-sentence entries). Tests hid it because they ran with an empty bank. Fix: remove that canonicalising step once the sentences are bank-driven (M4); the golden then shows the deliberate case differences, reviewed one by one. `client_edits_2026_11_13_valuation_test.dart` Purpose test is case-insensitive until then.
