@@ -1478,6 +1478,27 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenField: 'cb_general_maintenance',
     whenValue: 'true',
   ),
+  // Client 29 Nov 2026: "Roof Covering Summary - no sentence generated for Roof fit for purpose and End of useful life".
+  VerbatimRule(
+    'e2_summary_fit',
+    'activity_outside_property_roof_covering_summary',
+    '{E_ROOF_COVERING}',
+    '{FIT_FOR_PURPOSE}',
+    [
+    ],
+    whenField: 'cb_roof_fit_for_pupose',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'e2_summary_end_of_life',
+    'activity_outside_property_roof_covering_summary',
+    '{E_ROOF_COVERING}',
+    '{OLD_ROOF_COVERING}',
+    [
+    ],
+    whenField: 'cb_end_of_useful_life',
+    whenValue: 'true',
+  ),
   VerbatimRule(
     'e3_desc',
     'activity_outside_property_rwg_about',

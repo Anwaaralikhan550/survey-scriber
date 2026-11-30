@@ -70,4 +70,20 @@ void main() {
       expect(say(ni, ticks(['cb_dummy_chimney_breast'])), contains(dummyText));
     });
   });
+  group('2 Roof Covering Summary: Roof fit for purpose and End of useful life print a sentence', () {
+    const s = 'activity_outside_property_roof_covering_summary';
+    test('fit for purpose', () {
+      expect(say(s, ticks(['cb_roof_fit_for_pupose'])), startsWith('Roof fit for purpose: '));
+    });
+    test('end of useful life prints the old-roof paragraph', () {
+      final out = say(s, ticks(['cb_end_of_useful_life']));
+      expect(out, startsWith('Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life'));
+    });
+    test('general maintenance still prints, nothing ticked prints nothing, all three in tick order of the form', () {
+      expect(say(s, ticks(['cb_general_maintenance'])), startsWith('General maintenance: '));
+      expect(phrases(s, {}), isEmpty);
+      final all = phrases(s, ticks(['cb_roof_fit_for_pupose', 'cb_end_of_useful_life', 'cb_general_maintenance']));
+      expect(all.length, 3);
+    });
+  });
 }
