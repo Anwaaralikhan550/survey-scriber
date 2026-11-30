@@ -5,6 +5,7 @@ import '../../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../../property_inspection/domain/models/inspection_models.dart';
 import '../../../property_inspection/presentation/widgets/inspection_fields.dart'
     show shouldShowInspectionField, sanitizeInspectionFieldsForScreen;
+import '../../../property_valuation/domain/valuation_inspection_screens.dart';
 import '../../../property_valuation/domain/valuation_matrix.dart';
 import '../../../property_valuation/domain/valuation_phrase_engine.dart';
 import '../../domain/models/export_config.dart';
@@ -326,6 +327,14 @@ class ReportBuilder {
       'val_water',
       'val_hot_water_central_heating',
       'val_smoke_detectors',
+      // Inspection screens imported into the Valuation form (client, 29 Nov 2026)
+      'activity_service_about_electricity',
+      'activity_services_main_gas',
+      'activity_services_oil',
+      'activity_services_water_main_water',
+      'activity_services_heating_about_heating',
+      'activity_services_water_heating_gas_heating',
+      'activity_services_drainage',
     };
     const titles = {
       'A': 'About Inspection',
@@ -2825,6 +2834,11 @@ class ReportBuilder {
     try {
       if (isInspection && inspectionPhraseEngine != null) {
         return inspectionPhraseEngine!.buildPhrases(screenId, answers);
+      }
+      // The parts of the Valuation form that are Inspection screens (client, 29 Nov 2026) use the Inspection wording.
+      final inspection = inspectionPhraseEngine;
+      if (!isInspection && inspection != null && kValuationInspectionScreens.contains(screenId)) {
+        return inspection.buildPhrases(screenId, answers);
       }
       if (!isInspection && valuationPhraseEngine != null) {
         return valuationPhraseEngine!.buildPhrases(screenId, answers);
