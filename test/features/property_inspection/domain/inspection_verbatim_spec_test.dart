@@ -135,7 +135,7 @@ void main() {
           final shown = tok.cap && v.isNotEmpty
               ? v[0].toUpperCase() + v.substring(1)
               : v;
-          s = s.replaceAll(token, shown);
+          s = s.replaceAll(token, '${tok.lead ?? ''}$shown');
         });
         if (rule.isAre) s = s.replaceAll('{IS_ARE}', count > 1 ? 'are' : 'is');
         return plain(s);

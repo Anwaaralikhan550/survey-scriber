@@ -171,11 +171,6 @@
    "actv_status_91": [
     "Damp source known",
     "Unknown damp source"
-   ],
-   "damp_status": [
-    "No damp",
-    "Penetrating damp noted",
-    "Suspected rising damp"
    ]
   },
   "activity_in_side_property_wap_removed_wall": {
@@ -320,6 +315,12 @@
     "3"
    ]
   },
+  "activity_inside_property_wap_repairs_walls": {
+   "actv_status": [
+    "Repair now",
+    "Repair soon"
+   ]
+  },
   "activity_listed_building__listed_building": {
    "android_material_design_spinner": [
     "No",
@@ -345,12 +346,6 @@
     "Poor",
     "Reasonable",
     "Very poor"
-   ]
-  },
-  "activity_outside_property_conservatory_porch_repairs": {
-   "actv_cp": [
-    "Conservatory",
-    "Porch"
    ]
   },
   "activity_outside_property_conservatory_porch_safety_glass_rating": {
@@ -559,6 +554,9 @@
    ]
   },
   "activity_outside_property_stacks": {
+   "actv_stack_appearance": [
+    "dummy"
+   ],
    "actv_stack_number": [
     "Multiple",
     "One",

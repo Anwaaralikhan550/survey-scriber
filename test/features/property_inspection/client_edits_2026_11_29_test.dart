@@ -206,7 +206,7 @@ void main() {
     const tail = 'You should contact a qualified person for further investigation and advice.';
     test('effects and defects together (unchanged sentence)', () {
       final out = say(s, ticks(['h2ta_property', 'cb_significant_cracks'], {'actv_condition': 'Defects noted'}));
-      expect(out, contains('Detrimental effects on the property were noted that include significant cracks. $tail'));
+      expect(out, contains('Detrimental effects on the property were noted, including significant cracks. $tail'));
     });
     test('effects only now print a sentence', () {
       final out = say(s, ticks(['h2ta_property', 'h2ta_fencing'], {'actv_condition': 'Defects noted'}));
@@ -214,12 +214,12 @@ void main() {
     });
     test('defects only now print a sentence', () {
       final out = say(s, ticks(['cb_subsidence_movement'], {'actv_condition': 'Defects noted'}));
-      expect(out, contains('Detrimental effects were noted that include subsidence movement. $tail'));
+      expect(out, contains('Detrimental effects were noted, including subsidence movement. $tail'));
     });
     test('Other has text capture on both lists and the typed words are printed', () {
       expect(ids(s), containsAll(['h2ta_other_text', 'h2td_other', 'h2td_other_text']));
       final out = say(s, ticks(['h2ta_other', 'h2td_other'], {'actv_condition': 'Defects noted', 'h2ta_other_text': 'garage wall', 'h2td_other_text': 'heave'}));
-      expect(out, contains('Detrimental effects on the garage wall were noted that include heave. $tail'));
+      expect(out, contains('Detrimental effects on the garage wall were noted, including heave. $tail'));
       expect(say(s, ticks(['h2ta_other'], {'actv_condition': 'Defects noted', 'h2ta_other_text': 'garage wall'})), contains('Detrimental effects on the garage wall were noted. $tail'));
     });
     test('nothing ticked prints no effects sentence; No defects unchanged', () {

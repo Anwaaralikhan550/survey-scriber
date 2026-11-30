@@ -29,3 +29,5 @@
 {E_CHIMNEY_SINGLE_STACK}::{STACK_DUMMY},client 29 Nov 2026: Dummy chimney moved from Not Inspected to Appearance on the stacks screen; the old Dummy chimney breast sentence is printed when it is chosen
 {E_CHIMNEY_MULTI_STACK}::{STACK_DUMMY},client 29 Nov 2026: same sentence for several stacks
 {E_ROOF_COVERING}::{FIT_FOR_PURPOSE},client 29 Nov 2026: Roof Covering Summary Roof fit for purpose had no sentence; wording chosen by us (client to confirm or edit in the portal)
+{H_OTHER}::{H2_TREES_EFFECTS_PARTS},client 29 Nov 2026: Nearby trees effects and defects each optional (own key so phones on an older app keep the old key)
+{ISSUE_GUARANTEES}::{I2_OTHERS_TEXTED},client 29 Nov 2026: Guarantees Others has a text box (own key so phones on an older app keep the old key)

@@ -111,7 +111,8 @@ void main() {
     );
     final body = out.where((p) => !p.startsWith('Condition rating')).toList();
     expect(body.first, startsWith('Description: The external eaves-level joinery comprises timber and PVCu'));
-    final order = ['Description:', 'Decorations:', 'Condition:', 'Inspected:']
+    // Decorations follows Condition (client, 29 Nov 2026)
+    final order = ['Description:', 'Condition:', 'Decorations:', 'Inspected:']
         .map((l) => body.indexWhere((p) => p.startsWith(l)))
         .toList();
     expect(order.every((i) => i >= 0), isTrue, reason: '$body');

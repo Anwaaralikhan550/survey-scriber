@@ -15733,7 +15733,7 @@
             },
             {
               "id": "e5rd_have_other_defects",
-              "label": "have other defects",
+              "label": "Other",
               "type": "checkbox"
             },
             {

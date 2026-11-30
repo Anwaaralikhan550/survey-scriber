@@ -3179,7 +3179,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         otherCheckbox: 'e5rd_have_other_defects',
         otherText: 'e5rd_other_defects_text',
         otherFallback: 'have other defects',
-        pdfOptions: ['have damaged lock(s)', 'have missing lock(s)', 'are difficult to open', 'are badly worn', 'are rotten', 'have broken glass', 'have failed glazing', 'are in disrepair', 'are severely damaged', 'present a safety or security risk', 'have other defects'],
+        pdfOptions: ['have damaged lock(s)', 'have missing lock(s)', 'are difficult to open', 'are badly worn', 'are rotten', 'have broken glass', 'have failed glazing', 'are in disrepair', 'are severely damaged', 'present a safety or security risk'],
       ),
     ],
     pdf:
@@ -6745,6 +6745,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f3r_now_kitchen': 'kitchen',
           'f3r_now_bathroom': 'bathroom',
         },
+        pdfOptions: ['property', 'lounge', 'bedroom', 'kitchen', 'bathroom'],
         otherCheckbox: 'f3r_now_room_other',
         otherText: 'f3r_now_room_other_text',
       ),
@@ -6757,6 +6758,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f3r_now_missing': 'largely missing',
           'f3r_now_damp': 'affected by dampness',
         },
+        pdfOptions: ['badly cracked', 'hollow over large areas', 'badly stained', 'largely missing', 'affected by dampness'],
         otherCheckbox: 'f3r_now_defect_other',
         otherText: 'f3r_now_defect_other_text',
       ),
@@ -6779,6 +6781,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f3r_soon_kitchen': 'kitchen',
           'f3r_soon_bathroom': 'bathroom',
         },
+        pdfOptions: ['property', 'lounge', 'bedroom', 'kitchen', 'bathroom'],
         otherCheckbox: 'f3r_soon_room_other',
         otherText: 'f3r_soon_room_other_text',
       ),
@@ -6791,6 +6794,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f3r_soon_damp': 'damp',
           'f3r_soon_missing': 'missing in places',
         },
+        pdfOptions: ['cracked', 'hollow', 'stained', 'damp', 'missing in places'],
         otherCheckbox: 'f3r_soon_defect_other',
         otherText: 'f3r_soon_defect_other_text',
       ),
@@ -11706,7 +11710,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     'h2_trees_effects',
     'activity_other_repair_nearby_trees',
     '{H_OTHER}',
-    '{H2_TREES_EFFECTS}',
+    '{H2_TREES_EFFECTS_PARTS}',
     [
       VerbatimToken(
         '{H2_TREE_AFFECTED}',
@@ -11732,7 +11736,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         otherText: 'h2td_other_text',
         pdfOptions: ['significant cracks', 'subsidence movement'],
         optional: true,
-        lead: ' that include ',
+        lead: ', including ',
       ),
     ],
     needsAny: true,
@@ -12216,7 +12220,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     'i2_others',
     'activity_issues_glazed_sections',
     '{ISSUE_GUARANTEES}',
-    '{I2_OTHERS}',
+    '{I2_OTHERS_TEXTED}',
     [
       // Client 29 Nov 2026: Others has a text box; what is typed follows the sentence ("..., including loft insulation").
       VerbatimToken(
