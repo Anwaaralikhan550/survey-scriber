@@ -53,6 +53,29 @@ Reading of the file (decision, recorded 30 Nov): every sentence in the file is t
 | L | Live: backend (if changed), tree publish, bank publish (server-side script, dump first, keep client edits), portal deploy, live checks (fetch + full report from the live bank), APK v19 | live proof |
 
 ## C. Progress (update after each step)
+Order changed on 30 Nov: Inspection items first (small, certain), then the Valuation rebuild (large, needs the spec below), weekly tally needs a repro.
+
 | Step | Status | Notes |
 |---|---|---|
-| P0 | IN PROGRESS 30 Nov | |
+| P0 | DONE 30 Nov | plan, copies of both files in `tmp/client-edits-2026-11-30/` |
+| I1 | DONE | Dummy chimney is an option of Appearance on the stacks screen; old tick on Not Inspected still prints. Tests group 1 |
+| I2 | DONE (wording open) | End of useful life prints the existing Old roof covering paragraph; Roof fit for purpose had NO wording anywhere: sentence worded by us ("Roof fit for purpose: Based on my visual inspection...") - client to confirm or edit in the portal |
+| I3 | DONE | `__rendered_masonry` wall type screen removed (rules, legacy merge removed; Nov 23 test updated) |
+| I4 | DONE | Repair window: "Other" has a text box (old answers print "have other defects"). Repair doors has the same gap, not asked, not changed |
+| I5 | DONE | Conservatory + Porch roof: single glazed, double glazed options |
+| I6 | DONE | walls, doors and windows of Conservatory/Porch: glazing then frame without "and" ("double-glazed uPVC framed wall sections") |
+| I7 | DONE | Repair conservatory / Repair porch separate screens, old toggle answers migrate |
+| I8 | DONE | Other Joinery: Decorations after Condition (form + report) |
+| I9 | DONE | Defective joinery: minor impact damage removed (old answers still print) |
+| I10 | DONE | Nearby trees: the effects/defects sentence was NEVER printed unless both lists had a tick (that was the missing sentence and why typed Other text never showed); now each is optional; Other defect added with text. New bank key (old phones keep old key) |
+| I11 | DONE (guess) | Knotweed: client list of "four options" not in the file; the four existing management options (A-D) are now asked only under Found. Client to confirm |
+| I12 | DONE | Inside Limitations: Moisture readings removed (old answers still print) |
+| I13 | DONE (guess) | Heavy roof: tick and heading say "Too heavy" |
+| I14 | DONE | Roof timber structure: notching removed (old answers still print) |
+| I15 | DONE | Dampness: three ticks (No damp / Penetrating damp / Suspected rising damp), both damp types can be chosen, each with its own wall location; old list answers migrate |
+| I16 | DONE | "has been formed" only existed in Internal alterations; removed (old answers still print) |
+| I17 | DONE | Walls and Partitions: new Repairs group with Repair Walls (soon/now, rooms, defects, Other text) using the old bank sentences |
+| I18 | DONE | Guarantees: Others has a text box; new bank key (old phones keep old key) |
+| I19 | DONE | Report e-mail: subject "Inspection Report - FBSHB1234" (Valuation Report - job ref for valuations; title when there is no job ref), attachment name likewise; the compose sheet shows the same; backend template placeholders reportName + jobRef |
+| A1 | OPEN | cannot reproduce by reading code: week card counts bookings by surveyType for both segments; needs the client's exact steps (booking vs new valuation) |
+| V0-V4 | NOT STARTED | Valuation = client's report; see spec questions in section A3 |
