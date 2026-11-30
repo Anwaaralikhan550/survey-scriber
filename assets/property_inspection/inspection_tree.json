@@ -18714,11 +18714,6 @@
               "id": "e8dj_distorted_joinery",
               "label": "distorted joinery",
               "type": "checkbox"
-            },
-            {
-              "id": "e8dj_minor_impact_damage",
-              "label": "minor impact damage",
-              "type": "checkbox"
             }
           ]
         },
@@ -24436,18 +24431,6 @@
               "conditionalMode": "show"
             },
             {
-              "id": "actv_decorations",
-              "label": "Decorations",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Weathered",
-                "Poor"
-              ]
-            },
-            {
               "id": "actv_joinery_condition",
               "label": "Condition",
               "type": "dropdown",
@@ -24457,6 +24440,18 @@
                 "Fair",
                 "Poor",
                 "Very poor"
+              ]
+            },
+            {
+              "id": "actv_decorations",
+              "label": "Decorations",
+              "type": "dropdown",
+              "options": [
+                "Good",
+                "Reasonable",
+                "Fair",
+                "Weathered",
+                "Poor"
               ]
             },
             {

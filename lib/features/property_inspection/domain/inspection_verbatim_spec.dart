@@ -4377,23 +4377,6 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         'Description: The external eaves-level joinery comprises timber, PVCu, aluminium, asbestos board, cement board, fibre cement, slates, other materials.',
   ),
   VerbatimRule(
-    'e8_decorations',
-    'activity_outside_property_other_joinery_and_finishes_main_screen',
-    '{E_OTHER_JOINERY_AND_FINISHES}',
-    '{E8_DECORATIONS}',
-    [
-      VerbatimToken(
-        '{JOINERY_DECORATIONS}',
-        dropdown: 'actv_decorations',
-        dropdownOptions: ['Good', 'Reasonable', 'Fair', 'Weathered', 'Poor'],
-        lower: true,
-        pdfOptions: ['good', 'reasonable', 'fair', 'weathered', 'poor'],
-      ),
-    ],
-    pdf:
-        'Decorations: The external painted or stained finishes appear in good, reasonable, fair, weathered, poor condition.',
-  ),
-  VerbatimRule(
     'e8_condition',
     'activity_outside_property_other_joinery_and_finishes_main_screen',
     '{E_OTHER_JOINERY_AND_FINISHES}',
@@ -4409,6 +4392,23 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     pdf:
         'Condition: Where visible, these elements appear in good, reasonable, fair, poor, very poor condition, consistent with their age and construction.',
+  ),
+  VerbatimRule(
+    'e8_decorations',
+    'activity_outside_property_other_joinery_and_finishes_main_screen',
+    '{E_OTHER_JOINERY_AND_FINISHES}',
+    '{E8_DECORATIONS}',
+    [
+      VerbatimToken(
+        '{JOINERY_DECORATIONS}',
+        dropdown: 'actv_decorations',
+        dropdownOptions: ['Good', 'Reasonable', 'Fair', 'Weathered', 'Poor'],
+        lower: true,
+        pdfOptions: ['good', 'reasonable', 'fair', 'weathered', 'poor'],
+      ),
+    ],
+    pdf:
+        'Decorations: The external painted or stained finishes appear in good, reasonable, fair, weathered, poor condition.',
   ),
   VerbatimRule(
     'e8_inspected',
@@ -4564,9 +4564,10 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e8dj_weathered_decoration': 'weathered decoration',
           'e8dj_localised_timber_decay': 'localised timber decay',
           'e8dj_distorted_joinery': 'distorted joinery',
-          'e8dj_minor_impact_damage': 'minor impact damage',
         },
-        pdfOptions: ['loose fascias', 'loose soffits', 'damaged bargeboards', 'open joints', 'defective fixings', 'weathered decoration', 'localised timber decay', 'distorted joinery', 'minor impact damage'],
+        // Removed from the form by the client (29 Nov 2026); surveys saved with it ticked still print it.
+        legacy: {'e8dj_minor_impact_damage': 'minor impact damage'},
+        pdfOptions: ['loose fascias', 'loose soffits', 'damaged bargeboards', 'open joints', 'defective fixings', 'weathered decoration', 'localised timber decay', 'distorted joinery'],
       ),
     ],
     pdf:

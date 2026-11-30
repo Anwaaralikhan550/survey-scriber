@@ -175,4 +175,30 @@ void main() {
       expect(say(p, onP), startsWith('Repair porch: The porch door are rotten.'));
     });
   });
+  group('8 Other Joinery and Finishes: Decorations comes after Condition', () {
+    const s = 'activity_outside_property_other_joinery_and_finishes_main_screen';
+    test('on the form', () {
+      expect(ids(s).indexOf('actv_decorations'), ids(s).indexOf('actv_joinery_condition') + 1);
+    });
+    test('in the report', () {
+      final out = phrases(s, ticks(['e8m_timber'], {'actv_joinery_condition': 'Fair', 'actv_decorations': 'Weathered'}));
+      final c = out.indexWhere((x) => x.startsWith('Condition:'));
+      final d = out.indexWhere((x) => x.startsWith('Decorations:'));
+      expect(c, greaterThanOrEqualTo(0));
+      expect(d, c + 1);
+    });
+  });
+
+  group('9 Defective Joinery: minor impact damage is no longer an option', () {
+    const s = 'activity_outside_property_other_joinery_and_finishes_defective_joinery';
+    test('removed from the form, the other options print', () {
+      expect(ids(s), isNot(contains('e8dj_minor_impact_damage')));
+      expect(say(s, ticks(['e8dj_loose_fascias', 'e8dj_open_joints'])), contains('loose fascias and open joints'));
+    });
+    test('a survey saved with it ticked still prints it', () {
+      final out = say(s, ticks(['e8dj_loose_fascias', 'e8dj_minor_impact_damage']));
+      expect(out, contains('minor impact damage'));
+      expect(out, contains('loose fascias'));
+    });
+  });
 }
