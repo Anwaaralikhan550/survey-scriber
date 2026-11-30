@@ -345,4 +345,19 @@ void main() {
       expect(say(s, {}), isEmpty);
     });
   });
+  group('18 Issues for Legal Advice / Guarantees: Others has text capture', () {
+    const s = 'activity_issues_glazed_sections';
+    const base = 'Others: Any other significant repair, improvement, or structural work where guarantees, warranties or certification are available';
+    test('text box shows with the tick, typed words follow the sentence', () {
+      final f = nodes[s]!.fields.firstWhere((x) => x.id == 'et_i2_others');
+      expect(f.type, InspectionFieldType.text);
+      expect(f.conditionalOn, 'cb_i2_others');
+      expect(say(s, ticks(['cb_i2_others'], {'et_i2_others': 'loft insulation'})), '$base, including loft insulation.');
+    });
+    test('without text the sentence is as before', () {
+      expect(say(s, ticks(['cb_i2_others'])), '$base.');
+      expect(say(s, ticks(['cb_i2_others'], {'et_i2_others': '   '})), '$base.');
+      expect(say(s, {}), isEmpty);
+    });
+  });
 }

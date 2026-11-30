@@ -14658,6 +14658,14 @@
               "id": "cb_i2_others",
               "label": "Others",
               "type": "checkbox"
+            },
+            {
+              "id": "et_i2_others",
+              "label": "Others (describe)",
+              "type": "text",
+              "conditionalOn": "cb_i2_others",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
             }
           ]
         },

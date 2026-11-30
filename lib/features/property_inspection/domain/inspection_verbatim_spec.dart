@@ -12218,6 +12218,13 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     '{ISSUE_GUARANTEES}',
     '{I2_OTHERS}',
     [
+      // Client 29 Nov 2026: Others has a text box; what is typed follows the sentence ("..., including loft insulation").
+      VerbatimToken(
+        '{I2_OTHERS_TEXT}',
+        text: 'et_i2_others',
+        optional: true,
+        lead: ', including ',
+      ),
     ],
     whenField: 'cb_i2_others',
     whenValue: 'true',
