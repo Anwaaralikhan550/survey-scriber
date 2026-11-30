@@ -1,0 +1,58 @@
+# Client edits of 29 Nov 2026 (received 30 Nov) - PLAN (LOCKED) + PROGRESS
+
+Sources (copies in `tmp/client-edits-2026-11-30/`):
+- `Survey Scriber Edit Nov 29 2026.docx` -> `edits_list.txt` (1 valuation item + 18 inspection items + 1 e-mail item)
+- `Inspection for Valuationn.docx` -> `valuation_client.txt` (the client's own edited Valuation report: the Inspection wording picked for Valuation = the "Inspection-import list" we were waiting for)
+
+User order (30 Nov): look at both files, fix the issues, test (local + live server), deploy.
+Standing rules: no step skipped, every sub-item opened and checked, real proof (reports rendered, screens driven), golden/gate tests stay green, commit per step with trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`, never type the admin password (publishing the bank / tree to the live server uses the server-side scripts), reply in Roman Urdu caveman style.
+
+## A. The three groups of work
+
+### A1. Weekly tally (Valuation) - 1 item
+"The weekly job list does not update valuation jobs to the tally, only inspections are added." Reproduce first (backend booking with surveyType valuation -> dashboard week card, jobs list "This week", Valuations segment), then fix. Do NOT guess: write a failing test first.
+
+### A2. Inspection edits - 18 items (inspection tree + bank + engine + report)
+1. Dummy Chimney: remove from Not Inspected, move to main Chimney/Stacks screen (Appearance).
+2. Roof Covering Summary: no sentence for "Roof fit for purpose" and "End of useful life" -> generate.
+3. About Wall: remove the rendered/pebble-dash masonry section completely.
+4. Repair window, "have other defect": no text capture -> add.
+5. Conservatory and porch roof: add single glazed / double glazed options.
+6. Conservatory/Porch wall and door: remove the "and" connector between glazing and frame (same for doors and windows).
+7. Repair Conservatory or Porch has a toggle Conservatory/Porch -> separate sections, each standalone.
+8. Other Joinery and Finishes: move "decorations" to after "condition".
+9. Defective Joinery: remove "minor impact damage" option.
+10. Garden finishes and structures / Repair / Nearby trees: no sentence for nearby trees; add text capture to "Other".
+11. Other Area / Other Elements / Knotweed / Found: should have four options (client list is not in the file: ASK the client or use the 4 knotweed wordings already in the bank - decide in step I11).
+12. Inside Property / Limitation: remove Moisture Reading.
+13. Roof / Heavy roof: amend to "too heavy".
+14. Roof timber structure: remove "notching".
+15. Walls and Partitions / Dampness: separate options No damp / Penetrating damp / Suspected rising damp (penetrating and rising can both be chosen).
+16. Remove "has been formed" from the options everywhere.
+17. Walls and Partitions: missing Repair section.
+18. Issues for Legal Advice / Guarantee: no text capture for "Other".
+19. E-mail template for report delivery not connected - subject "Inspection Report - FBSHB1234" (investigate: backend e-mail template / app share e-mail).
+
+### A3. Valuation = the client's report (`valuation_client.txt`)
+The client's Word file is the target Valuation report. Sections in the file (in order): Cover (Valuation Report / job details), General Details (Party Disclosure, Weather, Property Type, Property Built, Construction, Year Extended, Property Status, Finishes, Tenure, Purpose of Valuation, Listed Building), Accommodation (table), Ground/Other Structures (Parking, Garage, Outbuilding, Garden), Outside Property (Limitations [two fixed sentences], Chimney Stacks, Roof Covering [pitched, old roof covering, flat roof, condition], Rainwater Goods, Main Walls [description, condition, concrete/precast, cladding, EWS1, moisture meter readings, damp found, penetrating damp cause, No structural movement, normal/recent/recurring defects, differential thermal, restraint rods, minor/significant subsidence, tree defects], Windows [description, glazing, condition]), Inside Property (Limitations, Roof Structure [loft converted, description, condition, spray foam, wood boring, timber decay], Ceilings, Walls and partitions, Floors, Built in fittings [worktops, fittings, condition]), Services (Electricity [meter, consumer unit, dated or old], Gas and Oil [gas meter, oil tank], Water [stopcock], Heating [boiler], Water Heating, Drainage [septic tank]), Condition and Restrictions (client notes: delete restrictions from header; remove Limitation; keep Overall Condition but replace the restrictions text box with notes; keep Valuation Consideration), Valuation and Completions (ONLY 3 sentences: valuation figures/words, reinstatement cost figures/words, higher reinstatement cost; remove General Remarks and replace with ONE text box "Inspection notes").
+
+Reading of the file (decision, recorded 30 Nov): every sentence in the file is the wording the client wants, written as one sentence with slash-separated options (= one sentence with the ticked options filled in, exactly the bank design built on 28 Nov). Sections/screens that are NOT in the file are not wanted in the Valuation report any more. Screens are taken out of the form (old saved answers stay in the database, the report no longer prints them).
+
+## B. Steps (order locked)
+| Step | What | Done when |
+|---|---|---|
+| P0 | This plan + progress + memory; copies of the two files; full parse of both files into tables (`tmp/client-edits-2026-11-30/`) | files exist, committed |
+| V0 | Valuation gap table: every sentence/section in `valuation_client.txt` vs current valuation tree + bank + engine (exists as-is / wording differs / new field needed / new screen / removed) -> `tmp/client-edits-2026-11-30/VALUATION-GAP.md` | every line of the file classified |
+| V1 | Tree: new valuation tree (screens/fields/options per the file), `bundledVersion` bump, old answers still load | tree tests, tree JSON validates, version bumped |
+| V2 | Bank + engine: new `VB.*` keys with the client's wording and tokens (slash lists = option tokens), retire replaced keys, prefixes ("Description:", "Condition:") exactly as the file | golden for unchanged screens, new exact-text tests per screen from the file |
+| V3 | Report layout: sections/order as the file (cover, accommodation table, Ground/Other Structures, Condition and Restrictions without restrictions header, Valuation and Completions 3 sentences + one Inspection notes box) in PDF + Word | PDF/Word rendered and every page looked at; text compared with the file line by line |
+| V4 | Portal: new keys appear, retired hidden; bank + tree publish tooling | portal tests + Chrome run |
+| I1..I19 | Inspection items above, one by one, each with a test and a rendered proof | per item: test + rendered sentence |
+| A1 | Weekly tally fix (reproduce, failing test, fix) | test |
+| T | Full gates: flutter suite, backend, portal, golden, audits; reports rendered from the client's own sample answers and compared to the client's Word text | all green |
+| L | Live: backend (if changed), tree publish, bank publish (server-side script, dump first, keep client edits), portal deploy, live checks (fetch + full report from the live bank), APK v19 | live proof |
+
+## C. Progress (update after each step)
+| Step | Status | Notes |
+|---|---|---|
+| P0 | IN PROGRESS 30 Nov | |
