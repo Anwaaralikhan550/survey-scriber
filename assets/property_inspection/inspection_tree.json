@@ -15461,6 +15461,12 @@
               "id": "e5rd_have_other_defects",
               "label": "have other defects",
               "type": "checkbox"
+            },
+            {
+              "id": "e5rd_other_defects_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "e5rd_have_other_defects"
             }
           ]
         },

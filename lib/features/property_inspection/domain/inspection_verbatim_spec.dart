@@ -20,6 +20,7 @@ class VerbatimToken {
     this.legacy = const {},
     this.otherCheckbox,
     this.otherText,
+    this.otherFallback,
     this.dropdown,
     this.dropdownOptions = const [],
     this.text,
@@ -46,6 +47,9 @@ class VerbatimToken {
   /// "Other" checkbox id and its typed-text field id.
   final String? otherCheckbox;
   final String? otherText;
+
+  /// Printed when the Other checkbox is ticked but nothing was typed (answers saved before the text box existed).
+  final String? otherFallback;
 
   /// Single-choice dropdown field id; its value is printed as selected.
   final String? dropdown;
@@ -3206,8 +3210,10 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e5rd_are_in_disrepair': 'are in disrepair',
           'e5rd_are_severely_damaged': 'are severely damaged',
           'e5rd_present_a_safety_or_security_risk': 'present a safety or security risk',
-          'e5rd_have_other_defects': 'have other defects',
         },
+        otherCheckbox: 'e5rd_have_other_defects',
+        otherText: 'e5rd_other_defects_text',
+        otherFallback: 'have other defects',
         pdfOptions: ['have damaged lock(s)', 'have missing lock(s)', 'are difficult to open', 'are badly worn', 'are rotten', 'have broken glass', 'have failed glazing', 'are in disrepair', 'are severely damaged', 'present a safety or security risk', 'have other defects'],
       ),
     ],
@@ -14610,6 +14616,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
         token.otherCheckbox!,
         token.otherText!,
         items,
+        fallback: token.otherFallback ?? '',
       );
     }
     return items;
