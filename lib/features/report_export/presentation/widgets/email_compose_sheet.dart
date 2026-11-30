@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../shared/services/pdf_upload_service.dart';
+import '../../../surveys/presentation/providers/survey_providers.dart';
 import '../../domain/models/export_config.dart';
 import '../../domain/models/generated_report.dart';
 import '../../domain/models/report_document.dart';
@@ -144,8 +145,10 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
         report.moduleType == 'valuation' ? 'Valuation' : 'Inspection';
     final formatLabel = report.isPdf ? 'PDF' : 'DOCX';
 
-    _subjectController.text =
-        'Property $moduleLabel Report — ${report.surveyTitle}';
+    // "Inspection Report - FBSHB1234": the same subject the server's report email template produces (client, 29 Nov 2026).
+    final startingSubject = '$moduleLabel Report - ${report.surveyTitle}';
+    _subjectController.text = startingSubject;
+    _useJobRefInSubject(moduleLabel, startingSubject);
 
     final d = report.generatedAt.day.toString().padLeft(2, '0');
     final m = report.generatedAt.month.toString().padLeft(2, '0');
@@ -156,6 +159,18 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
         'Report generated: $d/$m/$y\n'
         'Format: $formatLabel\n\n'
         'Kind regards,\n${report.companyName}';
+  }
+
+  /// The subject names the job reference once it is known; a subject the surveyor already changed is left alone.
+  Future<void> _useJobRefInSubject(String moduleLabel, String startingSubject) async {
+    try {
+      final survey = await ref.read(localSurveyRepositoryProvider).getSurveyById(report.surveyId);
+      final jobRef = survey?.jobRef?.trim() ?? '';
+      if (!mounted || jobRef.isEmpty || _subjectController.text != startingSubject) return;
+      _subjectController.text = '$moduleLabel Report - $jobRef';
+    } catch (_) {
+      // The title stays in the subject.
+    }
   }
 
   @override
@@ -291,6 +306,13 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
                   ),
                   maxLines: 5,
                   textInputAction: TextInputAction.newline,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Send Email uses the report email wording set on the Email Templates page of the Web Admin '
+                  '(subject: report type and job reference). '
+                  'The subject and message above are used by Share via other app.',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
 

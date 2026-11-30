@@ -48,7 +48,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.widgetWithText(TextFormField, 'Property Inspection Report — Test Property'),
+        find.widgetWithText(TextFormField, 'Inspection Report - Test Property'),
         findsOneWidget,
       );
     });
@@ -62,7 +62,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.widgetWithText(TextFormField, 'Property Valuation Report — Test Property'),
+        find.widgetWithText(TextFormField, 'Valuation Report - Test Property'),
         findsOneWidget,
       );
     });

@@ -917,6 +917,7 @@ private mapToResponse(survey: {
         title: string,
         pdf: Buffer,
         sender: string,
+        details?: { jobRef?: string | null; surveyType?: string | null },
       ) => Promise<boolean>;
     },
   ): Promise<{ success: boolean; message: string; recipientEmail: string }> {
@@ -927,6 +928,8 @@ private mapToResponse(survey: {
         id: true,
         userId: true,
         title: true,
+        jobRef: true,
+        type: true,
         reportPdfPath: true,
         deletedAt: true,
         status: true,
@@ -968,6 +971,7 @@ private mapToResponse(survey: {
       survey.title,
       pdfBuffer,
       senderName,
+      { jobRef: survey.jobRef, surveyType: survey.type },
     );
 
     if (!sent) {

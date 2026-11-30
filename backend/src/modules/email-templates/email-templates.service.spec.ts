@@ -145,6 +145,20 @@ describe('with no edits, every email is word for word what it was', () => {
     expect(sent[0].attachments[0].filename).toBe('Survey_Report_Oak_Road.pdf');
   });
 
+  // Client 29 Nov 2026: "Inspection Report - FBSHB1234" - the subject names the report and its job reference.
+  it('survey report subject is the report name and the job reference', async () => {
+    const { notifications, sent } = setup();
+    await notifications.sendSurveyReportEmail('c@example.com', '45 Around Street', Buffer.from('pdf'), 'Sam Lee', { jobRef: 'FBSHB1234', surveyType: 'INSPECTION' });
+    await notifications.sendSurveyReportEmail('c@example.com', '45 Around Street', Buffer.from('pdf'), 'Sam Lee', { jobRef: 'VL1433', surveyType: 'VALUATION' });
+    await notifications.sendSurveyReportEmail('c@example.com', '45 Around Street', Buffer.from('pdf'), 'Sam Lee', { jobRef: '  ', surveyType: 'LEVEL_2' });
+    expect(sent[0].subject).toBe('Inspection Report - FBSHB1234');
+    expect(sent[0].attachments[0].filename).toBe('Inspection_Report_FBSHB1234.pdf');
+    expect(sent[0].text).toBe(CLIENT_REPORT_TEXT);
+    expect(sent[1].subject).toBe('Valuation Report - VL1433');
+    expect(sent[1].attachments[0].filename).toBe('Valuation_Report_VL1433.pdf');
+    expect(sent[2].subject).toBe('Inspection Report - 45 Around Street');
+  });
+
   it('sign up email: the client wording and a working activation link', async () => {
     const { auth, sent } = setup();
     await auth.sendActivationEmail('a@example.com', 'Grace', 'tok123', 'Hill');

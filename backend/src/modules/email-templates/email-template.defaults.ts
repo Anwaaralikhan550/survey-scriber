@@ -1039,7 +1039,7 @@ This is an automated message from {{appName}}.`,
     key: "survey_report",
     name: "Survey report",
     audience: "Whoever a report is sent to",
-    subject: "Survey Report - {{surveyTitle}}",
+    subject: "{{reportName}} - {{jobRef}}",
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1064,7 +1064,8 @@ Please, extract the report and image file to the same location on your device or
 Regards
 The SurveyScriber Team.`,
     placeholders: {
-      surveyTitle: "Survey title (subject line)",
+      reportName: "Inspection Report or Valuation Report (subject line)",
+      jobRef: "The job reference, for example FBSHB1234 (the survey title when it has none)",
     },
   },
   {

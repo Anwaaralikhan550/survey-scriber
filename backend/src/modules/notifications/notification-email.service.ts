@@ -473,14 +473,24 @@ export class NotificationEmailService {
     surveyTitle: string,
     pdfBuffer: Buffer,
     senderName: string,
+    details: { jobRef?: string | null; surveyType?: string | null } = {},
   ): Promise<boolean> {
-    const { subject, html, text } = await this.templates.render('survey_report', { surveyTitle, senderName });
+    // "Inspection Report - FBSHB1234": what the report is and its job reference (the title when there is none).
+    const kind = details.surveyType === 'VALUATION' ? 'valuation' : details.surveyType && details.surveyType !== 'OTHER' && details.surveyType !== 'SNAGGING' ? 'inspection' : '';
+    const reportName = kind ? `${kind === 'valuation' ? 'Valuation' : 'Inspection'} Report` : 'Survey Report';
+    const jobRef = (details.jobRef ?? '').trim() || surveyTitle;
+    const { subject, html, text } = await this.templates.render('survey_report', {
+      surveyTitle,
+      senderName,
+      reportName,
+      jobRef,
+    });
 
-    const sanitizedTitle = surveyTitle
+    const sanitizedTitle = jobRef
       .replace(/[^a-zA-Z0-9_\- ]/g, '')
       .replace(/\s+/g, '_')
       .substring(0, 80);
-    const filename = `Survey_Report_${sanitizedTitle}.pdf`;
+    const filename = `${reportName.replace(/ /g, '_')}_${sanitizedTitle}.pdf`;
 
     if (!this.transporter) {
       this.logger.log(
