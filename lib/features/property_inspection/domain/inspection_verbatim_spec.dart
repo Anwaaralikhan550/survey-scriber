@@ -183,12 +183,24 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       VerbatimToken(
         '{CS_STACK_APPEARANCE}',
         dropdown: 'actv_stack_appearance',
-        dropdownOptions: ['original', 'replaced', 'rebuilt'],
-        pdfOptions: ['original', 'replaced', 'rebuilt'],
+        dropdownOptions: ['original', 'replaced', 'rebuilt', 'dummy'],
+        pdfOptions: ['original', 'replaced', 'rebuilt', 'dummy'],
       ),
     ],
     pdf:
-        'The chimney stack(s) appear original, replaced, rebuilt.',
+        'The chimney stack(s) appear original, replaced, rebuilt, dummy.',
+  ),
+  // Client 29 Nov 2026: "Dummy chimney" moved from Not Inspected to the stacks screen's Appearance. Choosing it also
+  // prints the explanation the old Not Inspected tick printed (the old tick on the Not Inspected screen still prints it).
+  VerbatimRule(
+    'e1_stack_dummy',
+    'activity_outside_property_stacks',
+    '@chimney',
+    '{STACK_DUMMY}',
+    [
+    ],
+    whenField: 'actv_stack_appearance',
+    whenValue: 'dummy',
   ),
   VerbatimRule(
     'e1_stack_pots',

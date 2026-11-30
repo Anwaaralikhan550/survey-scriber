@@ -14899,7 +14899,8 @@
               "options": [
                 "original",
                 "replaced",
-                "rebuilt"
+                "rebuilt",
+                "dummy"
               ]
             },
             {
@@ -20283,11 +20284,6 @@
             {
               "id": "cb_not_inspected_access",
               "label": "Not inspected (access restricted)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_dummy_chimney_breast",
-              "label": "Dummy chimney breast",
               "type": "checkbox"
             }
           ]

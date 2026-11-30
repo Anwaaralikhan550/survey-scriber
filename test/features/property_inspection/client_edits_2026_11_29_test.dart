@@ -43,4 +43,31 @@ void main() {
       expect(say(s, ticks(['e5rl_lounge', 'e5rd_are_rotten'])), isNot(contains('other')));
     });
   });
+  group('1 Dummy chimney: moved from Not Inspected to Appearance on the stacks screen', () {
+    const stacks = 'activity_outside_property_stacks';
+    const ni = 'activity_outside_property_chimney_not_inspected';
+    const dummyText =
+        'Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. These are hollow, non-structural features usually built using timber or metal framing and covered with plasterboard or brick slips to mimic a traditional chimney stack.';
+    test('Appearance has the new option, Not Inspected no longer has the tick', () {
+      final appearance = nodes[stacks]!.fields.firstWhere((f) => f.id == 'actv_stack_appearance');
+      expect(appearance.options, ['original', 'replaced', 'rebuilt', 'dummy']);
+      expect(ids(ni), isNot(contains('cb_dummy_chimney_breast')));
+    });
+    test('choosing dummy prints the appearance sentence and the explanation', () {
+      final out = phrases(stacks, ticks(['st_brick'], {'actv_stack_appearance': 'dummy'}));
+      expect(out, contains('The chimney stack(s) appear dummy.'));
+      expect(out, contains(dummyText));
+    });
+    test('the other appearances do not print the explanation', () {
+      for (final v in ['original', 'replaced', 'rebuilt']) {
+        expect(say(stacks, ticks(['st_brick'], {'actv_stack_appearance': v})), isNot(contains('Dummy chimney breast')), reason: v);
+      }
+    });
+    test('several stacks print it too', () {
+      expect(say(stacks, ticks(['st_brick'], {'actv_stack_appearance': 'dummy', 'actv_stack_number': 'Two'})), contains(dummyText));
+    });
+    test('surveys saved with the old Not Inspected tick still print the explanation', () {
+      expect(say(ni, ticks(['cb_dummy_chimney_breast'])), contains(dummyText));
+    });
+  });
 }
