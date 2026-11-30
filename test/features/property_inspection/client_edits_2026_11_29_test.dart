@@ -227,4 +227,20 @@ void main() {
       expect(say(s, {'actv_condition': 'No defects'}), contains('No defects: No significant detrimental effects'));
     });
   });
+  group('11 Knotweed: Found shows the four management options', () {
+    const s = 'activity_grounds_other_area_knotweed';
+    test('the four options are asked only when Found is chosen', () {
+      final f = nodes[s]!.fields.firstWhere((x) => x.id == 'actv_h3_management');
+      expect(f.options, ['Management A', 'Management B', 'Management C', 'Management D']);
+      expect(f.conditionalOn, 'actv_status');
+      expect(f.conditionalValue, 'Found');
+    });
+    test('each option prints its sentence after Found', () {
+      for (final m in ['A', 'B', 'C', 'D']) {
+        final out = phrases(s, {'actv_status': 'Found', 'actv_h3_management': 'Management $m'});
+        expect(out.first, startsWith('Found: Japanese knotweed was identified'), reason: m);
+        expect(out.last, startsWith('Management $m: '), reason: m);
+      }
+    });
+  });
 }
