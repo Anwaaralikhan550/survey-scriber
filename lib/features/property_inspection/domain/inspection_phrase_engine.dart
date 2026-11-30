@@ -523,6 +523,8 @@ class InspectionPhraseEngine {
             master: '{F_WALLS_AND_PARTITIONS}');
       case 'activity_inside_property_wap_walls':
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
+      case 'activity_inside_property_wap_repairs_walls':
+        return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_in_side_property_wap_repair_condensation':
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_in_side_property_wap_dampness':

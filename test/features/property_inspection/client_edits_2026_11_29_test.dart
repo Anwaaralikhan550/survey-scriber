@@ -304,4 +304,45 @@ void main() {
       expect(say(s, migrateLegacyAnswers(s, {'damp_status': 'No damp'})), startsWith('No Damp:'));
     });
   });
+  group('16 "has been formed" is no longer an option', () {
+    const s = 'activity_in_side_property_wap_removed_wall';
+    test('Internal Alterations', () {
+      expect(labels(s), isNot(contains('has been formed')));
+      expect(say(s, ticks(['f3ia_removed', 'f3ia_altered'])), contains('has been removed and altered.'));
+    });
+    test('no screen anywhere offers it', () {
+      for (final n in nodes.values) {
+        expect(n.fields.where((f) => f.label.toLowerCase() == 'has been formed'), isEmpty, reason: n.id);
+      }
+    });
+    test('a survey saved with it ticked still prints it', () {
+      expect(say(s, ticks(['f3ia_removed', 'f3ia_has_been_formed'])), contains('has been formed'));
+    });
+  });
+  group('17 Walls and Partitions: Repairs section', () {
+    const s = 'activity_inside_property_wap_repairs_walls';
+    test('a Repairs group with a Repair Walls screen sits in Walls and Partitions after the other screens', () {
+      expect(nodes[s]!.title, 'Repair Walls');
+      expect(nodes[s]!.parentId, 'group_repairs_wap');
+      final g = tree.sections.expand((x) => x.nodes).firstWhere((n) => n.id == 'group_repairs_wap');
+      expect(g.title, 'Repairs');
+      expect(g.parentId, 'group_f3_walls_and_partitions_63');
+      final walls = tree.sections.expand((x) => x.nodes).firstWhere((n) => n.id == 'group_walls_and_partitions_64');
+      expect(g.order!, greaterThan(walls.order!));
+    });
+    test('Repair soon prints the sentence with the chosen rooms and defects', () {
+      expect(say(s, ticks(['f3r_soon_lounge', 'f3r_soon_kitchen', 'f3r_soon_cracked', 'f3r_soon_damp'], {'actv_status': 'Repair soon'})),
+          'The walls of the lounge and kitchen are cracked and damp. This should be repaired soon.');
+    });
+    test('Repair now prints the sentence with the risk reference', () {
+      expect(say(s, ticks(['f3r_now_property', 'f3r_now_hollow'], {'actv_status': 'Repair now'})),
+          'The walls of the property are hollow over large areas (See Section J1 - Risks). This should be repaired now.');
+    });
+    test('Other has text capture, the other status stays silent', () {
+      expect(say(s, ticks(['f3r_soon_room_other', 'f3r_soon_defect_other'], {'actv_status': 'Repair soon', 'f3r_soon_room_other_text': 'hall', 'f3r_soon_defect_other_text': 'bulging'})),
+          'The walls of the hall are bulging. This should be repaired soon.');
+      expect(say(s, ticks(['f3r_now_lounge', 'f3r_now_hollow'], {'actv_status': 'Repair soon'})), isEmpty);
+      expect(say(s, {}), isEmpty);
+    });
+  });
 }

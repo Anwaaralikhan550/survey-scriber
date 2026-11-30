@@ -6731,6 +6731,74 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenValue: 'true',
   ),
   VerbatimRule(
+    'f3_repair_now',
+    'activity_inside_property_wap_repairs_walls',
+    '{F_WALLS_AND_PARTITIONS}',
+    '{REPAIRS_WALL_REPAIR_NOW}',
+    [
+      VerbatimToken(
+        '{WAPR_WALL_NOW_LOCATION}',
+        options: {
+          'f3r_now_property': 'property',
+          'f3r_now_lounge': 'lounge',
+          'f3r_now_bedroom': 'bedroom',
+          'f3r_now_kitchen': 'kitchen',
+          'f3r_now_bathroom': 'bathroom',
+        },
+        otherCheckbox: 'f3r_now_room_other',
+        otherText: 'f3r_now_room_other_text',
+      ),
+      VerbatimToken(
+        '{WAPR_WALL_NOW_DEFECT}',
+        options: {
+          'f3r_now_badly_cracked': 'badly cracked',
+          'f3r_now_hollow': 'hollow over large areas',
+          'f3r_now_stained': 'badly stained',
+          'f3r_now_missing': 'largely missing',
+          'f3r_now_damp': 'affected by dampness',
+        },
+        otherCheckbox: 'f3r_now_defect_other',
+        otherText: 'f3r_now_defect_other_text',
+      ),
+    ],
+    whenField: 'actv_status',
+    whenValue: 'Repair now',
+  ),
+  VerbatimRule(
+    'f3_repair_soon',
+    'activity_inside_property_wap_repairs_walls',
+    '{F_WALLS_AND_PARTITIONS}',
+    '{REPAIRS_WALL_REPAIR_SOON}',
+    [
+      VerbatimToken(
+        '{WAPR_WALL_SOON_LOCATION}',
+        options: {
+          'f3r_soon_property': 'property',
+          'f3r_soon_lounge': 'lounge',
+          'f3r_soon_bedroom': 'bedroom',
+          'f3r_soon_kitchen': 'kitchen',
+          'f3r_soon_bathroom': 'bathroom',
+        },
+        otherCheckbox: 'f3r_soon_room_other',
+        otherText: 'f3r_soon_room_other_text',
+      ),
+      VerbatimToken(
+        '{WAPR_WALL_SOON_DEFECT}',
+        options: {
+          'f3r_soon_cracked': 'cracked',
+          'f3r_soon_hollow': 'hollow',
+          'f3r_soon_stained': 'stained',
+          'f3r_soon_damp': 'damp',
+          'f3r_soon_missing': 'missing in places',
+        },
+        otherCheckbox: 'f3r_soon_defect_other',
+        otherText: 'f3r_soon_defect_other_text',
+      ),
+    ],
+    whenField: 'actv_status',
+    whenValue: 'Repair soon',
+  ),
+  VerbatimRule(
     'f3_ia',
     'activity_in_side_property_wap_removed_wall',
     '{F_WALLS_AND_PARTITIONS}',
@@ -6743,13 +6811,14 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f3ia_partially_removed': 'partially removed',
           'f3ia_altered': 'altered',
           'f3ia_new_opening_created': 'new opening created',
-          'f3ia_has_been_formed': 'has been formed',
         },
-        pdfOptions: ['removed', 'partially removed', 'altered', 'new opening created', 'has been formed'],
+        // Removed from the form by the client (29 Nov 2026); surveys saved with it ticked still print it.
+        legacy: {'f3ia_has_been_formed': 'has been formed'},
+        pdfOptions: ['removed', 'partially removed', 'altered', 'new opening created'],
       ),
     ],
     pdf:
-        'Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered, new opening created, has been formed.',
+        'Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered, new opening created.',
   ),
   VerbatimRule(
     'f3_ia_ok',
