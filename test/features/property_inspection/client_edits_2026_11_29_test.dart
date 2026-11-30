@@ -86,4 +86,14 @@ void main() {
       expect(all.length, 3);
     });
   });
+  group('3 About Wall: the Rendered / pebble dash masonry section is gone', () {
+    const wallPrefix = 'activity_outside_property_main_walls_about_wall';
+    test('no wall type screen of that name is left, the other wall types keep Wall Finished', () {
+      expect(nodes.keys.where((k) => k.contains('rendered_masonry') && k.startsWith(wallPrefix)), isEmpty);
+      expect(nodes.keys.where((k) => k.contains('pebble_dash_masonry')), isEmpty);
+      for (final s in [wallPrefix, '${wallPrefix}__cavity_brick_wall', '${wallPrefix}__cavity_block_wall', '${wallPrefix}__cavity_stud_wall', '${wallPrefix}__other']) {
+        expect(ids(s), contains('wf_rendered'), reason: s);
+      }
+    });
+  });
 }

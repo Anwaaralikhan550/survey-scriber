@@ -115,8 +115,6 @@ Map<String, String> migrateLegacyAnswers(
 }
 
 const _aboutWallPrefix = 'activity_outside_property_main_walls_about_wall';
-const _renderedWallScreen = '${_aboutWallPrefix}__rendered_masonry';
-const _pebbleDashWallScreen = '${_aboutWallPrefix}__pebble_dash_masonry';
 
 const _outbuildingScreen = 'activity_grounds_other_large_outbuildings';
 
@@ -141,8 +139,6 @@ Map<String, String> _migrateRenderedWall(Map<String, String> answers) {
 
 /// Fields that moved to a new screen: new screen -> old screen, field id prefix.
 const movedAnswers = <String, ({String fromScreen, String fieldPrefix})>{
-  // Rendered masonry and Pebble dash masonry became one section (client, 23 Nov 2026).
-  _renderedWallScreen: (fromScreen: _pebbleDashWallScreen, fieldPrefix: ''),
   // Large Outbuilding: one screen per type, each with the full set of options (client, 23 Nov 2026).
   '${_outbuildingScreen}__large_shed': (fromScreen: _outbuildingScreen, fieldPrefix: ''),
   '${_outbuildingScreen}__workshop': (fromScreen: _outbuildingScreen, fieldPrefix: ''),
@@ -193,10 +189,5 @@ Map<String, String> mergeMovedAnswers(
       if (entry.key.startsWith(moved.fieldPrefix)) entry.key: entry.value,
     ...answers,
   };
-  // A survey that used the Pebble dash screen keeps saying so, as the pebble dash finish.
-  if (screenId == _renderedWallScreen &&
-      oldScreenAnswers.values.any((v) => v.trim().isNotEmpty)) {
-    merged.putIfAbsent('wf_pebble_dash', () => 'true');
-  }
   return merged;
 }

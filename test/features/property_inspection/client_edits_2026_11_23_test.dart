@@ -29,13 +29,12 @@ void main() {
     '${wallPrefix}__cavity_block_wall',
     '${wallPrefix}__cavity_stud_wall',
     '${wallPrefix}__other',
-    '${wallPrefix}__rendered_masonry',
   ];
 
   group('1 Main Wall: Wall Finished (rendered wall and pebble dash in one)', () {
-    test('Pebble dash masonry is no longer a section of its own; the rendered one carries both names', () {
+    test('Pebble dash masonry and Rendered masonry are no longer sections of their own (client 29 Nov 2026: removed completely)', () {
       expect(nodes.containsKey('${wallPrefix}__pebble_dash_masonry'), isFalse);
-      expect(nodes['${wallPrefix}__rendered_masonry']!.title, 'Rendered / pebble dash masonry');
+      expect(nodes.containsKey('${wallPrefix}__rendered_masonry'), isFalse);
     });
     test('every wall type screen has the five Wall Finished choices and no separate rendered wall tick', () {
       for (final s in wallScreens) {
@@ -93,19 +92,6 @@ void main() {
         expect(m.containsKey('cb_rendered_wall'), isFalse, reason: s);
         expect(say(s, m), contains('Wall Finished: The outer face of the external walls is rendered.'), reason: s);
       }
-    });
-    test('an older survey that used the Pebble dash screen shows on the combined screen as coated with pebble dash', () {
-      const rendered = '${wallPrefix}__rendered_masonry';
-      final moved = movedAnswers[rendered]!;
-      expect(moved.fromScreen, '${wallPrefix}__pebble_dash_masonry');
-      final merged = migrateLegacyAnswers(
-        rendered,
-        mergeMovedAnswers(rendered, {}, {'e4w_loc_main_building': 'true', 'et_thickness': '230', 'actv_condition': 'Poor', 'cb_rendered_wall': 'true'}),
-      );
-      final out = say(rendered, merged);
-      expect(out, contains('constructed of 230 mm rendered masonry'));
-      expect(out, contains('Wall Finished: The outer face of the external walls is rendered and coated with pebble dash.'));
-      expect(out, contains('appear in poor condition'));
     });
   });
 
