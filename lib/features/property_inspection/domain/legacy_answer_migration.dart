@@ -33,6 +33,15 @@ const _dropdownToTicks = <String, Map<String, Map<String, String>>>{
       'Poor condition': 'cb_f9_poor',
     },
   },
+  // Dampness: No damp / Penetrating damp / Suspected rising damp became separate ticks, so both damp types can be
+  // chosen (client, 29 Nov 2026). The old single "Wall location" text belongs to whichever type was chosen.
+  'activity_in_side_property_wap_dampness': {
+    'damp_status': {
+      'No damp': 'cb_damp_none',
+      'Penetrating damp noted': 'cb_damp_penetrating',
+      'Suspected rising damp': 'cb_damp_rising',
+    },
+  },
   'activity_services_heating_main_screen': {
     'actv_location': {
       'Kitchen': 'g4b_kitchen',
@@ -99,6 +108,7 @@ Map<String, String> migrateLegacyAnswers(
     return _migrateValuationPropertyType(_migrateValuationWeather(answers));
   }
   if (screenId == _cpRepairScreen) return _migrateConservatoryRepair(answers);
+  if (screenId == _dampScreen) answers = _migrateDampLocation(answers);
   final current =
       screenId.startsWith(_aboutWallPrefix) ? _migrateRenderedWall(answers) : answers;
   final fields = _dropdownToTicks[screenId];
@@ -118,6 +128,18 @@ Map<String, String> migrateLegacyAnswers(
 const _aboutWallPrefix = 'activity_outside_property_main_walls_about_wall';
 
 const _outbuildingScreen = 'activity_grounds_other_large_outbuildings';
+
+const _dampScreen = 'activity_in_side_property_wap_dampness';
+
+/// A survey saved with "Suspected rising damp" keeps its wall location, now typed under that type.
+Map<String, String> _migrateDampLocation(Map<String, String> answers) {
+  if ((answers['damp_status'] ?? '').trim() != 'Suspected rising damp') return answers;
+  final where = (answers['et_location'] ?? '').trim();
+  if (where.isEmpty || (answers['et_location_rising'] ?? '').trim().isNotEmpty) return answers;
+  return Map<String, String>.from(answers)
+    ..remove('et_location')
+    ..['et_location_rising'] = where;
+}
 
 const _cpRepairScreen = 'activity_outside_property_conservatory_porch_repairs';
 const _cpRepairPorchScreen = '${_cpRepairScreen}__porch';

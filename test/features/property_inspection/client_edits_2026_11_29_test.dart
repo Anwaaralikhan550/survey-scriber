@@ -272,4 +272,36 @@ void main() {
       expect(say(s, ticks(['f1td_distortion', 'f1td_notching'])), contains('notching'));
     });
   });
+  group('15 Walls and Partitions / Dampness: separate options, penetrating and rising can both be chosen', () {
+    const s = 'activity_in_side_property_wap_dampness';
+    test('three ticks instead of the list', () {
+      expect(ids(s).take(5), ['cb_damp_none', 'cb_damp_penetrating', 'cb_damp_rising', 'et_location', 'et_location_rising']);
+      expect(labels(s).take(3), ['No damp', 'Penetrating damp', 'Suspected rising damp']);
+      expect(ids(s), isNot(contains('damp_status')));
+    });
+    test('each prints its sentence', () {
+      expect(say(s, ticks(['cb_damp_none'])), startsWith('No Damp:'));
+      expect(say(s, ticks(['cb_damp_penetrating'], {'et_location': 'kitchen'})), startsWith('Penetrating damp noted: Elevated moisture readings were recorded to sections of the wall surfaces including the kitchen.'));
+      expect(say(s, ticks(['cb_damp_rising'], {'et_location_rising': 'hall'})), startsWith('Suspected rising damp: Elevated moisture readings were recorded at the base of the wall(s), consistent with possible rising damp, including the hall.'));
+    });
+    test('penetrating and rising together print both, each with its own location', () {
+      final out = phrases(s, ticks(['cb_damp_penetrating', 'cb_damp_rising'], {'et_location': 'kitchen', 'et_location_rising': 'hall'}));
+      expect(out.where((x) => x.startsWith('Penetrating damp noted:')).single, contains('the kitchen.'));
+      expect(out.where((x) => x.startsWith('Suspected rising damp:')).single, contains('the hall.'));
+    });
+    test('source known with causes still follows penetrating damp', () {
+      final out = say(s, ticks(['cb_damp_penetrating', 'f3dc_leaking_pipework'], {'et_location': 'kitchen', 'actv_status_91': 'Damp source known'}));
+      expect(out, contains('likely to result from leaking pipework'));
+    });
+    test('a survey saved with the old list keeps what the surveyor chose', () {
+      final pen = migrateLegacyAnswers(s, {'damp_status': 'Penetrating damp noted', 'et_location': 'kitchen'});
+      expect(pen['cb_damp_penetrating'], 'true');
+      expect(say(s, pen), contains('including the kitchen.'));
+      final rise = migrateLegacyAnswers(s, {'damp_status': 'Suspected rising damp', 'et_location': 'hall'});
+      expect(rise['cb_damp_rising'], 'true');
+      expect(say(s, rise), contains('including the hall.'));
+      expect(say(s, rise), isNot(contains('Penetrating')));
+      expect(say(s, migrateLegacyAnswers(s, {'damp_status': 'No damp'})), startsWith('No Damp:'));
+    });
+  });
 }

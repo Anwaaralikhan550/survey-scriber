@@ -6638,8 +6638,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     '{F3_NO_DAMP}',
     [
     ],
-    whenField: 'damp_status',
-    whenValue: 'No damp',
+    whenField: 'cb_damp_none',
+    whenValue: 'true',
   ),
   VerbatimRule(
     'f3_pen',
@@ -6654,8 +6654,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     pdf:
         'Penetrating damp noted: Elevated moisture readings were recorded to sections of the wall surfaces including the (type wall location).',
-    whenField: 'damp_status',
-    whenValue: 'Penetrating damp noted',
+    whenField: 'cb_damp_penetrating',
+    whenValue: 'true',
   ),
   VerbatimRule(
     'f3_known',
@@ -6722,13 +6722,13 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     [
       VerbatimToken(
         '{DAMP_LOCATION}',
-        text: 'et_location',
+        text: 'et_location_rising',
       ),
     ],
     pdf:
         'Suspected rising damp: Elevated moisture readings were recorded at the base of the wall(s), consistent with possible rising damp, including the (type wall location).',
-    whenField: 'damp_status',
-    whenValue: 'Suspected rising damp',
+    whenField: 'cb_damp_rising',
+    whenValue: 'true',
   ),
   VerbatimRule(
     'f3_ia',

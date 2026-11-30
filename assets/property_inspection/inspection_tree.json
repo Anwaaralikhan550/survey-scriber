@@ -11193,20 +11193,34 @@
           "order": 6,
           "fields": [
             {
-              "id": "damp_status",
-              "label": "Dampness",
-              "type": "dropdown",
-              "options": [
-                "No damp",
-                "Penetrating damp noted",
-                "Suspected rising damp"
-              ]
+              "id": "cb_damp_none",
+              "label": "No damp",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_damp_penetrating",
+              "label": "Penetrating damp",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_damp_rising",
+              "label": "Suspected rising damp",
+              "type": "checkbox"
             },
             {
               "id": "et_location",
-              "label": "Wall location",
+              "label": "Penetrating damp: wall location",
               "type": "text",
-              "conditionalOn": "damp_status=Penetrating damp noted|damp_status=Suspected rising damp",
+              "conditionalOn": "cb_damp_penetrating",
+              "conditionalMode": "show",
+              "conditionalValue": "true"
+            },
+            {
+              "id": "et_location_rising",
+              "label": "Suspected rising damp: wall location",
+              "type": "text",
+              "conditionalOn": "cb_damp_rising",
+              "conditionalValue": "true",
               "conditionalMode": "show"
             },
             {
@@ -11217,8 +11231,9 @@
                 "Damp source known",
                 "Unknown damp source"
               ],
-              "conditionalOn": "damp_status=Penetrating damp noted",
-              "conditionalMode": "show"
+              "conditionalOn": "cb_damp_penetrating",
+              "conditionalMode": "show",
+              "conditionalValue": "true"
             },
             {
               "id": "label_damp_causes",
