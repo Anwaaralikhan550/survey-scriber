@@ -201,4 +201,30 @@ void main() {
       expect(out, contains('loose fascias'));
     });
   });
+  group('10 Garden Finishes and Structures / Repair / Nearby trees', () {
+    const s = 'activity_other_repair_nearby_trees';
+    const tail = 'You should contact a qualified person for further investigation and advice.';
+    test('effects and defects together (unchanged sentence)', () {
+      final out = say(s, ticks(['h2ta_property', 'cb_significant_cracks'], {'actv_condition': 'Defects noted'}));
+      expect(out, contains('Detrimental effects on the property were noted that include significant cracks. $tail'));
+    });
+    test('effects only now print a sentence', () {
+      final out = say(s, ticks(['h2ta_property', 'h2ta_fencing'], {'actv_condition': 'Defects noted'}));
+      expect(out, contains('Detrimental effects on the property and fencing were noted. $tail'));
+    });
+    test('defects only now print a sentence', () {
+      final out = say(s, ticks(['cb_subsidence_movement'], {'actv_condition': 'Defects noted'}));
+      expect(out, contains('Detrimental effects were noted that include subsidence movement. $tail'));
+    });
+    test('Other has text capture on both lists and the typed words are printed', () {
+      expect(ids(s), containsAll(['h2ta_other_text', 'h2td_other', 'h2td_other_text']));
+      final out = say(s, ticks(['h2ta_other', 'h2td_other'], {'actv_condition': 'Defects noted', 'h2ta_other_text': 'garage wall', 'h2td_other_text': 'heave'}));
+      expect(out, contains('Detrimental effects on the garage wall were noted that include heave. $tail'));
+      expect(say(s, ticks(['h2ta_other'], {'actv_condition': 'Defects noted', 'h2ta_other_text': 'garage wall'})), contains('Detrimental effects on the garage wall were noted. $tail'));
+    });
+    test('nothing ticked prints no effects sentence; No defects unchanged', () {
+      expect(say(s, {'actv_condition': 'Defects noted'}), isNot(contains('Detrimental effects')));
+      expect(say(s, {'actv_condition': 'No defects'}), contains('No defects: No significant detrimental effects'));
+    });
+  });
 }

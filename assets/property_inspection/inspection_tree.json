@@ -3661,6 +3661,19 @@
               "type": "checkbox"
             },
             {
+              "id": "h2td_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "h2td_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "h2td_other",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            },
+            {
               "id": "actv_j2_tree_size",
               "label": "Tree size",
               "type": "dropdown",

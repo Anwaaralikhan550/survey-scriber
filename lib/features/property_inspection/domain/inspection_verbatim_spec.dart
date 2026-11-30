@@ -21,6 +21,7 @@ class VerbatimToken {
     this.otherCheckbox,
     this.otherText,
     this.otherFallback,
+    this.lead,
     this.dropdown,
     this.dropdownOptions = const [],
     this.text,
@@ -50,6 +51,10 @@ class VerbatimToken {
 
   /// Printed when the Other checkbox is ticked but nothing was typed (answers saved before the text box existed).
   final String? otherFallback;
+
+  /// Words put in front of the joined choices when there are any (" that include "); with `optional` the whole phrase
+  /// disappears when nothing is chosen.
+  final String? lead;
 
   /// Single-choice dropdown field id; its value is printed as selected.
   final String? dropdown;
@@ -110,6 +115,7 @@ class VerbatimRule {
     this.whenValue,
     this.whenAny = const [],
     this.joinAfter,
+    this.needsAny = false,
   });
 
   /// Stable name used in test output.
@@ -148,6 +154,9 @@ class VerbatimRule {
   /// Id of another rule of the same screen: when that rule printed the phrase just before this one, this rule's
   /// sentence goes on the same line (paragraph) instead of starting a new one.
   final String? joinAfter;
+
+  /// All tokens are optional, but at least one must have a choice or the sentence is not printed.
+  final bool needsAny;
 }
 
 /// All PDF-verbatim rules. Grouped by PDF section; keep PDF order.
@@ -11621,7 +11630,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     whenField: 'actv_condition',
     whenValue: 'Defects noted',
-    whenAny: [['h2ta_property', 'true'], ['h2ta_fencing', 'true'], ['h2ta_finished_grounds', 'true'], ['h2ta_outbuilding', 'true'], ['h2ta_other', 'true'], ['cb_significant_cracks', 'true'], ['cb_subsidence_movement', 'true']],
+    whenAny: [['h2ta_property', 'true'], ['h2ta_fencing', 'true'], ['h2ta_finished_grounds', 'true'], ['h2ta_outbuilding', 'true'], ['h2ta_other', 'true'], ['cb_significant_cracks', 'true'], ['cb_subsidence_movement', 'true'], ['h2td_other', 'true']],
   ),
   VerbatimRule(
     'h2_trees_effects',
@@ -11640,6 +11649,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         otherCheckbox: 'h2ta_other',
         otherText: 'h2ta_other_text',
         pdfOptions: ['property', 'fencing', 'finished grounds', 'outbuilding'],
+        optional: true,
+        lead: ' on the ',
       ),
       VerbatimToken(
         '{H2_TREE_DEFECT}',
@@ -11647,14 +11658,19 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'cb_significant_cracks': 'significant cracks',
           'cb_subsidence_movement': 'subsidence movement',
         },
+        otherCheckbox: 'h2td_other',
+        otherText: 'h2td_other_text',
         pdfOptions: ['significant cracks', 'subsidence movement'],
+        optional: true,
+        lead: ' that include ',
       ),
     ],
+    needsAny: true,
     pdf:
         'Detrimental effects on the property, fencing, finished grounds, outbuilding, other were noted that include significant cracks, subsidence movement.',
     whenField: 'actv_condition',
     whenValue: 'Defects noted',
-    whenAny: [['h2ta_property', 'true'], ['h2ta_fencing', 'true'], ['h2ta_finished_grounds', 'true'], ['h2ta_outbuilding', 'true'], ['h2ta_other', 'true'], ['cb_significant_cracks', 'true'], ['cb_subsidence_movement', 'true']],
+    whenAny: [['h2ta_property', 'true'], ['h2ta_fencing', 'true'], ['h2ta_finished_grounds', 'true'], ['h2ta_outbuilding', 'true'], ['h2ta_other', 'true'], ['cb_significant_cracks', 'true'], ['cb_subsidence_movement', 'true'], ['h2td_other', 'true']],
   ),
   VerbatimRule(
     'h2_subsoil',
@@ -14465,6 +14481,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       if (text.isEmpty) continue;
       var complete = true;
       var count = 0;
+      var anyFilled = false;
       for (final token in rule.tokens) {
         final items = _verbatimTokenItems(screenId, token, answers);
         if (items.isEmpty && token.optional) {
@@ -14475,14 +14492,16 @@ extension _VerbatimSpec on InspectionPhraseEngine {
           complete = false;
           break;
         }
+        anyFilled = true;
         if (count == 0) count = items.length;
         var value = token.joint != null && items.length > 1
             ? token.joint!
             : _joinWithPrefixes(token, items, answers);
         if (token.cap) value = InspectionPhraseEngine._capitalizeFirst(value);
-        text = text.replaceAll(token.token, value);
+        text = text.replaceAll(token.token, '${token.lead ?? ''}$value');
       }
       if (!complete) continue;
+      if (rule.needsAny && !anyFilled) continue;
       if (rule.isAre) {
         text = text.replaceAll('{IS_ARE}', count > 1 ? 'are' : 'is');
       }
