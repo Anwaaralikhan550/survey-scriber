@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 508,
+   "distinctEmitted": 513,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 476,
+   "approvedCurrentBankOnly": 481,
    "unapproved": 0
   }
  },
@@ -23,12 +23,12 @@
    "screenId": "general_details",
    "title": "General Details",
    "dataFieldCount": 41,
-   "permutationCount": 115,
+   "permutationCount": 125,
    "severities": [],
    "phraseStats": {
-    "total": 53,
+    "total": 58,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 53,
+    "approvedCurrentBankOnly": 58,
     "unapproved": 0
    },
    "editedBankSamples": [

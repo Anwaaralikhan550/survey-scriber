@@ -168,8 +168,12 @@ async function fetchBank(name) {
   const type = L.API_TYPE[name];
   const r = await apiJson('/config/phrase-bank/' + type);
   if (r.status === 200 && r.body.bank) {
-    const raw = r.body.bank;
-    return { raw, entries: L.entriesOf(raw),
+    let raw = r.body.bank;
+    // Valuation: wording the app added after the last publish is shown too, and the next save publishes it.
+    let newKeys = 0;
+    const baseline = await loadBaseline(name);
+    if (name === 'valuation' && baseline) { const f = L.fillMissing(raw, baseline); raw = f.raw; newKeys = f.added; }
+    return { raw, entries: L.visibleEntries(raw), baseline, newKeys,
       published: { version: r.body.version, checksum: r.body.checksum, publishedAt: r.body.publishedAt } };
   }
   if (r.status === 404) {
@@ -178,9 +182,17 @@ async function fetchBank(name) {
     const b = await fetch('assets/banks/' + name + '.json', { cache: 'no-store' });
     if (!b.ok) return { error: 'Baseline bank not found (' + b.status + ')' };
     const raw = await b.json();
-    return { raw, entries: L.entriesOf(raw), published: null };
+    return { raw, entries: L.visibleEntries(raw), baseline: raw, newKeys: 0, published: null };
   }
   return { error: r.body.message || ('Server error ' + r.status) };
+}
+
+/** The bank built into the app (what "Restore app wording" puts back). Null when it cannot be read. */
+async function loadBaseline(name) {
+  try {
+    const b = await fetch('assets/banks/' + name + '.json', { cache: 'no-store' });
+    return b.ok ? await b.json() : null;
+  } catch (e) { return null; }
 }
 
 async function ensureBank(name, force) {
@@ -258,7 +270,8 @@ async function openEditor() {
 
 function renderStatus() {
   const p = cur().published;
-  if (p) setStatus('Published version ' + p.version + ' · ' + fmtDate(p.publishedAt) + ' · live on all phones', 'ok');
+  const extra = cur().newKeys ? ' · ' + cur().newKeys + ' new sentence(s) from the app are included and go live with your next save' : '';
+  if (p) setStatus('Published version ' + p.version + ' · ' + fmtDate(p.publishedAt) + ' · live on all phones' + extra, 'ok');
   else setStatus('Not published yet: phones use the bank built into the app. Your first save publishes the complete bank.', 'warn');
 }
 function setStatus(text, kind) {
@@ -292,9 +305,12 @@ function renderList() {
     if (!matches(e)) continue;
     shown++;
     if (shown > 400) continue; // keep the DOM light; narrow the search
-    const row = el('button', 'row' + (e.key === state.selected ? ' active' : '') + (state.edited.has(e.key) ? ' edited' : ''));
+    const hidden = L.isBlank(currentValue(e.key));
+    const row = el('button', 'row' + (e.key === state.selected ? ' active' : '') + (state.edited.has(e.key) ? ' edited' : '') + (hidden ? ' hidden-row' : ''));
     row.type = 'button';
-    row.append(el('div', 'rk', e.screenId ? e.key + '  ·  ' + e.screenId : e.key), el('div', 'rv', currentValue(e.key)));
+    row.append(el('div', 'rk', e.screenId ? e.key + '  ·  ' + e.screenId : e.key));
+    if (hidden) row.append(el('div', 'rv', ''), el('span', 'pill off', 'Hidden in report'));
+    else row.append(el('div', 'rv', currentValue(e.key)));
     row.onclick = () => select(e.key);
     frag.appendChild(row);
   }
@@ -315,6 +331,9 @@ function renderEditor() {
   $('editKey').textContent = state.selected;
   $('editValue').value = currentValue(state.selected);
   $('overrideChk').checked = false;
+  const b = cur();
+  const base = b && b.baseline ? L.currentText(b.baseline, state.selected) : undefined;
+  $('restoreBtn').hidden = base === undefined || L.isBlank(base);
   validate();
 }
 
@@ -334,11 +353,17 @@ function validate() {
 
   const dirty = state.edited.has(key) || $('editValue').value !== (orig ? orig.value : '');
   $('dirtyBadge').hidden = !dirty;
+  const hiddenNow = L.isBlank($('editValue').value);
+  $('hiddenBadge').hidden = !hiddenNow;
 
   const v = $('validation');
   const override = $('overrideChk').checked;
-  const changed = missing.length || added.length;
-  if (changed && !override) {
+  const changed = (missing.length || added.length) && !hiddenNow;
+  if (hiddenNow) {
+    v.hidden = false; v.className = 'alert warn';
+    v.textContent = 'This sentence is empty, so it is NOT printed in reports. Type the wording again, or use Restore app wording, to bring it back.';
+    $('saveBtn').disabled = !dirty;
+  } else if (changed && !override) {
     v.hidden = false; v.className = 'alert err';
     v.textContent =
       (missing.length ? 'Removed placeholder(s): ' + missing.join(', ') + '. ' : '') +
@@ -377,7 +402,7 @@ async function save() {
   if (r.status === 201 || r.status === 200) {
     b.raw = draft;
     const e = originalEntry(key);
-    if (e) { e.value = value; e.tokens = L.tokenSet(value); }
+    if (e) { e.value = value; if (!L.isBlank(value)) e.tokens = L.tokenSet(value); }
     state.edited.delete(key);
     b.published = { version: r.body.version, checksum: r.body.checksum, publishedAt: r.body.publishedAt };
     renderStatus();
@@ -444,6 +469,15 @@ $('editValue').addEventListener('input', () => {
 });
 $('overrideChk').addEventListener('change', validate);
 $('saveBtn').addEventListener('click', save);
+$('restoreBtn').addEventListener('click', () => {
+  const b = cur();
+  const base = b && b.baseline ? L.currentText(b.baseline, state.selected) : undefined;
+  if (base === undefined) return;
+  $('editValue').value = base;
+  const orig = originalEntry(state.selected);
+  if (orig && base === orig.value) state.edited.delete(state.selected); else state.edited.set(state.selected, base);
+  validate(); renderList();
+});
 $('revertBtn').addEventListener('click', () => {
   const orig = originalEntry(state.selected);
   if (orig) { $('editValue').value = orig.value; state.edited.delete(state.selected); }

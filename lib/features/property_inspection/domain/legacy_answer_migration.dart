@@ -98,6 +98,7 @@ Map<String, String> migrateLegacyAnswers(
   if (screenId == 'general_details') {
     return _migrateValuationPropertyType(_migrateValuationWeather(answers));
   }
+  if (screenId == _cpRepairScreen) return _migrateConservatoryRepair(answers);
   final current =
       screenId.startsWith(_aboutWallPrefix) ? _migrateRenderedWall(answers) : answers;
   final fields = _dropdownToTicks[screenId];
@@ -117,6 +118,22 @@ Map<String, String> migrateLegacyAnswers(
 const _aboutWallPrefix = 'activity_outside_property_main_walls_about_wall';
 
 const _outbuildingScreen = 'activity_grounds_other_large_outbuildings';
+
+const _cpRepairScreen = 'activity_outside_property_conservatory_porch_repairs';
+const _cpRepairPorchScreen = '${_cpRepairScreen}__porch';
+
+/// Repair conservatory or porch was one screen with a "Repair of" toggle; Conservatory and Porch are now separate
+/// screens (client, 29 Nov 2026). The old screen keeps only the conservatory answers (and none at all when the
+/// toggle said Porch, whose answers show on the new porch screen).
+Map<String, String> _migrateConservatoryRepair(Map<String, String> answers) {
+  final porch = (answers['actv_cp'] ?? '').trim() == 'Porch';
+  return {
+    for (final e in answers.entries)
+      if (e.key != 'actv_cp' && !e.key.startsWith('e7pre_') && !e.key.startsWith('e7prd_') &&
+          !(porch && (e.key.startsWith('e7cre_') || e.key.startsWith('e7crd_'))))
+        e.key: e.value,
+  };
+}
 
 /// Large Outbuilding screen of each type -> the type tick of the old single screen.
 const _outbuildingTypeTicks = <String, String>{
@@ -139,6 +156,8 @@ Map<String, String> _migrateRenderedWall(Map<String, String> answers) {
 
 /// Fields that moved to a new screen: new screen -> old screen, field id prefix.
 const movedAnswers = <String, ({String fromScreen, String fieldPrefix})>{
+  // Repair conservatory or porch became two screens (client, 29 Nov 2026).
+  _cpRepairPorchScreen: (fromScreen: _cpRepairScreen, fieldPrefix: 'e7pr'),
   // Large Outbuilding: one screen per type, each with the full set of options (client, 23 Nov 2026).
   '${_outbuildingScreen}__large_shed': (fromScreen: _outbuildingScreen, fieldPrefix: ''),
   '${_outbuildingScreen}__workshop': (fromScreen: _outbuildingScreen, fieldPrefix: ''),
@@ -173,6 +192,8 @@ Map<String, String> mergeMovedAnswers(
 ) {
   final moved = movedAnswers[screenId];
   if (moved == null) return answers;
+  // Only a survey whose old toggle said Porch has porch repair answers to carry over.
+  if (screenId == _cpRepairPorchScreen && (oldScreenAnswers['actv_cp'] ?? '').trim() != 'Porch') return answers;
   final typeTick = _outbuildingTypeTicks[screenId];
   if (typeTick != null) {
     // The old single screen listed the types it covered; every type that was ticked there now has its own screen

@@ -738,6 +738,7 @@ class InspectionPhraseEngine {
       case 'activity_outside_property_conservatory_porch_not_inspected':
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_outside_property_conservatory_porch_repairs':
+      case 'activity_outside_property_conservatory_porch_repairs__porch':
       case 'activity_outside_property_conservatory_porch_repairs__walls':
       case 'activity_outside_property_conservatory_porch_repairs__windows':
       case 'activity_outside_property_conservatory_porch_repairs__door_glazing':

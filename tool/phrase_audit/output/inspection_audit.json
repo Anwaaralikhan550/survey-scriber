@@ -1,7 +1,7 @@
 {
  "summary": {
   "tree": "inspection_v2",
-  "screensAudited": 356,
+  "screensAudited": 361,
   "screensWithFindings": 0,
   "bySeverity": {
    "GAP": 0,
@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 2177,
+   "distinctEmitted": 2336,
    "approvedLegacyBank": 117,
-   "approvedCurrentBankOnly": 2033,
+   "approvedCurrentBankOnly": 2192,
    "unapproved": 0
   }
  },
@@ -932,21 +932,135 @@
   },
   {
    "sectionKey": "H",
-   "screenId": "activity_grounds_other_large_outbuildings",
-   "title": "Large Outbuilding",
-   "dataFieldCount": 48,
-   "permutationCount": 58,
+   "screenId": "activity_grounds_other_large_outbuildings__large_shed",
+   "title": "Large shed",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
    "severities": [],
    "phraseStats": {
-    "total": 31,
+    "total": 25,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 31,
+    "approvedCurrentBankOnly": 25,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Outbuilding: The property incorporates a large shed permanent structure (s).",
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__workshop",
+   "title": "Workshop",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
     "Outbuilding: The property incorporates a workshop permanent structure (s).",
-    "Outbuilding: The property incorporates a annex permanent structure (s)."
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__annex",
+   "title": "Annex",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Outbuilding: The property incorporates an annex permanent structure (s).",
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__summer_house",
+   "title": "Summer house",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Outbuilding: The property incorporates a summer house permanent structure (s).",
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__office",
+   "title": "Office",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Outbuilding: The property incorporates an office permanent structure (s).",
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__studio",
+   "title": "Studio",
+   "dataFieldCount": 40,
+   "permutationCount": 50,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Outbuilding: The property incorporates a studio permanent structure (s).",
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials."
+   ]
+  },
+  {
+   "sectionKey": "H",
+   "screenId": "activity_grounds_other_large_outbuildings__other",
+   "title": "Other outbuilding",
+   "dataFieldCount": 41,
+   "permutationCount": 51,
+   "severities": [],
+   "phraseStats": {
+    "total": 25,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 25,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Construction: The structure(s) is formed of bricks materials.",
+    "Construction: The structure(s) is formed of blocks materials.",
+    "Construction: The structure(s) is formed of timber materials."
    ]
   },
   {
@@ -3534,19 +3648,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall",
    "title": "Solid brick wall",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {
@@ -3565,7 +3679,7 @@
    "editedBankSamples": [
     "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
     "Significant defect: The defects observed are significant and have caused, or are likely to cause, movement or damage to the adjoining masonry. Further investigation by a suitably qualified contractor is recommended. Repairs may include repairing or replacing the lintel or rebuilding the brick arch, together with making good the surrounding masonry. The extent of the work required may increase once the lintel has been exposed.",
-    "Lintel defect: The lintel (the beam supporting the masonry above a door or window opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
+    "Lintel defect: The lintel (the beam supporting the masonry above a window opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
    ]
   },
   {
@@ -3576,9 +3690,9 @@
    "permutationCount": 47,
    "severities": [],
    "phraseStats": {
-    "total": 35,
+    "total": 34,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 35,
+    "approvedCurrentBankOnly": 34,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4206,19 +4320,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
    "title": "Cavity brick wall",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {
@@ -4237,7 +4351,7 @@
    "editedBankSamples": [
     "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
     "Significant defect: The defects observed are significant and have caused, or are likely to cause, movement or damage to the adjoining masonry. Further investigation by a suitably qualified contractor is recommended. Repairs may include repairing or replacing the lintel or rebuilding the brick arch, together with making good the surrounding masonry. The extent of the work required may increase once the lintel has been exposed.",
-    "Lintel defect: The lintel (the beam supporting the masonry above a door or window opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
+    "Lintel defect: The lintel (the beam supporting the masonry above a door opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
    ]
   },
   {
@@ -4687,19 +4801,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
    "title": "Cavity block wall",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {
@@ -5093,19 +5207,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
    "title": "Cavity stud wall",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {
@@ -5293,57 +5407,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall__other",
    "title": "Other",
-   "dataFieldCount": 9,
-   "permutationCount": 19,
+   "dataFieldCount": 14,
+   "permutationCount": 24,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_walls_about_wall__rendered_masonry",
-   "title": "Rendered masonry",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "title": "Rendered / pebble dash masonry",
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
-   ]
-  },
-  {
-   "sectionKey": "E",
-   "screenId": "activity_outside_property_main_walls_about_wall__pebble_dash_masonry",
-   "title": "Pebble dash masonry",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
-   "severities": [],
-   "phraseStats": {
-    "total": 8,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Condition: Where visible, the walls appear in fair condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected."
+    "Wall Finished: The outer face of the external walls is rendered.",
+    "Wall Finished: The outer face of the external walls is rendered with painted.",
+    "Wall Finished: The outer face of the external walls is coated with pebble dash."
    ]
   },
   {

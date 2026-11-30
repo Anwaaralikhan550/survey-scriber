@@ -16603,298 +16603,240 @@
         },
         {
           "id": "activity_outside_property_conservatory_porch_repairs",
-          "title": "Repair conservatory or porch",
+          "title": "Repair conservatory",
           "type": "screen",
           "parentId": "group_repairs_30",
           "order": 2,
           "fields": [
             {
-              "id": "actv_cp",
-              "label": "Repair of",
-              "type": "dropdown",
-              "options": [
-                "Conservatory",
-                "Porch"
-              ]
-            },
-            {
-              "id": "label_cp_repair_elements",
-              "label": "Porch elements",
-              "type": "label",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "id": "label_e7c_elements",
+              "label": "Conservatory elements",
+              "type": "label"
             },
             {
               "id": "e7cre_door_s",
               "label": "door(s)",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_window_s",
               "label": "window(s)",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_glazing",
               "label": "glazing",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_roof",
               "label": "roof",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_floor",
               "label": "floor",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_wall_s",
               "label": "wall(s)",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_rainwater_goods",
               "label": "rainwater goods",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_other",
               "label": "Other",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7cre_other_text",
               "label": "Other",
               "type": "text",
-              "conditionalOn": "actv_cp=Conservatory&e7cre_other",
+              "conditionalOn": "e7cre_other",
+              "conditionalValue": "true",
               "conditionalMode": "show"
             },
             {
-              "id": "label_cp_repair_defects",
+              "id": "label_e7c_defects",
               "label": "Defects",
-              "type": "label",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "label"
             },
             {
               "id": "e7crd_cracked",
               "label": "cracked",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_damaged",
               "label": "damaged",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_rotten",
               "label": "rotten",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_leaking",
               "label": "leaking",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_damp",
               "label": "damp",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_have_failed",
               "label": "have failed",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_are_misted",
               "label": "are misted",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_present_a_safety_hazard",
               "label": "present a safety hazard",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_other",
               "label": "Other",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Conservatory",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7crd_other_text",
               "label": "Other",
               "type": "text",
-              "conditionalOn": "actv_cp=Conservatory&e7crd_other",
+              "conditionalOn": "e7crd_other",
+              "conditionalValue": "true",
               "conditionalMode": "show"
+            }
+          ]
+        },
+        {
+          "id": "activity_outside_property_conservatory_porch_repairs__porch",
+          "title": "Repair porch",
+          "type": "screen",
+          "parentId": "group_repairs_30",
+          "order": 3,
+          "fields": [
+            {
+              "id": "label_e7p_elements",
+              "label": "Porch elements",
+              "type": "label"
             },
             {
               "id": "e7pre_door",
               "label": "door",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_window_s",
               "label": "window(s)",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_glazing",
               "label": "glazing",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_roof",
               "label": "roof",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_floor",
               "label": "floor",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_wall_s",
               "label": "wall(s)",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_rainwater_goods",
               "label": "rainwater goods",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_other",
               "label": "Other",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7pre_other_text",
               "label": "Other",
               "type": "text",
-              "conditionalOn": "actv_cp=Porch&e7pre_other",
+              "conditionalOn": "e7pre_other",
+              "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "label_e7p_defects",
+              "label": "Defects",
+              "type": "label"
             },
             {
               "id": "e7prd_cracked",
               "label": "cracked",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_damaged",
               "label": "damaged",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_rotten",
               "label": "rotten",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_leaking",
               "label": "leaking",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_damp",
               "label": "damp",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_have_failed",
               "label": "have failed",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_are_misted_over",
               "label": "are misted over",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_present_a_safety_hazard",
               "label": "present a safety hazard",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_other",
               "label": "Other",
-              "type": "checkbox",
-              "conditionalOn": "actv_cp=Porch",
-              "conditionalMode": "show"
+              "type": "checkbox"
             },
             {
               "id": "e7prd_other_text",
               "label": "Other",
               "type": "text",
-              "conditionalOn": "actv_cp=Porch&e7prd_other",
+              "conditionalOn": "e7prd_other",
+              "conditionalValue": "true",
               "conditionalMode": "show"
             }
           ]

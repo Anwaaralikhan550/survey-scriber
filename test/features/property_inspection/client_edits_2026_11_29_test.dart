@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survey_scriber/features/property_inspection/domain/inspection_phrase_engine.dart';
+import 'package:survey_scriber/features/property_inspection/domain/legacy_answer_migration.dart';
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 
 void main() {
@@ -132,6 +133,46 @@ void main() {
       expect(say(doors, ticks(['e7cd_single_glazed', 'e7cd_double_glazed', 'e7cd_timber', 'e7cd_aluminium'])),
           'Doors and Windows: The conservatory comprises single-glazed and double-glazed timber and aluminium door(s), and window(s).');
       expect(say(doors, ticks(['e7cd_triple_glazed'])), 'Doors and Windows: The conservatory comprises triple-glazed door(s), and window(s).');
+    });
+  });
+  group('7 Repair conservatory and Repair porch are separate sections', () {
+    const c = 'activity_outside_property_conservatory_porch_repairs';
+    const p = 'activity_outside_property_conservatory_porch_repairs__porch';
+    test('two screens, no Conservatory/Porch toggle, each with only its own ticks', () {
+      expect(nodes[c]!.title, 'Repair conservatory');
+      expect(nodes[p]!.title, 'Repair porch');
+      expect(nodes[c]!.parentId, nodes[p]!.parentId);
+      for (final s in [c, p]) {
+        expect(ids(s), isNot(contains('actv_cp')), reason: s);
+        expect(nodes[s]!.fields.where((f) => f.conditionalOn != null && f.conditionalOn!.contains('actv_cp')), isEmpty, reason: s);
+      }
+      expect(ids(c).where((i) => i.startsWith('e7pre_') || i.startsWith('e7prd_')), isEmpty);
+      expect(ids(p).where((i) => i.startsWith('e7cre_') || i.startsWith('e7crd_')), isEmpty);
+      expect(labels(c), containsAll(['door(s)', 'window(s)', 'glazing', 'cracked', 'are misted']));
+      expect(labels(p), containsAll(['door', 'window(s)', 'glazing', 'cracked', 'are misted over']));
+    });
+    test('each prints standalone', () {
+      expect(say(c, ticks(['e7cre_roof', 'e7crd_leaking'])), startsWith('Repair conservatory: The conservatory roof are leaking.'));
+      expect(say(p, ticks(['e7pre_door', 'e7prd_rotten'])), startsWith('Repair porch: The porch door are rotten.'));
+      expect(say(c, ticks(['e7pre_door', 'e7prd_rotten'])), isEmpty);
+      expect(say(p, ticks(['e7cre_roof', 'e7crd_leaking'])), isEmpty);
+    });
+    test('Other text capture still works on both', () {
+      expect(say(c, ticks(['e7cre_other', 'e7crd_other'], {'e7cre_other_text': 'gable', 'e7crd_other_text': 'stained'})), contains('The conservatory gable are stained.'));
+      expect(say(p, ticks(['e7pre_other', 'e7prd_other'], {'e7pre_other_text': 'gable', 'e7prd_other_text': 'stained'})), contains('The porch gable are stained.'));
+    });
+    test('a survey saved with the old toggle on Conservatory keeps its answers on the conservatory screen only', () {
+      final old = {'actv_cp': 'Conservatory', 'e7cre_roof': 'true', 'e7crd_leaking': 'true', 'e7pre_door': 'true', 'e7prd_rotten': 'true'};
+      final onC = migrateLegacyAnswers(c, old);
+      expect(onC.containsKey('actv_cp'), isFalse);
+      expect(say(c, onC), startsWith('Repair conservatory: The conservatory roof are leaking.'));
+      expect(mergeMovedAnswers(p, const {}, old), isEmpty);
+    });
+    test('a survey saved with the old toggle on Porch shows its answers on the porch screen only', () {
+      final old = {'actv_cp': 'Porch', 'e7pre_door': 'true', 'e7prd_rotten': 'true', 'e7cre_roof': 'true', 'e7crd_leaking': 'true'};
+      expect(say(c, migrateLegacyAnswers(c, old)), isEmpty);
+      final onP = migrateLegacyAnswers(p, mergeMovedAnswers(p, const {}, old));
+      expect(say(p, onP), startsWith('Repair porch: The porch door are rotten.'));
     });
   });
 }

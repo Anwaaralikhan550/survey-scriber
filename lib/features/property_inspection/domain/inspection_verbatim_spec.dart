@@ -4299,12 +4299,10 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     pdf:
         'Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s), rainwater goods, other are cracked, damaged, rotten, leaking, damp, have failed, are misted, present a safety hazard, other.',
-    whenField: 'actv_cp',
-    whenValue: 'Conservatory',
   ),
   VerbatimRule(
     'e7p_repair',
-    'activity_outside_property_conservatory_porch_repairs',
+    'activity_outside_property_conservatory_porch_repairs__porch',
     '{E_CONSERVATORY_PORCHES}',
     '{E7_P_REPAIR}',
     [
@@ -4342,8 +4340,6 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     pdf:
         'Repair porch: The porch door, window(s), glazing, roof, floor, wall(s), rainwater goods, other are cracked, damaged, rotten, leaking, damp, have failed, are misted over, present a safety hazard, other.',
-    whenField: 'actv_cp',
-    whenValue: 'Porch',
   ),
   VerbatimRule(
     'e7_not_applicable',

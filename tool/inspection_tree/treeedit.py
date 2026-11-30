@@ -125,3 +125,13 @@ class Tree:
         with open(self.path, 'w', encoding='utf8', newline='') as f:
             f.write(self.raw)
         json.loads(self.raw)  # must still parse
+
+
+def _replace(self, oid, obj, nth=0):
+    """Re-render the whole object with id oid from a dict (use get() first, change it, pass it back)."""
+    a, b = self.span(oid, nth)
+    ind = self._indent_of(a)
+    self.raw = self.raw[:a] + self.render(obj, ind) + self.raw[b:]
+
+
+Tree.replace = _replace
