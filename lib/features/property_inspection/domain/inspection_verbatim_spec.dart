@@ -3847,6 +3847,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e7cw_aluminium_framed': 'aluminium framed',
           'e7cw_steel_framed': 'steel framed',
         },
+        prefixKeys: {'e7cw_single_glazed', 'e7cw_double_glazed', 'e7cw_triple_glazed'},
         otherCheckbox: 'e7cw_other',
         otherText: 'e7cw_other_text',
         pdfOptions: ['single-glazed', 'double-glazed', 'triple-glazed', 'PVC framed', 'timber framed', 'aluminium framed', 'steel framed'],
@@ -3877,6 +3878,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       VerbatimToken(
         '{CP_ROOF_MATERIALS}',
         options: {
+          'e7cr_single_glazed': 'single glazed',
+          'e7cr_double_glazed': 'double glazed',
           'e7cr_glass': 'glass',
           'e7cr_polycarbonate_sheets': 'polycarbonate sheets',
           'e7cr_solid_insulated_panels': 'solid insulated panels',
@@ -3884,11 +3887,11 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         },
         otherCheckbox: 'e7cr_other',
         otherText: 'e7cr_other_text',
-        pdfOptions: ['glass', 'polycarbonate sheets', 'solid insulated panels', 'roofing tiles'],
+        pdfOptions: ['single glazed', 'double glazed', 'glass', 'polycarbonate sheets', 'solid insulated panels', 'roofing tiles'],
       ),
     ],
     pdf:
-        'Roof: The roof is formed in glass, polycarbonate sheets, solid insulated panels, roofing tiles, other materials.',
+        'Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels, roofing tiles, other materials.',
   ),
   VerbatimRule(
     'e7c_doors',
@@ -3907,6 +3910,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e7cd_aluminium': 'aluminium',
           'e7cd_steel_framed': 'steel-framed',
         },
+        prefixKeys: {'e7cd_single_glazed', 'e7cd_double_glazed', 'e7cd_triple_glazed'},
         pdfOptions: ['single-glazed', 'double-glazed', 'triple-glazed', 'PVC', 'timber', 'aluminium', 'steel-framed'],
       ),
     ],
@@ -4063,6 +4067,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e7pw_aluminium_framed': 'aluminium framed',
           'e7pw_steel_framed': 'steel framed',
         },
+        prefixKeys: {'e7pw_single_glazed', 'e7pw_double_glazed', 'e7pw_triple_glazed'},
         otherCheckbox: 'e7pw_other',
         otherText: 'e7pw_other_text',
         pdfOptions: ['single-glazed', 'double-glazed', 'triple-glazed', 'PVC framed', 'timber framed', 'aluminium framed', 'steel framed'],
@@ -4093,6 +4098,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       VerbatimToken(
         '{CP_ROOF_MATERIALS}',
         options: {
+          'e7pr_single_glazed': 'single glazed',
+          'e7pr_double_glazed': 'double glazed',
           'e7pr_glass': 'glass',
           'e7pr_polycarbonate_sheets': 'polycarbonate sheets',
           'e7pr_solid_insulated_panels': 'solid insulated panels',
@@ -4100,11 +4107,11 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         },
         otherCheckbox: 'e7pr_other',
         otherText: 'e7pr_other_text',
-        pdfOptions: ['glass', 'polycarbonate sheets', 'solid insulated panels', 'roofing tiles'],
+        pdfOptions: ['single glazed', 'double glazed', 'glass', 'polycarbonate sheets', 'solid insulated panels', 'roofing tiles'],
       ),
     ],
     pdf:
-        'Roof: The roof is formed in glass, polycarbonate sheets, solid insulated panels, roofing tiles, other materials.',
+        'Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels, roofing tiles, other materials.',
   ),
   VerbatimRule(
     'e7p_doors',
@@ -4123,6 +4130,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'e7pd_aluminium': 'aluminium',
           'e7pd_steel_framed': 'steel-framed',
         },
+        prefixKeys: {'e7pd_single_glazed', 'e7pd_double_glazed', 'e7pd_triple_glazed'},
         pdfOptions: ['single-glazed', 'double-glazed', 'triple-glazed', 'PVC', 'timber', 'aluminium', 'steel-framed'],
       ),
     ],

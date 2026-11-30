@@ -17523,6 +17523,16 @@
               "type": "label"
             },
             {
+              "id": "e7cr_single_glazed",
+              "label": "single glazed",
+              "type": "checkbox"
+            },
+            {
+              "id": "e7cr_double_glazed",
+              "label": "double glazed",
+              "type": "checkbox"
+            },
+            {
               "id": "e7cr_glass",
               "label": "glass",
               "type": "checkbox"
@@ -17568,6 +17578,16 @@
               "id": "label_cp_roof_materials",
               "label": "Roof formed in",
               "type": "label"
+            },
+            {
+              "id": "e7pr_single_glazed",
+              "label": "single glazed",
+              "type": "checkbox"
+            },
+            {
+              "id": "e7pr_double_glazed",
+              "label": "double glazed",
+              "type": "checkbox"
             },
             {
               "id": "e7pr_glass",

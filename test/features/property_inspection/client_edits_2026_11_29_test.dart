@@ -96,4 +96,42 @@ void main() {
       }
     });
   });
+  group('5 Conservatory and Porch roof: single glazed and double glazed options', () {
+    const roofs = {
+      'activity_outside_property_conservatory_porch_roof': 'e7cr',
+      'activity_outside_property_conservatory_porch_roof__roof': 'e7pr',
+    };
+    roofs.forEach((screen, pre) {
+      test('$screen has the two new ticks and prints them', () {
+        expect(labels(screen), containsAllInOrder(['single glazed', 'double glazed', 'glass']));
+        expect(say(screen, ticks(['${pre}_single_glazed'])), 'Roof: The roof is formed in single glazed materials.');
+        expect(say(screen, ticks(['${pre}_single_glazed', '${pre}_double_glazed', '${pre}_glass'])),
+            'Roof: The roof is formed in single glazed, double glazed and glass materials.');
+        expect(say(screen, ticks(['${pre}_roofing_tiles'])), 'Roof: The roof is formed in roofing tiles materials.');
+      });
+    });
+  });
+
+  group('6 Conservatory and Porch walls, doors and windows: no "and" between glazing and frame', () {
+    const loc = 'activity_outside_property_conservatory_porch_location_construction';
+    const locP = 'activity_outside_property_conservatory_porch_location_construction__location_and_construction';
+    const doors = 'activity_outside_property_conservatory_porch_doors';
+    const doorsP = 'activity_outside_property_conservatory_porch_doors__doors';
+    test('walls: glazing then frame, one run of words', () {
+      expect(say(loc, ticks(['e7cl_front', 'e7cw_double_glazed', 'e7cw_pvc_framed'])), contains('The walls comprise double-glazed uPVC framed wall sections.'));
+      expect(say(locP, ticks(['e7pl_front', 'e7pw_double_glazed', 'e7pw_pvc_framed'])), contains('The walls comprise double-glazed uPVC framed wall sections.'));
+      expect(say(loc, ticks(['e7cl_front', 'e7cw_single_glazed', 'e7cw_double_glazed', 'e7cw_timber_framed', 'e7cw_aluminium_framed'])),
+          contains('The walls comprise single-glazed and double-glazed timber framed and aluminium framed wall sections.'));
+      expect(say(loc, ticks(['e7cl_front', 'e7cw_double_glazed'])), contains('The walls comprise double-glazed wall sections.'));
+      expect(say(loc, ticks(['e7cl_front', 'e7cw_pvc_framed'])), contains('The walls comprise uPVC framed wall sections.'));
+      expect(say(loc, ticks(['e7cl_front', 'e7cw_double_glazed', 'e7cw_other'], {'e7cw_other_text': 'brick'})), contains('double-glazed brick wall sections'));
+    });
+    test('doors and windows: glazing then frame', () {
+      expect(say(doors, ticks(['e7cd_double_glazed', 'e7cd_pvc'])), 'Doors and Windows: The conservatory comprises double-glazed uPVC door(s), and window(s).');
+      expect(say(doorsP, ticks(['e7pd_double_glazed', 'e7pd_pvc'])), 'Doors and Windows: The porch comprises double-glazed uPVC door(s), and window(s).');
+      expect(say(doors, ticks(['e7cd_single_glazed', 'e7cd_double_glazed', 'e7cd_timber', 'e7cd_aluminium'])),
+          'Doors and Windows: The conservatory comprises single-glazed and double-glazed timber and aluminium door(s), and window(s).');
+      expect(say(doors, ticks(['e7cd_triple_glazed'])), 'Doors and Windows: The conservatory comprises triple-glazed door(s), and window(s).');
+    });
+  });
 }
