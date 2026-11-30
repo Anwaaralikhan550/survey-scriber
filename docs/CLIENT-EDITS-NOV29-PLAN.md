@@ -79,3 +79,17 @@ Order changed on 30 Nov: Inspection items first (small, certain), then the Valua
 | I19 | DONE | Report e-mail: subject "Inspection Report - FBSHB1234" (Valuation Report - job ref for valuations; title when there is no job ref), attachment name likewise; the compose sheet shows the same; backend template placeholders reportName + jobRef |
 | A1 | OPEN | cannot reproduce by reading code: week card counts bookings by surveyType for both segments; needs the client's exact steps (booking vs new valuation) |
 | V0-V4 | NOT STARTED | Valuation = client's report; see spec questions in section A3 |
+
+## D. Deploy log
+- 30 Nov, stage 1 (inspection + e-mail), user said "push, backend, portal, bank, APK":
+  - pushed f7462e8 to origin/main
+  - backend: email-template.defaults, notification-email.service, surveys.service (js + ts) swapped on the server, backup `~/deploy-backups/mail-20261130_153804`, service restarted, active; no stored e-mail template edits on the server, so the new default subject applies
+  - inspection bank v196 -> v197 (1,283 keys): 5 new keys added, F1_HEAVY_TILES heading changed (live equalled repo), client portal edits untouched; DB dump taken first
+  - portal deployed, BUILD a060ef4, trees meta inspection 14 / valuation 8
+  - report built from the LIVE bank: every new sentence present
+  - APK v19 (arm64, release, 33.2 MB) `tool/phrase_audit/output/SurveyScriber-v19-arm64.apk`; its bundled tree has the new screens
+
+## E. Decisions for the Valuation rebuild (user, 30 Nov)
+1. Valuation uses the Inspection screens directly (same fields, same bank, same engine for those screens).
+2. Valuation screens the client's file does not mention stay as they are; only what the file says changes (Condition and Restrictions: no restrictions header, no Limitation, Overall Condition keeps a notes box instead of the restrictions box, Valuation Consideration stays; Valuation and Completions: only the 3 sentences + one Inspection notes box, General Remarks removed).
+Mapping of every client paragraph to its Inspection screen: `tmp/client-edits-2026-11-30/IMPORT_MAP.txt`.
