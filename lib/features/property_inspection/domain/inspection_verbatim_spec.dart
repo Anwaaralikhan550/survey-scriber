@@ -5848,12 +5848,13 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
           'f1td_distortion': 'distortion',
           'f1td_splitting': 'splitting',
           'f1td_cracking': 'cracking',
-          'f1td_notching': 'notching',
           'f1td_alterations': 'alterations',
         },
+        // Removed from the form by the client (29 Nov 2026); surveys saved with it ticked still print it.
+        legacy: {'f1td_notching': 'notching'},
         otherCheckbox: 'f1td_other',
         otherText: 'f1td_other_text',
-        pdfOptions: ['distortion', 'splitting', 'cracking', 'notching', 'alterations'],
+        pdfOptions: ['distortion', 'splitting', 'cracking', 'alterations'],
       ),
     ],
     pdf:

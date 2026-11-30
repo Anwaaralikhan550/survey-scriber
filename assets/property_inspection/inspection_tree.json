@@ -7852,11 +7852,6 @@
               "type": "checkbox"
             },
             {
-              "id": "cb_f0_moisture",
-              "label": "Moisture readings",
-              "type": "checkbox"
-            },
-            {
               "id": "cb_f0_visual",
               "label": "Visual and non-invasive inspection",
               "type": "checkbox"
@@ -9786,11 +9781,6 @@
             {
               "id": "f1td_cracking",
               "label": "cracking",
-              "type": "checkbox"
-            },
-            {
-              "id": "f1td_notching",
-              "label": "notching",
               "type": "checkbox"
             },
             {
@@ -13049,7 +13039,7 @@
           "fields": [
             {
               "id": "cb_not_inspected",
-              "label": "Heavy tiles sagging",
+              "label": "Too heavy",
               "type": "checkbox"
             }
           ]

@@ -243,4 +243,33 @@ void main() {
       }
     });
   });
+  group('12 Inside Property / Limitations: Moisture readings removed', () {
+    const s = 'activity_inside_property_limitation';
+    test('no longer on the form, the other limitations still print', () {
+      expect(ids(s), isNot(contains('cb_f0_moisture')));
+      expect(say(s, ticks(['cb_f0_concealed'])), isNotEmpty);
+    });
+    test('a survey saved with it ticked still prints it', () {
+      expect(say(s, ticks(['cb_f0_moisture'])), isNotEmpty);
+    });
+  });
+  group('13 Roof / Heavy roof says "too heavy"', () {
+    const s = 'activity_inside_property_repair_heavy_roof';
+    test('tick label and sentence', () {
+      expect(labels(s), ['Too heavy']);
+      expect(say(s, ticks(['cb_not_inspected'])), startsWith('Too heavy: The roof covering is too heavy and has caused the roof structure'));
+    });
+  });
+
+  group('14 Roof timber structure: notching removed', () {
+    const s = 'activity_inside_property_repair_timber_structure';
+    test('not on the form, others print', () {
+      expect(ids(s), isNot(contains('f1td_notching')));
+      expect(labels(s), containsAll(['distortion', 'splitting', 'cracking', 'alterations']));
+      expect(say(s, ticks(['f1td_distortion', 'f1td_cracking'])), contains('distortion and cracking'));
+    });
+    test('a survey saved with notching ticked still prints it', () {
+      expect(say(s, ticks(['f1td_distortion', 'f1td_notching'])), contains('notching'));
+    });
+  });
 }
