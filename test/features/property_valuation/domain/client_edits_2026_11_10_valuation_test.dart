@@ -32,20 +32,27 @@ void main() {
     };
 
     test('C4 Flat Roof has no Roof Ventilation', () {
-      expect(fields['val_flat_roof']!.keys, isNot(contains('actv_roof_ventilation_fr')));
+      // 30 Nov 2026: the Valuation tree uses the Inspection roof screens; none has a ventilation field.
+      expect(fields['outside_property_about_roof_layout__flat']!.keys, isNot(contains('actv_roof_ventilation_fr')));
+      expect(
+        engine.buildPhrases('outside_property_about_roof_layout__flat', {'actv_roof_ventilation_fr': 'Sufficient'}).join(' '),
+        isNot(contains('Roof ventilation')),
+      );
+      // An old saved flat roof still prints without it.
       expect(
         engine.buildPhrases('val_flat_roof', {'actv_roof_ventilation_fr': 'Sufficient'}).join(' '),
         isNot(contains('Roof ventilation')),
       );
-      // Pitched roof keeps its own ventilation.
-      expect(fields['val_pitched_roof']!.keys.any((k) => k.contains('ventilation')), isTrue);
     });
 
     test('C12 Hot Water: no Full/Part (old ticks replaced by the client lists on 13 Nov)', () {
-      final hw = fields['val_hot_water_central_heating']!;
+      // 30 Nov 2026: the old Hot Water / Central Heating screen is replaced by the imported Heating and Water Heating.
+      final hw = {
+        ...fields['activity_services_heating_about_heating']!,
+        ...fields['activity_services_water_heating_gas_heating']!,
+      };
       expect(hw.keys, isNot(contains('cb_full')));
       expect(hw.keys, isNot(contains('cb_part')));
-      // 13 Nov 2026: the client's own Heating / Water Heating lists replaced these ticks.
       expect(hw.keys, isNot(contains('cb_none_hw')));
       expect(hw.keys, isNot(contains('cb_solid_hw')));
     });
@@ -88,11 +95,11 @@ void main() {
           'actv_vl_reason': 'Other',
           'actv_vl_reason_other_text': 'probate',
         }).join(' '),
-        contains('The purpose of this valuation is for probate.'),
+        contains('for the purpose of calculating the probate value of the subject property.'),
       );
       expect(
         engine.buildPhrases('general_details', {'actv_vl_reason': 'Other'}).join(' '),
-        isNot(contains('The purpose of this valuation')),
+        isNot(contains('for the purpose of calculating')),
       );
     });
 
@@ -113,7 +120,7 @@ void main() {
     test('a named option is unchanged', () {
       expect(
         engine.buildPhrases('general_details', {'actv_vl_reason': 'Market Value'}).join(' '),
-        contains('The purpose of this valuation is for Market Value.'),
+        contains('for the purpose of calculating the market value of the subject property.'),
       );
     });
   });

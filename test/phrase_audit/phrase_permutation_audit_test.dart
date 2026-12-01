@@ -759,12 +759,12 @@ void main() {
   test('the valuation matcher accepts bank sentences (also joined) and rejects invented ones', () {
     final catalog = ValuationPhraseCatalog.fromRawJson(File('assets/property_valuation/phrase_texts.json').readAsStringSync());
     final ok = composedValuationMatcher(catalog);
-    expect(ok('The roof covering is formed in clay tiles and natural slate.'), isTrue);
+    expect(ok('Description: The rainwater goods comprise uPVC and cast iron gutters, downpipes, and associated fittings.'), isTrue);
     expect(
       ok('The kitchen is considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage.'),
       isTrue,
     );
-    expect(ok('The roof covering is formed in clay tiles. An invented sentence about the chimney.'), isFalse);
+    expect(ok('Description: The rainwater goods comprise uPVC gutters, downpipes, and associated fittings. An invented sentence about the chimney.'), isFalse);
     expect(ok('A completely invented sentence that no bank entry says.'), isFalse);
     // A retired whole-sentence draft approves nothing by itself: only the live templates count. (A draft that happens to be
     // made of live sentences, joined, is still accepted: it is the same wording.)

@@ -1,6 +1,8 @@
 import '../../../core/utils/number_to_words.dart';
+import '../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../property_inspection/domain/models/inspection_models.dart';
 import '../../property_inspection/domain/option_labels.dart';
+import 'valuation_inspection_screens.dart';
 import 'valuation_phrase_catalog.dart';
 import 'valuation_verbatim.dart';
 import 'valuation_verbatim_spec.dart';
@@ -89,6 +91,15 @@ class ValuationPhraseEngine {
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep
   /// printing theirs through [_buildPhrasesLegacy], which is empty for the new ticks.
   List<String> _buildPhrasesRaw(String screenId, Map<String, String> answers) {
+    // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
+    // client's own Valuation sentence for each, one bank key per rule.
+    if (kValuationInspectionScreens.contains(screenId)) {
+      return InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
+        screenId,
+        {...answers, ...?kValuationAlwaysTicked[screenId]},
+        (rule) => _catalog.textOf(valuationRuleKey(screenId, rule.id)),
+      );
+    }
     final override = _clientOverride(screenId, answers);
     if (override != null) return override;
     return [
@@ -1112,37 +1123,52 @@ class ValuationPhraseEngine {
   // ═══════════════════════════════════════════════════════════════════════
 
   List<String> _generalDetails(Map<String, String> answers) {
-    final phrases = <String>[];
+    // The sentences are worked out block by block and printed in the order of the client's report (29 Nov 2026).
+    final blocks = <String, List<String>>{};
+    var phrases = <String>[];
+    void block(String name) => phrases = blocks[name] = <String>[];
     // Adds one bank sentence, or nothing when it is switched off.
     void put(String? s) {
       if (s != null && s.isNotEmpty) phrases.add(s);
     }
 
+    block('party');
+    // Party Disclosure (client, 29 Nov 2026): the first sentence of the report.
+    final party = _val(answers, 'actv_party_disclosure').toLowerCase();
+    if (party == 'none') put(_k('VB.general_details.PARTY_NONE'));
+    if (party == 'conflict') put(_k('VB.general_details.PARTY_CONFLICT'));
+
+    block('status');
+    // Status and Finishes (client, 29 Nov 2026): "Status: At the time of my inspection, the property was occupied." and
+    // "At the time of the inspection, the property is partly furnished, and the floors are fully covered."
     final status = _say(answers, 'actv_status');
-    final finishes = _say(answers, 'actv_finishes');
-    final carpeted = _say(answers, 'actv_carpeted');
-    if (status.isNotEmpty || finishes.isNotEmpty || carpeted.isNotEmpty) {
-      final parts = <String>[];
-      if (status.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_STATUS', {'{STATUS}': status.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (finishes.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_FINISHES', {'{FINISHES}': finishes.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (carpeted.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_CARPETED', {'{CARPETED}': carpeted.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (parts.isNotEmpty) put(_k('VB.general_details.AT_INSPECTION', {'{LIST}': _toWords(parts)}));
+    if (status.isNotEmpty) put(_k('VB.general_details.STATUS', {'{STATUS}': status.toLowerCase()}));
+    final finishes = _say(answers, 'actv_finishes').toLowerCase().replaceAll('partially furnished', 'partly furnished');
+    final carpetedStored = _val(answers, 'actv_carpeted');
+    final carpeted = const {'Fully': 'fully covered', 'Partially': 'partially covered', 'Uncovered': 'uncovered'}[carpetedStored] ??
+        _say(answers, 'actv_carpeted').toLowerCase();
+    if (finishes.isNotEmpty && carpeted.isNotEmpty) {
+      put(_k('VB.general_details.FINISHES', {'{FINISHES}': finishes, '{CARPETED}': carpeted}));
+    } else if (finishes.isNotEmpty) {
+      put(_k('VB.general_details.FINISHES_ONLY', {'{FINISHES}': finishes}));
+    } else if (carpeted.isNotEmpty) {
+      put(_k('VB.general_details.FLOORS_ONLY', {'{CARPETED}': carpeted}));
     }
 
+    block('purpose');
+    // Purpose (client, 29 Nov 2026): "... for the purpose of calculating the market value / shared ownership / staircasing /
+    // help to buy repayment / compulsory purchase / other value of the subject property."
     final reason = _val(answers, 'actv_vl_reason');
     if (reason.isNotEmpty && OptionLabels.named(answers, 'actv_vl_reason')) {
-      put(_k('VB.general_details.PURPOSE', {'{REASON}': _say(answers, 'actv_vl_reason')}));
+      final words = const {
+            'Market Value': 'market',
+            'Help to Buy': 'help to buy repayment',
+          }[reason] ??
+          _say(answers, 'actv_vl_reason').toLowerCase();
+      put(_k('VB.general_details.PURPOSE', {'{REASON}': words}));
     }
 
+    block('weather');
     final weather = _say(answers, 'actv_weather');
     if (weather.isNotEmpty) {
       put(joinSentences([
@@ -1151,6 +1177,7 @@ class ValuationPhraseEngine {
       ]));
     }
 
+    block('tenure');
     final tenure = _say(answers, 'actv_tenure');
     if (tenure.isNotEmpty) {
       put(joinSentences([
@@ -1159,6 +1186,7 @@ class ValuationPhraseEngine {
       ]));
     }
 
+    block('type');
     // Property Type + bedrooms in one sentence (client, 13 Nov 2026):
     // "The property is a detached house providing three bedrooms."
     final type = _val(answers, 'actv_type');
@@ -1216,6 +1244,7 @@ class ValuationPhraseEngine {
       }
     }
 
+    block('construction');
     // Construction (client, 13 Nov 2026): "The property is believed to be constructed using
     // traditional masonry, solid wall, ... other construction."
     final built = _checkedLabels(answers, [
@@ -1243,6 +1272,10 @@ class ValuationPhraseEngine {
     }
     if (built.isNotEmpty) {
       put(_k('VB.general_details.CONSTRUCTION', {'{LIST}': _toWords(built)}));
+    }
+    // Concrete or precast concrete (client, 29 Nov 2026): the lender advisory sentence.
+    if (_isChecked(answers['cb_c_concrete']) || _isChecked(answers['cb_c_precast'])) {
+      put(_k('VB.general_details.CONCRETE_ADVISORY'));
     }
 
     // Surveys saved with the earlier Construction ticks keep their old wording.
@@ -1272,6 +1305,7 @@ class ValuationPhraseEngine {
       ]));
     }
 
+    block('year');
     // Year Built (client, 13 Nov 2026): the year, or the period, or "unknown".
     final age = _val(answers, 'et_age');
     final band = _say(answers, 'actv_year_band');
@@ -1284,6 +1318,7 @@ class ValuationPhraseEngine {
       put(joinSentences([_k('VB.general_details.YEAR_BUILT', {'{YEAR}': band}), yearTail]));
     }
 
+    block('extended');
     // Extension (client, 13 Nov 2026): "The property has been extended to provide side, rear, ... accommodation."
     final extended = _checkedLabels(answers, [
       'cb_ext_side',
@@ -1313,11 +1348,16 @@ class ValuationPhraseEngine {
       put(_k('VB.general_details.EXTENDED_YEAR', {'{YEAR}': extYear}));
     }
 
+    block('listed');
     if (_isChecked(answers['cb_is_listed_building'])) {
       put(_k('VB.general_details.LISTED_BUILDING'));
     }
 
-    return phrases;
+    // Client's order: Weather, Property Type, Property Built, Construction, Year Extended, Status, Finishes, Tenure, Purpose, Listed.
+    return [
+      for (final name in const ['party', 'weather', 'type', 'year', 'construction', 'extended', 'status', 'tenure', 'purpose', 'listed'])
+        ...?blocks[name],
+    ];
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -1359,50 +1399,88 @@ class ValuationPhraseEngine {
 
   List<String> _accommodationSummary(Map<String, String> answers) {
     final phrases = <String>[];
-
-    final parking = _checkedLabels(answers, [
-      'cb_garage',
-      'cb_single',
-      'cb_double',
-      'cb_parking_space',
-      'cb_car_port',
-      'cb_none',
-    ], {
-      'cb_garage': 'a garage',
-      'cb_single': 'a single garage',
-      'cb_double': 'a double garage',
-      'cb_parking_space': 'an allocated parking space',
-      'cb_car_port': 'a car port',
-      'cb_none': 'no dedicated parking',
-    });
-    _addOther(parking, answers, 'cb_other_720', 'et_other_792');
     // Adds one bank sentence, or nothing when it is switched off.
     void put(String? s) {
       if (s != null && s.isNotEmpty) phrases.add(s);
     }
 
-    if (parking.contains('no dedicated parking')) {
+    // Ground / Other Structures (client, 29 Nov 2026): Parking, Garage, Outbuilding, Garden, each one sentence.
+    final parking = _checkedLabels(answers, [
+      'cb_parking_private',
+      'cb_parking_space',
+      'cb_car_port',
+      'cb_parking_communal',
+    ], {
+      'cb_parking_private': 'private parking',
+      'cb_parking_space': 'allocated parking',
+      'cb_car_port': 'a carport',
+      'cb_parking_communal': 'communal parking spaces',
+    });
+    _addOther(parking, answers, 'cb_other_720', 'et_other_792');
+    if (_isChecked(answers['cb_none']) && parking.isEmpty) {
       put(_k('VB.accommodation_summary.NO_PARKING'));
     } else if (parking.isNotEmpty) {
       put(_k('VB.accommodation_summary.PARKING', {'{LIST}': _toWords(parking)}));
     }
 
-    if (_isChecked(answers['cb_external_outbuildings'])) {
-      final desc = _val(answers, 'et_describe');
-      if (desc.isNotEmpty) {
-        put(joinSentences([
-          _k('VB.accommodation_summary.OUTBUILDINGS_DESC', {'{DESC}': desc}),
-          _k('VB.accommodation_summary.OUTBUILDINGS_INSPECTED'),
-        ]));
-      } else {
-        put(_k('VB.accommodation_summary.OUTBUILDINGS'));
-      }
+    final garage = _checkedLabels(answers, [
+      'cb_garage',
+      'cb_single',
+      'cb_double',
+      'cb_detached',
+      'cb_semi_detached',
+      'cb_garage_block',
+    ], {
+      'cb_garage': 'a garage',
+      'cb_single': 'a single garage',
+      'cb_double': 'a double garage',
+      'cb_detached': 'a detached garage',
+      'cb_semi_detached': 'a semi-detached garage',
+      'cb_garage_block': 'a garage in a block of garages',
+    });
+    _addOther(garage, answers, 'cb_garage_other', 'et_garage_other_text');
+    if (garage.isNotEmpty) put(_k('VB.accommodation_summary.GARAGE', {'{LIST}': _toWords(garage)}));
+
+    final outbuildings = _checkedLabels(answers, [
+      'cb_ob_summer',
+      'cb_ob_office',
+      'cb_ob_workshop',
+      'cb_ob_annex',
+      'cb_ob_games',
+      'cb_ob_gym',
+    ], {
+      'cb_ob_summer': 'summer house',
+      'cb_ob_office': 'office',
+      'cb_ob_workshop': 'workshop',
+      'cb_ob_annex': 'annex',
+      'cb_ob_games': 'games room',
+      'cb_ob_gym': 'gym',
+    });
+    // The earlier "Outbuildings" tick with its description box prints as one more item.
+    final described = _val(answers, 'et_describe');
+    if (_isChecked(answers['cb_external_outbuildings']) && described.isNotEmpty) outbuildings.add(described);
+    if (outbuildings.isNotEmpty) {
+      put(_k('VB.accommodation_summary.OUTBUILDING', {'{LIST}': _toWords(outbuildings)}));
     }
-    if (_isChecked(answers['cb_external_garden'])) {
-      put(joinSentences([
-        _k('VB.accommodation_summary.GARDEN'),
-        _k('VB.accommodation_summary.GARDEN_INSPECTED'),
-      ]));
+
+    if (_isChecked(answers['cb_external_garden']) || _hasAny(answers, ['cb_gd_front', 'cb_gd_side', 'cb_gd_rear', 'cb_gd_communal', 'cb_gd_courtyard', 'cb_gd_other'])) {
+      final areas = _checkedLabels(answers, [
+        'cb_gd_front',
+        'cb_gd_side',
+        'cb_gd_rear',
+        'cb_gd_communal',
+        'cb_gd_courtyard',
+      ], {
+        'cb_gd_front': 'front',
+        'cb_gd_side': 'side',
+        'cb_gd_rear': 'rear',
+        'cb_gd_communal': 'communal',
+        'cb_gd_courtyard': 'courtyard',
+      });
+      _addOther(areas, answers, 'cb_gd_other', 'et_gd_other_text');
+      put(areas.isEmpty
+          ? _k('VB.accommodation_summary.GARDEN')
+          : _k('VB.accommodation_summary.GARDEN_AREAS', {'{LIST}': _toWords(areas)}));
     }
 
     return phrases;
@@ -2399,19 +2477,9 @@ class ValuationPhraseEngine {
   List<String> _generalRemarks(Map<String, String> answers) {
     final phrases = <String>[];
 
+    // One text box, "Inspection notes" (client, 29 Nov 2026); the earlier client, agent and special-instruction boxes are gone.
     final remarks = _val(answers, 'et_general_remarks');
     if (remarks.isNotEmpty) phrases.add(_capitalizeFirst(remarks));
-
-    final clientNotes = _val(answers, 'et_client_notes');
-    if (clientNotes.isNotEmpty) phrases.add(_capitalizeFirst(clientNotes));
-
-    final agentNotes = _val(answers, 'et_agent_notes');
-    if (agentNotes.isNotEmpty) phrases.add(agentNotes);
-
-    final instructions = _val(answers, 'et_special_instructions');
-    if (instructions.isNotEmpty) {
-      phrases.add(instructions);
-    }
 
     return phrases;
   }

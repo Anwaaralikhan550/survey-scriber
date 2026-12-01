@@ -122,9 +122,11 @@ void main() {
     });
 
     testWidgets('each one shows all its options as ticks and ticking stores that option', (tester) async {
+      var n = 0;
       for (final f in fields) {
         final log = <String>[];
-        await tester.pumpWidget(_Host(key: ValueKey(f.id), field: f, log: log));
+        // the imported Inspection screens repeat field ids (actv_condition), so the key needs a counter to start fresh
+        await tester.pumpWidget(_Host(key: ValueKey('${f.id}#${n++}'), field: f, log: log));
         expect(find.byType(InputDecorator), findsNothing, reason: f.id);
         expect(find.byType(InlineChoiceGroup), findsOneWidget, reason: f.id);
         final options = f.offeredOptions('');

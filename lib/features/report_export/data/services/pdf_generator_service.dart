@@ -1096,8 +1096,10 @@ class PdfGeneratorService {
             // The valuation room-count node keeps the Property Assessment
             // section present in the document model; the structured schedule
             // above is its sole client-facing representation.
+            // The per-floor Inspection screens (client, 29 Nov 2026) are the rows of the table too.
             if (doc.reportType == ReportType.valuation &&
-                screen.screenId == 'no_of_rooms') {
+                (screen.screenId == 'no_of_rooms' ||
+                    screen.screenId.startsWith('activity_no_of_rooms'))) {
               continue;
             }
             if (section.key.trim().toUpperCase() == 'D' &&

@@ -17,6 +17,8 @@ import 'package:survey_scriber/features/report_export/domain/models/export_confi
 import 'package:survey_scriber/features/report_export/domain/models/report_document.dart';
 import 'package:survey_scriber/shared/domain/entities/survey.dart';
 
+import 'valuation_sample_answers.dart';
+
 class _Paths extends PathProviderPlatform {
   _Paths(this.docs);
   final String docs;
@@ -29,8 +31,7 @@ void main() {
   PathProviderPlatform.instance = _Paths(Directory.systemTemp.createTempSync('val_nov13_').path);
 
   final tree = InspectionTreePayload.fromJson(File('assets/property_valuation/valuation_tree.json').readAsStringSync());
-  final answers = (jsonDecode(File('tmp/client-edits-2026-11-13/answers_cur.json').readAsStringSync()) as Map<String, dynamic>)
-      .map((k, v) => MapEntry(k, (v as Map<String, dynamic>).map((a, b) => MapEntry(a, '$b'))));
+  final answers = valuationSampleAnswers();
   final survey = Survey(
     id: 'v',
     title: '54 Gas Lane, Dartford',
@@ -61,22 +62,32 @@ void main() {
   test('the report reads in the sample order, with the sample section names', () {
     final doc = build();
     expect([for (final s in doc.sections) s.title],
-        ['About Inspection', 'About Property', 'Outside Property', 'F Inside Property', 'G Services', 'Restrictions', 'Significant Valuation Consideration', 'Valuation']);
+        ['About Inspection', 'About Property', 'Outside Property', 'F Inside Property', 'G Services', 'Condition', 'Significant Valuation Consideration', 'Valuation']);
     expect([for (final s in doc.sections) s.key], ['A', 'D', 'E', 'F', 'G', 'H', 'S', 'valuation_completion']);
   });
 
   test('elements land in the right section, Windows under Outside, Services apart', () {
     final doc = build();
     List<String> ids(String key) => [for (final s in doc.sections.where((s) => s.key == key)) for (final sc in s.screens) sc.screenId];
-    expect(ids('E'), containsAll(['val_pitched_roof', 'val_rainwater_goods', 'val_chimney_stacks', 'val_walls_type', 'val_external_joinery', 'val_decorations_ext', 'val_floor_ext', 'val_garage', 'val_outbuildings']));
-    expect(ids('F'), containsAll(['val_roof_space', 'val_walls_internal', 'val_kitchen', 'val_bathroom', 'val_damp_meter']));
-    expect(ids('F'), isNot(contains('val_external_joinery')));
-    expect(ids('G'), containsAll(['val_electric_material', 'val_gas', 'val_water', 'val_hot_water_central_heating']));
+    expect(ids('E'), containsAll([
+      'outside_property_about_roof_layout', 'activity_outside_property_rwg_about', 'activity_outside_property_stacks',
+      'activity_outside_property_main_walls_about_wall', 'activity_outside_property_windows_aboutwindow',
+      'val_decorations_ext', 'val_floor_ext', 'val_garage', 'val_outbuildings',
+    ]));
+    expect(ids('F'), containsAll([
+      'activity_inside_property_about_roof_structure', 'inside_property_ceilings_about_ceilings',
+      'activity_inside_property_wap_walls', 'activity_in_side_property_floors_about_floor', 'val_bathroom', 'val_damp_meter',
+    ]));
+    expect(ids('F'), isNot(contains('activity_outside_property_windows_aboutwindow')));
+    expect(ids('G'), containsAll([
+      'activity_service_about_electricity', 'activity_services_main_gas', 'activity_services_water_main_water',
+      'activity_services_heating_about_heating',
+    ]));
     expect(ids('H'), ['overall_condition']);
     expect(ids('S'), ['val_sv_roof', 'val_sv_damp', 'val_sv_other']); // the ones with answers
     expect(ids('valuation_completion'), ['valuation']);
     final outside = doc.sections.firstWhere((s) => s.key == 'E').screens;
-    expect(outside.map((s) => s.title), contains('Roof'));
+    expect(outside.map((s) => s.title), contains('Roof Covering - Pitched'));
     expect(outside.map((s) => s.title), contains('External Decorations/finishes'));
   });
 
@@ -88,7 +99,7 @@ void main() {
       'Outside Property': '2E7D33',
       'F Inside Property': '9C26B0',
       'G Services': 'FF7000',
-      'Restrictions': '00786B',
+      'Condition': '00786B',
       'Significant Valuation Consideration': 'D42E2E',
       'Valuation': '24566A',
     }.entries) {
@@ -106,7 +117,7 @@ void main() {
     expect(x, contains('<w:vAlign w:val="center"/>'));
     expect(x, contains('<w:t xml:space="preserve">General Details</w:t>'));
     expect(x, contains('<w:t xml:space="preserve">Rainwater Goods</w:t>'));
-    expect(x, contains('The rainwater goods comprise PVC, gutters, downpipes, and associated fittings.'));
+    expect(x, contains('The rainwater goods comprise uPVC and cast iron gutters, downpipes, and associated fittings.'));
   });
 
   test('Word: the sections flow on without a page break between them', () async {

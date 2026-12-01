@@ -8,41 +8,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:survey_scriber/features/property_inspection/domain/inspection_phrase_engine.dart';
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 import 'package:survey_scriber/features/property_inspection/presentation/widgets/inspection_fields.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_inspection_screens.dart';
 
 const _file = 'tool/phrase_portal/public/assets/trees/option_rules.json';
 
 /// The valuation report's sentences are written in its engine, not in rules.
 const _valuation = <String, Map<String, List<String>>>{
   'val_sub_floor_vents': {'actv_sub_floor_vents': ['Adequate', 'Inadequate'], 'actv_condition_sub_floor': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_gas': {'actv_gas_supply': ['Mains', 'None'], 'actv_condition_gas': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_water': {'actv_water_supply': ['Mains', 'Private'], 'actv_condition_water': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_damp_meter': {'actv_damp_meter': ['Damp Found', 'No damp'], 'actv_condition_damp': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'overall_condition': {'actv_overall_condition': ['Reasonable', 'Reasonable with repair']},
-  'val_pitched_roof': {'actv_condition_pitched_roof': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_flat_roof': {'actv_condition_flat_roof': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_other_roof': {'actv_condition_other_roof': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_flashings': {'actv_condition_flashings': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_rainwater_goods': {'actv_condition_rainwater': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_chimney_stacks': {'actv_condition_chimney': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_walls_type': {'actv_condition_walls': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_floor_ext': {'actv_condition_floor_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_dpc': {'actv_condition_dpc': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_ext': {'actv_condition_dec_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_garage': {'actv_condition_garage': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_outbuildings': {'actv_condition_outbuildings': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_site': {'actv_condition_site': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_drainage': {'actv_condition_drainage': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_roof_space': {'actv_condition_roof_space': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_ceilings': {'actv_condition_ceilings': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_walls_internal': {'actv_condition_walls_int': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_chimney_breasts': {'actv_condition_chimney_br': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_external_joinery': {'actv_condition_ext_joinery': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_kitchen': {'actv_condition_kitchen': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_bathroom': {'actv_condition_bathroom': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_int': {'actv_condition_dec_int': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_timber_defects': {'actv_condition_timber': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_electric_material': {'actv_condition_electric': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_hot_water_central_heating': {'actv_condition_hw_ch': ['Good', 'Reasonable', 'Fair', 'Very poor']},
 };
 
 Map<String, dynamic> _generate() {
@@ -68,7 +53,16 @@ Map<String, dynamic> _generate() {
             field: inspection[screen]![field]!.toList()..sort(),
         },
     },
-    'valuation': _valuation,
+    // The Valuation form's imported Inspection screens (client, 29 Nov 2026) have the Inspection rules.
+    'valuation': {
+      ..._valuation,
+      for (final screen in inspection.keys.toList()..sort())
+        if (kValuationInspectionScreens.contains(screen))
+          screen: {
+            for (final field in inspection[screen]!.keys.toList()..sort())
+              field: inspection[screen]![field]!.toList()..sort(),
+          },
+    },
   };
 }
 

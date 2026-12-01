@@ -19,6 +19,8 @@ import 'package:survey_scriber/features/report_export/domain/models/export_confi
 import 'package:survey_scriber/features/report_export/domain/models/report_document.dart';
 import 'package:survey_scriber/shared/domain/entities/survey.dart';
 
+import 'valuation_sample_answers.dart';
+
 class _Paths extends PathProviderPlatform {
   _Paths(this.docs);
   final String docs;
@@ -31,12 +33,7 @@ void main() {
   PathProviderPlatform.instance = _Paths(Directory('tmp/valuation_export_app_documents').absolute.path);
 
   final tree = InspectionTreePayload.fromJson(File('assets/property_valuation/valuation_tree.json').readAsStringSync());
-  final answers = <String, Map<String, String>>{
-    ...(jsonDecode(File('tmp/client-edits-2026-11-13/answers_cur.json').readAsStringSync()) as Map<String, dynamic>)
-        .map((k, v) => MapEntry(k, (v as Map<String, dynamic>).map((a, b) => MapEntry(a, '$b')))),
-    // The Limitations screen, both ticks, so its three sentences are in the report.
-    'val_limitations': {'cb_lim_no_restrictions': 'true', 'cb_lim_no_rear_access': 'true'},
-  };
+  final answers = valuationSampleAnswers();
   final survey = Survey(
     id: 'v',
     title: '54 Gas Lane, Dartford',
@@ -110,18 +107,18 @@ void main() {
     }
   });
 
-  test('clearing a whole sentence (the Limitations standard paragraph) removes just that paragraph', () async {
-    const key = 'VB.val_limitations.VISUAL_ONLY';
+  test('clearing a whole sentence (the listed-building sentence) removes just that paragraph', () async {
+    // 30 Nov 2026: the Limitations screen is gone from the form; the listed-building sentence is a whole-sentence key too.
+    const key = 'VB.general_details.LISTED_BUILDING';
     final before = await paragraphs(build(engineWith({})));
     final after = await paragraphs(build(engineWith({key: ' '})));
-    const text = 'The inspection of the grounds was visual only.';
+    const text = 'The property is understood to be a listed building.';
     expect(before.any((x) => x.contains(text)), isTrue);
     expect(after.any((x) => x.contains(text)), isFalse);
     expect(after.length, lessThan(before.length));
-    // The two tick sentences of that screen are not touched.
-    expect(before.any((x) => x.contains('No inspection restrictions')), isTrue);
-    expect(after.any((x) => x.contains('No inspection restrictions')), isTrue);
-    expect(after.any((x) => x.contains('Restricted access')), isTrue);
+    // The other General Details sentences are not touched.
+    expect(before.any((x) => x.contains('Property type: The property is a semi-detached house')), isTrue);
+    expect(after.any((x) => x.contains('Property type: The property is a semi-detached house')), isTrue);
   });
 
   test('a cleared sentence in the portal also reaches the PDF without error', () async {

@@ -26,6 +26,19 @@ class InspectionPhraseEngine {
   /// master templates (see ParagraphComposer).
   Map<String, String> get phraseTexts => Map.unmodifiable(_phraseTexts);
 
+  /// The sentences of the verbatim rules of [screenId] with the wording taken from [textFor] (a rule's own sentence,
+  /// null or blank = switched off) instead of this engine's bank. The Valuation report asks the same rules, with the
+  /// same ticks and gates, and brings its own wording.
+  List<String> verbatimPhrasesWithTexts(
+    String screenId,
+    Map<String, String> answers,
+    String? Function(VerbatimRule rule) textFor,
+  ) =>
+      [
+        ..._verbatimPhrases(screenId, answers, first: true, textFor: textFor),
+        ..._verbatimPhrases(screenId, answers, first: false, textFor: textFor),
+      ];
+
   /// True when the screen is driven by verbatim PDF rules (see inspection_verbatim_spec.dart).
   bool hasVerbatimRulesFor(String screenId) =>
       kVerbatimRules.any((r) => r.screen == screenId);

@@ -261,6 +261,10 @@ class ReportBuilder {
   List<AccommodationScheduleRow> _buildValuationAccommodationSchedule(
     V2RawReportData rawData,
   ) {
+    // Per floor, as the client's table (29 Nov 2026): the Inspection floor screens now in the Valuation form.
+    final perFloor = _buildAccommodationSchedule(rawData);
+    if (perFloor.isNotEmpty) return perFloor;
+    // Surveys saved with the single "no_of_rooms" screen keep their one total row.
     final answers = _answersForScreen(rawData, 'no_of_rooms');
     if (answers.isEmpty) return const [];
 
@@ -326,6 +330,14 @@ class ReportBuilder {
       'val_water',
       'val_hot_water_central_heating',
       'val_smoke_detectors',
+      // Inspection screens imported into the Valuation form (client, 29 Nov 2026)
+      'activity_service_about_electricity',
+      'activity_services_main_gas',
+      'activity_services_oil',
+      'activity_services_water_main_water',
+      'activity_services_heating_about_heating',
+      'activity_services_water_heating_gas_heating',
+      'activity_services_drainage',
     };
     const titles = {
       'A': 'About Inspection',
@@ -333,7 +345,7 @@ class ReportBuilder {
       'E': 'Outside Property',
       'F': 'F Inside Property',
       'G': 'G Services',
-      'H': 'Restrictions',
+      'H': 'Condition',
       'S': 'Significant Valuation Consideration',
       'valuation_completion': 'Valuation',
     };
@@ -2513,7 +2525,7 @@ class ReportBuilder {
 
     // Valuation room counts are structured accommodation data. Rendering the
     // temporary count prose beside the table is redundant and less readable.
-    if (!isInspection && normalizedId == 'no_of_rooms') {
+    if (!isInspection && (normalizedId == 'no_of_rooms' || normalizedId.startsWith('activity_no_of_rooms'))) {
       phrases = const [];
     }
 
