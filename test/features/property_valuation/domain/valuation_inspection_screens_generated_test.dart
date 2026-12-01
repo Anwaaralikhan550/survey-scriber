@@ -130,7 +130,7 @@ const List<_Case> _cases = [
   ('g4_no_heating', 'activity_services_heating_about_heating', {'cb_no_heating': 'true'}, '', false),
   ('g4_not_found', 'activity_services_heating_about_heating', {'cb_heating_not_found': 'true'}, '', false),
   ('g4_communal', 'activity_services_heating_about_heating', {'cb_communal_heating': 'true'}, '', false),
-  ('g4_boiler', 'activity_services_heating_about_heating', {'cb_boiler_present': 'true', 'g4b_combination_boiler': 'true', 'g4b_conventional_boiler': 'true', 'g4l_kitchen': 'true', 'g4l_utility_room': 'true'}, 'Boiler: The property is heated by a combination boiler and conventional boiler that is installed in the the kitchen and the utility room.', false),
+  ('g4_boiler', 'activity_services_heating_about_heating', {'cb_boiler_present': 'true', 'g4b_combination_boiler': 'true', 'g4b_conventional_boiler': 'true', 'g4l_kitchen': 'true', 'g4l_utility_room': 'true'}, 'Boiler: The property is heated by a combination boiler and conventional boiler that is installed in the kitchen and the utility room.', false),
   ('g4_emitters', 'activity_services_heating_about_heating', {'cb_connected_to_radiator': 'true'}, '', false),
   ('g4_room_heaters', 'activity_services_heating_about_heating', {'cb_room_heaters': 'true'}, '', false),
   ('g4_old_boiler', 'activity_services_heating_about_heating', {'cb_old_boiler': 'true'}, '', false),

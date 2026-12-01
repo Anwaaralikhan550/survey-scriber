@@ -166,25 +166,15 @@ void main() {
   });
 
 
-  group('Limitations under Restrictions (client Q9)', () {
-    test('Restrictions holds Limitations first, then Overall Condition, as the sample', () {
+  group('Condition section (30 Nov 2026: no Limitations screen, "Restrictions" is now "Condition")', () {
+    test('the section is called Condition and holds Overall Condition only, even if an old survey has Limitations answers', () {
       final doc = build(more: {
         'val_limitations': {'cb_lim_no_restrictions': 'true'},
         'overall_condition': {'actv_overall_condition': 'Reasonable'},
       });
-      final restrictions = doc.sections.firstWhere((s) => s.title == 'Restrictions');
-      expect([for (final s in restrictions.screens) s.screenId], ['val_limitations', 'overall_condition']);
-      expect(restrictions.screens.first.phrases.length, 2);
-    });
-    test('Word: the Limitations box has the sample wording and the two lead notes in bold', () async {
-      final doc = build(more: {'val_limitations': {'cb_lim_no_restrictions': 'true', 'cb_lim_no_rear_access': 'true'}});
-      final r = await DocxGeneratorService(config).generateDocx(doc);
-      final x = utf8.decode(ZipDecoder().decodeBytes(r.bytes).findFile('word/document.xml')!.content as List<int>);
-      expect(x, contains('>Limitations<'));
-      expect(x, contains('The inspection of the grounds was visual only.'));
-      expect(x, contains('<w:b/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">No inspection restrictions: </w:t>'));
-      expect(x, contains('<w:b/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">Restricted access: </w:t>'));
-      expect(x, contains('>There were no unusual restrictions affecting my inspection'));
+      expect(doc.sections.where((s) => s.title == 'Restrictions'), isEmpty);
+      final condition = doc.sections.firstWhere((s) => s.title == 'Condition');
+      expect([for (final s in condition.screens) s.screenId], ['overall_condition']);
     });
   });
 

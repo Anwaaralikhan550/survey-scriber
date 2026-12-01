@@ -5,6 +5,8 @@
 // The fixture is taken from the baseline of the engine as it was BEFORE the bank migration
 // (tmp/valuation-bank-migration/baseline.json.gz, made on 28 Nov 2026): for every screen, answer sets that contain an
 // id or a dropdown value the current tree no longer has, with the exact sentences that engine printed.
+// 30 Nov 2026: the general_details and accommodation_summary cases now expect the client's new wording ("Status: ...",
+// "Garage: The property comes with ...", the purpose sentence); the other screens are unchanged.
 import 'dart:convert';
 import 'dart:io';
 

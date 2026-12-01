@@ -56,21 +56,21 @@ void main() {
     });
     test('every type prints its sentence, with and without bedrooms', () {
       types.forEach((value, words) {
-        expect(say('general_details', {'actv_type': value}), 'The property is $words.', reason: value);
+        expect(say('general_details', {'actv_type': value}), 'Property type: The property is $words.', reason: value);
         expect(say('general_details', {'actv_type': value, 'actv_bedrooms': 'Three'}),
-            'The property is $words providing three bedrooms.', reason: value);
+            'Property type: The property is $words with three bedrooms.', reason: value);
       });
     });
     test('every bedroom option', () {
-      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'One'}), 'The property is a bungalow providing one bedroom.');
-      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Two'}), 'The property is a bungalow providing two bedrooms.');
-      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Four'}), 'The property is a bungalow providing four bedrooms.');
-      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Five'}), 'The property is a bungalow providing five bedrooms.');
-      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Six or more'}), 'The property is a bungalow providing six or more bedrooms.');
+      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'One'}), 'Property type: The property is a bungalow with one bedroom.');
+      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Two'}), 'Property type: The property is a bungalow with two bedrooms.');
+      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Four'}), 'Property type: The property is a bungalow with four bedrooms.');
+      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Five'}), 'Property type: The property is a bungalow with five bedrooms.');
+      expect(say('general_details', {'actv_type': 'Bungalow', 'actv_bedrooms': 'Six or more'}), 'Property type: The property is a bungalow with six or more bedrooms.');
     });
     test('Other prints the typed words, nothing typed prints nothing', () {
       expect(say('general_details', {'actv_type': 'Other', 'actv_type_other_text': 'chalet', 'actv_bedrooms': 'Two'}),
-          'The property is a chalet providing two bedrooms.');
+          'Property type: The property is a chalet with two bedrooms.');
       expect(say('general_details', {'actv_type': 'Other', 'actv_bedrooms': 'Two'}), isNot(contains('The property is')));
     });
     test('flat-only fields show for the three flat types only', () {
@@ -124,21 +124,28 @@ void main() {
     });
     test('each tick on its own prints the client sentence', () {
       ticks.forEach((id, words) {
-        expect(say('general_details', {id: 'true'}), 'The property is believed to be constructed using $words.', reason: id);
+        final out = say('general_details', {id: 'true'});
+        final sentence = 'Type: The property is believed to be built using $words construction.';
+        // Concrete and precast concrete also print the client's lender advisory after the sentence.
+        if (id == 'cb_c_concrete' || id == 'cb_c_precast') {
+          expect(out, startsWith('$sentence Concrete/Precast Concrete Walls: '), reason: id);
+        } else {
+          expect(out, sentence, reason: id);
+        }
       });
     });
     test('several ticks are joined in the client order', () {
       expect(say('general_details', {'cb_c_cavity': 'true', 'cb_c_masonry': 'true'}),
-          'The property is believed to be constructed using traditional masonry and cavity wall.');
+          'Type: The property is believed to be built using traditional masonry and cavity wall construction.');
       expect(say('general_details', {for (final k in ticks.keys) k: 'true'}),
-          'The property is believed to be constructed using traditional masonry, solid wall, cavity wall, timber frame, steel frame, concrete wall, precast concrete panels and system-built.');
+          startsWith('Type: The property is believed to be built using traditional masonry, solid wall, cavity wall, timber frame, steel frame, concrete wall, precast concrete panels and system-built construction. Concrete/Precast Concrete Walls: '));
     });
     test('Other prints the typed words, nothing typed prints nothing', () {
       expect(say('general_details', {'cb_c_other': 'true', 'et_c_other_text': 'Stone rubble'}),
-          'The property is believed to be constructed using stone rubble.');
-      expect(say('general_details', {'cb_c_other': 'true'}), isNot(contains('constructed using')));
+          'Type: The property is believed to be built using stone rubble construction.');
+      expect(say('general_details', {'cb_c_other': 'true'}), isNot(contains('built using')));
       expect(say('general_details', {'cb_c_solid': 'true', 'cb_c_other': 'true', 'et_c_other_text': 'cob'}),
-          'The property is believed to be constructed using solid wall and cob.');
+          'Type: The property is believed to be built using solid wall and cob construction.');
     });
     test('Other without text is refused by the validator', () {
       expect(ValuationAnswerValidator.validateScreen('general_details', {'cb_c_other': 'true'}),
@@ -152,36 +159,34 @@ void main() {
   });
 
   group('V4 Year Built, V5 Extension, V6 Listed Building', () {
-    const tail = ' This assessment is based on available information, the apparent age and style of construction, '
-        'and a visual inspection only. Unless documentary evidence is available, the stated age should be regarded as an approximation.';
     test('V4 the entered year prints the client sentence', () {
-      expect(say('general_details', {'et_age': '1968'}), 'The property is understood to have been built in 1968.$tail');
+      expect(say('general_details', {'et_age': '1968'}), 'Year built: The property is understood to have been built in 1968.');
     });
     test('V4 every period option, and unknown', () {
       final f = screens['general_details']!['actv_year_band']!;
       expect(f['options'], ['Pre-1900', '1900–1929', '1930–1949', '1950–1969', '1970–1989', '1990–2009', '2010 onwards', 'Exact construction date unknown']);
       for (final b in (f['options'] as List).take(7)) {
-        expect(say('general_details', {'actv_year_band': b as String}), 'The property is understood to have been built in $b.$tail', reason: b);
+        expect(say('general_details', {'actv_year_band': b as String}), 'Year built: The property is understood to have been built in $b.', reason: b);
       }
-      expect(say('general_details', {'actv_year_band': 'Exact construction date unknown'}), 'The exact construction date is unknown.$tail');
+      expect(say('general_details', {'actv_year_band': 'Exact construction date unknown'}), 'Year built: The exact construction date is unknown.');
     });
     test('V4 a year entered wins over the period', () {
-      expect(say('general_details', {'et_age': '1975', 'actv_year_band': 'Pre-1900'}), 'The property is understood to have been built in 1975.$tail');
+      expect(say('general_details', {'et_age': '1975', 'actv_year_band': 'Pre-1900'}), 'Year built: The property is understood to have been built in 1975.');
     });
     test('V5 Extension ticks in the client order, joined', () {
       const ids = {'cb_ext_side': 'side', 'cb_ext_rear': 'rear', 'cb_ext_front': 'front', 'cb_ext_single': 'single-storey', 'cb_ext_two': 'two-storey', 'cb_ext_roof': 'roof', 'cb_ext_loft': 'loft'};
       final f = screens['general_details']!;
       expect([for (final k in ids.keys) f[k]!['label']], ids.values.toList());
-      ids.forEach((id, w) => expect(say('general_details', {id: 'true'}), 'The property has been extended to provide $w accommodation.', reason: id));
+      ids.forEach((id, w) => expect(say('general_details', {id: 'true'}), 'Extended: The property has been extended to provide $w accommodation.', reason: id));
       expect(say('general_details', {'cb_ext_loft': 'true', 'cb_ext_rear': 'true', 'cb_ext_single': 'true'}),
-          'The property has been extended to provide rear, single-storey and loft accommodation.');
+          'Extended: The property has been extended to provide rear, single-storey and loft accommodation.');
     });
     test('V5 the field is labelled Age of Extension (Date of Extension); since 17 Nov it prints inside the Extension sentence', () {
       expect(screens['general_details']!['et_age_extension']!['label'], 'Age of Extension (Date of Extension)');
-      expect(say('general_details', {'et_age_extension': '1995'}), 'The property has been extended in 1995.');
+      expect(say('general_details', {'et_age_extension': '1995'}), 'Extended: The property has been extended in 1995.');
     });
     test('V6 Listed Building prints the client sentence only', () {
-      expect(say('general_details', {'cb_is_listed_building': 'true'}), 'The property is understood to be a listed building.');
+      expect(say('general_details', {'cb_is_listed_building': 'true'}), 'Listed building: The property is understood to be a listed building. Where the property is listed, your legal adviser should advise you regarding the implications for future alterations, repairs, and maintenance.');
       expect(say('general_details', {}), isEmpty);
     });
   });
@@ -204,31 +209,33 @@ void main() {
   });
 
   group('V8 Accommodation like Inspection, Parking Locations removed', () {
-    test('one Accommodation screen whose fields and labels equal the Inspection floor screen', () {
+    test('seven floor screens whose fields and labels equal the Inspection floor screens', () {
       final insp = jsonDecode(File('assets/property_inspection/inspection_tree.json').readAsStringSync()) as Map<String, dynamic>;
-      final ground = [
+      final inspNodes = {
         for (final sec in insp['sections'] as List)
-          for (final n in (sec as Map)['nodes'] as List)
-            if ((n as Map)['id'] == 'activity_no_of_rooms__ground') n,
-      ].single as Map;
-      final inspLabels = [for (final f in ground['fields'] as List) (f as Map)['label']];
-      final valLabels = [for (final f in screens['no_of_rooms']!.values) f['label']];
-      expect(valLabels, inspLabels);
-      expect([for (final f in screens['no_of_rooms']!.values) f['type']],
-          [for (final f in ground['fields'] as List) (f as Map)['type']]);
-      final node = [
+          for (final n in (sec as Map)['nodes'] as List) (n as Map)['id'] as String: n,
+      };
+      final nodes = {
         for (final sec in tree['sections'] as List)
-          for (final n in (sec as Map)['nodes'] as List)
-            if ((n as Map)['id'] == 'no_of_rooms') n,
-      ].single as Map;
-      expect(node['title'], 'Accommodation');
-      expect(screens.keys.where((k) => k == 'no_of_rooms').length, 1);
+          for (final n in (sec as Map)['nodes'] as List) (n as Map)['id'] as String: n,
+      };
+      final floors = [
+        'activity_no_of_rooms', 'activity_no_of_rooms__ground', 'activity_no_of_rooms__first', 'activity_no_of_rooms__second',
+        'activity_no_of_rooms__third', 'activity_no_of_rooms__other', 'activity_no_of_rooms__roof_space',
+      ];
+      for (final id in floors) {
+        List<List<Object?>> sig(Map n) => [for (final f in n['fields'] as List) [(f as Map)['label'], f['type']]];
+        expect(sig(nodes[id]!), sig(inspNodes[id]!), reason: id);
+        expect(nodes[id]!['parentId'], 'activity_no_of_room_on_each_floor', reason: id);
+      }
+      expect(nodes['activity_no_of_room_on_each_floor']!['title'], 'Accommodation');
+      expect(screens.keys, isNot(contains('no_of_rooms')));
     });
     test('Parking Location is gone and prints nothing', () {
       expect(screens['accommodation_summary']!.keys, isNot(contains('actv_parking_location')));
-      expect(say('accommodation_summary', {'cb_garage': 'true', 'actv_parking_location': 'Onsite'}),
+      expect(say('accommodation_summary', {'cb_single': 'true', 'actv_parking_location': 'Onsite'}),
           isNot(contains('parking provision')));
-      expect(say('accommodation_summary', {'cb_garage': 'true'}), 'Off-street parking is provided by way of a garage.');
+      expect(say('accommodation_summary', {'cb_single': 'true'}), 'Garage: The property comes with a single garage.');
     });
   });
 
@@ -264,15 +271,29 @@ void main() {
     });
     test('the Notes box of each shows for Fair, Poor and Very poor', () {
       for (final id in condIds) {
-        final notes = screens[screenOf(id)]!.values.where((f) => (f['conditionalOn'] as String? ?? '').startsWith('$id='));
-        expect(notes, hasLength(1), reason: id);
-        expect(notes.single['conditionalOn'], '$id=Fair|$id=Poor|$id=Very poor', reason: id);
+        final screen = screenOf(id);
+        final notes = screens[screen]!.values.where((f) => (f['conditionalOn'] as String? ?? '').startsWith('$id='));
+        // 30 Nov 2026: the screens imported from Inspection follow the client file and have no Notes box.
+        if (screen.startsWith('val_')) {
+          expect(notes, hasLength(1), reason: id);
+          expect(notes.single['conditionalOn'], '$id=Fair|$id=Poor|$id=Very poor', reason: id);
+        } else {
+          expect(notes, isEmpty, reason: id);
+        }
       }
     });
     test('every screen prints a sentence for every option', () {
       for (final id in condIds) {
         final screen = screenOf(id);
         if (screen == 'val_decorations_ext') continue; // own client sentence, tested in V11
+        if (!screen.startsWith('val_')) {
+          // imported screens: the client sentence names the chosen word
+          for (final c in ['Good', 'Reasonable', 'Fair', 'Poor', 'Very poor']) {
+            expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' ? 's' : ''} in ${c.toLowerCase()} condition'),
+                reason: '$screen $id $c');
+          }
+          continue;
+        }
         for (final entry in {
           'Good': 'considered good',
           'Reasonable': 'considered reasonable',
@@ -309,11 +330,8 @@ void main() {
     }
 
     test('Roof: the client list in his order, one sentence per tick', () {
-      // 17 Nov: the three flat-roof materials moved to the Flat Roof screen (old answers keep printing here).
-      expect(labelsOf('val_pitched_roof', 'cb_r_clay', 'cb_r_other'), [
-        'clay tiles', 'concrete tiles', 'natural slate', 'artificial slate', 'fibre cement slates',
-        'metal sheeting', 'other',
-      ]);
+      // 30 Nov: the screen is gone from the tree (Inspection roof covering screens replace it); old answers keep printing.
+      expect(screens.keys, isNot(contains('val_pitched_roof')));
       const words = {
         'cb_r_clay': 'clay tiles', 'cb_r_concrete': 'concrete tiles', 'cb_r_natural': 'natural slate',
         'cb_r_artificial': 'artificial slate', 'cb_r_fibre': 'fibre cement slates', 'cb_r_metal': 'metal sheeting',
@@ -331,11 +349,8 @@ void main() {
     });
 
     test('Rainwater Goods', () {
-      // 17 Nov: "and associated fittings" is fixed text at the end, no longer a tick.
-      expect(labelsOf('val_rainwater_goods', 'cb_rw_pvc', 'cb_rw_hoppers'), [
-        'PVC', 'cast iron', 'aluminium', 'steel', 'concrete', 'asbestos cement', 'other', 'Other (describe)',
-        'gutters', 'downpipes', 'hoppers',
-      ]);
+      // 30 Nov: the screen is gone from the tree; old answers keep printing ("and associated fittings" is fixed text).
+      expect(screens.keys, isNot(contains('val_rainwater_goods')));
       expect(say('val_rainwater_goods', {'cb_rw_pvc': 'true'}), 'The rainwater goods comprise PVC, and associated fittings.');
       expect(say('val_rainwater_goods', {'cb_rw_cast': 'true', 'cb_rw_gutters': 'true', 'cb_rw_down': 'true'}),
           'The rainwater goods comprise cast iron, gutters, downpipes, and associated fittings.');
@@ -355,18 +370,14 @@ void main() {
     });
 
     test('Main Walls', () {
-      expect(labelsOf('val_walls_type', 'cb_w_solid', 'cb_w_other'),
-          ['solid brick', 'cavity brick', 'stone', 'timber frame', 'steel frame', 'rendered masonry', 'other construction']);
+      expect(screens.keys, isNot(contains('val_walls_type')));
       expect(say('val_walls_type', {'cb_w_cavity': 'true'}), 'External walls: The external walls are constructed of cavity brick.');
       expect(say('val_walls_type', {'cb_w_solid': 'true', 'cb_w_rendered': 'true', 'cb_w_other': 'true', 'et_w_other_text': 'cob'}),
           'External walls: The external walls are constructed of solid brick, rendered masonry and cob.');
     });
 
     test('Windows', () {
-      expect(labelsOf('val_external_joinery', 'cb_wn_replacement', 'cb_wn_other'), [
-        'replacement', 'original', 'old', 'PVCu', 'timber', 'old style timber sash', 'modern PVC sash',
-        'modern timber sash', 'aluminium', 'composite', 'other framed units',
-      ]);
+      expect(screens.keys, isNot(contains('val_external_joinery')));
       expect(say('val_external_joinery', {'cb_wn_pvcu': 'true'}), 'The windows are formed of PVCu.');
       expect(say('val_external_joinery', {'cb_wn_replacement': 'true', 'cb_wn_pvcu': 'true', 'cb_wn_timber': 'true'}),
           'The windows are formed of replacement PVCu and timber.');
@@ -420,21 +431,17 @@ void main() {
 
   group('V12 Flat Roof and Main Wall (handwritten note)', () {
     test('Flat Roof has no Partial View and no Visibility Condition', () {
-      final f = screens['val_flat_roof']!.keys;
+      final f = screens['outside_property_about_roof_layout__flat']!.keys;
       for (final gone in ['cb_partial_view_fr', 'actv_visibility_condition_fr', 'et_visibility_notes_fr']) {
         expect(f, isNot(contains(gone)));
       }
       expect(say('val_flat_roof', {'cb_partial_view_fr': 'true', 'actv_visibility_condition_fr': 'Unsatisfactory', 'et_visibility_notes_fr': 'x'}), isEmpty);
-      // Pitched and Other roof keep theirs (the client only named Flat roof).
-      expect(screens['val_pitched_roof']!.keys, contains('cb_partial_view_pr'));
-      expect(screens['val_other_roof']!.keys, contains('cb_partial_view_or'));
     });
     test('Flat Roof still prints its material and condition', () {
       expect(say('val_flat_roof', {'cb_felt_fr': 'true', 'actv_condition_flat_roof': 'Good'}),
           allOf(startsWith('The flat roof covering is of mineral felt construction.'), contains('The flat roof covering is considered good')));
     });
     test('Main Wall Building movement: none / minor movement / significant movement', () {
-      expect(screens['val_walls_type']!['actv_building_movement']!['options'], ['None', 'Minor movement', 'Significant movement']);
       expect(say('val_walls_type', {'actv_building_movement': 'None'}),
           'A careful examination was made of all accessible wall surfaces for evidence of structural movement, including cracking, distortion, bulging, or displacement of masonry.');
       expect(say('val_walls_type', {'actv_building_movement': 'Minor movement'}), contains('Evidence of building movement was noted: minor movement.'));
@@ -453,8 +460,7 @@ void main() {
     }
 
     test('Roof Space', () {
-      expect(labelsOf('val_roof_space', 'cb_rs_timber', 'cb_rs_other'),
-          ['traditional cut timber', 'prefabricated trussed rafters', 'steel', 'other construction']);
+      expect(screens.keys, isNot(contains('val_roof_space')));
       expect(say('val_roof_space', {'cb_rs_timber': 'true'}), 'The roof structure is formed in traditional cut timber.');
       expect(say('val_roof_space', {'cb_rs_trussed': 'true', 'cb_rs_steel': 'true'}), 'The roof structure is formed in prefabricated trussed rafters and steel.');
       expect(say('val_roof_space', {'cb_rs_other': 'true', 'et_rs_other_text': 'Green oak'}), 'The roof structure is formed in green oak.');
@@ -462,26 +468,20 @@ void main() {
     });
 
     test('Walls', () {
-      final node = tree['sections'].expand((s) => s['nodes'] as List).firstWhere((n) => n['id'] == 'val_walls_internal') as Map;
-      expect(node['title'], 'Walls');
-      expect(labelsOf('val_walls_internal', 'cb_wi_masonry', 'cb_wi_other'),
-          ['solid masonry', 'timber stud partitions', 'plasterboard partitions', 'lath and plaster', 'other construction']);
+      expect(screens.keys, isNot(contains('val_walls_internal')));
       expect(say('val_walls_internal', {'cb_wi_masonry': 'true'}), 'The walls are formed in solid masonry.');
       expect(say('val_walls_internal', {'cb_wi_stud': 'true', 'cb_wi_lath': 'true'}), 'The walls are formed in timber stud partitions and lath and plaster.');
       expect(say('val_walls_internal', {'cb_wi_other': 'true', 'et_wi_other_text': 'Brick nogging'}), 'The walls are formed in brick nogging.');
       expect(say('val_walls_internal', {'cb_solid_wi': 'true'}), startsWith('The internal walls and partitions are of solid construction.'));
     });
 
-    test('Kitchen and Bathroom are two screens, Internal Fittings is gone', () {
-      expect(screens.keys, containsAll(['val_kitchen', 'val_bathroom']));
+    test('Bathroom stays a screen of its own; Kitchen moved into Built In Fittings, Internal Fittings is gone', () {
+      expect(screens.keys, containsAll(['activity_in_side_property_built_in_fittings', 'val_bathroom']));
+      expect(screens.keys, isNot(contains('val_kitchen')));
       expect(screens.keys, isNot(contains('val_internal_fittings')));
     });
 
     test('Kitchen worktops', () {
-      expect(labelsOf('val_kitchen', 'cb_k_laminate', 'cb_k_other'), [
-        'laminate particle board', 'solid timber', 'granite', 'quartz', 'stone', 'Corian', 'compressed composite', 'marble', 'steel', 'other material',
-      ]);
-      expect(labelsOf('val_kitchen', 'cb_k_loc_kitchen', 'cb_k_loc_other'), ['kitchen', 'utility room', 'other']);
       expect(say('val_kitchen', {'cb_k_loc_kitchen': 'true', 'cb_k_laminate': 'true'}), 'The kitchen worktops comprise laminate particle board.');
       expect(say('val_kitchen', {'cb_k_loc_kitchen': 'true', 'cb_k_loc_utility': 'true', 'cb_k_granite': 'true', 'cb_k_quartz': 'true'}),
           'The kitchen and utility room worktops comprise granite and quartz.');
@@ -531,8 +531,7 @@ void main() {
     }
 
     test('Electricity Metre', () {
-      expect(labelsOf('val_electric_material', 'cb_em_stairs', 'cb_em_other'),
-          ['under the stairs', 'in an outside box', 'in the entrance hall', 'in the kitchen', 'in the garage', 'in a communal cupboard', 'other']);
+      expect(screens.keys, isNot(contains('val_electric_material')));
       const base = 'There is a mains electricity supply connected to the property, and the meter unit is located';
       const where = {
         'cb_em_stairs': 'under the stairs', 'cb_em_outside': 'in an outside box', 'cb_em_hall': 'in the entrance hall',
@@ -545,9 +544,7 @@ void main() {
     });
 
     test('Gas: meter location shows and prints for Mains', () {
-      expect(labelsOf('val_gas', 'cb_gm_stairs', 'cb_gm_other'),
-          ['under the stairs', 'in an outside box', 'in the kitchen', 'in the garage', 'in a communal cupboard', 'other']);
-      expect(screens['val_gas']!['cb_gm_stairs']!['conditionalOn'], 'actv_gas_supply=Mains');
+      expect(screens.keys, isNot(contains('val_gas')));
       const base = 'There is a mains gas connection to the property, and the meter unit is located';
       expect(say('val_gas', {'actv_gas_supply': 'Mains', 'cb_gm_outside': 'true'}), '$base in an outside box.');
       expect(say('val_gas', {'actv_gas_supply': 'Mains', 'cb_gm_kitchen': 'true', 'cb_gm_garage': 'true', 'actv_condition_gas': 'Good'}),
@@ -559,9 +556,7 @@ void main() {
     });
 
     test('Water: stopcock location shows and prints for Mains', () {
-      expect(labelsOf('val_water', 'cb_sc_stairs', 'cb_sc_other'),
-          ['under the stairs', 'under the kitchen sink', 'in the bathroom', 'in the hall', 'in the garage', 'other']);
-      expect(screens['val_water']!['cb_sc_stairs']!['conditionalOn'], 'actv_water_supply=Mains');
+      expect(screens.keys, isNot(contains('val_water')));
       const base = 'There is an independent mains water supply to the property. The stopcock within the property is located';
       expect(say('val_water', {'actv_water_supply': 'Mains', 'cb_sc_sink': 'true'}), '$base under the kitchen sink.');
       expect(say('val_water', {'actv_water_supply': 'Mains', 'cb_sc_hall': 'true', 'cb_sc_bathroom': 'true'}), '$base in the bathroom and in the hall.');
@@ -570,10 +565,7 @@ void main() {
     });
 
     test('Heating and Water Heating', () {
-      expect(labelsOf('val_hot_water_central_heating', 'cb_h_combi', 'cb_h_other'),
-          ['combination boiler', 'conventional boiler', 'sealed boiler system', 'electrical boiler', 'oil-fired boiler', 'other']);
-      expect(labelsOf('val_hot_water_central_heating', 'cb_hw_combi', 'cb_hw_other'),
-          ['combination boiler', 'conventional boiler', 'sealed boiler system', 'electrical boiler', 'oil-fired boiler', 'other']);
+      expect(screens.keys, isNot(contains('val_hot_water_central_heating')));
       const heat = {
         'cb_h_combi': 'a combination boiler', 'cb_h_conventional': 'a conventional boiler', 'cb_h_sealed': 'a sealed boiler system',
         'cb_h_electric': 'an electrical boiler', 'cb_h_oil': 'an oil-fired boiler',
@@ -602,7 +594,7 @@ void main() {
           'I am pleased to advise you that this property is believed to be in reasonable condition consistent with the age and type of construction. '
           'You should be prepared to cover the costs and accept the inconvenience of dealing with any repairs or improvement works reported.');
       expect(say('overall_condition', {'actv_overall_condition': 'Reasonable', 'et_restrictions': 'no access to the loft'}),
-          endsWith('should be noted: no access to the loft'));
+          endsWith('Notes on the overall condition: no access to the loft'));
     });
     test('Overall Condition: surveys saved with Good / Average / Poor keep their wording', () {
       expect(say('overall_condition', {'actv_overall_condition': 'Good'}), contains('considered good'));
@@ -625,18 +617,22 @@ void main() {
           contains('£1,250,500.00 (One Million Two Hundred and Fifty Thousand Five Hundred Pounds)'));
       expect(say('valuation', {}), isEmpty);
     });
-    test('Valuation: the other fields stay and still print', () {
+    test('Valuation: the other fields stay, their sentences are switched off', () {
       expect(screens['valuation']!.keys, containsAll(['et_estimated_value', 'cb_open_market_value', 'et_value_of_share', 'et_share', 'et_after_works_value', 'et_retention', 'cb_suitable_security']));
-      expect(say('valuation', {'et_retention': '5000'}), contains('A retention of £5,000 is recommended'));
+      // 30 Nov: only the purchase-price and reinstatement sentences print (the rest are empty in the Valuation bank).
+      expect(say('valuation', {'et_retention': '5000'}), isEmpty);
     });
     test('Purpose of Valuation: the client list, Staircasing added', () {
       final f = screens['general_details']!['actv_vl_reason']!;
       expect(f['options'], ['Market Value', 'Shared Ownership', 'Staircasing', 'Help to Buy', 'Compulsory Purchase', 'Other']);
       for (final o in (f['options'] as List).take(5)) {
-        expect(say('general_details', {'actv_vl_reason': o as String}), 'The purpose of this valuation is for $o.', reason: o);
+        expect(say('general_details', {'actv_vl_reason': o as String}),
+            'The inspection has been carried out for the purpose of calculating the ${{'Market Value': 'market', 'Help to Buy': 'help to buy repayment'}[o] ?? o.toLowerCase()} value of the subject property.', reason: o);
       }
-      expect(say('general_details', {'actv_vl_reason': 'Other', 'actv_vl_reason_other_text': 'probate'}), 'The purpose of this valuation is for probate.');
-      expect(say('general_details', {'actv_vl_reason': 'Right to Buy'}), 'The purpose of this valuation is for Right to Buy.');
+      expect(say('general_details', {'actv_vl_reason': 'Other', 'actv_vl_reason_other_text': 'probate'}),
+          'The inspection has been carried out for the purpose of calculating the probate value of the subject property.');
+      expect(say('general_details', {'actv_vl_reason': 'Right to Buy'}),
+          'The inspection has been carried out for the purpose of calculating the right to buy value of the subject property.');
     });
   });
 
@@ -667,15 +663,16 @@ void main() {
         for (final f in fields) {
           if (f['type'] != 'checkbox' || !(f['label'] as String).toLowerCase().startsWith('other')) continue;
           seen++;
-          final box = fields.where((x) => x['type'] == 'text' && x['conditionalOn'] == f['id']).toList();
+          // a box can also wait for a parent answer: "actv_status=Damp found&<tick id>"
+          final box = fields.where((x) => x['type'] == 'text' && (x['conditionalOn'] == f['id'] || '${x['conditionalOn']}'.endsWith('&${f['id']}'))).toList();
           expect(box, hasLength(1), reason: '$screen ${f['id']}');
         }
       });
       expect(seen, greaterThan(30));
     });
     test('the typed words print for both dropdowns and nothing prints without them', () {
-      expect(say('general_details', {'actv_type': 'Other', 'actv_type_other_text': 'chalet'}), 'The property is a chalet.');
-      expect(say('general_details', {'actv_vl_reason': 'Other', 'actv_vl_reason_other_text': 'probate'}), 'The purpose of this valuation is for probate.');
+      expect(say('general_details', {'actv_type': 'Other', 'actv_type_other_text': 'chalet'}), 'Property type: The property is a chalet.');
+      expect(say('general_details', {'actv_vl_reason': 'Other', 'actv_vl_reason_other_text': 'probate'}), 'The inspection has been carried out for the purpose of calculating the probate value of the subject property.');
       expect(say('general_details', {'actv_type': 'Other'}), isEmpty);
       expect(say('general_details', {'actv_vl_reason': 'Other'}), isEmpty);
     });
@@ -687,8 +684,8 @@ void main() {
     test('a group with six screens sits after Overall Condition and before the Valuation section', () {
       final sections = tree['sections'] as List;
       final ids = [for (final n in (sections[3] as Map)['nodes'] as List) (n as Map)['id']];
-      // 17 Nov: the Limitations screen (client answer to Q9) comes first in Restrictions.
-      expect(ids, ['val_limitations', 'overall_condition', 'val_significant', 'val_sv_roof', 'val_sv_cladding', 'val_sv_movement', 'val_sv_damp', 'val_sv_timber', 'val_sv_other']);
+      // 30 Nov: the Limitations screen is gone from the Condition section.
+      expect(ids, ['overall_condition', 'val_significant', 'val_sv_roof', 'val_sv_cladding', 'val_sv_movement', 'val_sv_damp', 'val_sv_timber', 'val_sv_other']);
       final group = ((sections[3] as Map)['nodes'] as List).firstWhere((n) => (n as Map)['id'] == 'val_significant') as Map;
       expect(group['title'], 'Significant Valuation Consideration');
       expect((sections[4] as Map)['key'], 'valuation_completion');

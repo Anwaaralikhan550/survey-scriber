@@ -5,7 +5,7 @@
    "actv_carpeted": "0"
   },
   "expected": [
-   "At the time of inspection, the property was 0 carpeted throughout."
+   "At the time of the inspection, the floors are 0."
   ]
  },
  {
@@ -14,7 +14,7 @@
    "actv_finishes": "0"
   },
   "expected": [
-   "At the time of inspection, the property had 0 finishes."
+   "At the time of the inspection, the property is 0."
   ]
  },
  {
@@ -23,7 +23,7 @@
    "actv_status": "0"
   },
   "expected": [
-   "At the time of inspection, the property was 0."
+   "Status: At the time of my inspection, the property was 0."
   ]
  },
  {
@@ -32,7 +32,7 @@
    "actv_tenure": "0"
   },
   "expected": [
-   "The property is held on a 0 basis. Your legal adviser should confirm the precise terms and any obligations arising from the tenure."
+   "The property is held on a 0 basis."
   ]
  },
  {
@@ -41,7 +41,7 @@
    "actv_type": "0"
   },
   "expected": [
-   "The property is a 0."
+   "Property type: The property is a 0."
   ]
  },
  {
@@ -50,7 +50,7 @@
    "actv_vl_reason": "0"
   },
   "expected": [
-   "The purpose of this valuation is for 0."
+   "The inspection has been carried out for the purpose of calculating the 0 value of the subject property."
   ]
  },
  {
@@ -60,7 +60,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {
@@ -70,7 +70,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {
@@ -80,7 +80,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {
@@ -90,7 +90,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {
@@ -100,7 +100,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {
@@ -110,7 +110,7 @@
    "cb_double": "true"
   },
   "expected": [
-   "Off-street parking is provided by way of a double garage."
+   "Garage: The property comes with a double garage."
   ]
  },
  {

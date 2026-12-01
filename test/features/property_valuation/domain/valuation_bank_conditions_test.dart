@@ -93,6 +93,9 @@ void main() {
         // External decorations has its own client sentence ("Where visible, the walls appear in ..."), moved to the bank
         // with the list sentences (M4).
         if (screen == 'val_decorations_ext') continue;
+        // 30 Nov 2026: screens imported from Inspection print the client's own "Condition: Where visible, ..." sentence
+        // (checked in the generated inspection screens test); the bank list sentences belong to the Valuation screens.
+        if (!screen.startsWith('val_')) continue;
         final good = e.buildPhrases(screen, {field: 'Good'}).join(' ');
         expect(good, contains('considered good, commensurate with the age and type of construction. $_noRepair $_maintGood'),
             reason: '$screen / $field');

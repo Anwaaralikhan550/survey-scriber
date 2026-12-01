@@ -43,13 +43,13 @@ void main() {
     test('every option prints in the weather sentence', () {
       for (final w in inspectionWeather) {
         final out = engine.buildPhrases('general_details', {'actv_weather': w}).join(' ');
-        expect(out, contains('At the time of my inspection, the weather conditions were ${w.toLowerCase()}. It should be noted that certain defects may be more or less apparent'), reason: w);
+        expect(out, contains('Weather: At the time of my inspection, the weather was ${w.toLowerCase()}.'), reason: w);
       }
     });
     test('an older valuation that chose Snow now reads Snowing', () {
       final m = migrateLegacyAnswers('general_details', {'actv_weather': 'Snow'});
       expect(m['actv_weather'], 'Snowing');
-      expect(engine.buildPhrases('general_details', m).join(' '), contains('weather conditions were snowing.'));
+      expect(engine.buildPhrases('general_details', m).join(' '), contains('the weather was snowing.'));
       expect(migrateLegacyAnswers('general_details', {'actv_weather': 'Dry'})['actv_weather'], 'Dry');
     });
     test('every weather sentence is an approved template in the valuation phrase bank', () {
@@ -60,7 +60,7 @@ void main() {
       }
     });
     test('the bundled valuation tree version moved on so phones take the new list', () {
-      expect(ValuationRepository.bundledVersion, 8);
+      expect(ValuationRepository.bundledVersion, 9);
     });
   });
 }

@@ -30,23 +30,27 @@ void main() {
       {for (final i in ids) i: 'true', ...more};
 
   group('A2 Oil / LPG tank after Gas', () {
+    // 30 Nov 2026: the imported Inspection Oil screen replaces val_oil_lpg (old answers still print through the engine).
     test('a screen of its own sits right after Gas, before Water', () {
-      expect(nodes['val_oil_lpg']!['title'], 'Oil / LPG Tank');
-      expect(nodes['val_oil_lpg']!['parentId'], 'inside_property');
-      expect(order.indexOf('val_oil_lpg'), order.indexOf('val_gas') + 1);
-      expect(order.indexOf('val_water'), order.indexOf('val_oil_lpg') + 1);
-      final orders = [for (final id in ['val_gas', 'val_oil_lpg', 'val_water']) nodes[id]!['order'] as int];
+      const gas = 'activity_services_main_gas';
+      const oil = 'activity_services_oil';
+      const water = 'activity_services_water_main_water';
+      expect(nodes.keys, isNot(contains('val_oil_lpg')));
+      expect(nodes[oil]!['title'], 'Oil');
+      expect(nodes[oil]!['parentId'], 'inside_property');
+      expect(order.indexOf(oil), order.indexOf(gas) + 1);
+      expect(order.indexOf(water), order.indexOf(oil) + 1);
+      final orders = [for (final id in [gas, oil, water]) nodes[id]!['order'] as int];
       expect(orders[0] < orders[1] && orders[1] < orders[2], isTrue, reason: '$orders');
     });
     test('the lists are exactly the client words and Other opens a text box', () {
-      final f = screens['val_oil_lpg']!;
+      final f = screens['activity_services_oil']!;
       String lab(String id) => f[id]!['label'] as String;
-      expect([lab('cb_ol_oil'), lab('cb_ol_lpg')], ['Oil-fired', 'LPG-fired']);
-      expect([lab('cb_ot_plastic'), lab('cb_ot_metal'), lab('cb_ot_other')], ['plastic', 'metal', 'other']);
-      expect([lab('cb_ol_front'), lab('cb_ol_side'), lab('cb_ol_rear'), lab('cb_ol_other')],
-          ['front garden', 'side garden', 'rear garden', 'other']);
-      expect(f['et_ot_other_text']!['conditionalOn'], 'cb_ot_other');
-      expect(f['et_ol_other_text']!['conditionalOn'], 'cb_ol_other');
+      expect([lab('g2t_plastic'), lab('g2t_metal'), lab('g2t_other')], ['plastic', 'metal', 'Other']);
+      expect([lab('g2l_front_garden'), lab('g2l_side_garden'), lab('g2l_rear_garden'), lab('g2l_other')],
+          ['front garden', 'side garden', 'rear garden', 'Other']);
+      expect(f['g2t_other_text']!['conditionalOn'], 'g2t_other');
+      expect(f['g2l_other_text']!['conditionalOn'], 'g2l_other');
     });
     test('the whole sentence, as the client wrote it', () {
       expect(
@@ -98,13 +102,12 @@ void main() {
   });
 
   group('A3 Electricity: Dated beside the meter location', () {
-    test('one Dated tick, in the Electricity Metre group, right after the location ticks', () {
-      final f = screens['val_electric_material']!;
-      expect(f['cb_em_dated']!['label'], 'Dated');
-      final ids = f.keys.toList();
-      expect(ids.indexOf('cb_em_dated'), ids.indexOf('et_em_other_text') + 1);
-      expect(ids.indexOf('cb_em_dated') < ids.indexOf('label_electric'), isTrue, reason: 'before the Electric Material group');
-      expect(f.values.where((x) => (x['label'] as String).toLowerCase() == 'dated').length, 1);
+    test('the imported Electricity screen has one dated tick; the old Dated tick is gone from the tree', () {
+      // 30 Nov 2026: val_electric_material is replaced by the Inspection Electricity screen.
+      expect(screens.keys, isNot(contains('val_electric_material')));
+      final f = screens['activity_service_about_electricity']!;
+      expect(f['cb_dated_electrical_system']!['label'], 'Dated or old installation');
+      expect(f.values.where((x) => (x['label'] as String).toLowerCase().contains('dated')).length, 1);
     });
     test('location only keeps the client sentence', () {
       expect(say('val_electric_material', ticks(['cb_em_stairs'])),
@@ -126,13 +129,13 @@ void main() {
     });
     test('the year is part of the Extension sentence', () {
       expect(say('general_details', ticks(['cb_ext_side', 'cb_ext_rear'], {'et_age_extension': '1995'})),
-          'The property has been extended in 1995 to provide side and rear accommodation.');
+          'Extended: The property has been extended in 1995 to provide side and rear accommodation.');
     });
     test('no year: the sentence is exactly as before', () {
-      expect(say('general_details', ticks(['cb_ext_loft'])), 'The property has been extended to provide loft accommodation.');
+      expect(say('general_details', ticks(['cb_ext_loft'])), 'Extended: The property has been extended to provide loft accommodation.');
     });
     test('a year with no extension type still prints', () {
-      expect(say('general_details', {'et_age_extension': '2008'}), 'The property has been extended in 2008.');
+      expect(say('general_details', {'et_age_extension': '2008'}), 'Extended: The property has been extended in 2008.');
     });
     test('Year Built sentence is unaffected', () {
       final out = say('general_details', ticks(['cb_ext_two'], {'et_age': '1960', 'et_age_extension': '1995'}));
@@ -147,14 +150,17 @@ void main() {
 
   group('A5 three roofs, three sentences', () {
     test('Pitched no longer offers the flat-roof materials; Flat has them', () {
-      final p = screens['val_pitched_roof']!;
-      for (final gone in ['cb_r_felt', 'cb_r_rubber', 'cb_r_single']) {
+      // 30 Nov 2026: the imported Inspection roof covering screens replace the three old roof screens.
+      final p = screens['outside_property_about_roof_layout']!;
+      for (final gone in ['cb_mineral_felt', 'cb_rubber', 'cb_single_ply_membrane']) {
         expect(p.keys, isNot(contains(gone)), reason: gone);
       }
-      final f = screens['val_flat_roof']!;
-      expect([f['cb_fr_felt']!['label'], f['cb_fr_rubber']!['label'], f['cb_fr_single']!['label']],
+      final f = screens['outside_property_about_roof_layout__flat']!;
+      expect([f['cb_mineral_felt']!['label'], f['cb_rubber']!['label'], f['cb_single_ply_membrane']!['label']],
           ['mineral felt', 'rubber membrane', 'single-ply membrane']);
-      expect(f['et_fr_other_text']!['conditionalOn'], 'cb_fr_other');
+      expect(f['etRoofMaterialOther']!['conditionalOn'], 'cb_other_78');
+      expect(screens.keys, isNot(contains('val_pitched_roof')));
+      expect(screens.keys, isNot(contains('val_flat_roof')));
     });
     test('Pitched keeps the client sentence', () {
       expect(say('val_pitched_roof', ticks(['cb_r_clay', 'cb_r_metal'])), 'The roof covering is formed in clay tiles and metal sheeting.');
@@ -213,7 +219,8 @@ void main() {
 
   group('A8 Rainwater Goods: "and associated fittings" is fixed text', () {
     test('no tick for it any more', () {
-      expect(screens['val_rainwater_goods']!.keys, isNot(contains('cb_rw_fittings')));
+      expect(screens.keys, isNot(contains('val_rainwater_goods')));
+      expect(screens['activity_outside_property_rwg_about']!.keys.where((k) => k.contains('fittings')), isEmpty);
     });
     test('the whole list as the client typed it', () {
       expect(
@@ -258,12 +265,8 @@ void main() {
     const noRear = 'Restricted access: Access to the rear or external elevations of the property was not available. '
         'Consequently, I was unable to inspect or comment on the condition or composition of the rear grounds. '
         'Comments are limited to those external areas that were visible and accessible at the time of the inspection.';
-    test('a Limitations screen comes first in Condition & Restrictions, before Overall Condition', () {
-      expect(nodes['val_limitations']!['title'], 'Limitations');
-      expect(nodes['val_limitations']!['parentId'], isNull);
-      expect(order.indexOf('val_limitations') + 1, order.indexOf('overall_condition'));
-      expect((nodes['val_limitations']!['order'] as int) < (nodes['overall_condition']!['order'] as int), isTrue);
-      expect([for (final f in screens['val_limitations']!.values) f['label']], ['No Restrictions', 'No Rear Access']);
+    test('the Limitations screen is gone from Condition (30 Nov 2026); old surveys keep printing it', () {
+      expect(nodes.keys, isNot(contains('val_limitations')));
     });
     test('the standard text is always there', () {
       expect(engine.buildPhrases('val_limitations', {'cb_lim_no_restrictions': 'false'}), [standard]);
