@@ -742,30 +742,6 @@
     "Very poor"
    ]
   },
-  "val_gas": {
-   "actv_gas_supply": [
-    "Mains",
-    "None"
-   ],
-   "actv_condition_gas": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_water": {
-   "actv_water_supply": [
-    "Mains",
-    "Private"
-   ],
-   "actv_condition_water": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
   "val_damp_meter": {
    "actv_damp_meter": [
     "Damp Found",
@@ -784,56 +760,8 @@
     "Reasonable with repair"
    ]
   },
-  "val_pitched_roof": {
-   "actv_condition_pitched_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_flat_roof": {
-   "actv_condition_flat_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_other_roof": {
-   "actv_condition_other_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
   "val_flashings": {
    "actv_condition_flashings": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_rainwater_goods": {
-   "actv_condition_rainwater": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_chimney_stacks": {
-   "actv_condition_chimney": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_walls_type": {
-   "actv_condition_walls": [
     "Good",
     "Reasonable",
     "Fair",
@@ -888,56 +816,8 @@
     "Very poor"
    ]
   },
-  "val_drainage": {
-   "actv_condition_drainage": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_roof_space": {
-   "actv_condition_roof_space": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_ceilings": {
-   "actv_condition_ceilings": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_walls_internal": {
-   "actv_condition_walls_int": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
   "val_chimney_breasts": {
    "actv_condition_chimney_br": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_external_joinery": {
-   "actv_condition_ext_joinery": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_kitchen": {
-   "actv_condition_kitchen": [
     "Good",
     "Reasonable",
     "Fair",
@@ -968,19 +848,86 @@
     "Very poor"
    ]
   },
-  "val_electric_material": {
-   "actv_condition_electric": [
-    "Good",
-    "Reasonable",
+  "activity_inside_property_repair_insect_infestation": {
+   "actv_insect_infestation": [
+    "No wood-boring",
+    "Wood boring noted"
+   ]
+  },
+  "activity_outside_property_condition": {
+   "android_material_design_spinner3": [
     "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
     "Very poor"
    ]
   },
-  "val_hot_water_central_heating": {
-   "actv_condition_hw_ch": [
-    "Good",
-    "Reasonable",
+  "activity_outside_property_main_wall_repairs_near_by_tress": {
+   "actv_trees": [
+    "Tree defects noted",
+    "Trees"
+   ]
+  },
+  "activity_outside_property_main_walls_damp": {
+   "actv_status": [
+    "Damp found",
+    "No damp found"
+   ]
+  },
+  "activity_outside_property_main_walls_ews1": {
+   "actv_ews1": [
+    "EWS1 form not required",
+    "EWS1 form required"
+   ]
+  },
+  "activity_outside_property_rwg_about": {
+   "actv_condition": [
     "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
+    "Very poor"
+   ]
+  },
+  "activity_outside_property_stacks": {
+   "actv_stack_appearance": [
+    "dummy"
+   ],
+   "actv_stack_number": [
+    "Multiple",
+    "One",
+    "Three",
+    "Two"
+   ]
+  },
+  "activity_outside_property_windows_aboutwindow": {
+   "actv_condition": [
+    "Very poor"
+   ],
+   "actv_status": [
+    "BS EN noted",
+    "No BS EN"
+   ]
+  },
+  "activity_services_main_gas": {
+   "actv_condition": [
+    "Metre",
+    "Metre not found"
+   ]
+  },
+  "activity_services_water_main_water": {
+   "actv_g3_stopcock": [
+    "Not found",
+    "Stopcock found"
+   ]
+  },
+  "outside_property_about_roof_layout__flat": {
+   "actv_condition": [
+    "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
     "Very poor"
    ]
   }

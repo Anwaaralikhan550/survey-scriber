@@ -93,3 +93,25 @@ Order changed on 30 Nov: Inspection items first (small, certain), then the Valua
 1. Valuation uses the Inspection screens directly (same fields, same bank, same engine for those screens).
 2. Valuation screens the client's file does not mention stay as they are; only what the file says changes (Condition and Restrictions: no restrictions header, no Limitation, Overall Condition keeps a notes box instead of the restrictions box, Valuation Consideration stays; Valuation and Completions: only the 3 sentences + one Inspection notes box, General Remarks removed).
 Mapping of every client paragraph to its Inspection screen: `tmp/client-edits-2026-11-30/IMPORT_MAP.txt`.
+
+## G. Valuation rebuild (1 Dec 2026, branch valuation-import-wip) - built, local only
+User order 1 Dec: "kaam shuru karo, sara complete karo, jo pata nahi wo chor do, client se wazahat mang lunga".
+
+Design as built:
+- 41 Inspection screens (outside limitations/stacks/roofs/rainwater/main walls/windows, inside limitations/roof structure/ceilings/walls/floors/built-in fittings, services) are copied into the Valuation tree (`tool/valuation_tree/import_inspection.py`, idempotent). Their rules are the Inspection rules (same ticks, gates, legacy answers); the sentence of each rule is a Valuation bank key `VB.<screen>.<RULE_ID>` (`valuationRuleKey`), engine hook `InspectionPhraseEngine.verbatimPhrasesWithTexts`.
+- The client's wording per rule: `tool/valuation_tree/client_sentences.py` (74 sentences); `python tool/valuation_tree/build_bank.py` writes the bank (rules the file does not mention = empty text = switched off, portal can switch on); `python tool/valuation_tree/gen_tests.py` writes the generated test (one case per rule).
+- General Details keeps its own fields (the client's lists of 13/17/23 Nov); only the wording changed (prefixes, advisory tails removed), order = client's, Party Disclosure first, Finishes sentence, Purpose sentence, concrete/precast advisory, tenure list.
+- Accommodation = 7 per-floor Inspection screens (table row per floor; PDF/Word skip their field lists); Ground/Other Structures = Parking, Garage, Outbuilding, Garden sentences with new tick lists.
+- Condition: section renamed "Condition", Limitations screen removed, restrictions box = Notes ("Notes on the overall condition: ..."). Valuation and Completions: purchase-price sentence + reinstatement sentences + higher-reinstatement; other sentences switched off. General Remarks = one box "Inspection notes".
+- Tree `bundledVersion` 9.
+
+Open for the client (not guessed, wording kept as sent unless said):
+1. Chimney description: "constructed of ... and some or all the stacks are ..." is two sentences here ("Some or all the stacks are original.").
+2. Rainwater goods: his list has a stray "concrete" after "other"; dropped ("... comprise {list} gutters, downpipes, and associated fittings").
+3. Typos kept word for word: "the roof covering appear in", "non-standards for of construction", "some lender may regard", "Moisture metre readings", "Metre:".
+4. Option lists in his slash lists differ a little from the Inspection option lists (weather has cloudy/other, no sunny/cold/rainy; tenure; wall type list; heating "Air Source Heat Pump/Forced Air/Ground Source" as boiler options). Form lists were not changed except tenure and floors.
+5. Status sentence: his example carries furnishing + floor text; here Status = occupancy only, Finishes is its own sentence.
+6. Reinstatement: kept the "estimated reinstatement cost for this property is <figure>" sentence (his 3 samples show no figure). Other valuation sentences (share, retention, estimated value...) are switched off, their fields are still in the form.
+7. Garage / Outbuilding on the Outside screens (val_garage, val_outbuildings) and the other Valuation screens his file does not mention are unchanged.
+8. Weekly tally (valuation jobs): needs his steps (booking vs new valuation).
+Old surveys: the single `no_of_rooms` count still prints as the one total row; old answers of removed screens stay in the database but no longer print.

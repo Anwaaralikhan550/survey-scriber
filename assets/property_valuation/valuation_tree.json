@@ -460,7 +460,7 @@
         },
         {
           "id": "accommodation_summary",
-          "title": "Accommodation Summary",
+          "title": "Ground/Other Structures",
           "type": "screen",
           "parentId": null,
           "order": 2,
