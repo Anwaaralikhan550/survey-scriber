@@ -139,7 +139,7 @@ S = {
                'the {OIL_TANK_LOCATION}.'),
     'g3_stopcock': ('Stopcock found: There is an independent mains water supply to the property. The stopcock within the '
                     'property is located {WATER_STOPCOCK_LOCATION}.'),
-    'g4_boiler': 'Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in the {HEAT_BOILER_LOCATION}.',
+    'g4_boiler': 'Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.',
     'g5_boiler': ('Water heating: The hot water is provided by the {HEAT_WATER_BOILER_TYPE} that is installed in the '
                   '{HEAT_WATER_BOILER_LOCATION}.'),
     'g6_public': 'Septic Tank: The property is connected to a public sewer.',
@@ -179,6 +179,12 @@ GENERAL_DETAILS = {
                                               'construction. Consequently, the availability of mortgage finance may be more '
                                               'limited than for traditionally constructed properties. Further enquiries to your '
                                               'lender or broker is recommended.'),
+    # Ground / Other Structures
+    'VB.accommodation_summary.PARKING': 'Parking: The property comes with {LIST}.',
+    'VB.accommodation_summary.GARAGE': 'Garage: The property comes with {LIST}.',
+    'VB.accommodation_summary.OUTBUILDING': 'Outbuilding: The external structures on the grounds include {LIST}.',
+    'VB.accommodation_summary.GARDEN': 'The property benefits from garden areas.',
+    'VB.accommodation_summary.GARDEN_AREAS': 'The property benefits from garden areas to the {LIST} of the property.',
     # Condition: the restrictions box becomes a notes box
     'VB.overall_condition.RESTRICTIONS': 'Notes: {RESTRICTIONS}',
     # Valuation and Completions: only the valuation sentence, the reinstatement sentences and the higher-reinstatement one

@@ -261,6 +261,10 @@ class ReportBuilder {
   List<AccommodationScheduleRow> _buildValuationAccommodationSchedule(
     V2RawReportData rawData,
   ) {
+    // Per floor, as the client's table (29 Nov 2026): the Inspection floor screens now in the Valuation form.
+    final perFloor = _buildAccommodationSchedule(rawData);
+    if (perFloor.isNotEmpty) return perFloor;
+    // Surveys saved with the single "no_of_rooms" screen keep their one total row.
     final answers = _answersForScreen(rawData, 'no_of_rooms');
     if (answers.isEmpty) return const [];
 
@@ -2521,8 +2525,10 @@ class ReportBuilder {
 
     // Valuation room counts are structured accommodation data. Rendering the
     // temporary count prose beside the table is redundant and less readable.
-    if (!isInspection && normalizedId == 'no_of_rooms') {
+    if (!isInspection && (normalizedId == 'no_of_rooms' || normalizedId.startsWith('activity_no_of_rooms'))) {
       phrases = const [];
+      // The per-floor screens (client, 29 Nov 2026) are the rows of the accommodation table, not field tables.
+      fields = const [];
     }
 
     final userNote = _noteForScreen(rawData, node.id);

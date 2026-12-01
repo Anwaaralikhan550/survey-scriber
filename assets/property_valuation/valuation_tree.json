@@ -69,21 +69,392 @@
       "description": "Accommodation summary, location, and road details",
       "nodes": [
         {
-          "id": "no_of_rooms",
+          "id": "activity_no_of_room_on_each_floor",
           "title": "Accommodation",
+          "type": "group",
+          "order": 1
+        },
+        {
+          "id": "activity_no_of_rooms",
+          "title": "Lower Ground",
           "type": "screen",
-          "parentId": null,
-          "order": 1,
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 2,
           "fields": [
-            { "id": "et_liv", "label": "Living Rooms", "type": "number" },
-            { "id": "et_bed", "label": "Bed Rooms", "type": "number" },
-            { "id": "et_bath", "label": "Bath or Shower", "type": "number" },
-            { "id": "et_wc", "label": "Separate Toilet", "type": "number" },
-            { "id": "et_kit", "label": "Kitchen", "type": "number" },
-            { "id": "et_ut", "label": "Utility Room", "type": "number" },
-            { "id": "et_con", "label": "Conservatory", "type": "number" },
-            { "id": "et_other_name", "label": "Name of other", "type": "text" },
-            { "id": "et_other", "label": "No.of room for other", "type": "number" }
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine2",
+              "label": "Address Line 2",
+              "type": "text"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "Number",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__ground",
+          "title": "Ground",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 4,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__first",
+          "title": "First",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 6,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__second",
+          "title": "Second",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 8,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__third",
+          "title": "Third",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 10,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__other",
+          "title": "Other",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 12,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "id": "activity_no_of_rooms__roof_space",
+          "title": "Roof Space",
+          "type": "screen",
+          "parentId": "activity_no_of_room_on_each_floor",
+          "order": 14,
+          "fields": [
+            {
+              "id": "ar_etFirstName",
+              "label": "Living Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etLastName",
+              "label": "Bed Rooms",
+              "type": "number"
+            },
+            {
+              "id": "ar_etAddressLine1",
+              "label": "Bath or Shower",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCity",
+              "label": "Separate Toilet",
+              "type": "number"
+            },
+            {
+              "id": "ar_etPinCode",
+              "label": "Kitchen",
+              "type": "number"
+            },
+            {
+              "id": "ar_etCountry",
+              "label": "Utility Room",
+              "type": "number"
+            },
+            {
+              "id": "ar_etConservatory",
+              "label": "Conservatory",
+              "type": "number"
+            },
+            {
+              "id": "ar_etNote",
+              "label": "Name of other",
+              "type": "text"
+            },
+            {
+              "id": "etNoOfRoomsOther",
+              "label": "No.of room for other",
+              "type": "number"
+            }
           ]
         },
         {
@@ -93,19 +464,40 @@
           "parentId": null,
           "order": 2,
           "fields": [
-            { "id": "label_parking_type", "label": "Parking Type", "type": "label" },
-            { "id": "cb_garage", "label": "Garage", "type": "checkbox" },
-            { "id": "cb_single", "label": "Single", "type": "checkbox" },
-            { "id": "cb_double", "label": "Double", "type": "checkbox" },
-            { "id": "cb_parking_space", "label": "Parking Space", "type": "checkbox" },
-            { "id": "cb_car_port", "label": "Car Port", "type": "checkbox" },
-            { "id": "cb_none", "label": "None", "type": "checkbox" },
+            { "id": "label_parking_type", "label": "Parking", "type": "label" },
+            { "id": "cb_parking_private", "label": "private parking", "type": "checkbox" },
+            { "id": "cb_parking_space", "label": "allocated parking", "type": "checkbox" },
+            { "id": "cb_car_port", "label": "a carport", "type": "checkbox" },
+            { "id": "cb_parking_communal", "label": "communal parking spaces", "type": "checkbox" },
             { "id": "cb_other_720", "label": "Other", "type": "checkbox" },
             { "id": "et_other_792", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_720" },
-            { "id": "label_external_features", "label": "External Features", "type": "label" },
-            { "id": "cb_external_outbuildings", "label": "Outbuildings", "type": "checkbox" },
+            { "id": "cb_none", "label": "None", "type": "checkbox" },
+            { "id": "label_garage_type", "label": "Garage", "type": "label" },
+            { "id": "cb_single", "label": "single", "type": "checkbox" },
+            { "id": "cb_double", "label": "double", "type": "checkbox" },
+            { "id": "cb_detached", "label": "detached", "type": "checkbox" },
+            { "id": "cb_semi_detached", "label": "semi-detached", "type": "checkbox" },
+            { "id": "cb_garage_block", "label": "garage in a block of garages", "type": "checkbox" },
+            { "id": "cb_garage_other", "label": "Other", "type": "checkbox" },
+            { "id": "et_garage_other_text", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_garage_other" },
+            { "id": "label_external_features", "label": "Outbuilding", "type": "label" },
+            { "id": "cb_ob_summer", "label": "summer house", "type": "checkbox" },
+            { "id": "cb_ob_office", "label": "office", "type": "checkbox" },
+            { "id": "cb_ob_workshop", "label": "workshop", "type": "checkbox" },
+            { "id": "cb_ob_annex", "label": "annex", "type": "checkbox" },
+            { "id": "cb_ob_games", "label": "games room", "type": "checkbox" },
+            { "id": "cb_ob_gym", "label": "gym", "type": "checkbox" },
+            { "id": "cb_external_outbuildings", "label": "Other outbuilding", "type": "checkbox" },
             { "id": "et_describe", "label": "Describe", "type": "text", "conditionalOn": "cb_external_outbuildings" },
-            { "id": "cb_external_garden", "label": "Garden", "type": "checkbox" }
+            { "id": "label_garden", "label": "Garden", "type": "label" },
+            { "id": "cb_external_garden", "label": "Garden", "type": "checkbox" },
+            { "id": "cb_gd_front", "label": "front", "type": "checkbox" },
+            { "id": "cb_gd_side", "label": "side", "type": "checkbox" },
+            { "id": "cb_gd_rear", "label": "rear", "type": "checkbox" },
+            { "id": "cb_gd_communal", "label": "communal", "type": "checkbox" },
+            { "id": "cb_gd_courtyard", "label": "courtyard", "type": "checkbox" },
+            { "id": "cb_gd_other", "label": "Other", "type": "checkbox" },
+            { "id": "et_gd_other_text", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_gd_other" }
           ]
         }
       ]

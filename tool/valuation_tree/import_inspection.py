@@ -63,11 +63,17 @@ SERVICES = [
     ('activity_services_water_heating_gas_heating', 'Water Heating'),
     ('activity_services_drainage', 'Drainage'),
 ]
+# Accommodation per floor (client file: table with Lower ground / Ground / First / Roof space rows): the Inspection group
+ACCOMMODATION_GROUP = 'activity_no_of_room_on_each_floor'
+ACCOMMODATION = [
+    'activity_no_of_rooms', 'activity_no_of_rooms__ground', 'activity_no_of_rooms__first', 'activity_no_of_rooms__second',
+    'activity_no_of_rooms__third', 'activity_no_of_rooms__other', 'activity_no_of_rooms__roof_space',
+]
 # Valuation screens the imported ones replace (the client's file has these headings with the Inspection wording)
 REPLACED = [
     'val_pitched_roof', 'val_flat_roof', 'val_other_roof', 'val_roof',
     'val_rainwater_goods', 'val_chimney_stacks', 'val_walls_type', 'val_external_joinery',
-    'val_drainage',
+    'val_drainage', 'no_of_rooms',
     'val_roof_space', 'val_ceilings', 'val_walls_internal', 'val_kitchen',
     'val_electric_material', 'val_gas', 'val_oil_lpg', 'val_water', 'val_hot_water_central_heating',
 ]
@@ -104,6 +110,22 @@ def main():
             t.remove(sid)
             existing.discard(sid)
     # imported screens come first in their group (doc order); the Valuation screens nobody asked about follow
+    if ACCOMMODATION_GROUP not in existing:
+        group = json.loads(json.dumps(insp[ACCOMMODATION_GROUP]))
+        group['title'] = 'Accommodation'
+        group['order'] = 1
+        group.pop('parentId', None)
+        t.add_before('accommodation_summary', group)
+        existing.add(ACCOMMODATION_GROUP)
+    last = ACCOMMODATION_GROUP
+    for sid in ACCOMMODATION:
+        if sid in existing:
+            last = sid
+            continue
+        n = json.loads(json.dumps(insp[sid]))
+        t.add_after(last, n)
+        existing.add(sid)
+        last = sid
     put(OUTSIDE, 'outside_property', 'outside_property', 1)
     put(INSIDE, 'inside_property', 'inside_property', 1)
     put(SERVICES, 'inside_property', INSIDE[-1][0], 30)

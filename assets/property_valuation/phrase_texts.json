@@ -5733,7 +5733,8 @@
       "text": "The property provides accommodation comprising {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.accommodation_summary.NO_PARKING": {
       "screenId": "accommodation_summary",
@@ -5742,7 +5743,7 @@
     },
     "VB.accommodation_summary.PARKING": {
       "screenId": "accommodation_summary",
-      "text": "Off-street parking is provided by way of {LIST}.",
+      "text": "Parking: The property comes with {LIST}.",
       "allowedTokens": [
         "{LIST}"
       ]
@@ -5766,7 +5767,7 @@
     },
     "VB.accommodation_summary.GARDEN": {
       "screenId": "accommodation_summary",
-      "text": "The property benefits from garden areas to the front and/or rear.",
+      "text": "The property benefits from garden areas.",
       "allowedTokens": []
     },
     "VB.accommodation_summary.GARDEN_INSPECTED": {
@@ -7277,7 +7278,7 @@
     },
     "VB.activity_services_heating_about_heating.G4_BOILER": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in the {HEAT_BOILER_LOCATION}.",
+      "text": "Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.",
       "allowedTokens": [
         "{HEAT_BOILER_LOCATION}",
         "{HEAT_BOILER_TYPE}"
@@ -7534,6 +7535,27 @@
       "screenId": "general_details",
       "text": "Concrete/Precast Concrete Walls: Where the property is of concrete or precast concrete panel construction, some lender may regard this as non-standards for of construction. Consequently, the availability of mortgage finance may be more limited than for traditionally constructed properties. Further enquiries to your lender or broker is recommended.",
       "allowedTokens": []
+    },
+    "VB.accommodation_summary.GARAGE": {
+      "screenId": "accommodation_summary",
+      "text": "Garage: The property comes with {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.OUTBUILDING": {
+      "screenId": "accommodation_summary",
+      "text": "Outbuilding: The external structures on the grounds include {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.GARDEN_AREAS": {
+      "screenId": "accommodation_summary",
+      "text": "The property benefits from garden areas to the {LIST} of the property.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
     }
   }
 }
