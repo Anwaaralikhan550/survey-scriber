@@ -1,6 +1,8 @@
 import '../../../core/utils/number_to_words.dart';
+import '../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../property_inspection/domain/models/inspection_models.dart';
 import '../../property_inspection/domain/option_labels.dart';
+import 'valuation_inspection_screens.dart';
 import 'valuation_phrase_catalog.dart';
 import 'valuation_verbatim.dart';
 import 'valuation_verbatim_spec.dart';
@@ -89,6 +91,15 @@ class ValuationPhraseEngine {
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep
   /// printing theirs through [_buildPhrasesLegacy], which is empty for the new ticks.
   List<String> _buildPhrasesRaw(String screenId, Map<String, String> answers) {
+    // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
+    // client's own Valuation sentence for each, one bank key per rule.
+    if (kValuationInspectionScreens.contains(screenId)) {
+      return InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
+        screenId,
+        {...answers, ...?kValuationAlwaysTicked[screenId]},
+        (rule) => _catalog.textOf(valuationRuleKey(screenId, rule.id)),
+      );
+    }
     final override = _clientOverride(screenId, answers);
     if (override != null) return override;
     return [
@@ -1118,29 +1129,32 @@ class ValuationPhraseEngine {
       if (s != null && s.isNotEmpty) phrases.add(s);
     }
 
+    // Status and Finishes (client, 29 Nov 2026): "Status: At the time of my inspection, the property was occupied." and
+    // "At the time of the inspection, the property is partly furnished, and the floors are fully covered."
     final status = _say(answers, 'actv_status');
-    final finishes = _say(answers, 'actv_finishes');
-    final carpeted = _say(answers, 'actv_carpeted');
-    if (status.isNotEmpty || finishes.isNotEmpty || carpeted.isNotEmpty) {
-      final parts = <String>[];
-      if (status.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_STATUS', {'{STATUS}': status.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (finishes.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_FINISHES', {'{FINISHES}': finishes.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (carpeted.isNotEmpty) {
-        final p = _k('VB.general_details.AT_INSPECTION_CARPETED', {'{CARPETED}': carpeted.toLowerCase()});
-        if (p != null) parts.add(p);
-      }
-      if (parts.isNotEmpty) put(_k('VB.general_details.AT_INSPECTION', {'{LIST}': _toWords(parts)}));
+    if (status.isNotEmpty) put(_k('VB.general_details.STATUS', {'{STATUS}': status.toLowerCase()}));
+    final finishes = _say(answers, 'actv_finishes').toLowerCase().replaceAll('partially furnished', 'partly furnished');
+    final carpetedStored = _val(answers, 'actv_carpeted');
+    final carpeted = const {'Fully': 'fully covered', 'Partially': 'partially covered', 'Uncovered': 'uncovered'}[carpetedStored] ??
+        _say(answers, 'actv_carpeted').toLowerCase();
+    if (finishes.isNotEmpty && carpeted.isNotEmpty) {
+      put(_k('VB.general_details.FINISHES', {'{FINISHES}': finishes, '{CARPETED}': carpeted}));
+    } else if (finishes.isNotEmpty) {
+      put(_k('VB.general_details.FINISHES_ONLY', {'{FINISHES}': finishes}));
+    } else if (carpeted.isNotEmpty) {
+      put(_k('VB.general_details.FLOORS_ONLY', {'{CARPETED}': carpeted}));
     }
 
+    // Purpose (client, 29 Nov 2026): "... for the purpose of calculating the market value / shared ownership / staircasing /
+    // help to buy repayment / compulsory purchase / other value of the subject property."
     final reason = _val(answers, 'actv_vl_reason');
     if (reason.isNotEmpty && OptionLabels.named(answers, 'actv_vl_reason')) {
-      put(_k('VB.general_details.PURPOSE', {'{REASON}': _say(answers, 'actv_vl_reason')}));
+      final words = const {
+            'Market Value': 'market',
+            'Help to Buy': 'help to buy repayment',
+          }[reason] ??
+          _say(answers, 'actv_vl_reason').toLowerCase();
+      put(_k('VB.general_details.PURPOSE', {'{REASON}': words}));
     }
 
     final weather = _say(answers, 'actv_weather');
@@ -1243,6 +1257,10 @@ class ValuationPhraseEngine {
     }
     if (built.isNotEmpty) {
       put(_k('VB.general_details.CONSTRUCTION', {'{LIST}': _toWords(built)}));
+    }
+    // Concrete or precast concrete (client, 29 Nov 2026): the lender advisory sentence.
+    if (_isChecked(answers['cb_c_concrete']) || _isChecked(answers['cb_c_precast'])) {
+      put(_k('VB.general_details.CONCRETE_ADVISORY'));
     }
 
     // Surveys saved with the earlier Construction ticks keep their old wording.
@@ -2399,19 +2417,9 @@ class ValuationPhraseEngine {
   List<String> _generalRemarks(Map<String, String> answers) {
     final phrases = <String>[];
 
+    // One text box, "Inspection notes" (client, 29 Nov 2026); the earlier client, agent and special-instruction boxes are gone.
     final remarks = _val(answers, 'et_general_remarks');
     if (remarks.isNotEmpty) phrases.add(_capitalizeFirst(remarks));
-
-    final clientNotes = _val(answers, 'et_client_notes');
-    if (clientNotes.isNotEmpty) phrases.add(_capitalizeFirst(clientNotes));
-
-    final agentNotes = _val(answers, 'et_agent_notes');
-    if (agentNotes.isNotEmpty) phrases.add(agentNotes);
-
-    final instructions = _val(answers, 'et_special_instructions');
-    if (instructions.isNotEmpty) {
-      phrases.add(instructions);
-    }
 
     return phrases;
   }

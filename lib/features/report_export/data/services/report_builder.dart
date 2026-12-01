@@ -5,7 +5,6 @@ import '../../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../../property_inspection/domain/models/inspection_models.dart';
 import '../../../property_inspection/presentation/widgets/inspection_fields.dart'
     show shouldShowInspectionField, sanitizeInspectionFieldsForScreen;
-import '../../../property_valuation/domain/valuation_inspection_screens.dart';
 import '../../../property_valuation/domain/valuation_matrix.dart';
 import '../../../property_valuation/domain/valuation_phrase_engine.dart';
 import '../../domain/models/export_config.dart';
@@ -342,7 +341,7 @@ class ReportBuilder {
       'E': 'Outside Property',
       'F': 'F Inside Property',
       'G': 'G Services',
-      'H': 'Restrictions',
+      'H': 'Condition',
       'S': 'Significant Valuation Consideration',
       'valuation_completion': 'Valuation',
     };
@@ -2834,11 +2833,6 @@ class ReportBuilder {
     try {
       if (isInspection && inspectionPhraseEngine != null) {
         return inspectionPhraseEngine!.buildPhrases(screenId, answers);
-      }
-      // The parts of the Valuation form that are Inspection screens (client, 29 Nov 2026) use the Inspection wording.
-      final inspection = inspectionPhraseEngine;
-      if (!isInspection && inspection != null && kValuationInspectionScreens.contains(screenId)) {
-        return inspection.buildPhrases(screenId, answers);
       }
       if (!isInspection && valuationPhraseEngine != null) {
         return valuationPhraseEngine!.buildPhrases(screenId, answers);

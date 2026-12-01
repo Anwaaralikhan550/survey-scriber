@@ -14,12 +14,13 @@
           "fields": [
             { "id": "label_general_property", "label": "General Property Details", "type": "label" },
             { "id": "actv_status", "label": "Status", "type": "dropdown", "options": ["Occupied", "Vacant", "Tenanted"] },
-            { "id": "actv_finishes", "label": "Finishes", "type": "dropdown", "options": ["Unfurnished", "Partially furnished", "Fully furnished"] },
-            { "id": "actv_carpeted", "label": "Carpeted", "type": "dropdown", "options": ["Fully", "Partially"] },
+            { "id": "actv_finishes", "label": "Furnishing", "type": "dropdown", "options": ["Unfurnished", "Partially furnished", "Fully furnished"] },
+            { "id": "actv_carpeted", "label": "Floors", "type": "dropdown", "options": ["Uncovered", "Fully", "Partially"] },
             { "id": "actv_vl_reason", "label": "Valuation Reason", "type": "dropdown", "options": ["Market Value", "Shared Ownership", "Staircasing", "Help to Buy", "Compulsory Purchase", "Other"] },
             { "id": "actv_vl_reason_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_vl_reason=Other", "conditionalValue": "", "conditionalMode": "show" },
             { "id": "actv_weather", "label": "Weather", "type": "dropdown", "options": ["Dry", "Wet", "Overcast", "Sunny", "Cold", "Windy", "Rainy", "Snowing"] },
-            { "id": "actv_tenure", "label": "Tenure", "type": "dropdown", "options": ["Freehold", "Feuhold", "Leasehold", "Commonhold"] },
+            { "id": "actv_tenure", "label": "Tenure", "type": "dropdown", "options": ["Freehold", "Leasehold", "Share of Leasehold", "Other"] },
+            { "id": "actv_tenure_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_tenure=Other", "conditionalValue": "", "conditionalMode": "show" },
             { "id": "label_property_type", "label": "Property Type", "type": "label" },
             { "id": "actv_type", "label": "Property Type", "type": "dropdown", "options": ["Detached house", "Semi-detached house", "End-of-terrace house", "Mid-terrace house", "Purpose-built flat", "Converted flat", "Maisonette", "Bungalow", "Cottage", "Other"] },
             { "id": "actv_type_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_type=Other", "conditionalValue": "", "conditionalMode": "show" },
@@ -58,364 +59,6 @@
             { "id": "cb_ext_loft", "label": "loft", "type": "checkbox" },
             { "id": "et_age_extension", "label": "Age of Extension (Date of Extension)", "type": "number" },
             { "id": "cb_is_listed_building", "label": "Listed Building", "type": "checkbox" }
-          ]
-        },
-        {
-          "id": "activity_property_weather",
-          "title": "Weather",
-          "type": "screen",
-          "order": 2,
-          "fields": [
-            {
-              "id": "android_material_design_spinner",
-              "label": "Current weather",
-              "type": "dropdown",
-              "options": [
-                "Dry",
-                "Wet",
-                "Overcast",
-                "Sunny",
-                "Cold",
-                "Windy",
-                "Rainy",
-                "Snowing"
-              ]
-            },
-            {
-              "id": "android_material_design_spinner2",
-              "label": "Previous weather",
-              "type": "dropdown",
-              "options": [
-                "Dry",
-                "Wet",
-                "Overcast",
-                "Sunny",
-                "Cold",
-                "Windy",
-                "Rainy",
-                "Snowing"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "activity_property_type",
-          "title": "Property Type",
-          "type": "screen",
-          "order": 3,
-          "fields": [
-            {
-              "id": "cb_a2_type",
-              "label": "Property type",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a2_type",
-              "label": "The property is a",
-              "type": "label"
-            },
-            {
-              "id": "a2t_detached",
-              "label": "detached",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_semi_detached",
-              "label": "semi-detached",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_end_of_terrace",
-              "label": "end-of-terrace",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_mid_terrace",
-              "label": "mid-terrace",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_purpose_built_flat",
-              "label": "purpose-built flat",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_converted_flat",
-              "label": "converted flat",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_maisonette",
-              "label": "maisonette",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_bungalow",
-              "label": "bungalow",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_cottage",
-              "label": "cottage",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_house",
-              "label": "house",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_flat",
-              "label": "flat",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2t_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a2t_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_a2_bedrooms",
-              "label": "Providing bedrooms",
-              "type": "dropdown",
-              "options": [
-                "One",
-                "Two",
-                "Three",
-                "Four",
-                "Five",
-                "Six or more"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "activity_property_built_year",
-          "title": "Property Built",
-          "type": "screen",
-          "order": 4,
-          "fields": [
-            {
-              "id": "cb_a2_year_exact",
-              "label": "Exact year known",
-              "type": "checkbox"
-            },
-            {
-              "id": "android_material_design_spinner",
-              "label": "Year built (enter year)",
-              "type": "text"
-            },
-            {
-              "id": "actv_a2_year_band",
-              "label": "Year built band",
-              "type": "dropdown",
-              "options": [
-                "pre-1900",
-                "1900– 1929",
-                "1930–1949",
-                "1950–1969",
-                "1970–1989",
-                "1990–2009",
-                "2010 onwards",
-                "the exact construction date is unknown"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "activity_property_construction",
-          "title": "Construction",
-          "type": "screen",
-          "order": 5,
-          "fields": [
-            {
-              "id": "cb_a3_type",
-              "label": "Construction type",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a3_construction_type",
-              "label": "Constructed using",
-              "type": "label"
-            },
-            {
-              "id": "a3_type_0_traditional_masonry",
-              "label": "traditional masonry",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_solid_wall",
-              "label": "solid wall",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_cavity_wall",
-              "label": "cavity wall",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_timber_frame",
-              "label": "timber frame",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_steel_frame",
-              "label": "steel frame",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_concrete_wall",
-              "label": "concrete wall",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_precast_concrete_panels",
-              "label": "precast concrete panels",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_system_built",
-              "label": "system-built",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a3_type_0_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a3_type_0_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "cb_a3_visible",
-              "label": "Construction identified from visible inspection only",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_extended",
-          "title": "Year Extended",
-          "type": "screen",
-          "order": 6,
-          "fields": [
-            {
-              "id": "android_material_design_spinner",
-              "label": "Extension",
-              "type": "dropdown",
-              "options": [
-                "Not extended",
-                "Extended"
-              ]
-            },
-            {
-              "id": "label_a2_extension",
-              "label": "Extended to provide",
-              "type": "label"
-            },
-            {
-              "id": "a2e_side",
-              "label": "side",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_rear",
-              "label": "rear",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_front",
-              "label": "front",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_single_storey",
-              "label": "single-storey",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_two_storey",
-              "label": "two-storey",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_roof",
-              "label": "roof",
-              "type": "checkbox"
-            },
-            {
-              "id": "a2e_loft",
-              "label": "loft",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_status",
-          "title": "Property Status",
-          "type": "screen",
-          "order": 7,
-          "fields": [
-            {
-              "id": "android_material_design_spinner",
-              "label": "Occupancy",
-              "type": "dropdown",
-              "options": [
-                "Occupied",
-                "Vacant",
-                "Partly occupied"
-              ]
-            },
-            {
-              "id": "android_material_design_spinner2",
-              "label": "Furnishing",
-              "type": "dropdown",
-              "options": [
-                "Fully furnished",
-                "Partly furnished",
-                "Unfurnished"
-              ]
-            },
-            {
-              "id": "android_material_design_spinner3",
-              "label": "Floor covering",
-              "type": "dropdown",
-              "options": [
-                "Fully covered",
-                "Partly covered",
-                "Uncovered"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "activity_listed_building__listed_building",
-          "title": "Listed Building",
-          "type": "screen",
-          "order": 8,
-          "fields": [
-            {
-              "id": "android_material_design_spinner",
-              "label": "Listed building",
-              "type": "dropdown",
-              "options": [
-                "Yes",
-                "No"
-              ]
-            }
           ]
         }
       ]
@@ -4758,20 +4401,9 @@
     },
     {
       "key": "condition_restrictions",
-      "title": "Condition & Restrictions",
+      "title": "Condition",
       "description": "Overall condition and other matters",
       "nodes": [
-        {
-          "id": "val_limitations",
-          "title": "Limitations",
-          "type": "screen",
-          "parentId": null,
-          "order": 1,
-          "fields": [
-            { "id": "cb_lim_no_restrictions", "label": "No Restrictions", "type": "checkbox" },
-            { "id": "cb_lim_no_rear_access", "label": "No Rear Access", "type": "checkbox" }
-          ]
-        },
         {
           "id": "overall_condition",
           "title": "Overall Condition",
@@ -4780,7 +4412,7 @@
           "order": 2,
           "fields": [
             { "id": "actv_overall_condition", "label": "Overall Condition", "type": "dropdown", "options": ["Reasonable", "Reasonable with repair"] },
-            { "id": "et_restrictions", "label": "Restrictions", "type": "text" }
+            { "id": "et_restrictions", "label": "Notes", "type": "text" }
           ]
         },
         {
@@ -4917,19 +4549,12 @@
         },
         {
           "id": "general_remarks",
-          "title": "General Remarks & Notes",
+          "title": "Inspection notes",
           "type": "screen",
           "parentId": null,
           "order": 3,
           "fields": [
-            { "id": "label_general_remarks", "label": "General Remarks", "type": "label" },
-            { "id": "et_general_remarks", "label": "General Remarks", "type": "text" },
-            { "id": "label_client_notes", "label": "Client Notes (Included in Report)", "type": "label" },
-            { "id": "et_client_notes", "label": "Client Notes", "type": "text" },
-            { "id": "label_agent_notes", "label": "Agent Notes (Internal Only)", "type": "label" },
-            { "id": "et_agent_notes", "label": "Agent Notes", "type": "text" },
-            { "id": "label_special_instructions", "label": "Special Instructions (Reference)", "type": "label" },
-            { "id": "et_special_instructions", "label": "Special Instructions", "type": "text" }
+            { "id": "et_general_remarks", "label": "Inspection notes", "type": "text" }
           ]
         },
         {

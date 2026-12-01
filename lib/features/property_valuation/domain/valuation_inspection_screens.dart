@@ -1,16 +1,9 @@
 /// Screens of the Valuation form that are Inspection screens (client file "Inspection for Valuation", 29 Nov 2026):
-/// same ids, same fields. The Valuation report words them with the Inspection engine and the Inspection phrase bank,
-/// so a change in the Inspection tab of the portal reaches both reports.
+/// same ids, same fields. The Valuation report runs the Inspection rules of these screens (same ticks, same gates) and
+/// words each with its own Valuation bank sentence, key `VB.<screen>.<RULE_ID>` (see [valuationRuleKey]).
 ///
 /// Kept in step with tool/valuation_tree/import_inspection.py (a test compares them with the Valuation tree).
 const Set<String> kValuationInspectionScreens = {
-  'activity_property_weather',
-  'activity_property_type',
-  'activity_property_built_year',
-  'activity_property_construction',
-  'activity_property_extended',
-  'activity_property_status',
-  'activity_listed_building__listed_building',
   'activity_outside_property_limitation',
   'activity_outside_property_stacks',
   'activity_outside_property_condition',
@@ -45,4 +38,13 @@ const Set<String> kValuationInspectionScreens = {
   'activity_services_heating_about_heating',
   'activity_services_water_heating_gas_heating',
   'activity_services_drainage',
+};
+
+/// Valuation bank key of the sentence of Inspection rule [ruleId] on [screenId].
+String valuationRuleKey(String screenId, String ruleId) => 'VB.$screenId.${ruleId.toUpperCase()}';
+
+/// Sentences the client's Valuation report always prints ("two fixed sentences" of the outside Limitations): their ticks
+/// count as ticked whatever the surveyor did. The portal switches a sentence off by clearing its text.
+const Map<String, Map<String, String>> kValuationAlwaysTicked = {
+  'activity_outside_property_limitation': {'cb_e0_ground': 'true', 'cb_e0_vantage': 'true'},
 };

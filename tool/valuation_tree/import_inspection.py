@@ -12,7 +12,9 @@ INSP = 'assets/property_inspection/inspection_tree.json'
 VAL = 'assets/property_valuation/valuation_tree.json'
 
 # (inspection screen id, title shown in the valuation form and report or None to keep)
-GENERAL = [
+# Not imported any more: the Valuation General Details screen already carries the client's own lists (13/17/23 Nov);
+# these Inspection screens are taken out again when found in the tree.
+GENERAL_NOT_IMPORTED = [
     ('activity_property_weather', None),
     ('activity_property_type', None),
     ('activity_property_built_year', None),
@@ -97,7 +99,10 @@ def main():
             existing.add(sid)
             last = sid
 
-    put(GENERAL, None, 'general_details', 2)
+    for sid, _ in GENERAL_NOT_IMPORTED:
+        if sid in existing:
+            t.remove(sid)
+            existing.discard(sid)
     # imported screens come first in their group (doc order); the Valuation screens nobody asked about follow
     put(OUTSIDE, 'outside_property', 'outside_property', 1)
     put(INSIDE, 'inside_property', 'inside_property', 1)

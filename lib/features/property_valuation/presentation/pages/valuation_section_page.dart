@@ -101,7 +101,7 @@ class ValuationSectionPage extends ConsumerWidget {
         'valuation_details' => 'Valuation Details',
         'property_assessment' => 'Property Assessment',
         'property_inspection' => 'Property Inspection',
-        'condition_restrictions' => 'Condition & Restrictions',
+        'condition_restrictions' => 'Condition',
         'valuation_completion' => 'Valuation & Completion',
         _ => 'Section $key',
       };

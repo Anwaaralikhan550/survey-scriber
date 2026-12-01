@@ -14538,6 +14538,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
     String screenId,
     Map<String, String> answers, {
     required bool first,
+    String? Function(VerbatimRule rule)? textFor,
   }) {
     final out = <String>[];
     String? lastRuleId;
@@ -14558,12 +14559,17 @@ extension _VerbatimSpec on InspectionPhraseEngine {
               fallbackIsMulti: false,
             )
           : rule.master;
-      var text = _phraseTexts['$master::${rule.sub}'] ?? '';
-      if (text.isEmpty) continue;
+      var text = (textFor != null
+              ? textFor(rule)
+              : _phraseTexts['$master::${rule.sub}']) ??
+          '';
+      if (text.trim().isEmpty) continue;
       var complete = true;
       var count = 0;
       var anyFilled = false;
       for (final token in rule.tokens) {
+        // A bank text that does not use a blank (the Valuation wording is shorter) does not ask for it.
+        if (textFor != null && !text.contains(token.token)) continue;
         final items = _verbatimTokenItems(screenId, token, answers);
         if (items.isEmpty && token.optional) {
           text = text.replaceAll(token.token, '');
