@@ -5427,7 +5427,7 @@
     },
     "VB.overall_condition.RESTRICTIONS": {
       "screenId": "overall_condition",
-      "text": "Notes: {RESTRICTIONS}",
+      "text": "Notes on the overall condition: {RESTRICTIONS}",
       "allowedTokens": [
         "{RESTRICTIONS}"
       ]
@@ -5528,38 +5528,6 @@
       "allowedTokens": [
         "{MATERIALS}"
       ]
-    },
-    "VB.general_details.AT_INSPECTION": {
-      "screenId": "general_details",
-      "text": "At the time of inspection, the property {LIST}.",
-      "allowedTokens": [
-        "{LIST}"
-      ],
-      "retired": true
-    },
-    "VB.general_details.AT_INSPECTION_STATUS": {
-      "screenId": "general_details",
-      "text": "was {STATUS}",
-      "allowedTokens": [
-        "{STATUS}"
-      ],
-      "retired": true
-    },
-    "VB.general_details.AT_INSPECTION_FINISHES": {
-      "screenId": "general_details",
-      "text": "had {FINISHES} finishes",
-      "allowedTokens": [
-        "{FINISHES}"
-      ],
-      "retired": true
-    },
-    "VB.general_details.AT_INSPECTION_CARPETED": {
-      "screenId": "general_details",
-      "text": "was {CARPETED} carpeted throughout",
-      "allowedTokens": [
-        "{CARPETED}"
-      ],
-      "retired": true
     },
     "VB.general_details.PURPOSE": {
       "screenId": "general_details",
@@ -5748,31 +5716,9 @@
         "{LIST}"
       ]
     },
-    "VB.accommodation_summary.OUTBUILDINGS_DESC": {
-      "screenId": "accommodation_summary",
-      "text": "The property includes external outbuildings comprising {DESC}.",
-      "allowedTokens": [
-        "{DESC}"
-      ]
-    },
-    "VB.accommodation_summary.OUTBUILDINGS_INSPECTED": {
-      "screenId": "accommodation_summary",
-      "text": "These were inspected as part of this survey where accessible.",
-      "allowedTokens": []
-    },
-    "VB.accommodation_summary.OUTBUILDINGS": {
-      "screenId": "accommodation_summary",
-      "text": "The property includes external outbuildings, which were inspected as part of this survey where accessible.",
-      "allowedTokens": []
-    },
     "VB.accommodation_summary.GARDEN": {
       "screenId": "accommodation_summary",
       "text": "The property benefits from garden areas.",
-      "allowedTokens": []
-    },
-    "VB.accommodation_summary.GARDEN_INSPECTED": {
-      "screenId": "accommodation_summary",
-      "text": "The gardens were inspected as part of this survey.",
       "allowedTokens": []
     },
     "VB.val_pitched_roof.LEGACY_COVERING": {
@@ -7556,6 +7502,16 @@
       "allowedTokens": [
         "{LIST}"
       ]
+    },
+    "VB.general_details.PARTY_NONE": {
+      "screenId": "general_details",
+      "text": "I am not aware of any conflict of interest in this instruction as defined by the current RICS Valuations Professional Standards incorporating the RICS Valuation - Global Professional Standards and the RICS Rules of Conduct. Should any conflict become apparent before completion of the inspection or report, you will be informed immediately.",
+      "allowedTokens": []
+    },
+    "VB.general_details.PARTY_CONFLICT": {
+      "screenId": "general_details",
+      "text": "I suspect that a conflict-of-interest issue may exist in this transaction as defined by current RICS Valuation Standards and the RICS Rules of Conduct. I am known to one or more persons connected to the property owner or to an interest in the property.",
+      "allowedTokens": []
     }
   }
 }

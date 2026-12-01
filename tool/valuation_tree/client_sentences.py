@@ -151,6 +151,8 @@ S = {
 # The client's General Details sentences (same file): the Valuation General Details screen keeps its own fields and keys;
 # only the wording changes. '' switches a sentence off (the client's file has no such sentence).
 GENERAL_DETAILS = {
+    'VB.general_details.PARTY_NONE': 'I am not aware of any conflict of interest in this instruction as defined by the current RICS Valuations Professional Standards incorporating the RICS Valuation - Global Professional Standards and the RICS Rules of Conduct. Should any conflict become apparent before completion of the inspection or report, you will be informed immediately.',
+    'VB.general_details.PARTY_CONFLICT': 'I suspect that a conflict-of-interest issue may exist in this transaction as defined by current RICS Valuation Standards and the RICS Rules of Conduct. I am known to one or more persons connected to the property owner or to an interest in the property.',
     'VB.general_details.WEATHER': 'Weather: At the time of my inspection, the weather was {WEATHER}.',
     'VB.general_details.WEATHER_NOTE': '',
     'VB.general_details.PROPERTY_TYPE': 'Property type: The property is {ARTICLE} {TYPE}.',
@@ -186,7 +188,7 @@ GENERAL_DETAILS = {
     'VB.accommodation_summary.GARDEN': 'The property benefits from garden areas.',
     'VB.accommodation_summary.GARDEN_AREAS': 'The property benefits from garden areas to the {LIST} of the property.',
     # Condition: the restrictions box becomes a notes box
-    'VB.overall_condition.RESTRICTIONS': 'Notes: {RESTRICTIONS}',
+    'VB.overall_condition.RESTRICTIONS': 'Notes on the overall condition: {RESTRICTIONS}',
     # Valuation and Completions: only the valuation sentence, the reinstatement sentences and the higher-reinstatement one
     'VB.valuation.ESTIMATED_VALUE': '',
     'VB.valuation.OPEN_MARKET_VALUE': '',

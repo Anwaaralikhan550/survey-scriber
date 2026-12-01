@@ -46,8 +46,12 @@ def main():
             t[k]['text'] = text
         else:
             t[k] = {'screenId': k.split('.')[1], 'text': text, 'allowedTokens': sorted(used)}
-    for k in ('AT_INSPECTION', 'AT_INSPECTION_STATUS', 'AT_INSPECTION_FINISHES', 'AT_INSPECTION_CARPETED'):
-        t[f'VB.general_details.{k}']['retired'] = True
+    # Keys the engine no longer asks for (the live bank keeps them for the phones that still do)
+    for k in ('VB.general_details.AT_INSPECTION', 'VB.general_details.AT_INSPECTION_STATUS',
+              'VB.general_details.AT_INSPECTION_FINISHES', 'VB.general_details.AT_INSPECTION_CARPETED',
+              'VB.accommodation_summary.OUTBUILDINGS', 'VB.accommodation_summary.OUTBUILDINGS_DESC',
+              'VB.accommodation_summary.OUTBUILDINGS_INSPECTED', 'VB.accommodation_summary.GARDEN_INSPECTED'):
+        t.pop(k, None)
     n_text = 0
     for r in rules:
         key = f"VB.{r['screen']}.{r['id'].upper()}"

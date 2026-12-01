@@ -2527,8 +2527,6 @@ class ReportBuilder {
     // temporary count prose beside the table is redundant and less readable.
     if (!isInspection && (normalizedId == 'no_of_rooms' || normalizedId.startsWith('activity_no_of_rooms'))) {
       phrases = const [];
-      // The per-floor screens (client, 29 Nov 2026) are the rows of the accommodation table, not field tables.
-      fields = const [];
     }
 
     final userNote = _noteForScreen(rawData, node.id);

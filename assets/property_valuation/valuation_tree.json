@@ -12,6 +12,7 @@
           "parentId": null,
           "order": 1,
           "fields": [
+            { "id": "actv_party_disclosure", "label": "Party Disclosure", "type": "dropdown", "options": ["None", "Conflict"] },
             { "id": "label_general_property", "label": "General Property Details", "type": "label" },
             { "id": "actv_status", "label": "Status", "type": "dropdown", "options": ["Occupied", "Vacant", "Tenanted"] },
             { "id": "actv_finishes", "label": "Furnishing", "type": "dropdown", "options": ["Unfurnished", "Partially furnished", "Fully furnished"] },

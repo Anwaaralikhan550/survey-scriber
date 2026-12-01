@@ -335,7 +335,8 @@ class DocxGeneratorService {
         // See PDF renderer: valuation room counts are rendered only in the
         // structured accommodation schedule, never as a raw field table.
         if (doc.reportType == ReportType.valuation &&
-            screen.screenId == 'no_of_rooms') {
+            (screen.screenId == 'no_of_rooms' ||
+                screen.screenId.startsWith('activity_no_of_rooms'))) {
           continue;
         }
         if (section.key.trim().toUpperCase() == 'D' &&

@@ -1132,6 +1132,12 @@ class ValuationPhraseEngine {
       if (s != null && s.isNotEmpty) phrases.add(s);
     }
 
+    block('party');
+    // Party Disclosure (client, 29 Nov 2026): the first sentence of the report.
+    final party = _val(answers, 'actv_party_disclosure').toLowerCase();
+    if (party == 'none') put(_k('VB.general_details.PARTY_NONE'));
+    if (party == 'conflict') put(_k('VB.general_details.PARTY_CONFLICT'));
+
     block('status');
     // Status and Finishes (client, 29 Nov 2026): "Status: At the time of my inspection, the property was occupied." and
     // "At the time of the inspection, the property is partly furnished, and the floors are fully covered."
@@ -1349,7 +1355,7 @@ class ValuationPhraseEngine {
 
     // Client's order: Weather, Property Type, Property Built, Construction, Year Extended, Status, Finishes, Tenure, Purpose, Listed.
     return [
-      for (final name in const ['weather', 'type', 'year', 'construction', 'extended', 'status', 'tenure', 'purpose', 'listed'])
+      for (final name in const ['party', 'weather', 'type', 'year', 'construction', 'extended', 'status', 'tenure', 'purpose', 'listed'])
         ...?blocks[name],
     ];
   }

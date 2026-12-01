@@ -7,7 +7,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:survey_scriber/features/property_inspection/domain/inspection_phrase_engine.dart' show kVerbatimRules;
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_inspection_screens.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_catalog.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 
@@ -58,6 +60,9 @@ void main() {
     final used = <String>{
       for (final m in RegExp(r"_k\(\s*'(VB\.[A-Za-z0-9_.]+)'").allMatches(src)) m.group(1)!,
       for (final m in RegExp(r"ValuationRule\(\s*'[a-z0-9_]+',\s*'([a-z0-9_]+)',\s*'([A-Z0-9_]+)'").allMatches(src)) 'VB.${m.group(1)}.${m.group(2)}',
+      // The Inspection rules of the imported screens: one key per rule, built by valuationRuleKey.
+      for (final r in kVerbatimRules)
+        if (kValuationInspectionScreens.contains(r.screen)) valuationRuleKey(r.screen, r.id),
     };
     // A key built from a variable, `_k('VB.$screenId.CONCERNS', ...)`, is used for every bank key that ends in that
     // SUB; its bank keys must all exist (checked below against the screens that use it).
