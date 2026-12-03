@@ -100,6 +100,10 @@ class ValuationPhraseEngine {
         (rule) => kValuationRetiredRules.contains(rule.id) ? null : _catalog.textOf(valuationRuleKey(screenId, rule.id)),
       );
       if (screenId == _stacksScreen) return _joinStackSentences(phrases);
+      // The client's list reads "... concrete walls / precast concrete panels / other walls": the panels are not "walls".
+      if (screenId == _wallsOtherScreen && _say(answers, 'actv_wall_type') == 'Precast concrete panels') {
+        return [for (final p in phrases) p.replaceFirst(RegExp(r'precast concrete panels walls\.$'), 'precast concrete panels.')];
+      }
       if (screenId == _heatingScreen) return [...?_heatingSentence(answers), ...phrases];
       return phrases;
     }

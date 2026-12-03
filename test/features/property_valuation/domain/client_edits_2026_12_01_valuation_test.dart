@@ -137,9 +137,14 @@ void main() {
       expect(f.options, ['Solid masonry', 'Cavity', 'Steel frame', 'Concrete', 'Precast concrete panels', 'Other']);
     });
     test('each type prints "constructed of <type> walls"', () {
-      for (final t in const ['Solid masonry', 'Cavity', 'Steel frame', 'Concrete', 'Precast concrete panels']) {
+      for (final t in const ['Solid masonry', 'Cavity', 'Steel frame', 'Concrete']) {
         expect(phrases(other, {'actv_wall_type': t}), [desc(t.toLowerCase())], reason: t);
       }
+      // the client's list: "... concrete walls / precast concrete panels / other walls"
+      expect(phrases(other, {'actv_wall_type': 'Precast concrete panels'}),
+          ['Description: The external walls of the building are constructed of precast concrete panels.']);
+      expect(phrases(other, {'actv_wall_type': 'Precast concrete panels', 'actv_condition': 'Poor'}).last,
+          'Condition: Where visible, the walls appear in poor condition, consistent with their age and construction.');
     });
     test('Other prints the typed words; the condition follows the screen', () {
       expect(phrases(other, {'actv_wall_type': 'Other', 'actv_wall_type_other_text': 'glass curtain'}), [desc('glass curtain')]);
