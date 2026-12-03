@@ -2363,7 +2363,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {
@@ -2373,7 +2373,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {
@@ -2383,7 +2383,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {
@@ -2393,7 +2393,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {
@@ -2403,7 +2403,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {
@@ -2413,7 +2413,7 @@
    "cb_higher_reinstatement": "true"
   },
   "expected": [
-   "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
+   "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
   ]
  },
  {

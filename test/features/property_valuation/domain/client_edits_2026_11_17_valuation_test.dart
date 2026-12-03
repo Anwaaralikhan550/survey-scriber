@@ -286,10 +286,11 @@ void main() {
   });
 
   group('A10 Reinstatement Value and Higher Reinstatement Value', () {
-    const lead = 'The reinstatement cost of your home represents the estimated cost of completely rebuilding the property '
+    // Client sample (1 Dec 2026): the figure comes first, then the definition.
+    const tail = ' The reinstatement cost of your home represents the estimated cost of completely rebuilding the property '
         'if it is destroyed, for example, by fire. This figure differs from the market value of the property, '
         'as it relates solely to the cost of materials and labour required to reconstruct the building to its '
-        'current form. The estimated reinstatement cost for this property is';
+        'current form.';
     test('two new fields at the end of the Valuation screen', () {
       final f = screens['valuation']!;
       expect(f['et_reinstatement_value']!['label'], 'Reinstatement Value');
@@ -301,26 +302,26 @@ void main() {
     });
     test('figures and words, exactly the client sentence', () {
       expect(say('valuation', {'et_reinstatement_value': '517000'}),
-          '$lead £517,000 (Five Hundred and Seventeen Thousand Pounds).');
+          'Reinstatement cost: £517,000 (Five Hundred and Seventeen Thousand Pounds).$tail');
       expect(say('valuation', {'et_reinstatement_value': '£517,000'}),
-          '$lead £517,000 (Five Hundred and Seventeen Thousand Pounds).');
+          'Reinstatement cost: £517,000 (Five Hundred and Seventeen Thousand Pounds).$tail');
       expect(say('valuation', {'et_reinstatement_value': '1250000'}),
-          '$lead £1,250,000 (One Million Two Hundred and Fifty Thousand Pounds).');
+          'Reinstatement cost: £1,250,000 (One Million Two Hundred and Fifty Thousand Pounds).$tail');
     });
     test('the Higher Reinstatement Value tick prints its sentence', () {
       expect(say('valuation', ticks(['cb_higher_reinstatement'])),
-          'The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.');
+          'Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.');
     });
     test('both together keep the order: amount first, then the higher sentence', () {
       final out = engine.buildPhrases('valuation', ticks(['cb_higher_reinstatement'], {'et_reinstatement_value': '517000'}));
       expect(out.length, 2);
-      expect(out[0], startsWith('The reinstatement cost of your home'));
-      expect(out[1], startsWith('The reinstatement cost exceeds'));
+      expect(out[0], startsWith('Reinstatement cost: £517,000'));
+      expect(out[1], startsWith('Higher Reinstatement cost: The reinstatement cost exceeds'));
     });
     test('nothing entered prints nothing; the other Valuation sentences are unchanged', () {
       expect(say('valuation', {}), '');
       expect(say('valuation', {'et_purchase_price': '400000'}),
-          'Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
+          'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
           '£400,000.00 (Four Hundred Thousand Pounds) appears reasonable in current market conditions.');
     });
   });

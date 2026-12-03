@@ -23,14 +23,14 @@ S = {
                       'their age and construction.'),
     'e2_desc_pitched': 'Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.',
     'e2_desc_mansard': 'Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.',
-    'e2_cond_pitched': ('Condition: Where visible, the roof covering appear in {RC_TYPE_CONDITION} condition, consistent with '
-                        'their age and construction.'),
-    'e2_cond_mansard': ('Condition: Where visible, the roof covering appear in {RC_TYPE_CONDITION} condition, consistent with '
-                        'their age and construction.'),
+    'e2_cond_pitched': ('Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with '
+                        'its age and construction.'),
+    'e2_cond_mansard': ('Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with '
+                        'its age and construction.'),
     'e2_old_pitched': OLD_ROOF,
     'e2_old_mansard': OLD_ROOF,
     'e2_flat_desc': 'Flat roof coverings: The flat roof covering over the building is formed in {RC_MATERIAL}.',
-    'e2_flat_cond': ('Condition: Where visible, the roof appear in {RC_TYPE_CONDITION} condition, consistent with their age '
+    'e2_flat_cond': ('Condition: Where visible, the roof appears in {RC_TYPE_CONDITION} condition, consistent with its age '
                      'and construction.'),
     'e2_flat_old': OLD_ROOF,
     'e3_desc': 'Description: The rainwater goods comprise {RWG_TYPE} gutters, downpipes, and associated fittings.',
@@ -61,7 +61,7 @@ S = {
                     'safety requirements. Where required, confirmation of the fire performance of the external wall system can '
                     'only be provided by a suitably qualified fire safety professional following a detailed assessment and, '
                     'where applicable, the issue of a valid EWS1 form.'),
-    'e4_moisture': ('Moisture metre readings: Random moisture readings were taken to accessible internal wall surfaces using a '
+    'e4_moisture': ('Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a '
                     'hand-held electronic moisture meter.'),
     'e4_damp': ('Damp found: Elevated moisture readings were recorded to sections of the internal wall surfaces that include '
                 '{DAMP_LOCATIONS}.'),
@@ -128,12 +128,12 @@ S = {
     'f6_fittings': 'Fittings: The {FT_ROOMS} wall and base units are built from {FITTING_MATERIALS} material.',
     'f6_cond': 'Condition: Where visible, they appear in {FITTING_CONDITION} condition.',
     # Services
-    'g1_meter': ('Metre: There is a mains electricity supply connected to the property, and the meter unit is located '
+    'g1_meter': ('Meter: There is a mains electricity supply connected to the property, and the meter unit is located '
                  '{ELE_METER_LOCATION}.'),
     'g1_cu': 'Consumer unit: There is a consumer unit(s) installed {ELE_CU_LOCATION}.',
     'g1_dated': ('Dated or Old: The installation appears to comprise dated or older electrical components and would require '
                  'upgrading to current standards.'),
-    'g2_meter': ('Gas metre: There is a mains gas connection to the property, and the meter unit is located '
+    'g2_meter': ('Gas meter: There is a mains gas connection to the property, and the meter unit is located '
                  '{GAS_METER_LOCATION}.'),
     'g2_oil': ('Oil tank: The property is served by an oil-fired heating system with a {OIL_TANK_TYPE} storage tank located at '
                'the {OIL_TANK_LOCATION}.'),
@@ -177,10 +177,17 @@ GENERAL_DETAILS = {
                                            'property is listed, your legal adviser should advise you regarding the implications '
                                            'for future alterations, repairs, and maintenance.'),
     'VB.general_details.CONCRETE_ADVISORY': ('Concrete/Precast Concrete Walls: Where the property is of concrete or precast '
-                                              'concrete panel construction, some lender may regard this as non-standards for of '
+                                              'concrete panel construction, some lenders may regard this as non-standard forms of '
                                               'construction. Consequently, the availability of mortgage finance may be more '
                                               'limited than for traditionally constructed properties. Further enquiries to your '
-                                              'lender or broker is recommended.'),
+                                              'lender or broker are recommended.'),
+    # Valuation and Completions: labels and order as in the client's samples (1 Dec 2026)
+    'VB.valuation.PURCHASE_PRICE': ('Valuation: Based on an analysis of recent comparable sales for similar properties in the '
+                                    'locality, the agreed purchase price of {AMOUNT} appears reasonable in current market '
+                                    'conditions.'),
+    'VB.valuation.REINSTATEMENT_ESTIMATE': 'Reinstatement cost: {AMOUNT}.',
+    'VB.valuation.HIGHER_REINSTATEMENT': ('Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is '
+                                          'not unusual and does not indicate an error.'),
     # Ground / Other Structures
     'VB.accommodation_summary.PARKING': 'Parking: The property comes with {LIST}.',
     'VB.accommodation_summary.GARAGE': 'Garage: The property comes with {LIST}.',

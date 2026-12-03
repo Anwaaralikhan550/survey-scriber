@@ -94,17 +94,40 @@ class ValuationPhraseEngine {
     // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
     // client's own Valuation sentence for each, one bank key per rule.
     if (kValuationInspectionScreens.contains(screenId)) {
-      return InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
+      final phrases = InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
         screenId,
         {...answers, ...?kValuationAlwaysTicked[screenId]},
         (rule) => _catalog.textOf(valuationRuleKey(screenId, rule.id)),
       );
+      return screenId == _stacksScreen ? _joinStackSentences(phrases) : phrases;
     }
     final override = _clientOverride(screenId, answers);
     if (override != null) return override;
     return [
       ..._clientLead(screenId, answers),
       ..._buildPhrasesLegacy(screenId, answers),
+    ];
+  }
+
+  static const _stacksScreen = 'activity_outside_property_stacks';
+
+  /// The client's chimney sentence is one: "...constructed of brick and some or all the stacks are original." The two
+  /// Inspection rules (construction, appearance) each print their own sentence; when both did, they become one. The
+  /// sentences are found by the words before their first {TOKEN} in the bank, so a portal edit of the wording keeps working.
+  List<String> _joinStackSentences(List<String> phrases) {
+    String lead(String ruleId) =>
+        (_catalog.textOf(valuationRuleKey(_stacksScreen, ruleId)) ?? '').split('{').first.trim();
+    final first = lead('e1_stack_construction');
+    final second = lead('e1_stack_appearance');
+    if (first.isEmpty || second.isEmpty) return phrases;
+    final i = phrases.indexWhere((p) => p.startsWith(first));
+    final j = phrases.indexWhere((p) => p.startsWith(second));
+    if (i < 0 || j < 0) return phrases;
+    final tail = phrases[j];
+    final merged = '${phrases[i].replaceFirst(RegExp(r'\.\s*$'), '')} and ${tail[0].toLowerCase()}${tail.substring(1)}';
+    return [
+      for (var k = 0; k < phrases.length; k++)
+        if (k == i) merged else if (k != j) phrases[k],
     ];
   }
 
@@ -2462,9 +2485,9 @@ class ValuationPhraseEngine {
       _put(
           phrases,
           joinSentences([
+            _k('VB.valuation.REINSTATEMENT_ESTIMATE', {'{AMOUNT}': amount}),
             _k('VB.valuation.REINSTATEMENT_DEFINITION'),
             _k('VB.valuation.REINSTATEMENT_DIFFERS'),
-            _k('VB.valuation.REINSTATEMENT_ESTIMATE', {'{AMOUNT}': amount}),
           ]));
     }
     if (_isChecked(answers['cb_higher_reinstatement'])) {

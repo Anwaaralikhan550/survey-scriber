@@ -289,7 +289,7 @@ void main() {
         if (!screen.startsWith('val_')) {
           // imported screens: the client sentence names the chosen word
           for (final c in ['Good', 'Reasonable', 'Fair', 'Poor', 'Very poor']) {
-            expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' ? 's' : ''} in ${c.toLowerCase()} condition'),
+            expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' || screen.startsWith('outside_property_about_roof_layout') ? 's' : ''} in ${c.toLowerCase()} condition'),
                 reason: '$screen $id $c');
           }
           continue;
@@ -611,7 +611,7 @@ void main() {
     });
     test('Valuation: the client sentence with the amount in figures and words', () {
       expect(say('valuation', {'et_purchase_price': '325000'}),
-          'Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
+          'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
           '£325,000.00 (Three Hundred and Twenty Five Thousand Pounds) appears reasonable in current market conditions.');
       expect(say('valuation', {'et_purchase_price': '£1,250,500'}),
           contains('£1,250,500.00 (One Million Two Hundred and Fifty Thousand Five Hundred Pounds)'));
