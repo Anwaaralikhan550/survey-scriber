@@ -95,3 +95,6 @@ node_modules/
 # Temporary Claude files
 tmpclaude-*
 tool/phrase_portal/dist/
+
+# built APKs are handed over as files, not kept in git
+tool/phrase_audit/output/*.apk
