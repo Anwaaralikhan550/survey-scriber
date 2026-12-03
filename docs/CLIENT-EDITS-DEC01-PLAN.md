@@ -41,5 +41,5 @@ Rules: wording only from the client's text; step is DONE only when its own tests
 | S5 | DONE (tests pin rainwater concrete, Status/Finishes) |
 | S6 | DONE (tree v10, golden rewritten after review, option_rules, portal test 43 pass, 622 flutter tests pass) |
 | S7 | DONE (pushed d56c463; live valuation bank v30 to v31 after dump, 2 keys added, 14 updated, 18 live-edited kept; portal deployed BUILD d56c463, meta inspection 14 / valuation 10; live bank drives the engine, checked with the served v31 bank) |
-| S8 | DONE (APK v21 arm64 release 33.3 MB, contents checked: tree v10 lists, bank keys, new engine strings in libapp) |
+| S8 | DONE (APK v22 arm64 release 33.3 MB, v21 lacked the precast wording fix; contents checked: tree v10 lists, bank keys, new engine strings in libapp, contents checked: tree v10 lists, bank keys, new engine strings in libapp) |
 | S9 | DONE (docs/Client-Reply-Valuation-2026-12-03.docx: 4 questions + editor link path) |
