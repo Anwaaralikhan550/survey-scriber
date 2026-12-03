@@ -7224,7 +7224,7 @@
     },
     "VB.activity_services_heating_about_heating.G4_BOILER": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.",
+      "text": "",
       "allowedTokens": [
         "{HEAT_BOILER_LOCATION}",
         "{HEAT_BOILER_TYPE}"
@@ -7251,14 +7251,14 @@
     },
     "VB.activity_services_heating_about_heating.G4_FORCED_AIR": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Forced Air Heating: The property is heated by a forced air heating system with the main unit located in the {HEAT_FORCED_AIR_LOCATION}. Warm air is distributed throughout the property via a network of ducts and vents. The installation was inspected visually only, and no operational testing or assessment of efficiency was undertaken. The property must be maintained in the normal way.",
+      "text": "",
       "allowedTokens": [
         "{HEAT_FORCED_AIR_LOCATION}"
       ]
     },
     "VB.activity_services_heating_about_heating.G4_ASHP": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Air Source Heat Pump: The property is heated by an air source heat pump with the internal unit located in the {HEAT_ASHP_INTERNAL_LOC} and the external unit located to the {HEAT_ASHP_EXTERNAL_LOC} of the property. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
+      "text": "",
       "allowedTokens": [
         "{HEAT_ASHP_EXTERNAL_LOC}",
         "{HEAT_ASHP_INTERNAL_LOC}"
@@ -7266,7 +7266,7 @@
     },
     "VB.activity_services_heating_about_heating.G4_GSHP": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Ground Source Heat Pump: The property is heated by a ground source heat pump with the internal unit located in the {HEAT_GSHP_INTERNAL_LOC}. The associated ground collectors or boreholes are below ground and could not be inspected. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
+      "text": "",
       "allowedTokens": [
         "{HEAT_GSHP_INTERNAL_LOC}"
       ]
@@ -7512,6 +7512,14 @@
       "screenId": "general_details",
       "text": "I suspect that a conflict-of-interest issue may exist in this transaction as defined by current RICS Valuation Standards and the RICS Rules of Conduct. I am known to one or more persons connected to the property owner or to an interest in the property.",
       "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.BOILER_CLIENT": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.",
+      "allowedTokens": [
+        "{LOCATION}",
+        "{TYPE}"
+      ]
     }
   }
 }

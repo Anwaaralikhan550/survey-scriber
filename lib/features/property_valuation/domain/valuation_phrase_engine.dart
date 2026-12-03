@@ -96,10 +96,12 @@ class ValuationPhraseEngine {
     if (kValuationInspectionScreens.contains(screenId)) {
       final phrases = InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
         screenId,
-        {...answers, ...?kValuationAlwaysTicked[screenId]},
+        {...answers, ...?kValuationAlwaysTicked[screenId], ..._wallTypeAnswers(screenId, answers)},
         (rule) => _catalog.textOf(valuationRuleKey(screenId, rule.id)),
       );
-      return screenId == _stacksScreen ? _joinStackSentences(phrases) : phrases;
+      if (screenId == _stacksScreen) return _joinStackSentences(phrases);
+      if (screenId == _heatingScreen) return [...?_heatingSentence(answers), ...phrases];
+      return phrases;
     }
     final override = _clientOverride(screenId, answers);
     if (override != null) return override;
@@ -110,6 +112,55 @@ class ValuationPhraseEngine {
   }
 
   static const _stacksScreen = 'activity_outside_property_stacks';
+  static const _heatingScreen = 'activity_services_heating_about_heating';
+  static const _wallsOtherScreen = 'activity_outside_property_main_walls_about_wall__other';
+
+  /// The client's wall types (solid masonry, cavity, steel frame, concrete, precast concrete panels, other) that have no
+  /// screen of their own are a dropdown on the Other walls screen; the Inspection rule words the typed type.
+  static Map<String, String> _wallTypeAnswers(String screenId, Map<String, String> answers) {
+    if (screenId != _wallsOtherScreen) return const {};
+    final type = _say(answers, 'actv_wall_type');
+    if (type.isEmpty || !OptionLabels.named(answers, 'actv_wall_type')) return const {};
+    return {'other': type.toLowerCase()};
+  }
+
+  /// Client sentence "Boiler: The property is heated by a combination boiler/.../other that is installed in the
+  /// kitchen/bedroom/garage/garden/other." One sentence for the boiler types and the heat pumps / forced air ticks;
+  /// the earlier tick ids stay in so a survey saved with them keeps its words.
+  static const _heatingTypes = {
+    'g4b_combination_boiler': 'combination boiler',
+    'g4b_conventional_boiler': 'conventional boiler',
+    'g4b_oil_fired_boiler': 'oil-fired boiler',
+    'cb_air_source_heat_pump': 'Air Source Heat Pump',
+    'cb_forced_air': 'Forced Air Heating',
+    'cb_ground_source_heat_pump': 'Ground Source Heat Pump',
+    'g4b_sealed_boiler_system': 'sealed boiler system',
+    'g4b_electrical_boiler': 'electrical boiler',
+  };
+  static const _heatingLocations = {
+    'g4l_kitchen': 'the kitchen',
+    'g4l_bedroom': 'the bedroom',
+    'g4l_garage': 'the garage',
+    'g4l_garden': 'the garden',
+    'g4l_utility_room': 'the utility room',
+    'g4l_under_the_stairs': 'under the stairs',
+    'g4l_airing_cupboard': 'the airing cupboard',
+  };
+
+  List<String>? _heatingSentence(Map<String, String> answers) {
+    final types = _checkedLabels(answers, _heatingTypes.keys.toList(), _heatingTypes);
+    _addOther(types, answers, 'g4b_other', 'g4b_other_text');
+    final places = _checkedLabels(answers, _heatingLocations.keys.toList(), _heatingLocations);
+    _addOther(places, answers, 'g4l_other', 'g4l_other_text');
+    if (types.isEmpty || places.isEmpty) return null;
+    final list = _toWords(types);
+    final article = RegExp(r'^[aeiouAEIOU]').hasMatch(list) ? 'an' : 'a';
+    final text = _k('VB.activity_services_heating_about_heating.BOILER_CLIENT', {
+      '{TYPE}': '$article $list',
+      '{LOCATION}': _toWords(places),
+    });
+    return text == null ? null : [text];
+  }
 
   /// The client's chimney sentence is one: "...constructed of brick and some or all the stacks are original." The two
   /// Inspection rules (construction, appearance) each print their own sentence; when both did, they become one. The
@@ -1193,7 +1244,7 @@ class ValuationPhraseEngine {
 
     block('weather');
     final weather = _say(answers, 'actv_weather');
-    if (weather.isNotEmpty) {
+    if (weather.isNotEmpty && OptionLabels.named(answers, 'actv_weather')) {
       put(joinSentences([
         _k('VB.general_details.WEATHER', {'{WEATHER}': weather.toLowerCase() == 'snow' ? 'snowy' : weather.toLowerCase()}),
         _k('VB.general_details.WEATHER_NOTE'),

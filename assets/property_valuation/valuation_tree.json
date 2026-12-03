@@ -19,7 +19,8 @@
             { "id": "actv_carpeted", "label": "Floors", "type": "dropdown", "options": ["Uncovered", "Fully", "Partially"] },
             { "id": "actv_vl_reason", "label": "Valuation Reason", "type": "dropdown", "options": ["Market Value", "Shared Ownership", "Staircasing", "Help to Buy", "Compulsory Purchase", "Other"] },
             { "id": "actv_vl_reason_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_vl_reason=Other", "conditionalValue": "", "conditionalMode": "show" },
-            { "id": "actv_weather", "label": "Weather", "type": "dropdown", "options": ["Dry", "Wet", "Overcast", "Sunny", "Cold", "Windy", "Rainy", "Snowing"] },
+            { "id": "actv_weather", "label": "Weather", "type": "dropdown", "options": ["Dry", "Wet", "Overcast", "Cloudy", "Windy", "Snowing", "Other"] },
+            { "id": "actv_weather_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_weather=Other", "conditionalValue": "", "conditionalMode": "show" },
             { "id": "actv_tenure", "label": "Tenure", "type": "dropdown", "options": ["Freehold", "Leasehold", "Share of Leasehold", "Other"] },
             { "id": "actv_tenure_other_text", "label": "Other", "type": "text", "conditionalOn": "actv_tenure=Other", "conditionalValue": "", "conditionalMode": "show" },
             { "id": "label_property_type", "label": "Property Type", "type": "label" },
@@ -1524,7 +1525,7 @@
         },
         {
           "id": "activity_outside_property_main_walls_about_wall__other",
-          "title": "Main Walls - Other",
+          "title": "Main Walls - Other construction",
           "type": "screen",
           "parentId": "outside_property",
           "order": 12,
@@ -1563,9 +1564,25 @@
               "type": "text"
             },
             {
-              "id": "other",
-              "label": "Other construction type",
-              "type": "text"
+              "id": "actv_wall_type",
+              "label": "Construction type",
+              "type": "dropdown",
+              "options": [
+                "Solid masonry",
+                "Cavity",
+                "Steel frame",
+                "Concrete",
+                "Precast concrete panels",
+                "Other"
+              ]
+            },
+            {
+              "id": "actv_wall_type_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "actv_wall_type=Other",
+              "conditionalValue": "",
+              "conditionalMode": "show"
             },
             {
               "id": "label_wall_finished",
@@ -4069,6 +4086,11 @@
               "type": "checkbox"
             },
             {
+              "id": "g4l_garden",
+              "label": "the garden",
+              "type": "checkbox"
+            },
+            {
               "id": "g4l_airing_cupboard",
               "label": "the airing cupboard",
               "type": "checkbox"
@@ -4178,143 +4200,14 @@
               "type": "checkbox"
             },
             {
-              "id": "label_heat_forced_air_location",
-              "label": "Main unit located in",
-              "type": "label"
-            },
-            {
-              "id": "g4f_utility_room",
-              "label": "utility room",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_loft",
-              "label": "loft",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_garage",
-              "label": "garage",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_cupboard",
-              "label": "cupboard",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_basement",
-              "label": "basement",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4f_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "g4f_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
               "id": "cb_air_source_heat_pump",
               "label": "Air source heat pump",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_heat_ashp_internal_loc",
-              "label": "Internal unit located in",
-              "type": "label"
-            },
-            {
-              "id": "g4ai_kitchen",
-              "label": "kitchen",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ai_utility_room",
-              "label": "utility room",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ai_garage",
-              "label": "garage",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ai_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ai_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "g4ai_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "label_heat_ashp_external_loc",
-              "label": "External unit located to the",
-              "type": "label"
-            },
-            {
-              "id": "g4ae_front",
-              "label": "front",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ae_side",
-              "label": "side",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4ae_rear",
-              "label": "rear",
               "type": "checkbox"
             },
             {
               "id": "cb_ground_source_heat_pump",
               "label": "Ground source heat pump",
               "type": "checkbox"
-            },
-            {
-              "id": "label_heat_gshp_internal_loc",
-              "label": "Internal unit located in",
-              "type": "label"
-            },
-            {
-              "id": "g4gi_kitchen",
-              "label": "kitchen",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4gi_utility_room",
-              "label": "utility room",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4gi_garage",
-              "label": "garage",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4gi_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4gi_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "g4gi_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
             }
           ]
         },

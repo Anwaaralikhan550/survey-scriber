@@ -139,7 +139,6 @@ S = {
                'the {OIL_TANK_LOCATION}.'),
     'g3_stopcock': ('Stopcock found: There is an independent mains water supply to the property. The stopcock within the '
                     'property is located {WATER_STOPCOCK_LOCATION}.'),
-    'g4_boiler': 'Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.',
     'g5_boiler': ('Water heating: The hot water is provided by the {HEAT_WATER_BOILER_TYPE} that is installed in the '
                   '{HEAT_WATER_BOILER_LOCATION}.'),
     'g6_public': 'Septic Tank: The property is connected to a public sewer.',
@@ -181,6 +180,8 @@ GENERAL_DETAILS = {
                                               'construction. Consequently, the availability of mortgage finance may be more '
                                               'limited than for traditionally constructed properties. Further enquiries to your '
                                               'lender or broker are recommended.'),
+    # Heating: the client's Boiler sentence has one list (boiler types, heat pumps, forced air) and one location list
+    'VB.activity_services_heating_about_heating.BOILER_CLIENT': 'Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.',
     # Valuation and Completions: labels and order as in the client's samples (1 Dec 2026)
     'VB.valuation.PURCHASE_PRICE': ('Valuation: Based on an analysis of recent comparable sales for similar properties in the '
                                     'locality, the agreed purchase price of {AMOUNT} appears reasonable in current market '
@@ -208,4 +209,4 @@ GENERAL_DETAILS = {
     'VB.valuation.SUITABLE_SECURITY': '',
 }
 
-COPY_INSPECTION = {'g4_ashp', 'g4_gshp', 'g4_forced_air', 'g5_immersion'}
+COPY_INSPECTION = {'g5_immersion'}

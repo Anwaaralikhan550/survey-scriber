@@ -1,4 +1,5 @@
-// Client edit list, 23 Nov 2026: Valuation Weather has the Inspection list.
+// Client edit list, 23 Nov 2026: Valuation Weather had the Inspection list. 1 Dec 2026: the client's own list replaces it
+// (dry / wet / overcast / cloudy / windy / snowing / other); the Inspection list is still what the Inspection form has.
 import 'dart:convert';
 import 'dart:io';
 
@@ -34,14 +35,16 @@ void main() {
       if ((f as Map)['id'] == 'android_material_design_spinner') ...(f['options'] as List).cast<String>(),
   ];
 
-  group('3 Valuation Weather: the full Inspection list', () {
-    test('the options are exactly the Inspection options, in the same order', () {
+  const clientWeather = ['Dry', 'Wet', 'Overcast', 'Cloudy', 'Windy', 'Snowing'];
+
+  group('3 Valuation Weather: the client list (1 Dec 2026)', () {
+    test('the options are the client list plus Other; the Inspection list is unchanged', () {
       final f = findNode(valuation, 'actv_weather')!;
       expect(inspectionWeather, ['Dry', 'Wet', 'Overcast', 'Sunny', 'Cold', 'Windy', 'Rainy', 'Snowing']);
-      expect((f['options'] as List).cast<String>(), inspectionWeather);
+      expect((f['options'] as List).cast<String>(), [...clientWeather, 'Other']);
     });
     test('every option prints in the weather sentence', () {
-      for (final w in inspectionWeather) {
+      for (final w in clientWeather) {
         final out = engine.buildPhrases('general_details', {'actv_weather': w}).join(' ');
         expect(out, contains('Weather: At the time of my inspection, the weather was ${w.toLowerCase()}.'), reason: w);
       }
@@ -54,7 +57,7 @@ void main() {
     });
     test('every weather sentence is an approved template in the valuation phrase bank', () {
       final catalog = ValuationPhraseCatalog.fromRawJson(File('assets/property_valuation/phrase_texts.json').readAsStringSync());
-      for (final w in inspectionWeather) {
+      for (final w in clientWeather) {
         final sentence = engine.buildPhrases('general_details', {'actv_weather': w}).single;
         expect(catalog.matchTemplateId(sentence), isNotNull, reason: w);
       }
