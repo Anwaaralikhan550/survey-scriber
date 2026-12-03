@@ -242,7 +242,6 @@
     "Repair satellite dish: The satellite dish attached to the property is loose, rusted, damaged and dangling.",
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
     "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
-    "Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. These are hollow, non-structural features usually built using timber or metal framing and covered with plasterboard or brick slips to mimic a traditional chimney stack.",
     "sample detail",
     "You should ask the management company whether any repairs to the chimney stack(s) have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the chimney stack(s) with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge.",
     "General notes: Routine maintenance works should be carried out to prevent water penetration and thereafter as and when due, to keep the stacks in good condition. It would also be wise to check the condition of the chimney pots, flaunching, and flashing, during routine maintenance and carry out all necessary works to ensure weather tightness of the stacks."
@@ -292,7 +291,8 @@
     "Not Inspected: The roof covering(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
     "sample detail",
     "You should ask the management company whether any repairs to the roof covering have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the roof covering with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge.",
-    "General maintenance: Roof coverings should be inspected periodically, particularly following severe weather. Routine maintenance, including replacement of isolated defective coverings, clearance of debris and localised repairs, should be expected throughout the life of the roof."
+    "General maintenance: Roof coverings should be inspected periodically, particularly following severe weather. Routine maintenance, including replacement of isolated defective coverings, clearance of debris and localised repairs, should be expected throughout the life of the roof.",
+    "Roof fit for purpose: Based on my visual inspection, the roof covering appears to be performing satisfactorily and is considered fit for its intended purpose at the time of inspection."
    ]
   },
   {
@@ -342,10 +342,6 @@
     "Wall Finished: The outer face of the external walls is rendered, rendered with painted, coated with pebble dash and installed with mock tudor.",
     "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
     "Painted Walls: The external wall surfaces, or parts of them, have been painted. Painting masonry can reduce its ability to breathe, trapping moisture within the wall. Rainwater may penetrate through fine cracks in the paint but be unable to evaporate freely, increasing the risk of dampness, frost damage and spalling of bricks or render over time. High internal humidity can also contribute to moisture becoming trapped within the wall construction. Painted external masonry also requires regular maintenance, as the finish will deteriorate and require periodic preparation and repainting to maintain its weather resistance and appearance. When future redecoration is undertaken, breathable masonry paint should be used where appropriate to minimise the risk of moisture becoming trapped.",
-    "Wall Finished: The outer face of the external walls is rendered, rendered with painted, coated with pebble dash and installed with mock tudor.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Painted Walls: The external wall surfaces, or parts of them, have been painted. Painting masonry can reduce its ability to breathe, trapping moisture within the wall. Rainwater may penetrate through fine cracks in the paint but be unable to evaporate freely, increasing the risk of dampness, frost damage and spalling of bricks or render over time. High internal humidity can also contribute to moisture becoming trapped within the wall construction. Painted external masonry also requires regular maintenance, as the finish will deteriorate and require periodic preparation and repainting to maintain its weather resistance and appearance. When future redecoration is undertaken, breathable masonry paint should be used where appropriate to minimise the risk of moisture becoming trapped.",
-    "Description: The external walls of the main building and extension(s) are constructed of rendered masonry.",
     "Wall Finished: The outer face of the external walls is rendered, rendered with painted, coated with pebble dash and installed with mock tudor.",
     "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
     "Painted Walls: The external wall surfaces, or parts of them, have been painted. Painting masonry can reduce its ability to breathe, trapping moisture within the wall. Rainwater may penetrate through fine cracks in the paint but be unable to evaporate freely, increasing the risk of dampness, frost damage and spalling of bricks or render over time. High internal humidity can also contribute to moisture becoming trapped within the wall construction. Painted external masonry also requires regular maintenance, as the finish will deteriorate and require periodic preparation and repainting to maintain its weather resistance and appearance. When future redecoration is undertaken, breathable masonry paint should be used where appropriate to minimise the risk of moisture becoming trapped.",
@@ -422,7 +418,7 @@
     "Timber Windows: Where timber windows are present, localised weathering, paint deterioration and minor decay issues may occur as part of their normal service life. Regular decoration and maintenance should be undertaken to prolong their lifespan.",
     "Condensation: Some condensation was noted on the glazing at the time of inspection. Condensation is influenced by occupancy, heating and ventilation and does not necessarily indicate a defect with the windows.",
     "Sill defect: The windowsill projection beyond the face of the wall does not appear to be inadequate, poorly installed, poorly drained, cracked and defective. This is allowing water ingress to adjoining walls and may be causing dampness. You should promptly arrange for further investigation and repair by a qualified professional to prevent further damage.",
-    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately.",
+    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged and present a safety or security risk. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately.",
     "Fire Trap Risk: The design of the window(s) does not provide a suitable means of escape in the event of a fire. The affected window(s) in the lounge, dining room, bedroom and study have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures.",
     "Not every part of the windows was inspected in detail. The inspection was limited to those parts that were readily accessible without causing damage or moving furnishings. Only a representative sample of accessible windows was opened and closed during the inspection. Windows obscured by curtains, blinds, shutters, furniture, stored items, or fitted security devices could not be fully inspected. Double-glazed units cannot be assessed for thermal performance during a visual inspection."
    ]
@@ -456,23 +452,24 @@
    "screen": "group_e7_conservatory_and_porches_26",
    "phrases": [
     "Condition rating is: 1.",
-    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
-    "Roof: The roof is formed in glass, polycarbonate sheets, solid insulated panels and roofing tiles materials.",
-    "Doors and Windows: The conservatory comprises single-glazed, double-glazed, triple-glazed, uPVC, timber, aluminium and steel-framed door(s), and window(s).",
+    "Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels and roofing tiles materials.",
+    "Doors and Windows: The conservatory comprises single-glazed, double-glazed and triple-glazed uPVC, timber, aluminium and steel-framed door(s), and window(s).",
     "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl covering(s).",
     "Condition: Where visible and operated during the inspection, the doors appear in good condition, consistent with their age and type. Conservatories require routine maintenance appropriate to their age and construction. Glazing, roof coverings, sealants, rainwater goods, and external decorations should be inspected periodically and repaired where necessary to maintain weather resistance and serviceability. Routine maintenance appropriate to the conservatory material should be expected.",
     "BS EN noted: Visible British Standard, BS EN, or other permanent safety markings were identified on the accessible glazing. The presence of visible markings indicates that safety glazing has been installed. Where confirmation is required, your legal adviser should verify any available certification relating to replacement windows.",
     "Building Joint Defects: Defects were noted to the junction between the conservatory and the main building. The defects may include cracked mortar pointing, sealants and weatherproof junction details or other defects. Repairs should be carried out to maintain a weathertight seal and reduce the risk of water penetration and further deterioration.",
     "Conservatories that are in poor condition or in disrepair will require comprehensive repair. In some cases, it may be more economical to replace the doors entirely. This work should be done under an appropriate FENSA, CERTASS, or Building Regulation approval scheme where applicable. Applicable guarantees or warranties should be obtained.",
     "Unstable Structure: Evidence of movement, distortion, or deflection was observed. Further investigation by an appropriately qualified contractor is recommended where structural movement appears significant.",
-    "Porch: The porch(s) located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Porch: The porch(s) located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The porch appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
-    "Doors and Windows: The porch comprises single-glazed, double-glazed, triple-glazed, uPVC, timber, aluminium and steel-framed door(s), and window(s).",
+    "Doors and Windows: The porch comprises single-glazed, double-glazed and triple-glazed uPVC, timber, aluminium and steel-framed door(s), and window(s).",
     "Condition: Where visible and operated during the inspection, the doors appear in good condition, consistent with their age and type. Porches require routine maintenance appropriate to their age and construction. Glazing, roof coverings, sealants, rainwater goods, and external decorations should be inspected periodically and repaired where necessary to maintain weather resistance and serviceability. Routine maintenance appropriate to the porch material should be expected.",
     "Building Joint Defects: Defects were noted to the junction between the porch and the main building. The defects may include cracked mortar pointing, sealants and weatherproof junction details or other defects. Repairs should be carried out to maintain a weathertight seal and reduce the risk of water penetration and further deterioration.",
     "Porches that are in poor condition or in disrepair will require comprehensive repair. In some cases, it may be more economical to replace the doors entirely. This work should be done under an appropriate FENSA, CERTASS, or Building Regulation approval scheme where applicable. Applicable guarantees or warranties should be obtained.",
     "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted over and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
     "sample detail",
     "This section applies where the property incorporates a conservatory, porch, entrance lobby, sunroom, other similar structures. Where no conservatory or porch is present, this section is not applicable."
@@ -490,7 +487,7 @@
     "Condition: Where visible, these elements appear in good condition, consistent with their age and construction. Routine maintenance appropriate to the joinery material should be expected.",
     "Timber Weathering: Exposed timber joinery exhibits minor weathering. Where deterioration is limited, routine preparation and redecoration should prevent further decay. Otherwise, where decay is advanced, localised repair or replacement may be necessary.",
     "Timber Decay: Localised wet rot, surface decay and timber deterioration was observed. The affected timber should be repaired or replaced, and the source of moisture addressed where necessary.",
-    "Defective Joinery One or more defects were observed, including: loose fascias, loose soffits, damaged bargeboards, open joints, defective fixings, weathered decoration, localised timber decay, distorted joinery and minor impact damage Repairs should be undertaken to prevent further deterioration and maintain weather resistance.",
+    "Defective Joinery One or more defects were observed, including: loose fascias, loose soffits, damaged bargeboards, open joints, defective fixings, weathered decoration, localised timber decay and distorted joinery Repairs should be undertaken to prevent further deterioration and maintain weather resistance.",
     "Asbestos Cement Components: Some external joinery or soffit components may comprise asbestos cement products. Where these remain in good condition and are left undisturbed, they do not normally present a significant health risk. Before carrying out repairs, alterations or removal, specialist advice should be obtained.",
     "General Maintenance: External joinery should be inspected periodically as part of routine property maintenance. Timber components should be redecorated at appropriate intervals to maintain protection against weathering. Sealants, fixings, and joints should be inspected regularly and renewed where deterioration becomes evident. Prompt attention to isolated defects will help prevent more extensive repairs.",
     "As this is a leasehold property, your legal adviser should confirm, before the exchange of contracts, the provisions within the lease relating to the maintenance and external redecoration of the building, including when such works are due to be carried out and who is responsible for the cost. You should also ask the management company whether any repairs or external redecoration works have been undertaken previously, whether any are currently planned, and whether any associated costs are likely to be payable by leaseholders.",
@@ -617,7 +614,7 @@
     "Retaining Wall: The retaining wall(s) is cracked, leaning, distorted, unstable, weak, damaged and in poor condition and may present a potential safety hazard. As retaining walls support significant ground loads, failure could result in substantial damage and costly repairs. An appropriately qualified specialist should inspect the wall without delay and recommend any necessary remedial works. If the retaining wall is shared with the neighbouring property owner, they may have some rights. Before any work is done, you should ask your legal adviser to investigate this matter and explain the implications.",
     "[[SUBHEADING]] Nearby Trees",
     "Defects noted: One or more trees are located close to the property. Tree roots can, in certain ground conditions, influence foundations, particularly where mature trees are close to buildings and during prolonged dry periods. With groups of trees, the risk is usually greatest during prolonged dry spells.",
-    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted that include significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
+    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
    ]
   },
   {
@@ -643,7 +640,6 @@
    "phrases": [
     "It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without causing damage or disturbance, such as lifting carpets or removing fixed fittings. Consequently, no assurance can be given regarding the condition of these concealed areas. This report relates only to those parts of the property that were reasonably accessible at the time of the inspection.",
     "Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions, I am unable to assess the type, presence, adequacy or condition of the insulation or concealed roof timbers. Where available, the Energy Performance Certificate (EPC) may provide additional information regarding the insulation within the roof space.",
-    "Moisture readings represent the condition of the property only at the time of the inspection and cannot provide absolute assurance that concealed surfaces or structural elements are free from moisture-related defects. Weather conditions, temperature, and humidity can all influence moisture levels and the observations made during an inspection. Where my findings are inconclusive regarding the extent or cause of dampness, I recommend that you arrange a further investigation by a suitably qualified independent specialist. The inspection should be carried out in accordance with the Joint Position Statement (JPS) 2022, Investigation of Moisture and its Effects on Traditional Buildings, and should be undertaken independently of any contractor providing quotations for remedial work.",
     "The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, and no opening up or destructive investigation was undertaken. Comments relate only to the condition observed at the time of the inspection.",
     "Limitations: The inspection of the internal accommodation was limited by fitted floor coverings, furniture, stored items, fixed fittings, restricted access, locked rooms, limited roof access, limited lighting and health, and safety considerations.",
     "Where roof space access was available, only those areas that could be inspected safely from the access hatch and boarded areas were examined. Insulation, stored items, roof timbers, and restricted headroom may have limited the inspection. Inaccessible areas have not been inspected.",
@@ -675,7 +671,7 @@
     "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates.",
     "Timber Decay: Evidence of wet rot, dry rot and fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
     "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme.",
-    "Heavy tiles sagging: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works.",
+    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works.",
     "Chimney Breast Alterations: Evidence was observed that a chimney breast has been removed, partially removed, altered and rendered within the roof space.",
     "Adequate support: Part of the chimney breast within the roof space of this property has been removed, and the remaining structure appears to be properly supported. Your legal adviser should confirm that the necessary Building Regulations approval was obtained for this work. If approval cannot be confirmed, you should instruct a suitably qualified professional to inspect the structure and provide a report with any necessary recommendations as soon as possible.",
     "Minor Chimney Damp: Minor dampness from water penetration was noted to the rendered chimney breast within the roof space. This is not uncommon in a property of this age and construction, as a damp-proof course would not normally have been provided to the chimney. The moisture is likely to have been exacerbated by defects in the flashing where the roof abuts the chimney stack. This is not considered a significant concern at present, but the flashing should be inspected and repaired if necessary, during routine roof maintenance or when the roof covering is next renewed.",
@@ -688,7 +684,7 @@
     "Thermal Insulation: The roof space floor insulation appears adequate, limited, insufficient and poorly fitted based upon the visible areas only. The thickness and continuity of insulation cannot be confirmed without disturbing the insulation. Reference should also be made to the Energy Performance Certificate where available.",
     "Roof Movement: Evidence of deflection, sagging and spread was observed. Observed roof movement is normal, minor, significant, severe and presents a hazard. Further investigation by an appropriately qualified roofing contractor is recommended where movement appears significant or presents a hazard.",
     "Structural Alterations: Evidence of structural alterations to the roof space was observed, including loft conversion, altered roof members, removed struts, trimmed rafters, replacement supports and additional timber supports alterations. The adequacy of structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate statutory approvals and completion certificates were obtained where applicable.",
-    "Timber defects: Localised distortion, splitting, cracking, notching and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain.",
+    "Timber defects: Localised distortion, splitting, cracking and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain.",
     "Roof Not Fully Inspected: I could not fully inspect the roof timber because of limited roof height, the floor was not safe to walk on, floor was boarded, excessive storage, insulation and underlining at the time of my inspection. No comments can be made regarding unseen elements.",
     "Unsafe floor: I could not fully inspect the roof timbers because the floor was unsafe to walk on at the time of my inspection."
    ]
@@ -727,15 +723,18 @@
     "Some internal walls have a textured decorative coating, which may contain small amounts of asbestos. If disturbed during repair, refurbishment or removal, asbestos fibres could be released and present a health risk. Before undertaking any work that may disturb the coating, you should consider having it assessed and, if asbestos is confirmed or suspected, ensure any work is carried out by a suitably competent contractor in accordance with current guidance.",
     "General Maintenance: Internal walls should be inspected periodically for signs of cracking, dampness, or movement. Minor cracking and decorative defects should be repaired during routine maintenance. Maintaining adequate heating and ventilation will assist in reducing the risk of condensation and mould growth.",
     "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge, bedrooms, bathrooms and kitchens. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+    "No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.",
     "Penetrating damp noted: Elevated moisture readings were recorded to sections of the wall surfaces including the sample detail. Where there are built-in fitments such as kitchen fittings, dampness can be difficult to trace but costly and inconvenient to rectify.",
     "Damp source known: Dampness was noted and is likely to result from defective rainwater goods, blocked gullies, leaking pipework and bridged damp-proof course. Where remedial action(s) have not been included in this report, it is recommended that a suitably qualified damp specialist investigates the cause and carries out any necessary repairs. This may require opening concealed areas, with the owner's agreement. Associated remedial works may also be required, including replacing damaged plaster and repairing or renewing decayed timber.",
     "Repair Damp defect: The source of dampness should be addressed by repairing the identified defects, which may include clearing rainwater goods, repairing defective rainwater goods, unblocking gullies, repairing leaking pipework and removing any bridging of the damp-proof course as appropriate. Once the source of moisture has been eliminated, any affected internal finishes should be allowed to dry thoroughly before being repaired or replaced. If dampness persists after these repairs, further investigation by a suitably qualified damp and timber specialist should be undertaken to identify any concealed defects and recommend any additional remedial works. These repairs should be carried out promptly to minimise the risk of further deterioration.",
+    "Suspected rising damp: Elevated moisture readings were recorded at the base of the wall(s), consistent with possible rising damp, including the sample detail. Where fitted units, such as kitchen cabinets, conceal wall surfaces, the extent of dampness cannot be fully assessed, and any necessary remedial works may be more extensive and costly. I recommend further investigation by a suitably qualified damp specialist to confirm the cause and advise on any necessary repairs.",
     "Minor cracking: Minor shrinkage or settlement cracking was observed in the wall finishes. Such cracking is common in properties of this age and type and is not considered structurally significant. The cracks may be adequately filled with appropriate material and redecorated during routine maintenance.",
     "Significant cracking: Significant cracking was observed on some of the walls. Further investigation is recommended where cracking appears progressive or is associated with distortion.",
     "Structural Movement: Evidence of historic, localised and progressive movement was observed. Where movement appears progressive or structurally significant, further investigation by an appropriately qualified structural engineer is recommended before legal commitment.",
-    "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered, new opening created and has been formed. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
+    "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered and new opening created. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
     "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided.",
-    "Hollow Plaster: Localised areas of hollow-sounding plaster were noted. This usually indicates that the plaster has lost adhesion to the underlying surface. Although stable at the time of inspection, affected areas may become loose or detached over time. Localised repairs may be possible; however, where deterioration is more extensive, or the plaster becomes unstable, it may be more practical and cost-effective to remove and replace the affected section. Repairs can be undertaken as part of routine maintenance or redecoration, as necessary."
+    "Hollow Plaster: Localised areas of hollow-sounding plaster were noted. This usually indicates that the plaster has lost adhesion to the underlying surface. Although stable at the time of inspection, affected areas may become loose or detached over time. Localised repairs may be possible; however, where deterioration is more extensive, or the plaster becomes unstable, it may be more practical and cost-effective to remove and replace the affected section. Repairs can be undertaken as part of routine maintenance or redecoration, as necessary.",
+    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now."
    ]
   },
   {
@@ -1516,7 +1515,7 @@
    "screen": "activity_other_repair_nearby_trees",
    "phrases": [
     "Defects noted: One or more trees are located close to the property. Tree roots can, in certain ground conditions, influence foundations, particularly where mature trees are close to buildings and during prolonged dry periods. With groups of trees, the risk is usually greatest during prolonged dry spells.",
-    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted that include significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
+    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
    ]
   },
   {
@@ -1843,7 +1842,6 @@
    "phrases": [
     "It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without causing damage or disturbance, such as lifting carpets or removing fixed fittings. Consequently, no assurance can be given regarding the condition of these concealed areas. This report relates only to those parts of the property that were reasonably accessible at the time of the inspection.",
     "Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions, I am unable to assess the type, presence, adequacy or condition of the insulation or concealed roof timbers. Where available, the Energy Performance Certificate (EPC) may provide additional information regarding the insulation within the roof space.",
-    "Moisture readings represent the condition of the property only at the time of the inspection and cannot provide absolute assurance that concealed surfaces or structural elements are free from moisture-related defects. Weather conditions, temperature, and humidity can all influence moisture levels and the observations made during an inspection. Where my findings are inconclusive regarding the extent or cause of dampness, I recommend that you arrange a further investigation by a suitably qualified independent specialist. The inspection should be carried out in accordance with the Joint Position Statement (JPS) 2022, Investigation of Moisture and its Effects on Traditional Buildings, and should be undertaken independently of any contractor providing quotations for remedial work.",
     "The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, and no opening up or destructive investigation was undertaken. Comments relate only to the condition observed at the time of the inspection.",
     "Limitations: The inspection of the internal accommodation was limited by fitted floor coverings, furniture, stored items, fixed fittings, restricted access, locked rooms, limited roof access, limited lighting and health, and safety considerations.",
     "Where roof space access was available, only those areas that could be inspected safely from the access hatch and boarded areas were examined. Insulation, stored items, roof timbers, and restricted headroom may have limited the inspection. Inaccessible areas have not been inspected.",
@@ -2028,7 +2026,7 @@
    "section": "F",
    "screen": "activity_inside_property_repair_timber_structure",
    "phrases": [
-    "Timber defects: Localised distortion, splitting, cracking, notching and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain."
+    "Timber defects: Localised distortion, splitting, cracking and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain."
    ]
   },
   {
@@ -2162,9 +2160,11 @@
    "section": "F",
    "screen": "activity_in_side_property_wap_dampness",
    "phrases": [
+    "No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.",
     "Penetrating damp noted: Elevated moisture readings were recorded to sections of the wall surfaces including the sample detail. Where there are built-in fitments such as kitchen fittings, dampness can be difficult to trace but costly and inconvenient to rectify.",
     "Damp source known: Dampness was noted and is likely to result from defective rainwater goods, blocked gullies, leaking pipework and bridged damp-proof course. Where remedial action(s) have not been included in this report, it is recommended that a suitably qualified damp specialist investigates the cause and carries out any necessary repairs. This may require opening concealed areas, with the owner's agreement. Associated remedial works may also be required, including replacing damaged plaster and repairing or renewing decayed timber.",
-    "Repair Damp defect: The source of dampness should be addressed by repairing the identified defects, which may include clearing rainwater goods, repairing defective rainwater goods, unblocking gullies, repairing leaking pipework and removing any bridging of the damp-proof course as appropriate. Once the source of moisture has been eliminated, any affected internal finishes should be allowed to dry thoroughly before being repaired or replaced. If dampness persists after these repairs, further investigation by a suitably qualified damp and timber specialist should be undertaken to identify any concealed defects and recommend any additional remedial works. These repairs should be carried out promptly to minimise the risk of further deterioration."
+    "Repair Damp defect: The source of dampness should be addressed by repairing the identified defects, which may include clearing rainwater goods, repairing defective rainwater goods, unblocking gullies, repairing leaking pipework and removing any bridging of the damp-proof course as appropriate. Once the source of moisture has been eliminated, any affected internal finishes should be allowed to dry thoroughly before being repaired or replaced. If dampness persists after these repairs, further investigation by a suitably qualified damp and timber specialist should be undertaken to identify any concealed defects and recommend any additional remedial works. These repairs should be carried out promptly to minimise the risk of further deterioration.",
+    "Suspected rising damp: Elevated moisture readings were recorded at the base of the wall(s), consistent with possible rising damp, including the sample detail. Where fitted units, such as kitchen cabinets, conceal wall surfaces, the extent of dampness cannot be fully assessed, and any necessary remedial works may be more extensive and costly. I recommend further investigation by a suitably qualified damp specialist to confirm the cause and advise on any necessary repairs."
    ]
   },
   {
@@ -2255,6 +2255,13 @@
   },
   {
    "section": "F",
+   "screen": "activity_inside_property_wap_repairs_walls",
+   "phrases": [
+    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now."
+   ]
+  },
+  {
+   "section": "F",
    "screen": "activity_in_side_property_floors_loose_floorboards",
    "phrases": [
     "Loose Floorboards: Loose and creaking floor finishes were noted and will require local repair or renewal. Removal of floor coverings may reveal additional defects requiring attention."
@@ -2334,7 +2341,7 @@
    "section": "F",
    "screen": "activity_in_side_property_wap_removed_wall",
    "phrases": [
-    "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered, new opening created and has been formed. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
+    "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered and new opening created. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
     "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided."
    ]
   },
@@ -2428,7 +2435,7 @@
    "section": "F",
    "screen": "activity_inside_property_repair_heavy_roof",
    "phrases": [
-    "Heavy tiles sagging: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
+    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
    ]
   },
   {
@@ -2770,14 +2777,14 @@
    "section": "E",
    "screen": "activity_outside_property_windows_repairs_repair_window",
    "phrases": [
-    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
+    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged and present a safety or security risk. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_location_construction",
    "phrases": [
-    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available."
    ]
   },
@@ -2785,7 +2792,7 @@
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_location_construction__location_and_construction",
    "phrases": [
-    "Porch: The porch(s) located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Porch: The porch(s) located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The porch appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available."
    ]
   },
@@ -2897,6 +2904,13 @@
   },
   {
    "section": "E",
+   "screen": "activity_outside_property_conservatory_porch_repairs__porch",
+   "phrases": [
+    "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted over and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+   ]
+  },
+  {
+   "section": "E",
    "screen": "activity_outside_property_other_other_external",
    "phrases": [
     "Carport: The property incorporates a timber, steel, aluminium and masonry carport."
@@ -2946,14 +2960,14 @@
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_roof",
    "phrases": [
-    "Roof: The roof is formed in glass, polycarbonate sheets, solid insulated panels and roofing tiles materials."
+    "Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels and roofing tiles materials."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_roof__roof",
    "phrases": [
-    "Roof: The roof is formed in glass, polycarbonate sheets, solid insulated panels and roofing tiles materials."
+    "Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels and roofing tiles materials."
    ]
   },
   {
@@ -3091,7 +3105,7 @@
    "section": "E",
    "screen": "activity_outside_property_other_joinery_and_finishes_defective_joinery",
    "phrases": [
-    "Defective Joinery One or more defects were observed, including: loose fascias, loose soffits, damaged bargeboards, open joints, defective fixings, weathered decoration, localised timber decay, distorted joinery and minor impact damage Repairs should be undertaken to prevent further deterioration and maintain weather resistance."
+    "Defective Joinery One or more defects were observed, including: loose fascias, loose soffits, damaged bargeboards, open joints, defective fixings, weathered decoration, localised timber decay and distorted joinery Repairs should be undertaken to prevent further deterioration and maintain weather resistance."
    ]
   },
   {
@@ -3194,14 +3208,14 @@
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_doors",
    "phrases": [
-    "Doors and Windows: The conservatory comprises single-glazed, double-glazed, triple-glazed, uPVC, timber, aluminium and steel-framed door(s), and window(s)."
+    "Doors and Windows: The conservatory comprises single-glazed, double-glazed and triple-glazed uPVC, timber, aluminium and steel-framed door(s), and window(s)."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_doors__doors",
    "phrases": [
-    "Doors and Windows: The porch comprises single-glazed, double-glazed, triple-glazed, uPVC, timber, aluminium and steel-framed door(s), and window(s)."
+    "Doors and Windows: The porch comprises single-glazed, double-glazed and triple-glazed uPVC, timber, aluminium and steel-framed door(s), and window(s)."
    ]
   },
   {
@@ -3264,8 +3278,7 @@
    "screen": "activity_outside_property_chimney_not_inspected",
    "phrases": [
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
-    "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
-    "Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. These are hollow, non-structural features usually built using timber or metal framing and covered with plasterboard or brick slips to mimic a traditional chimney stack."
+    "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage."
    ]
   },
   {
@@ -3486,16 +3499,6 @@
    "section": "E",
    "screen": "activity_outside_property_main_walls_about_wall__other",
    "phrases": [
-    "Wall Finished: The outer face of the external walls is rendered, rendered with painted, coated with pebble dash and installed with mock tudor.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
-    "Painted Walls: The external wall surfaces, or parts of them, have been painted. Painting masonry can reduce its ability to breathe, trapping moisture within the wall. Rainwater may penetrate through fine cracks in the paint but be unable to evaporate freely, increasing the risk of dampness, frost damage and spalling of bricks or render over time. High internal humidity can also contribute to moisture becoming trapped within the wall construction. Painted external masonry also requires regular maintenance, as the finish will deteriorate and require periodic preparation and repainting to maintain its weather resistance and appearance. When future redecoration is undertaken, breathable masonry paint should be used where appropriate to minimise the risk of moisture becoming trapped."
-   ]
-  },
-  {
-   "section": "E",
-   "screen": "activity_outside_property_main_walls_about_wall__rendered_masonry",
-   "phrases": [
-    "Description: The external walls of the main building and extension(s) are constructed of rendered masonry.",
     "Wall Finished: The outer face of the external walls is rendered, rendered with painted, coated with pebble dash and installed with mock tudor.",
     "Condition: Where visible, the walls appear in good condition, consistent with their age and type of construction. The external walls appear to be adequately performing their function unless otherwise stated in the report below. Routine maintenance appropriate to the age and construction of the building should be expected.",
     "Painted Walls: The external wall surfaces, or parts of them, have been painted. Painting masonry can reduce its ability to breathe, trapping moisture within the wall. Rainwater may penetrate through fine cracks in the paint but be unable to evaporate freely, increasing the risk of dampness, frost damage and spalling of bricks or render over time. High internal humidity can also contribute to moisture becoming trapped within the wall construction. Painted external masonry also requires regular maintenance, as the finish will deteriorate and require periodic preparation and repainting to maintain its weather resistance and appearance. When future redecoration is undertaken, breathable masonry paint should be used where appropriate to minimise the risk of moisture becoming trapped."
@@ -3750,7 +3753,9 @@
    "section": "E",
    "screen": "activity_outside_property_roof_covering_summary",
    "phrases": [
-    "General maintenance: Roof coverings should be inspected periodically, particularly following severe weather. Routine maintenance, including replacement of isolated defective coverings, clearance of debris and localised repairs, should be expected throughout the life of the roof."
+    "General maintenance: Roof coverings should be inspected periodically, particularly following severe weather. Routine maintenance, including replacement of isolated defective coverings, clearance of debris and localised repairs, should be expected throughout the life of the roof.",
+    "Roof fit for purpose: Based on my visual inspection, the roof covering appears to be performing satisfactorily and is considered fit for its intended purpose at the time of inspection.",
+    "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life."
    ]
   },
   {
@@ -3862,8 +3867,8 @@
    "phrases": [
     "Condition rating is: 1.",
     "Description: The external eaves-level joinery comprises timber, PVCu, aluminium, asbestos board, cement board, fibre cement and slates materials. Localised repairs or redecoration should be undertaken where deterioration is evident. Routine inspection and maintenance appropriate to the material should be expected throughout its service life.",
-    "Decorations: The external painted or stained finishes appear in good condition. External decorations are intended to provide weather protection as well as appearance.",
     "Condition: Where visible, these elements appear in good condition, consistent with their age and construction. Routine maintenance appropriate to the joinery material should be expected.",
+    "Decorations: The external painted or stained finishes appear in good condition. External decorations are intended to provide weather protection as well as appearance.",
     "Inspected: Inspection was carried out from ground level and other reasonably accessible positions. Concealed sections behind gutters, roof coverings or other finishes could not be inspected. No opening up or dismantling of components was undertaken. This section relates to external joinery and finishes not covered elsewhere within this report, including fascias, soffits, bargeboards, eaves joinery, verge clips, cladding, decorative timberwork, or other associated external finishes. Only those areas that were readily visible and safely accessible at the time of inspection have been assessed. Redecoration should be undertaken periodically in accordance with the manufacturer's recommendations and the exposure of the property.",
     "Asbestos Cement Components: Some external joinery or soffit components may comprise asbestos cement products. Where these remain in good condition and are left undisturbed, they do not normally present a significant health risk. Before carrying out repairs, alterations or removal, specialist advice should be obtained.",
     "General Maintenance: External joinery should be inspected periodically as part of routine property maintenance. Timber components should be redecorated at appropriate intervals to maintain protection against weathering. Sealants, fixings, and joints should be inspected regularly and renewed where deterioration becomes evident. Prompt attention to isolated defects will help prevent more extensive repairs.",

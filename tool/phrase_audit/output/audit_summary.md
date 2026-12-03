@@ -1,12 +1,12 @@
 # Phrase Permutation Audit Summary
 
-Generated: 2026-11-28T22:16:44.898863
+Generated: 2026-12-03T13:04:23.914627
 
 ## Inspection tree
 
 | Metric | Value |
 |---|---|
-| Screens audited | 361 |
+| Screens audited | 362 |
 | Screens with findings | 0 |
 | GAP (no phrase generated) | 0 |
 | UNAPPROVED phrases present | 0 |
@@ -14,8 +14,8 @@ Generated: 2026-11-28T22:16:44.898863
 | Placeholder leaks | 0 |
 | Engine errors | 0 |
 | Distinct phrases emitted | 2336 |
-| Matching legacy approved bank | 117 |
-| Matching current bank only (edited) | 2192 |
+| Matching legacy approved bank | 119 |
+| Matching current bank only (edited) | 2190 |
 | Unapproved (engine-invented) | 0 |
 
 ### Top findings
@@ -27,16 +27,16 @@ Generated: 2026-11-28T22:16:44.898863
 
 | Metric | Value |
 |---|---|
-| Screens audited | 47 |
+| Screens audited | 69 |
 | Screens with findings | 0 |
 | GAP (no phrase generated) | 0 |
 | UNAPPROVED phrases present | 0 |
 | Grammar smells | 0 |
 | Placeholder leaks | 0 |
 | Engine errors | 0 |
-| Distinct phrases emitted | 513 |
+| Distinct phrases emitted | 495 |
 | Matching legacy approved bank | 0 |
-| Matching current bank only (edited) | 481 |
+| Matching current bank only (edited) | 479 |
 | Unapproved (engine-invented) | 0 |
 
 ### Top findings

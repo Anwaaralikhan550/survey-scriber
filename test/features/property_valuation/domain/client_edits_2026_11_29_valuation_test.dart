@@ -25,8 +25,8 @@ void main() {
   List<String> phrases(String screen, Map<String, String> a) => engine.buildPhrases(screen, a);
 
   group('tree', () {
-    test('bundled version 9; every imported Inspection screen is in the Valuation tree, none of the replaced ones', () {
-      expect(ValuationRepository.bundledVersion, 9);
+    test('bundled version 10; every imported Inspection screen is in the Valuation tree, none of the replaced ones', () {
+      expect(ValuationRepository.bundledVersion, 10);
       for (final id in kValuationInspectionScreens) {
         expect(nodes.containsKey(id), isTrue, reason: id);
       }

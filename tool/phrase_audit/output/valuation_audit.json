@@ -1,7 +1,7 @@
 {
  "summary": {
   "tree": "valuation_v2",
-  "screensAudited": 47,
+  "screensAudited": 69,
   "screensWithFindings": 0,
   "bySeverity": {
    "GAP": 0,
@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 513,
+   "distinctEmitted": 495,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 481,
+   "approvedCurrentBankOnly": 479,
    "unapproved": 0
   }
  },
@@ -22,46 +22,426 @@
    "sectionKey": "valuation_details",
    "screenId": "general_details",
    "title": "General Details",
-   "dataFieldCount": 41,
-   "permutationCount": 125,
+   "dataFieldCount": 44,
+   "permutationCount": 130,
    "severities": [],
    "phraseStats": {
-    "total": 58,
+    "total": 60,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 58,
+    "approvedCurrentBankOnly": 60,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "At the time of inspection, the property was occupied.",
-    "At the time of inspection, the property was vacant.",
-    "At the time of inspection, the property was tenanted."
+    "I am not aware of any conflict of interest in this instruction as defined by the current RICS Valuations Professional Standards incorporating the RICS Valuation - Global Professional Standards and the RICS Rules of Conduct. Should any conflict become apparent before completion of the inspection or report, you will be informed immediately.",
+    "I suspect that a conflict-of-interest issue may exist in this transaction as defined by current RICS Valuation Standards and the RICS Rules of Conduct. I am known to one or more persons connected to the property owner or to an interest in the property.",
+    "Status: At the time of my inspection, the property was occupied."
    ]
   },
   {
    "sectionKey": "property_assessment",
-   "screenId": "no_of_rooms",
-   "title": "Accommodation",
+   "screenId": "activity_no_of_rooms",
+   "title": "Lower Ground",
+   "dataFieldCount": 10,
+   "permutationCount": 12,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__ground",
+   "title": "Ground",
    "dataFieldCount": 9,
    "permutationCount": 11,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 0,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 0,
     "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property provides accommodation comprising five reception rooms.",
-    "The property provides accommodation comprising five bedrooms.",
-    "The property provides accommodation comprising five bathrooms."
-   ]
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__first",
+   "title": "First",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__second",
+   "title": "Second",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__third",
+   "title": "Third",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__other",
+   "title": "Other",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "property_assessment",
+   "screenId": "activity_no_of_rooms__roof_space",
+   "title": "Roof Space",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 0,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
   },
   {
    "sectionKey": "property_assessment",
    "screenId": "accommodation_summary",
-   "title": "Accommodation Summary",
-   "dataFieldCount": 11,
-   "permutationCount": 13,
+   "title": "Ground/Other Structures",
+   "dataFieldCount": 30,
+   "permutationCount": 32,
+   "severities": [],
+   "phraseStats": {
+    "total": 22,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 22,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Parking: The property comes with private parking.",
+    "Parking: The property comes with allocated parking.",
+    "Parking: The property comes with a carport."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_limitation",
+   "title": "Limitations",
+   "dataFieldCount": 12,
+   "permutationCount": 14,
+   "severities": [],
+   "phraseStats": {
+    "total": 2,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 2,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "My inspection of the exterior was carried out from ground level and other reasonably accessible positions.",
+    "My inspection was restricted by the surrounding elements, including the layout of the area, and available vantage points from which I was able to view the property."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_stacks",
+   "title": "Chimney Stacks",
+   "dataFieldCount": 14,
+   "permutationCount": 28,
+   "severities": [],
+   "phraseStats": {
+    "total": 11,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 11,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The chimney stack(s) are constructed of brick.",
+    "Description: The chimney stack(s) are constructed of stone.",
+    "Description: The chimney stack(s) are constructed of rendered masonry."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_condition",
+   "title": "Chimney Stacks Condition",
+   "dataFieldCount": 2,
+   "permutationCount": 12,
+   "severities": [],
+   "phraseStats": {
+    "total": 5,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 5,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Condition: Where visible, the chimney stack(s) appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the chimney stack(s) appear in reasonable condition, consistent with their age and construction.",
+    "Condition: Where visible, the chimney stack(s) appear in fair condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "outside_property_about_roof_layout",
+   "title": "Roof Covering - Pitched",
+   "dataFieldCount": 19,
+   "permutationCount": 29,
+   "severities": [],
+   "phraseStats": {
+    "total": 7,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 7,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Condition: Where visible, the roof covering appears in good condition, consistent with its age and construction.",
+    "Condition: Where visible, the roof covering appears in reasonable condition, consistent with its age and construction.",
+    "Condition: Where visible, the roof covering appears in fair condition, consistent with its age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "outside_property_about_roof_layout__mansard",
+   "title": "Roof Covering - Mansard",
+   "dataFieldCount": 19,
+   "permutationCount": 29,
+   "severities": [],
+   "phraseStats": {
+    "total": 7,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 7,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Condition: Where visible, the roof covering appears in good condition, consistent with its age and construction.",
+    "Condition: Where visible, the roof covering appears in reasonable condition, consistent with its age and construction.",
+    "Condition: Where visible, the roof covering appears in fair condition, consistent with its age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "outside_property_about_roof_layout__flat",
+   "title": "Roof Covering - Flat",
+   "dataFieldCount": 12,
+   "permutationCount": 22,
+   "severities": [],
+   "phraseStats": {
+    "total": 15,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 15,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Flat roof coverings: The flat roof covering over the building is formed in mineral felt.",
+    "Flat roof coverings: The flat roof covering over the building is formed in high-performance felt.",
+    "Flat roof coverings: The flat roof covering over the building is formed in rubber membrane."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_rwg_about",
+   "title": "Rainwater Goods",
+   "dataFieldCount": 10,
+   "permutationCount": 20,
+   "severities": [],
+   "phraseStats": {
+    "total": 12,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 12,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The rainwater goods comprise uPVC gutters, downpipes, and associated fittings.",
+    "Description: The rainwater goods comprise cast iron gutters, downpipes, and associated fittings.",
+    "Description: The rainwater goods comprise aluminium gutters, downpipes, and associated fittings."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_about_wall",
+   "title": "Main Walls - Solid brick wall",
+   "dataFieldCount": 13,
+   "permutationCount": 23,
+   "severities": [],
+   "phraseStats": {
+    "total": 6,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 6,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The external walls of the building are constructed of solid brick walls.",
+    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+   "title": "Main Walls - Cavity brick wall",
+   "dataFieldCount": 13,
+   "permutationCount": 23,
+   "severities": [],
+   "phraseStats": {
+    "total": 6,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 6,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The external walls of the building are constructed of cavity brick walls.",
+    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+   "title": "Main Walls - Cavity block wall",
+   "dataFieldCount": 13,
+   "permutationCount": 23,
+   "severities": [],
+   "phraseStats": {
+    "total": 6,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 6,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The external walls of the building are constructed of cavity blockwork walls.",
+    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+   "title": "Main Walls - Cavity stud wall",
+   "dataFieldCount": 13,
+   "permutationCount": 23,
+   "severities": [],
+   "phraseStats": {
+    "total": 6,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 6,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The external walls of the building are constructed of timber frame walls.",
+    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_about_wall__other",
+   "title": "Main Walls - Other construction",
+   "dataFieldCount": 15,
+   "permutationCount": 35,
+   "severities": [],
+   "phraseStats": {
+    "total": 11,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 11,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The external walls of the building are constructed of solid masonry walls.",
+    "Description: The external walls of the building are constructed of cavity walls.",
+    "Description: The external walls of the building are constructed of steel frame walls."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_cladding",
+   "title": "Main Walls - Cladding",
+   "dataFieldCount": 15,
+   "permutationCount": 17,
+   "severities": [],
+   "phraseStats": {
+    "total": 14,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 14,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Cladding: The external wall finish or cladding comprises facing brickwork.",
+    "Cladding: The external wall finish or cladding comprises natural or reconstituted stone.",
+    "Cladding: The external wall finish or cladding comprises timber cladding."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_ews1",
+   "title": "Main Walls - EWS1",
+   "dataFieldCount": 12,
+   "permutationCount": 18,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "EWS1 form required: The external wall construction observed during my inspection indicates that a detailed assessment of the external wall system may be required to confirm compliance with current fire safety requirements. Where required, confirmation of the fire performance of the external wall system can only be provided by a suitably qualified fire safety professional following a detailed assessment and, where applicable, the issue of a valid EWS1 form."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_damp",
+   "title": "Main Walls - Damp",
+   "dataFieldCount": 20,
+   "permutationCount": 24,
+   "severities": [],
+   "phraseStats": {
+    "total": 3,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 3,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a hand-held electronic moisture meter.",
+    "Damp found: Elevated moisture readings were recorded to sections of the internal wall surfaces that include sample detail.",
+    "Penetrating damp cause: This may have been affected by penetrating damp probably caused by overflowing gutter, roof leak, leaking downpipe, bridged DPC, blocked gully and sample detail. When the problem has been resolved, the wall may need to be repaired."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_outside_property_main_walls_movements",
+   "title": "Main Walls - Movements",
+   "dataFieldCount": 32,
+   "permutationCount": 34,
    "severities": [],
    "phraseStats": {
     "total": 8,
@@ -70,66 +450,45 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Off-street parking is provided by way of a garage.",
-    "Off-street parking is provided by way of a single garage.",
-    "Off-street parking is provided by way of a double garage."
+    "Minor subsidence: Diagonally stepped and other similar cracks were noted to the external elevations of the property. Evidence of previous repairs, including localised repointing and repairs to the bay and other wall sections, was also observed.",
+    "Significant subsidence: Significant diagonally stepped and other similar cracks associated with structural movement were noted to the building, the corresponding internal walls, and the party walls.",
+    "No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection, I cannot be categorical that none has occurred, as all buildings are subject to some degree of movement, such as normal settlement and seasonal thermal or moisture-related movement. It is also possible that evidence of movement, including cracks, may be concealed by floor coverings, decorations, fitted furniture, or other obstructions."
    ]
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "val_pitched_roof",
-   "title": "Pitched Roof",
-   "dataFieldCount": 16,
-   "permutationCount": 32,
+   "screenId": "activity_outside_property_main_wall_repairs_near_by_tress",
+   "title": "Main Walls - Nearby Tree",
+   "dataFieldCount": 6,
+   "permutationCount": 10,
    "severities": [],
    "phraseStats": {
-    "total": 20,
+    "total": 1,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 19,
+    "approvedCurrentBankOnly": 1,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "The roof covering is formed in clay tiles.",
-    "The roof covering is formed in concrete tiles.",
-    "The roof covering is formed in natural slate."
+    "Tree defects noted: There are trees located close to the property, and I noted defects that may be associated with their influence, including cracking, distortion, heave and sample detail."
    ]
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "val_flat_roof",
-   "title": "Flat Roof",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "screenId": "activity_outside_property_windows_aboutwindow",
+   "title": "Windows",
+   "dataFieldCount": 22,
+   "permutationCount": 42,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 22,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
+    "approvedCurrentBankOnly": 22,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "The flat roof covering is formed in mineral felt.",
-    "The flat roof covering is formed in rubber membrane.",
-    "The flat roof covering is formed in single-ply membrane."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_other_roof",
-   "title": "Other Roof",
-   "dataFieldCount": 19,
-   "permutationCount": 33,
-   "severities": [],
-   "phraseStats": {
-    "total": 21,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 20,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The other roof covering is formed in clay tiles.",
-    "The other roof covering is formed in concrete tiles.",
-    "The other roof covering is formed in natural slate."
+    "Description: The windows are formed of replacement framed units.",
+    "Description: The windows are formed of original framed units.",
+    "Description: The windows are formed of old framed units."
    ]
   },
   {
@@ -149,82 +508,6 @@
     "The flashings are of lead construction, which is consistent with the original building specification for a property of this age and type.",
     "The flashings are of zinc construction, which is consistent with the original building specification for a property of this age and type.",
     "The flashings are of mortar construction, which is consistent with the original building specification for a property of this age and type."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_rainwater_goods",
-   "title": "Rainwater Goods",
-   "dataFieldCount": 14,
-   "permutationCount": 24,
-   "severities": [],
-   "phraseStats": {
-    "total": 16,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 15,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The rainwater goods comprise PVC, and associated fittings.",
-    "The rainwater goods comprise cast iron, and associated fittings.",
-    "The rainwater goods comprise aluminium, and associated fittings."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_chimney_stacks",
-   "title": "Chimney Stacks",
-   "dataFieldCount": 11,
-   "permutationCount": 21,
-   "severities": [],
-   "phraseStats": {
-    "total": 13,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is installed with chimney stack(s) of brick construction.",
-    "The property is installed with chimney stack(s) of stone construction.",
-    "The property is installed with chimney stack(s) of rendered masonry construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_walls_type",
-   "title": "Main Walls",
-   "dataFieldCount": 14,
-   "permutationCount": 28,
-   "severities": [],
-   "phraseStats": {
-    "total": 18,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 17,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "External walls: The external walls are constructed of solid brick.",
-    "External walls: The external walls are constructed of cavity brick.",
-    "External walls: The external walls are constructed of stone."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_external_joinery",
-   "title": "Windows",
-   "dataFieldCount": 15,
-   "permutationCount": 25,
-   "severities": [],
-   "phraseStats": {
-    "total": 17,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 16,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The windows are formed of replacement.",
-    "The windows are formed of original.",
-    "The windows are formed of old."
    ]
   },
   {
@@ -379,78 +662,294 @@
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "val_drainage",
-   "title": "Drainage",
-   "dataFieldCount": 11,
-   "permutationCount": 21,
+   "screenId": "activity_inside_property_limitation",
+   "title": "Limitations",
+   "dataFieldCount": 23,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 13,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is served by mains drainage. The drainage system was not tested as part of this inspection.",
-    "The property is served by a septic tank. The drainage system was not tested as part of this inspection.",
-    "The property is served by a cess pit. The drainage system was not tested as part of this inspection."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_roof_space",
-   "title": "Roof Space",
-   "dataFieldCount": 14,
-   "permutationCount": 24,
-   "severities": [],
-   "phraseStats": {
-    "total": 15,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 14,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The roof structure is formed in traditional cut timber.",
-    "The roof structure is formed in prefabricated trussed rafters.",
-    "The roof structure is formed in steel."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_ceilings",
-   "title": "Ceilings",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
-   "severities": [],
-   "phraseStats": {
-    "total": 12,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The ceilings are of plasterboard construction.",
-    "The ceilings are of lath and plaster construction.",
-    "The ceilings are of asbestos construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_walls_internal",
-   "title": "Walls",
-   "dataFieldCount": 9,
-   "permutationCount": 19,
-   "severities": [],
-   "phraseStats": {
-    "total": 11,
+    "total": 10,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "The walls are formed in solid masonry.",
-    "The walls are formed in timber stud partitions.",
-    "The walls are formed in plasterboard partitions."
+    "The inspection of the internal accommodation was limited by fitted floor coverings.",
+    "The inspection of the internal accommodation was limited by furniture.",
+    "The inspection of the internal accommodation was limited by stored items."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_inside_property_loft_converted",
+   "title": "Roof Structure - Loft Converted",
+   "dataFieldCount": 1,
+   "permutationCount": 3,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Loft converted: The original roof structure has been substantially altered to form the loft conversion, with most structural elements now concealed from view. Consequently, I am unable to comment on the condition of the concealed areas. Your legal advisers must verify that all necessary planning permissions, Building Regulations approvals, and required interim and final inspections were obtained for the conversion before you commit to the purchase."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_inside_property_about_roof_structure",
+   "title": "Roof Structure",
+   "dataFieldCount": 10,
+   "permutationCount": 20,
+   "severities": [],
+   "phraseStats": {
+    "total": 10,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 10,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The roof structure is formed in traditional cut timber construction.",
+    "Description: The roof structure is formed in prefabricated trussed rafters construction.",
+    "Description: The roof structure is formed in steel construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_inside_property_repair_insect_infestation",
+   "title": "Roof Structure - Wood Boring",
+   "dataFieldCount": 3,
+   "permutationCount": 7,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_inside_property_repair_timber_rot",
+   "title": "Roof Structure - Timber Decay",
+   "dataFieldCount": 5,
+   "permutationCount": 7,
+   "severities": [],
+   "phraseStats": {
+    "total": 4,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 4,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Timber Decay: Evidence of wet rot timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
+    "Timber Decay: Evidence of dry rot timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
+    "Timber Decay: Evidence of fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "inside_property_ceilings_about_ceilings",
+   "title": "Ceilings",
+   "dataFieldCount": 16,
+   "permutationCount": 26,
+   "severities": [],
+   "phraseStats": {
+    "total": 6,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 6,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Condition: Where visible, the ceilings appear in good condition, consistent with their age and construction.",
+    "Condition: Where visible, the ceilings appear in reasonable condition, consistent with their age and construction.",
+    "Condition: Where visible, the ceilings appear in fair condition, consistent with their age and construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_inside_property_wap_walls",
+   "title": "Walls and Partitions",
+   "dataFieldCount": 17,
+   "permutationCount": 27,
+   "severities": [],
+   "phraseStats": {
+    "total": 10,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 10,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The walls are formed of solid masonry construction.",
+    "Description: The walls are formed of timber stud partitions construction.",
+    "Description: The walls are formed of plasterboard partitions construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_in_side_property_floors_about_floor",
+   "title": "Floors",
+   "dataFieldCount": 17,
+   "permutationCount": 27,
+   "severities": [],
+   "phraseStats": {
+    "total": 9,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 9,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Description: The floors are formed in solid concrete construction.",
+    "Description: The floors are formed in suspended timber construction.",
+    "Description: The floors are formed in beam and block construction."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_in_side_property_built_in_fittings",
+   "title": "Built In Fittings",
+   "dataFieldCount": 49,
+   "permutationCount": 69,
+   "severities": [],
+   "phraseStats": {
+    "total": 7,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 7,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Condition: Where visible, they appear in good condition.",
+    "Condition: Where visible, they appear in reasonable condition.",
+    "Condition: Where visible, they appear in fair condition."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_service_about_electricity",
+   "title": "Electricity",
+   "dataFieldCount": 23,
+   "permutationCount": 25,
+   "severities": [],
+   "phraseStats": {
+    "total": 14,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 14,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Meter: There is a mains electricity supply connected to the property, and the meter unit is located under the stairs.",
+    "Meter: There is a mains electricity supply connected to the property, and the meter unit is located in an outside box.",
+    "Meter: There is a mains electricity supply connected to the property, and the meter unit is located in the entrance hall."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_main_gas",
+   "title": "Gas",
+   "dataFieldCount": 11,
+   "permutationCount": 15,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Gas meter: There is a mains gas connection to the property, and the meter unit is located under the stairs, in an outside box, in the kitchen, in the garage, in a communal cupboard and sample detail."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_oil",
+   "title": "Oil",
+   "dataFieldCount": 10,
+   "permutationCount": 12,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Oil tank: The property is served by an oil-fired heating system with a plastic, metal and sample detail storage tank located at the front garden, side garden, rear garden and sample detail."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_water_main_water",
+   "title": "Water",
+   "dataFieldCount": 9,
+   "permutationCount": 13,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Stopcock found: There is an independent mains water supply to the property. The stopcock within the property is located under the stairs, under the kitchen sink, in the bathroom, in the hall, in the garage and sample detail."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_heating_about_heating",
+   "title": "Heating",
+   "dataFieldCount": 37,
+   "permutationCount": 39,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Boiler: The property is heated by a combination boiler, conventional boiler, oil-fired boiler, Air Source Heat Pump, Forced Air Heating, Ground Source Heat Pump, sealed boiler system, electrical boiler and sample detail that is installed in the kitchen, the bedroom, the garage, the garden, the utility room, under the stairs, the airing cupboard and sample detail."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_water_heating_gas_heating",
+   "title": "Water Heating",
+   "dataFieldCount": 29,
+   "permutationCount": 31,
+   "severities": [],
+   "phraseStats": {
+    "total": 8,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 8,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
+    "Electric Immersion: The hot water is provided by an insulated cylinder located in the kitchen. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
+    "Electric Immersion: The hot water is provided by an insulated cylinder located in the utility room. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken."
+   ]
+  },
+  {
+   "sectionKey": "property_inspection",
+   "screenId": "activity_services_drainage",
+   "title": "Drainage",
+   "dataFieldCount": 27,
+   "permutationCount": 29,
+   "severities": [],
+   "phraseStats": {
+    "total": 3,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 3,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Septic Tank: The property is connected to a septic tank.",
+    "Septic Tank: The property is connected to a cesspit.",
+    "Septic Tank: The property is connected to a public sewer."
    ]
   },
   {
@@ -470,25 +969,6 @@
     "The chimney breasts within the property are in use.",
     "The chimney breasts within the property are sealed.",
     "The chimney breasts within the property are fitted with ventilation."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_kitchen",
-   "title": "Kitchen",
-   "dataFieldCount": 18,
-   "permutationCount": 28,
-   "severities": [],
-   "phraseStats": {
-    "total": 16,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 15,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The worktops comprise laminate particle board.",
-    "The worktops comprise solid timber.",
-    "The worktops comprise granite."
    ]
   },
   {
@@ -569,101 +1049,6 @@
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "val_electric_material",
-   "title": "Electricity",
-   "dataFieldCount": 26,
-   "permutationCount": 38,
-   "severities": [],
-   "phraseStats": {
-    "total": 25,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 24,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "There is a mains electricity supply connected to the property, and the meter unit is located under the stairs.",
-    "There is a mains electricity supply connected to the property, and the meter unit is located in an outside box.",
-    "There is a mains electricity supply connected to the property, and the meter unit is located in the entrance hall."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_gas",
-   "title": "Gas Supply",
-   "dataFieldCount": 11,
-   "permutationCount": 23,
-   "severities": [],
-   "phraseStats": {
-    "total": 9,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is connected to mains gas supply. The gas installation was not tested as part of this inspection. A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained to confirm the safety and adequacy of the installation.",
-    "The gas supply is lpg. A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained.",
-    "The gas installation is considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_oil_lpg",
-   "title": "Oil / LPG Tank",
-   "dataFieldCount": 11,
-   "permutationCount": 13,
-   "severities": [],
-   "phraseStats": {
-    "total": 3,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is served by an Oil-fired heating system.",
-    "The property is served by an LPG-fired heating system.",
-    "The property is served by an Oil-fired / LPG-fired heating system with a plastic, metal and sample detail fuel storage tank(s) located at the front garden, side garden, rear garden and sample detail."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_water",
-   "title": "Water Supply",
-   "dataFieldCount": 11,
-   "permutationCount": 23,
-   "severities": [],
-   "phraseStats": {
-    "total": 9,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is connected to mains water supply. The water supply system was not tested as part of this inspection.",
-    "The property is served by a private water supply. Your legal adviser should confirm the adequacy, quality, and any regulatory requirements associated with the private supply, including water testing and maintenance obligations.",
-    "The water supply is considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_hot_water_central_heating",
-   "title": "Hot Water / Central Heating",
-   "dataFieldCount": 17,
-   "permutationCount": 27,
-   "severities": [],
-   "phraseStats": {
-    "total": 18,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 17,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is heated by a combination boiler.",
-    "The property is heated by a conventional boiler.",
-    "The property is heated by a sealed boiler system."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
    "screenId": "val_smoke_detectors",
    "title": "Smoke Detectors",
    "dataFieldCount": 2,
@@ -682,25 +1067,6 @@
   },
   {
    "sectionKey": "condition_restrictions",
-   "screenId": "val_limitations",
-   "title": "Limitations",
-   "dataFieldCount": 2,
-   "permutationCount": 4,
-   "severities": [],
-   "phraseStats": {
-    "total": 3,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The inspection of the grounds was visual only. Underground services, buried structures, and concealed defects could not be inspected or confirmed as part of this inspection.",
-    "No inspection restrictions: There were no unusual restrictions affecting my inspection of the grounds within the apparent ownership of the property.",
-    "Restricted access: Access to the rear or external elevations of the property was not available. Consequently, I was unable to inspect or comment on the condition or composition of the rear grounds. Comments are limited to those external areas that were visible and accessible at the time of the inspection."
-   ]
-  },
-  {
-   "sectionKey": "condition_restrictions",
    "screenId": "overall_condition",
    "title": "Overall Condition",
    "dataFieldCount": 2,
@@ -715,7 +1081,7 @@
    "editedBankSamples": [
     "I am pleased to advise you that this property is believed to be in reasonable condition consistent with the age and type of construction.",
     "I am pleased to advise you that this property is believed to be in reasonable condition consistent with the age and type of construction. You should be prepared to cover the costs and accept the inconvenience of dealing with any repairs or improvement works reported.",
-    "The following restrictions or matters that may affect the value or use of the property should be noted: sample detail"
+    "Notes on the overall condition: sample detail"
    ]
   },
   {
@@ -838,15 +1204,15 @@
    "permutationCount": 12,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 3,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 3,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of sample detail appears reasonable in current market conditions.",
-    "The pre-inspection estimated value provided to us was sample detail.",
-    "In my opinion, the open market value of the property, subject to the assumptions, special assumptions, and conditions set out in this report, is considered to be adequate security for the proposed mortgage advance. The valuation opinion is provided for the stated purpose and remains subject to the assumptions, special assumptions, and limiting conditions in this report."
+    "Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of sample detail appears reasonable in current market conditions.",
+    "Reinstatement cost: sample detail. The reinstatement cost of your home represents the estimated cost of completely rebuilding the property if it is destroyed, for example, by fire. This figure differs from the market value of the property, as it relates solely to the cost of materials and labour required to reconstruct the building to its current form.",
+    "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
    ]
   },
   {
@@ -866,9 +1232,9 @@
   {
    "sectionKey": "valuation_completion",
    "screenId": "general_remarks",
-   "title": "General Remarks & Notes",
-   "dataFieldCount": 4,
-   "permutationCount": 6,
+   "title": "Inspection notes",
+   "dataFieldCount": 1,
+   "permutationCount": 3,
    "severities": [],
    "phraseStats": {
     "total": 1,

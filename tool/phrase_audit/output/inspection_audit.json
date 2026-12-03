@@ -1,7 +1,7 @@
 {
  "summary": {
   "tree": "inspection_v2",
-  "screensAudited": 361,
+  "screensAudited": 362,
   "screensWithFindings": 0,
   "bySeverity": {
    "GAP": 0,
@@ -12,8 +12,8 @@
   },
   "phrases": {
    "distinctEmitted": 2336,
-   "approvedLegacyBank": 117,
-   "approvedCurrentBankOnly": 2192,
+   "approvedLegacyBank": 119,
+   "approvedCurrentBankOnly": 2190,
    "unapproved": 0
   }
  },
@@ -877,13 +877,13 @@
    "sectionKey": "H",
    "screenId": "activity_other_repair_nearby_trees",
    "title": "Nearby Trees",
-   "dataFieldCount": 10,
-   "permutationCount": 18,
+   "dataFieldCount": 12,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1449,19 +1449,19 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_limitation",
    "title": "Limitations",
-   "dataFieldCount": 24,
-   "permutationCount": 26,
+   "dataFieldCount": 23,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 22,
+    "total": 21,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 22,
+    "approvedCurrentBankOnly": 21,
     "unapproved": 0
    },
    "editedBankSamples": [
     "It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without causing damage or disturbance, such as lifting carpets or removing fixed fittings. Consequently, no assurance can be given regarding the condition of these concealed areas. This report relates only to those parts of the property that were reasonably accessible at the time of the inspection.",
     "Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions, I am unable to assess the type, presence, adequacy or condition of the insulation or concealed roof timbers. Where available, the Energy Performance Certificate (EPC) may provide additional information regarding the insulation within the roof space.",
-    "Moisture readings represent the condition of the property only at the time of the inspection and cannot provide absolute assurance that concealed surfaces or structural elements are free from moisture-related defects. Weather conditions, temperature, and humidity can all influence moisture levels and the observations made during an inspection. Where my findings are inconclusive regarding the extent or cause of dampness, I recommend that you arrange a further investigation by a suitably qualified independent specialist. The inspection should be carried out in accordance with the Joint Position Statement (JPS) 2022, Investigation of Moisture and its Effects on Traditional Buildings, and should be undertaken independently of any contractor providing quotations for remedial work."
+    "The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, and no opening up or destructive investigation was undertaken. Comments relate only to the condition observed at the time of the inspection."
    ]
   },
   {
@@ -1861,13 +1861,13 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_timber_structure",
    "title": "Repair Timber Structure",
-   "dataFieldCount": 7,
-   "permutationCount": 9,
+   "dataFieldCount": 6,
+   "permutationCount": 8,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 5,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 5,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2187,8 +2187,8 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wap_dampness",
    "title": "Dampness",
-   "dataFieldCount": 16,
-   "permutationCount": 24,
+   "dataFieldCount": 19,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
     "total": 11,
@@ -2407,6 +2407,20 @@
   },
   {
    "sectionKey": "F",
+   "screenId": "activity_inside_property_wap_repairs_walls",
+   "title": "Repair Walls",
+   "dataFieldCount": 29,
+   "permutationCount": 33,
+   "severities": [],
+   "phraseStats": {
+    "total": 2,
+    "approvedLegacy": 2,
+    "approvedCurrentBankOnly": 0,
+    "unapproved": 0
+   }
+  },
+  {
+   "sectionKey": "F",
    "screenId": "activity_in_side_property_floors_loose_floorboards",
    "title": "Loose Floorboards",
    "dataFieldCount": 1,
@@ -2606,13 +2620,13 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wap_removed_wall",
    "title": "Removed Wall",
-   "dataFieldCount": 12,
-   "permutationCount": 16,
+   "dataFieldCount": 11,
+   "permutationCount": 15,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2852,7 +2866,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Heavy tiles sagging: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
+    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
    ]
   },
   {
@@ -3274,13 +3288,13 @@
    "sectionKey": "I",
    "screenId": "activity_issues_glazed_sections",
    "title": "I2 Guarantees",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 11,
+   "permutationCount": 13,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3406,12 +3420,12 @@
    "screenId": "activity_outside_property_stacks",
    "title": "Stacks",
    "dataFieldCount": 14,
-   "permutationCount": 26,
+   "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 17,
+    "total": 19,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 17,
+    "approvedCurrentBankOnly": 19,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3557,8 +3571,8 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_windows_repairs_repair_window",
    "title": "Repair window",
-   "dataFieldCount": 17,
-   "permutationCount": 19,
+   "dataFieldCount": 18,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
     "total": 1,
@@ -3567,7 +3581,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair windows: The window(s) in the lounge, dining room, bedroom, kitchen and sample detail have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
+    "Repair windows: The window(s) in the lounge, dining room, bedroom, kitchen and sample detail have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and sample detail. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
    ]
   },
   {
@@ -3585,7 +3599,7 @@
    },
    "editedBankSamples": [
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
-    "Conservatory: The conservatory(s) is located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
+    "Conservatory: The conservatory(s) is located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
    ]
   },
   {
@@ -3603,7 +3617,7 @@
    },
    "editedBankSamples": [
     "Building Regulations: The porch appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
-    "Porch: The porch(s) located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed, triple-glazed, uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
+    "Porch: The porch(s) located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
    ]
   },
   {
@@ -3835,18 +3849,34 @@
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_conservatory_porch_repairs",
-   "title": "Repair conservatory or porch",
-   "dataFieldCount": 39,
-   "permutationCount": 43,
+   "title": "Repair conservatory",
+   "dataFieldCount": 19,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 1,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 1,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s), rainwater goods and sample detail are cracked, damaged, rotten, leaking, damp, have failed, are misted, present a safety hazard and sample detail. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s), rainwater goods and sample detail are cracked, damaged, rotten, leaking, damp, have failed, are misted, present a safety hazard and sample detail. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+   ]
+  },
+  {
+   "sectionKey": "E",
+   "screenId": "activity_outside_property_conservatory_porch_repairs__porch",
+   "title": "Repair porch",
+   "dataFieldCount": 19,
+   "permutationCount": 21,
+   "severities": [],
+   "phraseStats": {
+    "total": 1,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 1,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
     "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s), rainwater goods and sample detail are cracked, damaged, rotten, leaking, damp, have failed, are misted over, present a safety hazard and sample detail. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
    ]
   },
@@ -4063,38 +4093,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_conservatory_porch_roof",
    "title": "Roof",
-   "dataFieldCount": 6,
-   "permutationCount": 8,
+   "dataFieldCount": 8,
+   "permutationCount": 10,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Roof: The roof is formed in glass materials.",
-    "Roof: The roof is formed in polycarbonate sheets materials.",
-    "Roof: The roof is formed in solid insulated panels materials."
+    "Roof: The roof is formed in single glazed materials.",
+    "Roof: The roof is formed in double glazed materials.",
+    "Roof: The roof is formed in glass materials."
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_conservatory_porch_roof__roof",
    "title": "Roof",
-   "dataFieldCount": 6,
-   "permutationCount": 8,
+   "dataFieldCount": 8,
+   "permutationCount": 10,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Roof: The roof is formed in glass materials.",
-    "Roof: The roof is formed in polycarbonate sheets materials.",
-    "Roof: The roof is formed in solid insulated panels materials."
+    "Roof: The roof is formed in single glazed materials.",
+    "Roof: The roof is formed in double glazed materials.",
+    "Roof: The roof is formed in glass materials."
    ]
   },
   {
@@ -4414,13 +4444,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_joinery_and_finishes_defective_joinery",
    "title": "Defective joinery",
-   "dataFieldCount": 9,
-   "permutationCount": 11,
+   "dataFieldCount": 8,
+   "permutationCount": 10,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4837,19 +4867,18 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_chimney_not_inspected",
    "title": "Not Inspected",
-   "dataFieldCount": 3,
-   "permutationCount": 5,
+   "dataFieldCount": 2,
+   "permutationCount": 4,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 2,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 2,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
-    "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
-    "Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. These are hollow, non-structural features usually built using timber or metal framing and covered with plasterboard or brick slips to mimic a traditional chimney stack."
+    "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage."
    ]
   },
   {
@@ -5409,25 +5438,6 @@
    "title": "Other",
    "dataFieldCount": 14,
    "permutationCount": 24,
-   "severities": [],
-   "phraseStats": {
-    "total": 12,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Wall Finished: The outer face of the external walls is rendered.",
-    "Wall Finished: The outer face of the external walls is rendered with painted.",
-    "Wall Finished: The outer face of the external walls is coated with pebble dash."
-   ]
-  },
-  {
-   "sectionKey": "E",
-   "screenId": "activity_outside_property_main_walls_about_wall__rendered_masonry",
-   "title": "Rendered / pebble dash masonry",
-   "dataFieldCount": 13,
-   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
     "total": 12,
@@ -6136,12 +6146,14 @@
    "permutationCount": 5,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 3,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 3,
     "unapproved": 0
    },
    "editedBankSamples": [
+    "Roof fit for purpose: Based on my visual inspection, the roof covering appears to be performing satisfactorily and is considered fit for its intended purpose at the time of inspection.",
+    "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
     "General maintenance: Roof coverings should be inspected periodically, particularly following severe weather. Routine maintenance, including replacement of isolated defective coverings, clearance of debris and localised repairs, should be expected throughout the life of the roof."
    ]
   },

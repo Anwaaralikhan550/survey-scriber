@@ -63,7 +63,7 @@ void main() {
       }
     });
     test('the bundled valuation tree version moved on so phones take the new list', () {
-      expect(ValuationRepository.bundledVersion, 9);
+      expect(ValuationRepository.bundledVersion, 10);
     });
   });
 }
