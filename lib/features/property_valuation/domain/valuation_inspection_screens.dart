@@ -48,3 +48,7 @@ String valuationRuleKey(String screenId, String ruleId) => 'VB.$screenId.${ruleI
 const Map<String, Map<String, String>> kValuationAlwaysTicked = {
   'activity_outside_property_limitation': {'cb_e0_ground': 'true', 'cb_e0_vantage': 'true'},
 };
+
+/// Inspection rules the Valuation report no longer asks for: the client's Boiler sentence (see the heating screen in the
+/// engine) replaced them. Their bank keys stay, retired, for phones that still run the earlier engine.
+const Set<String> kValuationRetiredRules = {'g4_boiler', 'g4_ashp', 'g4_gshp', 'g4_forced_air'};

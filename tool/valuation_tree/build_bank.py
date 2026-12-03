@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, 'tool/valuation_tree')
-from client_sentences import COPY_INSPECTION, GENERAL_DETAILS, S  # noqa: E402
+from client_sentences import COPY_INSPECTION, GENERAL_DETAILS, RETIRED_RULES, S  # noqa: E402
 from import_inspection import GENERAL_NOT_IMPORTED, REPLACED  # noqa: E402
 
 NOT_IMPORTED = {sid for sid, _ in GENERAL_NOT_IMPORTED}
@@ -55,6 +55,9 @@ def main():
     n_text = 0
     for r in rules:
         key = f"VB.{r['screen']}.{r['id'].upper()}"
+        if r['id'] in RETIRED_RULES:
+            t[key]['retired'] = True  # text kept for the phones that still ask for it
+            continue
         if r['id'] in S:
             text = S[r['id']]
         elif r['id'] in COPY_INSPECTION:

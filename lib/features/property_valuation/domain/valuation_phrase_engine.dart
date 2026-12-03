@@ -97,7 +97,7 @@ class ValuationPhraseEngine {
       final phrases = InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
         screenId,
         {...answers, ...?kValuationAlwaysTicked[screenId], ..._wallTypeAnswers(screenId, answers)},
-        (rule) => _catalog.textOf(valuationRuleKey(screenId, rule.id)),
+        (rule) => kValuationRetiredRules.contains(rule.id) ? null : _catalog.textOf(valuationRuleKey(screenId, rule.id)),
       );
       if (screenId == _stacksScreen) return _joinStackSentences(phrases);
       if (screenId == _heatingScreen) return [...?_heatingSentence(answers), ...phrases];
@@ -2536,7 +2536,7 @@ class ValuationPhraseEngine {
       _put(
           phrases,
           joinSentences([
-            _k('VB.valuation.REINSTATEMENT_ESTIMATE', {'{AMOUNT}': amount}),
+            _k('VB.valuation.REINSTATEMENT_COST', {'{AMOUNT}': amount}),
             _k('VB.valuation.REINSTATEMENT_DEFINITION'),
             _k('VB.valuation.REINSTATEMENT_DIFFERS'),
           ]));

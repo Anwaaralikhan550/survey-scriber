@@ -212,11 +212,16 @@ void main() {
       expect(phrases(heating, {'g4b_electrical_boiler': 'true', 'g4l_under_the_stairs': 'true', 'g4l_utility_room': 'true'}),
           [boiler('an electrical boiler', 'the utility room and under the stairs')]);
     });
-    test('the old separate heat pump and forced air sentences are off, so nothing prints twice', () {
+    test('the old separate heat pump and forced air sentences are retired: kept for older phones, never printed here', () {
       for (final k in const ['G4_ASHP', 'G4_GSHP', 'G4_FORCED_AIR', 'G4_BOILER']) {
-        expect(templates['VB.$heating.$k']['text'], '', reason: k);
+        expect(templates['VB.$heating.$k']['retired'], true, reason: k);
+        expect(templates['VB.$heating.$k']['text'], isNotEmpty, reason: '$k keeps its text for the phones that still ask for it');
       }
       expect(phrases(heating, {'cb_air_source_heat_pump': 'true', 'g4ai_kitchen': 'true'}), isEmpty);
+      expect(
+        phrases(heating, {'cb_air_source_heat_pump': 'true', 'g4ai_kitchen': 'true', 'g4ae_front': 'true', 'cb_forced_air': 'true', 'g4f_loft': 'true', 'g4l_kitchen': 'true'}),
+        [boiler('an Air Source Heat Pump and Forced Air Heating', 'the kitchen')],
+      );
     });
     test('the sentence is bank wording: clearing it in the portal removes it', () {
       final raw = jsonDecode(bankRaw) as Map<String, dynamic>;

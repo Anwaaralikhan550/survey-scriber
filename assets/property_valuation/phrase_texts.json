@@ -6447,10 +6447,11 @@
     },
     "VB.valuation.REINSTATEMENT_ESTIMATE": {
       "screenId": "valuation",
-      "text": "Reinstatement cost: {AMOUNT}.",
+      "text": "The estimated reinstatement cost for this property is {AMOUNT}.",
       "allowedTokens": [
         "{AMOUNT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.valuation.HIGHER_REINSTATEMENT": {
       "screenId": "valuation",
@@ -7224,11 +7225,12 @@
     },
     "VB.activity_services_heating_about_heating.G4_BOILER": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.",
       "allowedTokens": [
         "{HEAT_BOILER_LOCATION}",
         "{HEAT_BOILER_TYPE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.activity_services_heating_about_heating.G4_EMITTERS": {
       "screenId": "activity_services_heating_about_heating",
@@ -7251,25 +7253,28 @@
     },
     "VB.activity_services_heating_about_heating.G4_FORCED_AIR": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Forced Air Heating: The property is heated by a forced air heating system with the main unit located in the {HEAT_FORCED_AIR_LOCATION}. Warm air is distributed throughout the property via a network of ducts and vents. The installation was inspected visually only, and no operational testing or assessment of efficiency was undertaken. The property must be maintained in the normal way.",
       "allowedTokens": [
         "{HEAT_FORCED_AIR_LOCATION}"
-      ]
+      ],
+      "retired": true
     },
     "VB.activity_services_heating_about_heating.G4_ASHP": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Air Source Heat Pump: The property is heated by an air source heat pump with the internal unit located in the {HEAT_ASHP_INTERNAL_LOC} and the external unit located to the {HEAT_ASHP_EXTERNAL_LOC} of the property. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
       "allowedTokens": [
         "{HEAT_ASHP_EXTERNAL_LOC}",
         "{HEAT_ASHP_INTERNAL_LOC}"
-      ]
+      ],
+      "retired": true
     },
     "VB.activity_services_heating_about_heating.G4_GSHP": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Ground Source Heat Pump: The property is heated by a ground source heat pump with the internal unit located in the {HEAT_GSHP_INTERNAL_LOC}. The associated ground collectors or boreholes are below ground and could not be inspected. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
       "allowedTokens": [
         "{HEAT_GSHP_INTERNAL_LOC}"
-      ]
+      ],
+      "retired": true
     },
     "VB.activity_services_water_heating_gas_heating.G5_NOT_FOUND": {
       "screenId": "activity_services_water_heating_gas_heating",
@@ -7519,6 +7524,13 @@
       "allowedTokens": [
         "{LOCATION}",
         "{TYPE}"
+      ]
+    },
+    "VB.valuation.REINSTATEMENT_COST": {
+      "screenId": "valuation",
+      "text": "Reinstatement cost: {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
       ]
     }
   }

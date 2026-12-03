@@ -8,7 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, 'tool/valuation_tree')
-from client_sentences import COPY_INSPECTION, S  # noqa: E402
+from client_sentences import COPY_INSPECTION, RETIRED_RULES, S  # noqa: E402
 
 RULES = 'tmp/client-edits-2026-11-30/inspection_rules.json'
 SCREENS = 'lib/features/property_valuation/domain/valuation_inspection_screens.dart'
@@ -26,7 +26,7 @@ def esc(s):
 
 def main():
     imported = set(re.findall(r"^  '([a-z0-9_]+)',$", open(SCREENS, encoding='utf8').read(), flags=re.M))
-    rules = [r for r in json.load(open(RULES, encoding='utf8')) if r['screen'] in imported]
+    rules = [r for r in json.load(open(RULES, encoding='utf8')) if r['screen'] in imported and r['id'] not in RETIRED_RULES]
     insp = json.load(open(INSP_BANK, encoding='utf8'))
     cases = []
     for r in rules:

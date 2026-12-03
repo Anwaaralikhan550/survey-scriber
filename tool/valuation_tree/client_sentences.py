@@ -186,7 +186,7 @@ GENERAL_DETAILS = {
     'VB.valuation.PURCHASE_PRICE': ('Valuation: Based on an analysis of recent comparable sales for similar properties in the '
                                     'locality, the agreed purchase price of {AMOUNT} appears reasonable in current market '
                                     'conditions.'),
-    'VB.valuation.REINSTATEMENT_ESTIMATE': 'Reinstatement cost: {AMOUNT}.',
+    'VB.valuation.REINSTATEMENT_COST': 'Reinstatement cost: {AMOUNT}.',
     'VB.valuation.HIGHER_REINSTATEMENT': ('Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is '
                                           'not unusual and does not indicate an error.'),
     # Ground / Other Structures
@@ -210,3 +210,7 @@ GENERAL_DETAILS = {
 }
 
 COPY_INSPECTION = {'g5_immersion'}
+
+# Rules the Valuation report no longer asks for (the client's Boiler sentence replaced them). Their bank keys stay, retired,
+# with the old text, so phones that still run the earlier engine keep printing them; this engine ignores them.
+RETIRED_RULES = {'g4_boiler', 'g4_ashp', 'g4_gshp', 'g4_forced_air'}

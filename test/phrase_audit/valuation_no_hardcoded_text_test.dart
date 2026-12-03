@@ -76,7 +76,8 @@ void main() {
     };
     final missing = used.where((k) => !inBank.contains(k)).toList()..sort();
     expect(missing, isEmpty, reason: 'the engine asks for keys the bank does not have');
-    final unused = inBank.where((k) => !used.contains(k) && !dynamicUse.contains(k)).toList()..sort();
+    // Retired keys are kept, with their old text, for phones that still run an earlier engine; this engine does not ask for them.
+    final unused = inBank.where((k) => !used.contains(k) && !dynamicUse.contains(k) && !catalog.templates[k]!.retired).toList()..sort();
     expect(unused, isEmpty, reason: 'bank keys nothing uses (dead wording the portal would show)');
   });
 }
