@@ -192,6 +192,11 @@ const _picksAWrittenSentence = {
   'activity_outside_property_main_wall_repairs_near_by_tress/actv_trees/Tree defects noted',
   'activity_inside_property_repair_insect_infestation/actv_insect_infestation/Wood boring noted',
   'activity_services_water_main_water/actv_g3_stopcock/Stopcock found',
+  // Main Walls (3 Dec 2026): these four wall types of the list are worded by their own rules ("constructed of solid brick walls").
+  'activity_outside_property_main_walls/actv_wall_type/Solid brick',
+  'activity_outside_property_main_walls/actv_wall_type/Cavity brick',
+  'activity_outside_property_main_walls/actv_wall_type/Timber frame',
+  'activity_outside_property_main_walls/actv_wall_type/Cavity blockwork',
   // Condition sentences of the valuation are written in the engine (client, 13 Nov 2026).
 };
 

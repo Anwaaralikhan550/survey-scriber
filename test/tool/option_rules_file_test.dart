@@ -23,6 +23,8 @@ const _valuation = <String, Map<String, List<String>>>{
   'val_dpc': {'actv_condition_dpc': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_ext': {'actv_condition_dec_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_int': {'actv_condition_dec_int': ['Good', 'Reasonable', 'Fair', 'Very poor']},
+  // Main Walls: these four types of the list choose a sentence written for them; the other types print their own words.
+  kValuationWallsScreen: {'actv_wall_type': ['Cavity blockwork', 'Cavity brick', 'Solid brick', 'Timber frame']},
 };
 
 Map<String, dynamic> _generate() {

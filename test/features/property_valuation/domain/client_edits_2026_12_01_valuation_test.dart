@@ -121,20 +121,20 @@ void main() {
     const solid = 'activity_outside_property_main_walls_about_wall';
     const other = 'activity_outside_property_main_walls_about_wall__other';
     String desc(String type) => 'Description: The external walls of the building are constructed of $type walls.';
-    test('the screens that exist for solid brick, cavity brick, timber frame', () {
+    test('the construction screens of the earlier form still print their description (surveys saved on them, the audit)', () {
       expect(phrases(solid, {'actv_condition': 'Good'}), [
         desc('solid brick'),
         'Condition: Where visible, the walls appear in good condition, consistent with their age and construction.',
       ]);
-      expect(nodes[solid]!.title, 'Main Walls - Solid brick wall');
       expect(phrases('activity_outside_property_main_walls_about_wall__cavity_brick_wall', {'et_thickness': '270'}), [desc('cavity brick')]);
       expect(phrases('activity_outside_property_main_walls_about_wall__cavity_stud_wall', {'et_thickness': '120'}), [desc('timber frame')]);
       expect(phrases(solid, {'et_thickness': '230'}), [desc('solid brick')]);
     });
-    test('the other screen has a Construction type dropdown with the five client types and Other', () {
-      expect(nodes[other]!.title, 'Main Walls - Other construction');
-      final f = nodes[other]!.fields.firstWhere((x) => x.id == 'actv_wall_type');
-      expect(f.options, ['Solid masonry', 'Cavity', 'Steel frame', 'Concrete', 'Precast concrete panels', 'Other']);
+    test('Main Walls (3 Dec 2026: one screen) has the Construction type list with the client types and Other', () {
+      expect(nodes.containsKey(solid), isFalse);
+      expect(nodes.containsKey(other), isFalse);
+      final f = nodes['activity_outside_property_main_walls']!.fields.firstWhere((x) => x.id == 'actv_wall_type');
+      expect(f.options, containsAll(['Solid masonry', 'Cavity', 'Steel frame', 'Concrete', 'Precast concrete panels', 'Other']));
     });
     test('each type prints "constructed of <type> walls"', () {
       for (final t in const ['Solid masonry', 'Cavity', 'Steel frame', 'Concrete']) {

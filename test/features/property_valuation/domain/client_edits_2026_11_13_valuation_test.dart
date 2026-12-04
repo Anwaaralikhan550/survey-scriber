@@ -264,8 +264,8 @@ void main() {
           if (f.value['label'] == 'Condition' && f.value['type'] == 'dropdown') f.key,
     ];
     String screenOf(String field) => screens.entries.firstWhere((e) => e.value.containsKey(field)).key;
-    test('all 23 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six outside/inside screens left the form)', () {
-      expect(condIds, hasLength(23));
+    test('all 19 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls)', () {
+      expect(condIds, hasLength(19));
       for (final id in condIds) {
         expect(screens[screenOf(id)]![id]!['options'], five, reason: id);
       }

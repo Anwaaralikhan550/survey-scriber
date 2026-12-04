@@ -48,5 +48,10 @@ Map<String, Map<String, String>> valuationSampleAnswers() {
     },
   };
   // A survey is read with the answers of the screens a merged screen holds (3 Dec 2026), as the repository does.
-  return {for (final e in all.entries) e.key: mergeValuationAnswers(e.key, e.value, all)};
+  final folded = {...all};
+  for (final screen in kValuationMergedScreens.keys) {
+    final merged = mergeValuationAnswers(screen, all[screen] ?? const {}, all);
+    if (merged.isNotEmpty) folded[screen] = merged;
+  }
+  return folded;
 }

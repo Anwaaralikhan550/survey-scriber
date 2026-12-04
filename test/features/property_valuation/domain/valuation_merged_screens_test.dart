@@ -16,8 +16,13 @@ import 'package:survey_scriber/features/property_valuation/domain/valuation_phra
 
 const _baselinePath = 'tmp/valuation-bank-migration/baseline.json.gz';
 
-/// Answers of a held screen as the merged screen holds them (a type a surveyor now chooses, ids that were renamed).
-Map<String, String> _asMerged(String primary, String held, Map<String, String> answers) => answers;
+/// Answers saved on a held screen as the merged screen reads them (the wall type a construction screen stood for).
+Map<String, String> _asMerged(String primary, String held, Map<String, String> answers) =>
+    held == primary ? answers : mergeValuationAnswers(primary, const {}, {held: answers});
+
+/// Merged screens that print one of the screens they hold (the wall type decides which): what the other held screens would
+/// print for the same answers is not part of the sentences.
+const _oneOfTheHeld = {kValuationWallsScreen};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -91,15 +96,20 @@ void main() {
       var checked = 0;
       final diffs = <String>[];
       for (final e in kValuationMergedScreens.entries) {
-        for (final held in e.value) {
+        // The screen itself is a held screen only when it existed before (Main Walls has a new id).
+        for (final held in e.value.where(baseline.containsKey)) {
           final rows = baseline[held] as List?;
           expect(rows, isNotNull, reason: 'no baseline for $held');
           for (final row in rows!) {
-            final answers = _asMerged(e.key, held, (row[0] as Map).map((k, v) => MapEntry('$k', '$v')));
+            final saved = (row[0] as Map).map((k, v) => MapEntry('$k', '$v'));
+            // Before, the Solid brick, Cavity brick, Cavity block and Timber frame screens printed their description with
+            // nothing filled in. Main Walls prints it once a wall type is chosen (client list, 3 Dec 2026).
+            if (saved.isEmpty && e.key == kValuationWallsScreen) continue;
+            final answers = _asMerged(e.key, held, saved);
             // The baseline holds the printed sentences of this screen; the screens it is merged with print what they
             // print for the same answers (answers saved by older builds can hold a tick of another of the screens).
             final expected = [
-              for (final id in e.value)
+              for (final id in _oneOfTheHeld.contains(e.key) ? [held] : e.value)
                 if (id == held) ...(row[1] as List).map((x) => '$x') else ...engine.buildPhrasesWithoutHeld(id, answers),
             ];
             final got = engine.buildPhrases(e.key, answers);
@@ -108,6 +118,8 @@ void main() {
           }
         }
       }
+      final out = Platform.environment['MERGED_DIFF_OUT'];
+      if (out != null) File(out).writeAsStringSync(diffs.join('\n'));
       // ignore: avoid_print
       print('merged screens: $checked cases checked, ${diffs.length} differ');
       expect(checked, greaterThan(0));
@@ -252,6 +264,24 @@ void main() {
         'activity_inside_property_repair_timber_rot': {'f1r_wet_rot': 'true'},
         'val_decorations_int': {'actv_condition_dec_int': 'Good'},
         'val_damp_meter': {'actv_damp_meter': 'Damp Not Found'},
+        'activity_outside_property_main_walls_about_wall': {'actv_condition': 'Good'},
+        'activity_outside_property_main_walls_about_wall__cavity_brick_wall': {'et_thickness': '300'},
+        'activity_outside_property_main_walls_about_wall__cavity_block_wall': {'cb_painted': 'true'},
+        'activity_outside_property_main_walls_about_wall__cavity_stud_wall': {'cb_painted': 'true'},
+        'activity_outside_property_main_walls_about_wall__other': {'actv_wall_type': 'Cavity', 'actv_condition': 'Fair'},
+        'activity_outside_property_main_walls_cladding': {'e4c_timber_cladding': 'true'},
+        'activity_outside_property_main_walls_ews1': {'actv_ews1': 'EWS1 form required'},
+        'activity_outside_property_main_walls_damp': {'actv_status': 'Damp found'},
+        'activity_outside_property_main_walls_movements': {'mv_normal_defects': 'true'},
+        'activity_outside_property_main_wall_repairs_near_by_tress': {'actv_trees': 'Tree defects noted'},
+        'val_wall_tie_corrosion': {'cb_wall_tie_corrosion': 'true'},
+      };
+      // The wall type the earlier construction screen stood for is read with the answers.
+      const wallType = {
+        'activity_outside_property_main_walls_about_wall': 'Solid brick',
+        'activity_outside_property_main_walls_about_wall__cavity_brick_wall': 'Cavity brick',
+        'activity_outside_property_main_walls_about_wall__cavity_block_wall': 'Cavity blockwork',
+        'activity_outside_property_main_walls_about_wall__cavity_stud_wall': 'Timber frame',
       };
       expect(saved.keys.toSet(), kValuationHeldBy.keys.toSet(), reason: 'a held screen without a case');
       for (final e in saved.entries) {
@@ -259,8 +289,9 @@ void main() {
         await repo.saveScreenAnswers(surveyId: survey, screenId: e.key, answers: e.value);
         final primary = kValuationHeldBy[e.key]!;
         final shown = await repo.getScreenAnswersMap(survey, primary);
-        expect(shown, e.value, reason: e.key);
-        expect((await repo.getAllAnswersForSurvey(survey))[primary], e.value, reason: e.key);
+        final expectedShown = {...e.value, if (wallType.containsKey(e.key)) 'actv_wall_type': wallType[e.key]!};
+        expect(shown, expectedShown, reason: e.key);
+        expect((await repo.getAllAnswersForSurvey(survey))[primary], expectedShown, reason: e.key);
         expect(engine.buildPhrases(primary, shown), containsAll(engine.buildPhrases(e.key, shown)), reason: e.key);
       }
     });

@@ -11,6 +11,20 @@ from treeedit import Tree  # noqa: E402
 INSP = 'assets/property_inspection/inspection_tree.json'
 VAL = 'assets/property_valuation/valuation_tree.json'
 
+# Screens the Valuation form no longer has because another screen holds them (client, 3 Dec 2026; see
+# lib/features/property_valuation/domain/valuation_merged_screens.dart). Their fields moved into the holding screen, so this
+# script must not add them again.
+MERGED_AWAY = {
+    'activity_outside_property_condition',
+    'outside_property_about_roof_layout', 'outside_property_about_roof_layout__mansard', 'outside_property_about_roof_layout__flat',
+    'activity_outside_property_main_walls_about_wall', 'activity_outside_property_main_walls_about_wall__cavity_brick_wall',
+    'activity_outside_property_main_walls_about_wall__cavity_block_wall', 'activity_outside_property_main_walls_about_wall__cavity_stud_wall',
+    'activity_outside_property_main_walls_about_wall__other', 'activity_outside_property_main_walls_cladding',
+    'activity_outside_property_main_walls_ews1', 'activity_outside_property_main_walls_damp',
+    'activity_outside_property_main_walls_movements', 'activity_outside_property_main_wall_repairs_near_by_tress',
+    'activity_inside_property_repair_insect_infestation', 'activity_inside_property_repair_timber_rot',
+}
+
 # (inspection screen id, title shown in the valuation form and report or None to keep)
 # Not imported any more: the Valuation General Details screen already carries the client's own lists (13/17/23 Nov);
 # these Inspection screens are taken out again when found in the tree.
@@ -96,6 +110,8 @@ def main():
     def put(items, parent, anchor, first_order):
         last = anchor
         for i, (sid, title) in enumerate(items):
+            if sid in MERGED_AWAY:
+                continue
             if sid in existing:
                 last = sid
                 continue

@@ -84,7 +84,7 @@ Golden/equivalence (merged == purane screens ka jod), generated per-rule tests, 
 | D2 | DONE (7 screens off the tree, keys retired, sidecars regenerated, portal pins 50 dropdowns; also fixed the Dec-1 gap in option_labels_report_test: 9 fixed-sentence options allow-listed; 633 flutter + 43 portal pass) |
 | D3 | DONE (framework: kValuationMergedScreens + engine composer + OptionLabels.alsoFor + repository merge of answers/notes/edited phrases; Chimney Condition inside Chimney Stacks; tree bundledVersion 11; 4691 baseline cases identical; 5030 flutter tests pass; 3 Inspection Nearby Trees tests in client_edits_2026_11_12_test.dart fail at HEAD already, unrelated, not touched) |
 | D4 | DONE (Floor + DPC + Sub Floor Vents, Roof Structure + Wood Boring + Timber Decay, Walls and Partitions + Internal Decorations + Damp; 25480 baseline cases identical; fixed getAllAnswersForSurvey for held-only surveys; 668 tests pass, portal 43) |
-| D5 | pending |
+| D5 | DONE (Main Walls = new id activity_outside_property_main_walls: wall type list of 9 + hidden Cavity blockwork, subs Cladding/EWS1/Damp/Movements/Nearby Tree/Wall Tie; 52594 baseline cases identical (only the empty Solid-brick screen no longer prints its description); report keeps each part's paragraphs; old surveys read via type inference; 688 tests pass, portal 43) |
 | D6 | pending |
 | D7 | pending |
 | D8 | pending |

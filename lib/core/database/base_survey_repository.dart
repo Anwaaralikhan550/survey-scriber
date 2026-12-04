@@ -170,7 +170,7 @@ abstract class BaseSurveyRepository {
           parentId: Value(node.parentId),
           displayOrder: i,
           createdAt: old?.createdAt ?? now,
-          isCompleted: Value(old?.isCompleted ?? false),
+          isCompleted: Value(held.completed),
           phraseOutput: Value(held.phraseOutput),
           phraseEditedManually: Value(held.manual),
           userNote: Value(held.note),
@@ -197,16 +197,24 @@ abstract class BaseSurveyRepository {
     return true;
   }
 
-  /// The note and the phrase text of a screen after it absorbed [heldRows] (the rows of the screens it holds now). A note is
-  /// kept in full. Phrases the surveyor edited by hand on any of them stay as they were printed, one after the other,
-  /// and the screen keeps them as its own edited text; otherwise the sentences are made again from the answers.
-  ({String? note, String? phraseOutput, bool manual}) _carryHeldScreens(
+  /// The completed tick, the note and the phrase text of a screen after it absorbed [heldRows] (the rows of the screens it
+  /// holds now, the first of them the screen that stood in its place before). A screen that is new takes the tick of that
+  /// first one. A note is kept in full. Phrases the surveyor edited by hand on any of them stay as they were printed, one
+  /// after the other, and the screen keeps them as its own edited text; otherwise the sentences are made again from the
+  /// answers.
+  ({bool completed, String? note, String? phraseOutput, bool manual}) _carryHeldScreens(
     InspectionV2Screen? own,
     List<InspectionV2Screen> heldRows,
   ) {
     if (heldRows.isEmpty) {
-      return (note: own?.userNote, phraseOutput: own?.phraseOutput, manual: own?.phraseEditedManually ?? false);
+      return (
+        completed: own?.isCompleted ?? false,
+        note: own?.userNote,
+        phraseOutput: own?.phraseOutput,
+        manual: own?.phraseEditedManually ?? false,
+      );
     }
+    final completed = own?.isCompleted ?? heldRows.first.isCompleted;
     final rows = [if (own != null) own, ...heldRows];
     final notes = [
       for (final r in rows)
@@ -214,7 +222,7 @@ abstract class BaseSurveyRepository {
     ];
     final note = notes.isEmpty ? null : notes.join('\n\n');
     if (!rows.any((r) => r.phraseEditedManually && (r.phraseOutput ?? '').isNotEmpty)) {
-      return (note: note, phraseOutput: own?.phraseOutput, manual: false);
+      return (completed: completed, note: note, phraseOutput: own?.phraseOutput, manual: false);
     }
     final lines = <String>[];
     for (final r in rows) {
@@ -227,7 +235,7 @@ abstract class BaseSurveyRepository {
         // Not a phrase list: nothing to carry.
       }
     }
-    return (note: note, phraseOutput: jsonEncode(lines), manual: true);
+    return (completed: completed, note: note, phraseOutput: jsonEncode(lines), manual: true);
   }
 
   Future<List<InspectionV2Screen>> getNodesForSection(

@@ -1117,444 +1117,30 @@
           ]
         },
         {
-          "id": "activity_outside_property_main_walls_about_wall",
-          "title": "Main Walls - Solid brick wall",
+          "id": "activity_outside_property_main_walls",
+          "title": "Main Walls",
           "type": "screen",
           "parentId": "outside_property",
           "order": 8,
           "fields": [
             {
-              "id": "label_wall_location",
-              "label": "Wall",
-              "type": "label"
-            },
-            {
-              "id": "e4w_loc_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_832",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "et_other_133",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_832",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
-              "id": "label_wall_finished",
-              "label": "Wall finished",
-              "type": "label"
-            },
-            {
-              "id": "wf_rendered",
-              "label": "rendered",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_rendered_painted",
-              "label": "rendered with painted",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_pebble_dash",
-              "label": "coated with pebble dash",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_mock_tudor",
-              "label": "installed with mock tudor",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "wf_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_condition",
-              "label": "Condition",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Poor",
-                "Very poor"
-              ]
-            },
-            {
-              "id": "cb_painted",
-              "label": "Painted walls",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
-          "title": "Main Walls - Cavity brick wall",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 9,
-          "fields": [
-            {
-              "id": "label_wall_location",
-              "label": "Wall",
-              "type": "label"
-            },
-            {
-              "id": "e4w_loc_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_832",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "et_other_133",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_832",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
-              "id": "label_wall_finished",
-              "label": "Wall finished",
-              "type": "label"
-            },
-            {
-              "id": "wf_rendered",
-              "label": "rendered",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_rendered_painted",
-              "label": "rendered with painted",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_pebble_dash",
-              "label": "coated with pebble dash",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_mock_tudor",
-              "label": "installed with mock tudor",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "wf_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_condition",
-              "label": "Condition",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Poor",
-                "Very poor"
-              ]
-            },
-            {
-              "id": "cb_painted",
-              "label": "Painted walls",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
-          "title": "Main Walls - Cavity block wall",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 10,
-          "fields": [
-            {
-              "id": "label_wall_location",
-              "label": "Wall",
-              "type": "label"
-            },
-            {
-              "id": "e4w_loc_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_832",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "et_other_133",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_832",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
-              "id": "label_wall_finished",
-              "label": "Wall finished",
-              "type": "label"
-            },
-            {
-              "id": "wf_rendered",
-              "label": "rendered",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_rendered_painted",
-              "label": "rendered with painted",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_pebble_dash",
-              "label": "coated with pebble dash",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_mock_tudor",
-              "label": "installed with mock tudor",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "wf_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_condition",
-              "label": "Condition",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Poor",
-                "Very poor"
-              ]
-            },
-            {
-              "id": "cb_painted",
-              "label": "Painted walls",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
-          "title": "Main Walls - Cavity stud wall",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 11,
-          "fields": [
-            {
-              "id": "label_wall_location",
-              "label": "Wall",
-              "type": "label"
-            },
-            {
-              "id": "e4w_loc_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_832",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "et_other_133",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_832",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
-              "id": "label_wall_finished",
-              "label": "Wall finished",
-              "type": "label"
-            },
-            {
-              "id": "wf_rendered",
-              "label": "rendered",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_rendered_painted",
-              "label": "rendered with painted",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_pebble_dash",
-              "label": "coated with pebble dash",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_mock_tudor",
-              "label": "installed with mock tudor",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "wf_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "wf_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_condition",
-              "label": "Condition",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Poor",
-                "Very poor"
-              ]
-            },
-            {
-              "id": "cb_painted",
-              "label": "Painted walls",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_about_wall__other",
-          "title": "Main Walls - Other construction",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 12,
-          "fields": [
-            {
-              "id": "label_wall_location",
-              "label": "Wall",
-              "type": "label"
-            },
-            {
-              "id": "e4w_loc_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_832",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "et_other_133",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_832",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
               "id": "actv_wall_type",
               "label": "Construction type",
               "type": "dropdown",
               "options": [
+                "Solid brick",
                 "Solid masonry",
+                "Cavity brick",
                 "Cavity",
+                "Timber frame",
                 "Steel frame",
                 "Concrete",
                 "Precast concrete panels",
-                "Other"
+                "Other",
+                "Cavity blockwork"
+              ],
+              "hiddenOptions": [
+                "Cavity blockwork"
               ]
             },
             {
@@ -1566,6 +1152,39 @@
               "conditionalMode": "show"
             },
             {
+              "id": "label_wall_location",
+              "label": "Wall",
+              "type": "label"
+            },
+            {
+              "id": "e4w_loc_main_building",
+              "label": "main building",
+              "type": "checkbox"
+            },
+            {
+              "id": "e4w_loc_extension_s",
+              "label": "extension(s)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_other_832",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "et_other_133",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "cb_other_832",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "et_thickness",
+              "label": "Thickness (mm)",
+              "type": "text"
+            },
+            {
               "id": "label_wall_finished",
               "label": "Wall finished",
               "type": "label"
@@ -1619,16 +1238,7 @@
               "id": "cb_painted",
               "label": "Painted walls",
               "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_cladding",
-          "title": "Main Walls - Cladding",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 13,
-          "fields": [
+            },
             {
               "id": "label_wall_cladding",
               "label": "Cladding",
@@ -1711,16 +1321,12 @@
               "conditionalOn": "e4c_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_ews1",
-          "title": "Main Walls - EWS1",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 14,
-          "fields": [
+            },
+            {
+              "id": "label_walls_ews1",
+              "label": "EWS1",
+              "type": "label"
+            },
             {
               "id": "actv_ews1_extent",
               "label": "Extent",
@@ -1793,16 +1399,12 @@
                 "EWS1 form not required",
                 "EWS1 form required"
               ]
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_damp",
-          "title": "Main Walls - Damp",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 15,
-          "fields": [
+            },
+            {
+              "id": "label_walls_damp",
+              "label": "Damp",
+              "type": "label"
+            },
             {
               "id": "actv_status",
               "label": "Status",
@@ -1958,16 +1560,12 @@
               "type": "checkbox",
               "conditionalOn": "actv_status=Damp found",
               "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_walls_movements",
-          "title": "Main Walls - Movements",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 16,
-          "fields": [
+            },
+            {
+              "id": "label_walls_movements",
+              "label": "Movements",
+              "type": "label"
+            },
             {
               "id": "label_movement_status",
               "label": "Movement status",
@@ -2208,16 +1806,12 @@
               "type": "text",
               "conditionalOn": "mv_recurring_defects&e4m_r_other",
               "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_main_wall_repairs_near_by_tress",
-          "title": "Main Walls - Nearby Tree",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 17,
-          "fields": [
+            },
+            {
+              "id": "label_walls_trees",
+              "label": "Nearby Tree",
+              "type": "label"
+            },
             {
               "id": "actv_trees",
               "label": "Trees",
@@ -2268,7 +1862,10 @@
               "type": "text",
               "conditionalOn": "actv_trees=Tree defects noted&e4td_other",
               "conditionalMode": "show"
-            }
+            },
+            { "id": "label_wall_tie", "label": "Wall Tie Corrosion", "type": "label" },
+            { "id": "cb_wall_tie_corrosion", "label": "Wall Tie Corrosion", "type": "checkbox" },
+            { "id": "et_general_remarks_wall_tie", "label": "General Remarks", "type": "text" }
           ]
         },
         {
@@ -2442,18 +2039,6 @@
             { "id": "actv_condition_flashings", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
             { "id": "et_notes_flashings", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_flashings=Fair|actv_condition_flashings=Poor|actv_condition_flashings=Very poor" },
             { "id": "et_general_remarks_flashings", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_wall_tie_corrosion",
-          "title": "Wall Tie Corrosion",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 102,
-          "fields": [
-            { "id": "label_wall_tie", "label": "Wall Tie Corrosion", "type": "label" },
-            { "id": "cb_wall_tie_corrosion", "label": "Wall Tie Corrosion", "type": "checkbox" },
-            { "id": "et_general_remarks_wall_tie", "label": "General Remarks", "type": "text" }
           ]
         },
         {

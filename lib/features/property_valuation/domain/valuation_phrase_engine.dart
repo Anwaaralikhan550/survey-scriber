@@ -71,6 +71,19 @@ class ValuationPhraseEngine {
     );
   }
 
+  /// What [screenId] prints, by the screen whose rules print it: one group for a screen of its own, one for each screen a
+  /// merged screen prints (see [kValuationMergedScreens]). The report keeps the paragraphs of each group as they were when
+  /// the screens were apart.
+  List<({String screen, List<String> phrases})> buildPhraseGroups(String screenId, Map<String, String> answers) {
+    final words = optionLabels.withWords(screenId, answers);
+    final held = kValuationMergedScreens[screenId];
+    if (held == null) return [(screen: screenId, phrases: _cleanupPhrases(_screenPhrases(screenId, words)))];
+    final engine = ValuationPhraseEngine.catalog(_catalog, optionLabels: optionLabels.alsoFor(held, screenId));
+    return [
+      for (final id in valuationSourcesFor(screenId, answers)) (screen: id, phrases: _cleanupPhrases(engine._screenPhrases(id, words))),
+    ];
+  }
+
   /// What [screenId] prints on its own, without the screens it holds (see [kValuationMergedScreens]).
   @visibleForTesting
   List<String> buildPhrasesWithoutHeld(String screenId, Map<String, String> answers) =>
@@ -104,7 +117,7 @@ class ValuationPhraseEngine {
     // The rules ask for dropdown words by the id of the screen they were written for: the words chosen for the merged
     // screen apply to each screen it holds.
     final engine = ValuationPhraseEngine.catalog(_catalog, optionLabels: optionLabels.alsoFor(held, screenId));
-    return [for (final id in held) ...engine._screenPhrases(id, answers)];
+    return [for (final id in valuationSourcesFor(screenId, answers)) ...engine._screenPhrases(id, answers)];
   }
 
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep

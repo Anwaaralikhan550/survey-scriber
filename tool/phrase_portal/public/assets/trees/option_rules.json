@@ -794,6 +794,26 @@
     "Very poor"
    ]
   },
+  "activity_outside_property_main_walls": {
+   "actv_wall_type": [
+    "Cavity blockwork",
+    "Cavity brick",
+    "Solid brick",
+    "Timber frame"
+   ],
+   "actv_trees": [
+    "Tree defects noted",
+    "Trees"
+   ],
+   "actv_status": [
+    "Damp found",
+    "No damp found"
+   ],
+   "actv_ews1": [
+    "EWS1 form not required",
+    "EWS1 form required"
+   ]
+  },
   "activity_inside_property_about_roof_structure": {
    "actv_insect_infestation": [
     "No wood-boring",
@@ -816,24 +836,6 @@
     "One",
     "Three",
     "Two"
-   ]
-  },
-  "activity_outside_property_main_wall_repairs_near_by_tress": {
-   "actv_trees": [
-    "Tree defects noted",
-    "Trees"
-   ]
-  },
-  "activity_outside_property_main_walls_damp": {
-   "actv_status": [
-    "Damp found",
-    "No damp found"
-   ]
-  },
-  "activity_outside_property_main_walls_ews1": {
-   "actv_ews1": [
-    "EWS1 form not required",
-    "EWS1 form required"
    ]
   },
   "activity_outside_property_rwg_about": {

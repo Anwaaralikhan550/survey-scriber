@@ -4,6 +4,7 @@ Each step is idempotent and can be run again. From the repo root:  python tool/v
   D3  Chimney Stacks Condition becomes part of Chimney Stacks
   D4  Floor, Roof Structure and Walls and Partitions hold their subs (DPC, Sub Floor Vents / Wood Boring, Timber Decay /
       Internal Decorations, Damp)
+  D5  Main Walls: one screen with the wall type list and the subs Cladding, EWS1, Damp, Movements, Nearby Tree, Wall Tie
 """
 import json
 import re
@@ -150,6 +151,56 @@ def d4(t):
     absorb(t, 'activity_inside_property_wap_walls', 'val_damp_meter', have)
 
 
+def prepend_field(t, node_id, obj):
+    """A field object as the first field of the node."""
+    hs, he = fields_range(t, node_id)
+    inner = t.raw[hs:he]
+    lead = inner[:len(inner) - len(inner.lstrip())]
+    ind = lead.lstrip(chr(13) + chr(10))
+    t.raw = t.raw[:hs] + lead + t.render(obj, ind) + ',' + inner + t.raw[he:]
+
+
+WALLS = 'activity_outside_property_main_walls'
+WALLS_SOLID = 'activity_outside_property_main_walls_about_wall'
+WALL_TYPES = ['Solid brick', 'Solid masonry', 'Cavity brick', 'Cavity', 'Timber frame', 'Steel frame', 'Concrete',
+              'Precast concrete panels', 'Other', 'Cavity blockwork']
+
+
+def d5(t):
+    have = ids(t)
+    if WALLS in have or WALLS_SOLID not in have:
+        return
+    # the four other construction screens go (their fields are the same ids as the Solid brick screen's)
+    for old in ['activity_outside_property_main_walls_about_wall__cavity_brick_wall',
+                'activity_outside_property_main_walls_about_wall__cavity_block_wall',
+                'activity_outside_property_main_walls_about_wall__cavity_stud_wall',
+                'activity_outside_property_main_walls_about_wall__other']:
+        t.remove(old)
+        have.discard(old)
+    # the wall type list comes first (client list; "Cavity blockwork" is not offered, a survey that chose it keeps it)
+    t.add_before('label_wall_location', {
+        'id': 'actv_wall_type', 'label': 'Construction type', 'type': 'dropdown', 'options': WALL_TYPES,
+        'hiddenOptions': ['Cavity blockwork']})
+    t.add_after('actv_wall_type', {
+        'id': 'actv_wall_type_other_text', 'label': 'Other', 'type': 'text', 'conditionalOn': 'actv_wall_type=Other',
+        'conditionalValue': '', 'conditionalMode': 'show'})
+    # the subs: a heading of its own where a screen starts with a field
+    subs = [
+        ('activity_outside_property_main_walls_cladding', None),
+        ('activity_outside_property_main_walls_ews1', {'id': 'label_walls_ews1', 'label': 'EWS1', 'type': 'label'}),
+        ('activity_outside_property_main_walls_damp', {'id': 'label_walls_damp', 'label': 'Damp', 'type': 'label'}),
+        ('activity_outside_property_main_walls_movements', {'id': 'label_walls_movements', 'label': 'Movements', 'type': 'label'}),
+        ('activity_outside_property_main_wall_repairs_near_by_tress', {'id': 'label_walls_trees', 'label': 'Nearby Tree', 'type': 'label'}),
+        ('val_wall_tie_corrosion', None),
+    ]
+    for node, heading in subs:
+        if heading:
+            prepend_field(t, node, heading)
+        absorb(t, WALLS_SOLID, node, have)
+    t.set(WALLS_SOLID, 'id', WALLS)
+    t.set(WALLS, 'title', 'Main Walls')
+
+
 def d3(t):
     have = ids(t)
     # Chimney Stacks Condition: its two fields (Condition, No repair needed) follow the stack fields; the screen goes
@@ -166,6 +217,7 @@ def main():
     d1(t)
     d3(t)
     d4(t)
+    d5(t)
     t.save()
     print('ok')
 

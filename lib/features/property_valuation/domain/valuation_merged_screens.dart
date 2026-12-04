@@ -17,7 +17,61 @@ const Map<String, List<String>> kValuationMergedScreens = {
   ],
   // Walls and Partitions: Internal Decorations and Damp are subs of it.
   'activity_inside_property_wap_walls': ['activity_inside_property_wap_walls', 'val_decorations_int', 'val_damp_meter'],
+  // Main Walls: one screen, the wall type is a list on it. Its own id is new; the five construction screens are held.
+  kValuationWallsScreen: [
+    kValuationWallsScreen,
+    _wallsSolid,
+    _wallsCavityBrick,
+    _wallsCavityBlock,
+    _wallsTimberFrame,
+    _wallsOther,
+    'activity_outside_property_main_walls_cladding',
+    'activity_outside_property_main_walls_ews1',
+    'activity_outside_property_main_walls_damp',
+    'activity_outside_property_main_walls_movements',
+    'activity_outside_property_main_wall_repairs_near_by_tress',
+    'val_wall_tie_corrosion',
+  ],
 };
+
+/// The Main Walls screen of the Valuation form (client, 3 Dec 2026): the wall type, then Cladding, EWS1, Damp, Movements,
+/// Nearby Tree and Wall Tie Corrosion as subs.
+const String kValuationWallsScreen = 'activity_outside_property_main_walls';
+
+const String _wallsSolid = 'activity_outside_property_main_walls_about_wall';
+const String _wallsCavityBrick = 'activity_outside_property_main_walls_about_wall__cavity_brick_wall';
+const String _wallsCavityBlock = 'activity_outside_property_main_walls_about_wall__cavity_block_wall';
+const String _wallsTimberFrame = 'activity_outside_property_main_walls_about_wall__cavity_stud_wall';
+const String _wallsOther = 'activity_outside_property_main_walls_about_wall__other';
+
+/// The wall types that had a construction screen of their own: stored value of the list -> that screen's rules. Every
+/// other value of the list ("Solid masonry", "Cavity", "Steel frame", "Concrete", "Precast concrete panels", "Other") is
+/// worded by the Other construction rules with the type as its words. "Cavity blockwork" is no longer offered (it is not
+/// in the client's list), but a survey that chose it keeps its words.
+const Map<String, String> kValuationWallTypeScreens = {
+  'Solid brick': _wallsSolid,
+  'Cavity brick': _wallsCavityBrick,
+  'Timber frame': _wallsTimberFrame,
+  'Cavity blockwork': _wallsCavityBlock,
+};
+
+/// The construction screen of the earlier form -> the wall type it stands for (the Other screen has its own list).
+const Map<String, String> _wallTypeOfScreen = {
+  _wallsSolid: 'Solid brick',
+  _wallsCavityBrick: 'Cavity brick',
+  _wallsCavityBlock: 'Cavity blockwork',
+  _wallsTimberFrame: 'Timber frame',
+};
+
+/// The sub screens of Main Walls that always print on their own fields.
+const List<String> _wallSubScreens = [
+  'activity_outside_property_main_walls_cladding',
+  'activity_outside_property_main_walls_ews1',
+  'activity_outside_property_main_walls_damp',
+  'activity_outside_property_main_walls_movements',
+  'activity_outside_property_main_wall_repairs_near_by_tress',
+  'val_wall_tie_corrosion',
+];
 
 /// Held screen -> the screen of the form that holds it now.
 final Map<String, String> kValuationHeldBy = {
@@ -31,6 +85,17 @@ List<String> valuationAbsorbedScreens(String screenId) {
   return all == null ? const [] : all.skip(1).toList(growable: false);
 }
 
+/// The screens whose rules print the sentences of merged screen [screenId] for [answers], in the order of the form. Main
+/// Walls prints the one construction screen its wall type stands for (the Other construction rules when no type is
+/// chosen: its description needs the type's words, the rest prints on its own fields), then each sub.
+List<String> valuationSourcesFor(String screenId, Map<String, String> answers) {
+  if (screenId != kValuationWallsScreen) return kValuationMergedScreens[screenId] ?? [screenId];
+  final type = (answers['actv_wall_type'] ?? '').trim();
+  return [kValuationWallTypeScreens[type] ?? _wallsOther, ..._wallSubScreens];
+}
+
+bool _hasAnswers(Map<String, String>? m) => m != null && m.isNotEmpty;
+
 /// [own] (what is saved on the screen itself) plus what a survey saved before the merge holds on the screens the form
 /// folded into it. A field that has its own saved answer keeps it, so a box the surveyor cleared stays cleared.
 Map<String, String> mergeValuationAnswers(
@@ -40,9 +105,45 @@ Map<String, String> mergeValuationAnswers(
 ) {
   final sources = valuationAbsorbedScreens(screenId);
   if (sources.isEmpty) return own;
+  if (screenId == kValuationWallsScreen) return _mergeWalls(own, absorbed);
   final out = Map<String, String>.from(own);
   for (final source in sources) {
     final old = absorbed[source];
+    if (old == null) continue;
+    for (final e in old.entries) {
+      out.putIfAbsent(e.key, () => e.value);
+    }
+  }
+  return out;
+}
+
+/// Main Walls: the surveyor of the earlier form filled in the construction screen of the wall type, so the wall type is that
+/// screen's, and its fields (the same ids on all five) are taken from it alone. The first of them that holds answers wins.
+/// Once the Main Walls screen has answers of its own, nothing of the construction screens is taken over.
+Map<String, String> _mergeWalls(Map<String, String> own, Map<String, Map<String, String>> absorbed) {
+  final out = Map<String, String>.from(own);
+  if (own.isEmpty) {
+    for (final screen in [..._wallTypeOfScreen.keys, _wallsOther]) {
+      final old = absorbed[screen];
+      if (!_hasAnswers(old)) continue;
+      out.addAll(old!);
+      final type = _wallTypeOfScreen[screen];
+      if (type != null) {
+        out['actv_wall_type'] = type;
+      } else if ((out['actv_wall_type'] ?? '').trim().isEmpty) {
+        // The Other screen before its list: the words of the type were typed in its "other" box.
+        final typed = (out.remove('other') ?? '').trim();
+        out.remove('actv_wall_type');
+        if (typed.isNotEmpty) {
+          out['actv_wall_type'] = 'Other';
+          out['actv_wall_type_other_text'] = typed;
+        }
+      }
+      break;
+    }
+  }
+  for (final screen in _wallSubScreens) {
+    final old = absorbed[screen];
     if (old == null) continue;
     for (final e in old.entries) {
       out.putIfAbsent(e.key, () => e.value);

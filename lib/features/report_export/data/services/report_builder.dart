@@ -6,6 +6,7 @@ import '../../../property_inspection/domain/models/inspection_models.dart';
 import '../../../property_inspection/presentation/widgets/inspection_fields.dart'
     show shouldShowInspectionField, sanitizeInspectionFieldsForScreen;
 import '../../../property_valuation/domain/valuation_matrix.dart';
+import '../../../property_valuation/domain/valuation_merged_screens.dart';
 import '../../../property_valuation/domain/valuation_phrase_engine.dart';
 import '../../domain/models/export_config.dart';
 import '../../domain/models/report_document.dart';
@@ -1590,7 +1591,7 @@ class ReportBuilder {
     if (id == 'activity_property_is_noisy_area') return 130;
     return 1000;
   }
-
+
   List<String> _cleanupPhrases(List<String> phrases) {
     final out = <String>[];
     final seen = <String>{};
@@ -2615,8 +2616,30 @@ class ReportBuilder {
     final fieldPhrases = isInspection
         ? FieldPhraseProcessor.buildFieldPhrases(normalizedFields, answers)
         : const <String>[];
+    // A Valuation screen that holds other screens (Main Walls, Floor, ...) keeps the paragraphs each of them had apart.
+    final groups = isInspection ? null : _valuationPhraseGroups(node.id, answers);
+    if (groups != null) {
+      return [
+        for (final group in groups)
+          ..._condenseIfNeeded(group.screen.trim().toLowerCase(), _cleanupPhrases(group.phrases)),
+      ];
+    }
     final cleaned = _cleanupPhrases([...enginePhrases, ...fieldPhrases]);
     return _condenseIfNeeded(normalizedId, cleaned);
+  }
+
+  List<({String screen, List<String> phrases})>? _valuationPhraseGroups(
+    String screenId,
+    Map<String, String> answers,
+  ) {
+    final engine = valuationPhraseEngine;
+    if (engine == null || !kValuationMergedScreens.containsKey(screenId)) return null;
+    try {
+      return engine.buildPhraseGroups(screenId, answers);
+    } catch (e, stack) {
+      debugPrint('[ReportBuilder] Phrase groups failed for screen $screenId: $e\n$stack');
+      return null;
+    }
   }
 
   /// Recursively collect all descendant screen nodes under [groupId].
