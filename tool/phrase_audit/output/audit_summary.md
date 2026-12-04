@@ -1,6 +1,6 @@
 # Phrase Permutation Audit Summary
 
-Generated: 2026-12-03T13:24:40.737646
+Generated: 2026-12-04T12:17:30.618096
 
 ## Inspection tree
 
@@ -27,16 +27,16 @@ Generated: 2026-12-03T13:24:40.737646
 
 | Metric | Value |
 |---|---|
-| Screens audited | 69 |
+| Screens audited | 42 |
 | Screens with findings | 0 |
 | GAP (no phrase generated) | 0 |
 | UNAPPROVED phrases present | 0 |
 | Grammar smells | 0 |
 | Placeholder leaks | 0 |
 | Engine errors | 0 |
-| Distinct phrases emitted | 495 |
+| Distinct phrases emitted | 385 |
 | Matching legacy approved bank | 0 |
-| Matching current bank only (edited) | 479 |
+| Matching current bank only (edited) | 379 |
 | Unapproved (engine-invented) | 0 |
 
 ### Top findings

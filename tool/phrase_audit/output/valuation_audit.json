@@ -1,7 +1,7 @@
 {
  "summary": {
   "tree": "valuation_v2",
-  "screensAudited": 69,
+  "screensAudited": 42,
   "screensWithFindings": 0,
   "bySeverity": {
    "GAP": 0,
@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 495,
+   "distinctEmitted": 385,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 479,
+   "approvedCurrentBankOnly": 379,
    "unapproved": 0
   }
  },
@@ -158,8 +158,8 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_limitation",
    "title": "Limitations",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 10,
+   "permutationCount": 12,
    "severities": [],
    "phraseStats": {
     "total": 2,
@@ -176,13 +176,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_stacks",
    "title": "Chimney Stacks",
-   "dataFieldCount": 14,
-   "permutationCount": 28,
+   "dataFieldCount": 16,
+   "permutationCount": 38,
    "severities": [],
    "phraseStats": {
-    "total": 11,
+    "total": 16,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
+    "approvedCurrentBankOnly": 16,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -193,78 +193,21 @@
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_condition",
-   "title": "Chimney Stacks Condition",
-   "dataFieldCount": 2,
-   "permutationCount": 12,
+   "screenId": "outside_property_roof_covering",
+   "title": "Roof Covering",
+   "dataFieldCount": 43,
+   "permutationCount": 73,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 35,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Condition: Where visible, the chimney stack(s) appear in good condition, consistent with their age and construction.",
-    "Condition: Where visible, the chimney stack(s) appear in reasonable condition, consistent with their age and construction.",
-    "Condition: Where visible, the chimney stack(s) appear in fair condition, consistent with their age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "outside_property_about_roof_layout",
-   "title": "Roof Covering - Pitched",
-   "dataFieldCount": 19,
-   "permutationCount": 29,
-   "severities": [],
-   "phraseStats": {
-    "total": 7,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
+    "approvedCurrentBankOnly": 34,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Condition: Where visible, the roof covering appears in good condition, consistent with its age and construction.",
     "Condition: Where visible, the roof covering appears in reasonable condition, consistent with its age and construction.",
     "Condition: Where visible, the roof covering appears in fair condition, consistent with its age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "outside_property_about_roof_layout__mansard",
-   "title": "Roof Covering - Mansard",
-   "dataFieldCount": 19,
-   "permutationCount": 29,
-   "severities": [],
-   "phraseStats": {
-    "total": 7,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Condition: Where visible, the roof covering appears in good condition, consistent with its age and construction.",
-    "Condition: Where visible, the roof covering appears in reasonable condition, consistent with its age and construction.",
-    "Condition: Where visible, the roof covering appears in fair condition, consistent with its age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "outside_property_about_roof_layout__flat",
-   "title": "Roof Covering - Flat",
-   "dataFieldCount": 12,
-   "permutationCount": 22,
-   "severities": [],
-   "phraseStats": {
-    "total": 15,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 15,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Flat roof coverings: The flat roof covering over the building is formed in mineral felt.",
-    "Flat roof coverings: The flat roof covering over the building is formed in high-performance felt.",
-    "Flat roof coverings: The flat roof covering over the building is formed in rubber membrane."
    ]
   },
   {
@@ -288,188 +231,21 @@
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_about_wall",
-   "title": "Main Walls - Solid brick wall",
-   "dataFieldCount": 13,
-   "permutationCount": 23,
+   "screenId": "activity_outside_property_main_walls",
+   "title": "Main Walls",
+   "dataFieldCount": 102,
+   "permutationCount": 138,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 44,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 43,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Description: The external walls of the building are constructed of solid brick walls.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
-   "title": "Main Walls - Cavity brick wall",
-   "dataFieldCount": 13,
-   "permutationCount": 23,
-   "severities": [],
-   "phraseStats": {
-    "total": 6,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Description: The external walls of the building are constructed of cavity brick walls.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
-   "title": "Main Walls - Cavity block wall",
-   "dataFieldCount": 13,
-   "permutationCount": 23,
-   "severities": [],
-   "phraseStats": {
-    "total": 6,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Description: The external walls of the building are constructed of cavity blockwork walls.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
-   "title": "Main Walls - Cavity stud wall",
-   "dataFieldCount": 13,
-   "permutationCount": 23,
-   "severities": [],
-   "phraseStats": {
-    "total": 6,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Description: The external walls of the building are constructed of timber frame walls.",
-    "Condition: Where visible, the walls appear in good condition, consistent with their age and construction.",
-    "Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_about_wall__other",
-   "title": "Main Walls - Other construction",
-   "dataFieldCount": 15,
-   "permutationCount": 35,
-   "severities": [],
-   "phraseStats": {
-    "total": 11,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
     "Description: The external walls of the building are constructed of solid masonry walls.",
-    "Description: The external walls of the building are constructed of cavity walls.",
-    "Description: The external walls of the building are constructed of steel frame walls."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_cladding",
-   "title": "Main Walls - Cladding",
-   "dataFieldCount": 15,
-   "permutationCount": 17,
-   "severities": [],
-   "phraseStats": {
-    "total": 14,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 14,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Cladding: The external wall finish or cladding comprises facing brickwork.",
-    "Cladding: The external wall finish or cladding comprises natural or reconstituted stone.",
-    "Cladding: The external wall finish or cladding comprises timber cladding."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_ews1",
-   "title": "Main Walls - EWS1",
-   "dataFieldCount": 12,
-   "permutationCount": 18,
-   "severities": [],
-   "phraseStats": {
-    "total": 1,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "EWS1 form required: The external wall construction observed during my inspection indicates that a detailed assessment of the external wall system may be required to confirm compliance with current fire safety requirements. Where required, confirmation of the fire performance of the external wall system can only be provided by a suitably qualified fire safety professional following a detailed assessment and, where applicable, the issue of a valid EWS1 form."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_damp",
-   "title": "Main Walls - Damp",
-   "dataFieldCount": 20,
-   "permutationCount": 24,
-   "severities": [],
-   "phraseStats": {
-    "total": 3,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a hand-held electronic moisture meter.",
-    "Damp found: Elevated moisture readings were recorded to sections of the internal wall surfaces that include sample detail.",
-    "Penetrating damp cause: This may have been affected by penetrating damp probably caused by overflowing gutter, roof leak, leaking downpipe, bridged DPC, blocked gully and sample detail. When the problem has been resolved, the wall may need to be repaired."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_walls_movements",
-   "title": "Main Walls - Movements",
-   "dataFieldCount": 32,
-   "permutationCount": 34,
-   "severities": [],
-   "phraseStats": {
-    "total": 8,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Minor subsidence: Diagonally stepped and other similar cracks were noted to the external elevations of the property. Evidence of previous repairs, including localised repointing and repairs to the bay and other wall sections, was also observed.",
-    "Significant subsidence: Significant diagonally stepped and other similar cracks associated with structural movement were noted to the building, the corresponding internal walls, and the party walls.",
-    "No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection, I cannot be categorical that none has occurred, as all buildings are subject to some degree of movement, such as normal settlement and seasonal thermal or moisture-related movement. It is also possible that evidence of movement, including cracks, may be concealed by floor coverings, decorations, fitted furniture, or other obstructions."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_outside_property_main_wall_repairs_near_by_tress",
-   "title": "Main Walls - Nearby Tree",
-   "dataFieldCount": 6,
-   "permutationCount": 10,
-   "severities": [],
-   "phraseStats": {
-    "total": 1,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Tree defects noted: There are trees located close to the property, and I noted defects that may be associated with their influence, including cracking, distortion, heave and sample detail."
+    "Description: The external walls of the building are constructed of cavity brick walls."
    ]
   },
   {
@@ -493,95 +269,21 @@
   },
   {
    "sectionKey": "property_inspection",
-   "screenId": "val_flashings",
-   "title": "Flashings",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
-   "severities": [],
-   "phraseStats": {
-    "total": 12,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The flashings are of lead construction, which is consistent with the original building specification for a property of this age and type.",
-    "The flashings are of zinc construction, which is consistent with the original building specification for a property of this age and type.",
-    "The flashings are of mortar construction, which is consistent with the original building specification for a property of this age and type."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_wall_tie_corrosion",
-   "title": "Wall Tie Corrosion",
-   "dataFieldCount": 2,
-   "permutationCount": 4,
-   "severities": [],
-   "phraseStats": {
-    "total": 2,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Evidence of wall tie corrosion was noted during the inspection, as indicated by horizontal cracking in the mortar bed joints at regular intervals. This is a potentially serious structural defect which, if left untreated, may compromise the structural integrity of the external wall leaves. A specialist survey by a qualified wall tie specialist is strongly recommended before exchange of contracts to assess the extent of the corrosion and advise on remedial measures."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
    "screenId": "val_floor_ext",
    "title": "Floor",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
+   "dataFieldCount": 23,
+   "permutationCount": 53,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 30,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
+    "approvedCurrentBankOnly": 29,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Floors are of solid concrete.",
     "Floors are of suspended timber.",
     "Floors are of beam and block."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_dpc",
-   "title": "DPC",
-   "dataFieldCount": 11,
-   "permutationCount": 21,
-   "severities": [],
-   "phraseStats": {
-    "total": 13,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The damp proof course is of engineering brick type.",
-    "The damp proof course is of felt type.",
-    "The damp proof course is of plastic type."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_sub_floor_vents",
-   "title": "Sub Floor Vents",
-   "dataFieldCount": 4,
-   "permutationCount": 18,
-   "severities": [],
-   "phraseStats": {
-    "total": 9,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Sub-floor ventilation is provided by airbricks at appropriate intervals and appears adequate for the size and configuration of the property. Adequate ventilation is essential to prevent the build-up of moisture beneath the floor, which can lead to timber decay and fungal attack.",
-    "Sub-floor ventilation has been assessed as inadequate number.",
-    "Sub-floor ventilation has been assessed as none."
    ]
   },
   {
@@ -601,63 +303,6 @@
     "Where visible, the walls appear in good condition, consistent with their age and type of construction.",
     "Where visible, the walls appear in reasonable condition, consistent with their age and type of construction.",
     "Where visible, the walls appear in fair condition, consistent with their age and type of construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_garage",
-   "title": "Garage",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
-   "severities": [],
-   "phraseStats": {
-    "total": 12,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property incorporates a garage in a block of garages.",
-    "The property incorporates an attached garage.",
-    "The property incorporates a detached garage."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_outbuildings",
-   "title": "Outbuildings",
-   "dataFieldCount": 11,
-   "permutationCount": 21,
-   "severities": [],
-   "phraseStats": {
-    "total": 13,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property incorporates a large shed.",
-    "The property incorporates a workshop.",
-    "The property incorporates an annex."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_site",
-   "title": "Site / Boundaries",
-   "dataFieldCount": 14,
-   "permutationCount": 24,
-   "severities": [],
-   "phraseStats": {
-    "total": 16,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 15,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The site boundaries are defined by fences. The boundaries were inspected from within the site and from adjacent public areas where accessible.",
-    "The site boundaries are defined by retaining walls. The boundaries were inspected from within the site and from adjacent public areas where accessible.",
-    "The site boundaries are defined by hedges. The boundaries were inspected from within the site and from adjacent public areas where accessible."
    ]
   },
   {
@@ -700,55 +345,19 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_about_roof_structure",
    "title": "Roof Structure",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
+   "dataFieldCount": 18,
+   "permutationCount": 30,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 15,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 15,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Description: The roof structure is formed in traditional cut timber construction.",
     "Description: The roof structure is formed in prefabricated trussed rafters construction.",
     "Description: The roof structure is formed in steel construction."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_inside_property_repair_insect_infestation",
-   "title": "Roof Structure - Wood Boring",
-   "dataFieldCount": 3,
-   "permutationCount": 7,
-   "severities": [],
-   "phraseStats": {
-    "total": 1,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "activity_inside_property_repair_timber_rot",
-   "title": "Roof Structure - Timber Decay",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
-   "severities": [],
-   "phraseStats": {
-    "total": 4,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Timber Decay: Evidence of wet rot timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
-    "Timber Decay: Evidence of dry rot timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
-    "Timber Decay: Evidence of fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot."
    ]
   },
   {
@@ -774,13 +383,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_wap_walls",
    "title": "Walls and Partitions",
-   "dataFieldCount": 17,
-   "permutationCount": 27,
+   "dataFieldCount": 42,
+   "permutationCount": 72,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 30,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 29,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -901,8 +510,8 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_heating_about_heating",
    "title": "Heating",
-   "dataFieldCount": 37,
-   "permutationCount": 39,
+   "dataFieldCount": 35,
+   "permutationCount": 37,
    "severities": [],
    "phraseStats": {
     "total": 1,
@@ -911,7 +520,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Boiler: The property is heated by a combination boiler, conventional boiler, oil-fired boiler, Air Source Heat Pump, Forced Air Heating, Ground Source Heat Pump, sealed boiler system, electrical boiler and sample detail that is installed in the kitchen, the bedroom, the garage, the garden, the utility room, under the stairs, the airing cupboard and sample detail."
+    "Boiler: The property is heated by a combination boiler, conventional boiler, oil-fired boiler, Air Source Heat Pump, Forced Air Heating, Ground Source Heat Pump and sample detail that is installed in the kitchen, the bedroom, the garage, the garden, the utility room, under the stairs, the airing cupboard and sample detail."
    ]
   },
   {
@@ -950,119 +559,6 @@
     "Septic Tank: The property is connected to a septic tank.",
     "Septic Tank: The property is connected to a cesspit.",
     "Septic Tank: The property is connected to a public sewer."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_chimney_breasts",
-   "title": "Chimney Breasts",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
-   "severities": [],
-   "phraseStats": {
-    "total": 14,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 13,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The chimney breasts within the property are in use.",
-    "The chimney breasts within the property are sealed.",
-    "The chimney breasts within the property are fitted with ventilation."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_bathroom",
-   "title": "Bathroom",
-   "dataFieldCount": 11,
-   "permutationCount": 21,
-   "severities": [],
-   "phraseStats": {
-    "total": 13,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 12,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property incorporates family bathroom(s).",
-    "The property incorporates shower room(s).",
-    "The property incorporates ensuite shower room(s)."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_decorations_int",
-   "title": "Internal Decorations",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
-   "severities": [],
-   "phraseStats": {
-    "total": 10,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The internal decorations comprise artex textured finishes throughout.",
-    "The internal decorations comprise painted finishes throughout.",
-    "The internal decorations comprise wallpapered finishes throughout."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_damp_meter",
-   "title": "Damp",
-   "dataFieldCount": 17,
-   "permutationCount": 31,
-   "severities": [],
-   "phraseStats": {
-    "total": 11,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces of external walls. Elevated moisture levels were detected.",
-    "Damp meter readings indicated: damp not found.",
-    "Damp meter readings indicated: inspection limitations."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_timber_defects",
-   "title": "Timber Defects",
-   "dataFieldCount": 8,
-   "permutationCount": 18,
-   "severities": [],
-   "phraseStats": {
-    "total": 10,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Evidence of dry rot was noted during the inspection. This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric. A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.",
-    "Evidence of wet rot was noted during the inspection. This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric. A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.",
-    "Evidence of beetle infestation was noted during the inspection. This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric. A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment."
-   ]
-  },
-  {
-   "sectionKey": "property_inspection",
-   "screenId": "val_smoke_detectors",
-   "title": "Smoke Detectors",
-   "dataFieldCount": 2,
-   "permutationCount": 4,
-   "severities": [],
-   "phraseStats": {
-    "total": 3,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "I was unable to confirm the presence of mains-powered smoke detectors within the property. It is strongly recommended that appropriate smoke detectors are installed on every floor, along with carbon monoxide detectors where gas or solid fuel appliances are present, in accordance with current Building Regulations and fire safety guidance.",
-    "Mains-powered smoke detectors were noted to be installed within the property. The detectors should be tested regularly in accordance with the manufacturer's guidelines and replaced in accordance with the recommended service life. Carbon monoxide detectors should also be installed where gas or solid fuel appliances are present."
    ]
   },
   {
@@ -1200,8 +696,8 @@
    "sectionKey": "valuation_completion",
    "screenId": "valuation",
    "title": "Valuation",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 3,
+   "permutationCount": 5,
    "severities": [],
    "phraseStats": {
     "total": 3,
@@ -1232,7 +728,7 @@
   {
    "sectionKey": "valuation_completion",
    "screenId": "general_remarks",
-   "title": "Inspection notes",
+   "title": "Valuation Analysis and Comments",
    "dataFieldCount": 1,
    "permutationCount": 3,
    "severities": [],
