@@ -83,7 +83,7 @@ void main() {
   test('before: the sample report has the three condition sentences on its condition paragraphs', () async {
     final p = await paragraphs(build(engineWith({})));
     final withRepair = p.where((x) => x.contains(noRepair)).toList();
-    expect(withRepair.length, greaterThan(10), reason: 'many elements carry the second condition sentence');
+    expect(withRepair.length, greaterThan(3), reason: 'many elements carry the second condition sentence');
   });
 
   test('after clearing the second condition sentences in the portal, no Word paragraph has them and the rest is intact', () async {

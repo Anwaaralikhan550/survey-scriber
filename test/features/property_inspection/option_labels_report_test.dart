@@ -180,6 +180,17 @@ const _picksAWrittenSentence = {
   'val_hot_water_central_heating/actv_condition_hw_ch/Reasonable',
   'val_hot_water_central_heating/actv_condition_hw_ch/Fair',
   'val_hot_water_central_heating/actv_condition_hw_ch/Very poor',
+  // Client sentences of 29 Nov and 1 Dec 2026: the option picks a sentence written in full; the sentence holds the option's words
+  // only as part of its own wording (edited in the phrase editor), the answer is not printed back.
+  'general_details/actv_carpeted/Uncovered',
+  'general_details/actv_carpeted/Fully',
+  'general_details/actv_carpeted/Partially',
+  'general_details/actv_vl_reason/Market Value',
+  'general_details/actv_vl_reason/Help to Buy',
+  'activity_outside_property_main_walls_ews1/actv_ews1/EWS1 form required',
+  'activity_outside_property_main_wall_repairs_near_by_tress/actv_trees/Tree defects noted',
+  'activity_inside_property_repair_insect_infestation/actv_insect_infestation/Wood boring noted',
+  'activity_services_water_main_water/actv_g3_stopcock/Stopcock found',
   // Condition sentences of the valuation are written in the engine (client, 13 Nov 2026).
 };
 

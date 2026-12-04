@@ -263,8 +263,8 @@ void main() {
           if (f.value['label'] == 'Condition' && f.value['type'] == 'dropdown') f.key,
     ];
     String screenOf(String field) => screens.entries.firstWhere((e) => e.value.containsKey(field)).key;
-    test('all 29 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen + Bathroom in V13)', () {
-      expect(condIds, hasLength(29));
+    test('all 23 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six outside/inside screens left the form)', () {
+      expect(condIds, hasLength(23));
       for (final id in condIds) {
         expect(screens[screenOf(id)]![id]!['options'], five, reason: id);
       }
@@ -406,9 +406,8 @@ void main() {
       expect(say('val_floor_ext', {'cb_solid_gf': 'true'}), startsWith('The ground floor is of solid concrete construction.'));
     });
 
-    test('Garage', () {
-      expect(labelsOf('val_garage', 'cb_g_block', 'cb_g_other'),
-          ['a garage in a block of garages', 'attached', 'detached', 'integral', 'under croft', 'other garage(s)']);
+    test('Garage: off the form (client, 3 Dec, it is in Accommodation); surveys that already hold garage answers keep their sentences', () {
+      expect(screens.keys, isNot(contains('val_garage')));
       expect(say('val_garage', {'cb_g_block': 'true'}), 'The property incorporates a garage in a block of garages.');
       expect(say('val_garage', {'cb_g_attached': 'true'}), 'The property incorporates an attached garage.');
       expect(say('val_garage', {'cb_g_detached': 'true'}), 'The property incorporates a detached garage.');
@@ -419,8 +418,8 @@ void main() {
           startsWith('The property includes a double detached garage'));
     });
 
-    test('Outbuilding', () {
-      expect(labelsOf('val_outbuildings', 'cb_o_shed', 'cb_o_other'), ['large shed', 'workshop', 'annex', 'summer house', 'office', 'studio', 'other']);
+    test('Outbuilding: off the form (client, 3 Dec, it is in Accommodation); surveys that already hold answers keep their sentences', () {
+      expect(screens.keys, isNot(contains('val_outbuildings')));
       expect(say('val_outbuildings', {'cb_o_shed': 'true'}), 'The property incorporates a large shed.');
       expect(say('val_outbuildings', {'cb_o_annex': 'true', 'cb_o_office': 'true', 'cb_o_studio': 'true'}),
           'The property incorporates an annex, an office and a studio.');
@@ -475,8 +474,9 @@ void main() {
       expect(say('val_walls_internal', {'cb_solid_wi': 'true'}), startsWith('The internal walls and partitions are of solid construction.'));
     });
 
-    test('Bathroom stays a screen of its own; Kitchen moved into Built In Fittings, Internal Fittings is gone', () {
-      expect(screens.keys, containsAll(['activity_in_side_property_built_in_fittings', 'val_bathroom']));
+    test('Bathroom is off the form (client, 3 Dec); Kitchen moved into Built In Fittings, Internal Fittings is gone', () {
+      expect(screens.keys, contains('activity_in_side_property_built_in_fittings'));
+      expect(screens.keys, isNot(contains('val_bathroom')));
       expect(screens.keys, isNot(contains('val_kitchen')));
       expect(screens.keys, isNot(contains('val_internal_fittings')));
     });
@@ -491,10 +491,7 @@ void main() {
           allOf(startsWith('The worktops comprise steel.'), contains('The kitchen has been assessed as fair.'), endsWith('Chipped')));
     });
 
-    test('Bathroom', () {
-      expect(labelsOf('val_bathroom', 'cb_b_family', 'cb_b_other'), [
-        'family bathroom(s)', 'shower room(s)', 'ensuite shower room(s)', 'ensuite bathroom(s)', 'separate toilet(s)', 'utility room', 'other',
-      ]);
+    test('Bathroom: surveys that already hold bathroom answers keep their sentences', () {
       expect(say('val_bathroom', {'cb_b_family': 'true'}), 'The property incorporates family bathroom(s).');
       expect(say('val_bathroom', {'cb_b_shower': 'true', 'cb_b_ensuite_bath': 'true', 'cb_b_toilet': 'true'}),
           'The property incorporates shower room(s), ensuite bathroom(s) and separate toilet(s).');

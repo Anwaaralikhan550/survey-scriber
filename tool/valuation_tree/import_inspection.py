@@ -76,6 +76,11 @@ REPLACED = [
     'val_drainage', 'no_of_rooms',
     'val_roof_space', 'val_ceilings', 'val_walls_internal', 'val_kitchen',
     'val_electric_material', 'val_gas', 'val_oil_lpg', 'val_water', 'val_hot_water_central_heating',
+    # Cancelled by the client (marked file "Valuation Edit Dec3.docx", 3 Dec 2026). Garage, Outbuildings and Site / Boundaries
+    # are already in Accommodation (Ground/Other Structures). The screens leave the form only: the engine and the retired bank
+    # keys stay, so surveys that already hold answers keep their data and older phones their words.
+    'val_garage', 'val_outbuildings', 'val_site', 'val_chimney_breasts', 'val_bathroom', 'val_timber_defects',
+    'val_smoke_detectors',
 ]
 
 

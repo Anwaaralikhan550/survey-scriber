@@ -1,5 +1,6 @@
 // Client answers of 3 Dec 2026 and the marked file "Valuation Edit Dec3.docx".
 // docs/CLIENT-EDITS-DEC04-PLAN.md: one group per step.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,9 @@ void main() {
   final nodes = {for (final sec in tree.sections) for (final n in sec.nodes) n.id: n};
   List<String> fieldIds(String screen) => [for (final f in nodes[screen]!.fields) f.id];
   InspectionFieldDefinition field(String screen, String id) => nodes[screen]!.fields.firstWhere((f) => f.id == id);
+
+  final templates = (jsonDecode(File('assets/property_valuation/phrase_texts.json').readAsStringSync()) as Map<String, dynamic>)['templates']
+      as Map<String, dynamic>;
 
   List<String> phrases(String screen, Map<String, String> a) => engine.buildPhrases(screen, a);
 
@@ -132,6 +136,38 @@ void main() {
     test('no "Metre" left in the Gas sentence the client reads', () {
       final out = phrases(gas, {'actv_condition': 'Metre', 'g2m_under_the_stairs': 'true', 'g2m_in_an_outside_box': 'true'}).join(' ');
       expect(out.toLowerCase(), isNot(contains('metre')));
+    });
+  });
+
+  group('D2 cancelled screens leave the form, nothing else', () {
+    const gone = [
+      'val_garage', 'val_outbuildings', 'val_site', 'val_chimney_breasts', 'val_bathroom', 'val_timber_defects', 'val_smoke_detectors',
+    ];
+    test('none of the seven is a node of the tree; the Outside and Inside lists lose only them', () {
+      for (final id in gone) {
+        expect(nodes.containsKey(id), isFalse, reason: id);
+      }
+      expect(nodes.length, 66);
+    });
+    test('their bank keys stay, retired: the portal hides them, older phones and old surveys still read them', () {
+      for (final id in gone) {
+        final keys = templates.entries.where((e) => (e.value as Map)['screenId'] == id).toList();
+        expect(keys, isNotEmpty, reason: id);
+        for (final e in keys) {
+          expect((e.value as Map)['retired'], true, reason: e.key);
+        }
+      }
+    });
+    test('surveys that already hold answers on those screens keep their sentences', () {
+      expect(phrases('val_garage', {'cb_g_attached': 'true'}), ['The property incorporates an attached garage.']);
+      expect(phrases('val_outbuildings', {'cb_o_shed': 'true'}), ['The property incorporates a large shed.']);
+      expect(phrases('val_bathroom', {'cb_b_family': 'true'}), ['The property incorporates family bathroom(s).']);
+    });
+    test('Accommodation (Ground/Other Structures) carries Parking, Garage, Outbuilding and Garden', () {
+      final labels = [for (final f in nodes['accommodation_summary']!.fields) f.label.toLowerCase()];
+      for (final word in ['parking', 'garage', 'outbuilding', 'garden']) {
+        expect(labels.any((l) => l.contains(word)), isTrue, reason: word);
+      }
     });
   });
 }

@@ -21,13 +21,7 @@ const _valuation = <String, Map<String, List<String>>>{
   'val_floor_ext': {'actv_condition_floor_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_dpc': {'actv_condition_dpc': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_ext': {'actv_condition_dec_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_garage': {'actv_condition_garage': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_outbuildings': {'actv_condition_outbuildings': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_site': {'actv_condition_site': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_chimney_breasts': {'actv_condition_chimney_br': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_bathroom': {'actv_condition_bathroom': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_int': {'actv_condition_dec_int': ['Good', 'Reasonable', 'Fair', 'Very poor']},
-  'val_timber_defects': {'actv_condition_timber': ['Good', 'Reasonable', 'Fair', 'Very poor']},
 };
 
 Map<String, dynamic> _generate() {

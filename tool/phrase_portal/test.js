@@ -104,7 +104,7 @@ test('both real trees: every dropdown is listed', () => {
   const inspection = load('assets/property_inspection/inspection_tree.json');
   const valuation = load('assets/property_valuation/valuation_tree.json');
   assert.ok(TL.dropdowns(inspection).length >= 195); // 196 before the Pebble dash screen was merged into Rendered masonry (client, 23 Nov 2026)
-  assert.strictEqual(TL.dropdowns(valuation).length, 56); // 55 before the Other-construction dropdown (client, 1 Dec 2026); 50 before the Inspection screens were imported into the Valuation form (client, 29 Nov 2026)
+  assert.strictEqual(TL.dropdowns(valuation).length, 50); // 56 before six Condition screens left the form (client, 3 Dec 2026); 55 before the Other-construction dropdown (client, 1 Dec 2026); 50 before the Inspection screens were imported into the Valuation form (client, 29 Nov 2026)
   assert.deepStrictEqual(TL.problems(inspection), []);
   assert.deepStrictEqual(TL.problems(valuation), []);
 });
@@ -422,9 +422,10 @@ test('search finds what people mean: (s), plurals, dashes, and says when the oth
 test('both real trees: every option word of the client lists is found in one tab or the other', () => {
   const TLs = require('./public/tree-logic.js');
   const val = load('assets/property_valuation/valuation_tree.json');
-  // Words from the client's 13 Nov valuation file, as typed.
+  // Words from the client's 13 Nov valuation file, as typed. (Ensuite bathrooms, shower rooms and other garages left with the
+  // Bathroom and Garage screens the client cancelled on 3 Dec 2026.)
   const words = ['clay tiles', 'fibre cement slates', 'asbestos cement', 'cast iron', 'cavity brick', 'beam and block',
-    'precast concrete panels', 'ensuite bathrooms', 'shower rooms', 'other garages', 'blocked gullies', 'combination boiler',
+    'precast concrete panels', 'blocked gullies', 'combination boiler',
     'sealed boiler system', 'in a communal cupboard', 'under the stairs', 'summer house', 'lath and plaster', 'granite', 'corian'];
   const missing = words.filter((w) => {
     const n = TLs.countMatches(val, w);

@@ -2532,72 +2532,6 @@
           ]
         },
         {
-          "id": "val_garage",
-          "title": "Garage",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 107,
-          "fields": [
-            { "id": "label_garage", "label": "Garage", "type": "label" },
-            { "id": "cb_g_block", "label": "a garage in a block of garages", "type": "checkbox" },
-            { "id": "cb_g_attached", "label": "attached", "type": "checkbox" },
-            { "id": "cb_g_detached", "label": "detached", "type": "checkbox" },
-            { "id": "cb_g_integral", "label": "integral", "type": "checkbox" },
-            { "id": "cb_g_croft", "label": "under croft", "type": "checkbox" },
-            { "id": "cb_g_other", "label": "other garage(s)", "type": "checkbox" },
-            { "id": "et_g_other_text", "label": "Other garage(s)", "type": "text", "conditionalOn": "cb_g_other", "conditionalValue": "true", "conditionalMode": "show" },
-            { "id": "actv_condition_garage", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_garage", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_garage=Fair|actv_condition_garage=Poor|actv_condition_garage=Very poor" },
-            { "id": "et_general_remarks_garage", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_outbuildings",
-          "title": "Outbuildings",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 108,
-          "fields": [
-            { "id": "label_outbuildings", "label": "Outbuilding", "type": "label" },
-            { "id": "cb_o_shed", "label": "large shed", "type": "checkbox" },
-            { "id": "cb_o_workshop", "label": "workshop", "type": "checkbox" },
-            { "id": "cb_o_annex", "label": "annex", "type": "checkbox" },
-            { "id": "cb_o_summer", "label": "summer house", "type": "checkbox" },
-            { "id": "cb_o_office", "label": "office", "type": "checkbox" },
-            { "id": "cb_o_studio", "label": "studio", "type": "checkbox" },
-            { "id": "cb_o_other", "label": "other", "type": "checkbox" },
-            { "id": "et_o_other_text", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_o_other", "conditionalValue": "true", "conditionalMode": "show" },
-            { "id": "actv_condition_outbuildings", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_outbuildings", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_outbuildings=Fair|actv_condition_outbuildings=Poor|actv_condition_outbuildings=Very poor" },
-            { "id": "et_general_remarks_outbuildings", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_site",
-          "title": "Site / Boundaries",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 109,
-          "fields": [
-            { "id": "label_site", "label": "Site / Boundaries", "type": "label" },
-            { "id": "label_fencing", "label": "Fencing", "type": "label" },
-            { "id": "cb_fences", "label": "Fences", "type": "checkbox" },
-            { "id": "cb_retaining_walls", "label": "Retaining Walls", "type": "checkbox" },
-            { "id": "cb_hedges", "label": "Hedges", "type": "checkbox" },
-            { "id": "cb_walls_site", "label": "Walls", "type": "checkbox" },
-            { "id": "cb_railings", "label": "Railings", "type": "checkbox" },
-            { "id": "cb_none_site", "label": "None", "type": "checkbox" },
-            { "id": "cb_wire_mesh", "label": "Wire Mesh", "type": "checkbox" },
-            { "id": "cb_other_720_site", "label": "Other", "type": "checkbox" },
-            { "id": "et_other_792_site", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_720_site" },
-            { "id": "cb_boundaries_well_defined", "label": "Boundaries Well Defined", "type": "checkbox" },
-            { "id": "cb_trees_within_root", "label": "Trees Within Root Influencing Distance", "type": "checkbox" },
-            { "id": "actv_condition_site", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_site", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_site=Fair|actv_condition_site=Poor|actv_condition_site=Very poor" },
-            { "id": "et_general_remarks_site", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
           "id": "inside_property",
           "title": "Inside Property",
           "type": "group",
@@ -4550,52 +4484,11 @@
           ]
         },
         {
-          "id": "val_chimney_breasts",
-          "title": "Chimney Breasts",
-          "type": "screen",
-          "parentId": "inside_property",
-          "order": 101,
-          "fields": [
-            { "id": "label_chimney_breasts", "label": "Chimney Breasts", "type": "label" },
-            { "id": "cb_used", "label": "Used", "type": "checkbox" },
-            { "id": "cb_sealed", "label": "Sealed", "type": "checkbox" },
-            { "id": "cb_vents", "label": "Vents", "type": "checkbox" },
-            { "id": "cb_no_vents", "label": "No Vents", "type": "checkbox" },
-            { "id": "cb_removed_cb", "label": "Removed", "type": "checkbox" },
-            { "id": "cb_other_1033", "label": "Other", "type": "checkbox" },
-            { "id": "et_other_829", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_1033" },
-            { "id": "actv_condition_chimney_br", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_chimney_br", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_chimney_br=Fair|actv_condition_chimney_br=Poor|actv_condition_chimney_br=Very poor" },
-            { "id": "et_general_remarks_chimney_br", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_bathroom",
-          "title": "Bathroom",
-          "type": "screen",
-          "parentId": "inside_property",
-          "order": 102,
-          "fields": [
-            { "id": "label_bathroom", "label": "Bathroom", "type": "label" },
-            { "id": "cb_b_family", "label": "family bathroom(s)", "type": "checkbox" },
-            { "id": "cb_b_shower", "label": "shower room(s)", "type": "checkbox" },
-            { "id": "cb_b_ensuite_shower", "label": "ensuite shower room(s)", "type": "checkbox" },
-            { "id": "cb_b_ensuite_bath", "label": "ensuite bathroom(s)", "type": "checkbox" },
-            { "id": "cb_b_toilet", "label": "separate toilet(s)", "type": "checkbox" },
-            { "id": "cb_b_utility", "label": "utility room", "type": "checkbox" },
-            { "id": "cb_b_other", "label": "other", "type": "checkbox" },
-            { "id": "et_b_other_text", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_b_other", "conditionalValue": "true", "conditionalMode": "show" },
-            { "id": "actv_condition_bathroom", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_bathroom", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_bathroom=Fair|actv_condition_bathroom=Poor|actv_condition_bathroom=Very poor" },
-            { "id": "et_general_remarks_bathroom", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
           "id": "val_decorations_int",
           "title": "Internal Decorations",
           "type": "screen",
           "parentId": "inside_property",
-          "order": 103,
+          "order": 101,
           "fields": [
             { "id": "label_decorations_int", "label": "Internal Decorations", "type": "label" },
             { "id": "cb_artex", "label": "Artex", "type": "checkbox" },
@@ -4613,7 +4506,7 @@
           "title": "Damp",
           "type": "screen",
           "parentId": "inside_property",
-          "order": 104,
+          "order": 102,
           "fields": [
             { "id": "label_damp_meter", "label": "Damp", "type": "label" },
             { "id": "actv_damp_meter", "label": "Damp Meter", "type": "dropdown", "options": ["Damp Found", "Damp Not Found", "Inspection Limitations"] },
@@ -4635,36 +4528,6 @@
             { "id": "actv_condition_damp", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
             { "id": "et_notes_damp", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_damp=Fair|actv_condition_damp=Poor|actv_condition_damp=Very poor" },
             { "id": "et_general_remarks_damp", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_timber_defects",
-          "title": "Timber Defects",
-          "type": "screen",
-          "parentId": "inside_property",
-          "order": 105,
-          "fields": [
-            { "id": "label_timber_defects", "label": "Timber Defects", "type": "label" },
-            { "id": "cb_dry_rot", "label": "Dry Rot", "type": "checkbox" },
-            { "id": "cb_wet_rot", "label": "Wet Rot", "type": "checkbox" },
-            { "id": "cb_beetle_infestation", "label": "Beetle Infestation", "type": "checkbox" },
-            { "id": "cb_other_375", "label": "Other", "type": "checkbox" },
-            { "id": "et_other_835", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_375" },
-            { "id": "actv_condition_timber", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_timber", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_timber=Fair|actv_condition_timber=Poor|actv_condition_timber=Very poor" },
-            { "id": "et_general_remarks_timber", "label": "General Remarks", "type": "text" }
-          ]
-        },
-        {
-          "id": "val_smoke_detectors",
-          "title": "Smoke Detectors",
-          "type": "screen",
-          "parentId": "inside_property",
-          "order": 106,
-          "fields": [
-            { "id": "label_smoke_detectors", "label": "Smoke Detectors", "type": "label" },
-            { "id": "cb_mains_powered", "label": "Mains Powered", "type": "checkbox" },
-            { "id": "et_general_remarks_smoke", "label": "General Remarks", "type": "text" }
           ]
         }
       ]

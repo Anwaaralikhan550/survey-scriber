@@ -5201,21 +5201,24 @@
       "allowedTokens": [
         "{ARTICLE}",
         "{TEXT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_garage.INCORPORATES": {
       "screenId": "val_garage",
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.INCORPORATES": {
       "screenId": "val_outbuildings",
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_roof_space.ROOF_STRUCTURE": {
       "screenId": "val_roof_space",
@@ -5350,7 +5353,8 @@
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_damp_meter.READINGS_TAKEN": {
       "screenId": "val_damp_meter",
@@ -5949,7 +5953,8 @@
     "VB.val_garage.LEGACY_BLOCK": {
       "screenId": "val_garage",
       "text": "The property includes a block of garages, which was inspected as part of this survey.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_garage.LEGACY_GARAGE": {
       "screenId": "val_garage",
@@ -5957,56 +5962,66 @@
       "allowedTokens": [
         "{COUNT}",
         "{TYPE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.LEGACY_OUTBUILDINGS": {
       "screenId": "val_outbuildings",
       "text": "The property includes outbuildings comprising {DESC}.",
       "allowedTokens": [
         "{DESC}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.LEGACY_OUTBUILDINGS_INSPECTED": {
       "screenId": "val_outbuildings",
       "text": "The outbuildings were inspected as part of this survey where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.BOUNDARIES": {
       "screenId": "val_site",
       "text": "The site boundaries are defined by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_site.BOUNDARIES_INSPECTED": {
       "screenId": "val_site",
       "text": "The boundaries were inspected from within the site and from adjacent public areas where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.WELL_DEFINED": {
       "screenId": "val_site",
       "text": "The boundaries appear well defined and clearly identifiable on the ground.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.WELL_DEFINED_LEGAL": {
       "screenId": "val_site",
       "text": "Your legal adviser should confirm the precise extent of the boundaries from the title deeds.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES": {
       "screenId": "val_site",
       "text": "Trees were noted within root influencing distance of the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES_TPO": {
       "screenId": "val_site",
       "text": "Your legal adviser should confirm whether any Tree Preservation Orders are in place.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES_ADVICE": {
       "screenId": "val_site",
       "text": "The proximity of the trees may influence the property's foundations and drainage, and specialist arboricultural advice should be obtained if any works to the trees are proposed.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_drainage.SERVED": {
       "screenId": "val_drainage",
@@ -6085,22 +6100,26 @@
       "text": "The chimney breasts within the property are {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_chimney_breasts.NO_VENTS_RISK": {
       "screenId": "val_chimney_breasts",
       "text": "Where chimney breasts have been sealed without adequate ventilation, there is a significant risk of condensation and dampness accumulating within the redundant flue.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_chimney_breasts.NO_VENTS_GRILLES": {
       "screenId": "val_chimney_breasts",
       "text": "Appropriate ventilation grilles should be installed to each sealed fireplace opening to ensure adequate air circulation.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_chimney_breasts.REMOVED": {
       "screenId": "val_chimney_breasts",
       "text": "Where chimney breasts have been removed at lower levels, your legal adviser should confirm that Building Regulations approval was obtained for the works and that adequate structural support has been provided to the remaining chimney stack and breast above.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_external_joinery.LEGACY_FRAME_GLAZING": {
       "screenId": "val_external_joinery",
@@ -6177,17 +6196,20 @@
       "text": "Evidence of {LIST} was noted during the inspection.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_timber_defects.SERIOUS": {
       "screenId": "val_timber_defects",
       "text": "This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_timber_defects.SPECIALIST": {
       "screenId": "val_timber_defects",
       "text": "A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_electric_material.WIRING": {
       "screenId": "val_electric_material",
@@ -6344,27 +6366,32 @@
     "VB.val_smoke_detectors.MAINS_NOTED": {
       "screenId": "val_smoke_detectors",
       "text": "Mains-powered smoke detectors were noted to be installed within the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.MAINS_TESTING": {
       "screenId": "val_smoke_detectors",
       "text": "The detectors should be tested regularly in accordance with the manufacturer's guidelines and replaced in accordance with the recommended service life.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.MAINS_CO": {
       "screenId": "val_smoke_detectors",
       "text": "Carbon monoxide detectors should also be installed where gas or solid fuel appliances are present.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.NOT_CONFIRMED": {
       "screenId": "val_smoke_detectors",
       "text": "I was unable to confirm the presence of mains-powered smoke detectors within the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.NOT_CONFIRMED_RECOMMEND": {
       "screenId": "val_smoke_detectors",
       "text": "It is strongly recommended that appropriate smoke detectors are installed on every floor, along with carbon monoxide detectors where gas or solid fuel appliances are present, in accordance with current Building Regulations and fire safety guidance.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.overall_condition.OVERALL_CONDITION": {
       "screenId": "overall_condition",
