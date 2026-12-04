@@ -2470,6 +2470,19 @@
               "id": "cb_is_safety_hazard",
               "label": "Safety hazard",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -2592,6 +2605,19 @@
               "conditionalOn": "h2_repair_fence_0_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -2658,6 +2684,19 @@
               "label": "Other",
               "type": "text",
               "conditionalOn": "h2rs_defect_other"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -3134,6 +3173,19 @@
                 "Poor",
                 "Very poor"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -3437,6 +3489,19 @@
               "conditionalOn": "h2_repair_ob_1_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -3506,6 +3571,19 @@
               "id": "h2rw_in_poor_condition",
               "label": "in poor condition",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -3591,6 +3669,19 @@
               "id": "cb_shrinkable_clay",
               "label": "Subsoil",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -3684,6 +3775,19 @@
                 "Small",
                 "Medium",
                 "Large"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -6842,6 +6946,19 @@
               "id": "cb_g6_asbestos",
               "label": "Asbestos cement soil stack",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -6938,6 +7055,19 @@
               "conditionalOn": "cb_other_685",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -7200,6 +7330,19 @@
               "conditionalOn": "g4rd_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -7825,6 +7968,19 @@
               "id": "cb_asbestos_material",
               "label": "Asbestos cement tank",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         }
@@ -8842,6 +8998,19 @@
                 "Minor",
                 "Significant"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -8856,6 +9025,19 @@
               "id": "cb_fittings_defects",
               "label": "Fittings defects",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -8973,6 +9155,19 @@
                 "Freely",
                 "With resistance",
                 "With difficulty"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -9800,6 +9995,19 @@
               "conditionalOn": "f1td_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10199,6 +10407,19 @@
               "label": "Other",
               "type": "text",
               "conditionalOn": "actv_status=Repair soon&f2r_soon_defect_other"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10251,6 +10472,19 @@
               "conditionalOn": "f2o_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10298,6 +10532,19 @@
               "conditionalOn": "f3c_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10428,6 +10675,19 @@
               "conditionalOn": "cb_other_1109",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10502,6 +10762,19 @@
               "type": "text",
               "conditionalOn": "actv_status=Vented&f5b_other|actv_status=Unvented&f5b_other",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10548,6 +10821,19 @@
               "id": "f6sd_missing",
               "label": "missing",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10695,6 +10981,19 @@
               "conditionalOn": "f7d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10776,6 +11075,19 @@
               "id": "f8dl_minor_plumbing_leaks",
               "label": "minor plumbing leaks",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -10905,6 +11217,19 @@
               "conditionalOn": "f9rd_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -11522,6 +11847,19 @@
               "conditionalOn": "fv_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -11627,6 +11965,19 @@
               "conditionalOn": "f5rd_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -11691,6 +12042,19 @@
               "id": "f6dl_loose_handles",
               "label": "loose handles",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12269,6 +12633,19 @@
               "type": "text",
               "conditionalOn": "actv_status=Repair soon&f3r_soon_defect_other",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12349,6 +12726,19 @@
                 "Slightly",
                 "Significantly"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12363,6 +12753,19 @@
               "id": "cb_boiler_flue",
               "label": "Boiler flues",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12412,6 +12815,19 @@
               "id": "f5fd_surface_deterioration",
               "label": "surface deterioration",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12426,6 +12842,19 @@
               "id": "cb_dampness",
               "label": "Dampness",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12513,6 +12942,19 @@
               "id": "et_wb_location",
               "label": "Location",
               "type": "text"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12667,6 +13109,19 @@
               "type": "checkbox",
               "conditionalOn": "actv_insect_infestation=Wood boring noted",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -12917,6 +13372,19 @@
               "conditionalOn": "f1r_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -13109,6 +13577,19 @@
               "id": "cb_not_inspected",
               "label": "Thin timbers",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -13300,6 +13781,19 @@
               "id": "cb_not_inspected",
               "label": "Too heavy",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -13512,6 +14006,19 @@
               "id": "cb_damp_chimney",
               "label": "Minor chimney damp",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -13536,6 +14043,19 @@
               "options": [
                 "Partially missing",
                 "Largely missing"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -15255,6 +15775,19 @@
               "conditionalOn": "android_material_design_spinner4",
               "conditionalValue": "Repaired now",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -15404,6 +15937,19 @@
               "type": "text",
               "conditionalOn": "actv_condition=Repair soon&rc_rt_other|actv_condition=Repair now&rc_rt_other",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -15468,6 +16014,19 @@
               "id": "cb_causing_damp",
               "label": "Causing damp",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -15741,6 +16300,19 @@
               "label": "Other",
               "type": "text",
               "conditionalOn": "e5rd_have_other_defects"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -16024,6 +16596,19 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repair now",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -16336,6 +16921,19 @@
               "options": [
                 "Minor defects",
                 "Significant defect"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -16864,6 +17462,19 @@
               "id": "e6rd_have_other_defects",
               "label": "have other defects",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -16991,6 +17602,19 @@
               "conditionalOn": "e7crd_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -17111,6 +17735,19 @@
               "conditionalOn": "e7prd_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -17474,6 +18111,19 @@
               "id": "rc_rs_rear",
               "label": "rear",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18015,6 +18665,19 @@
               "conditionalOn": "e9rw_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18107,6 +18770,19 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repaired now",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18176,6 +18852,19 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repair now",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18338,6 +19027,19 @@
               "conditionalOn": "rc_fr_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18406,6 +19108,19 @@
               "conditionalOn": "rwg_dm_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18495,6 +19210,19 @@
               "conditionalOn": "rwg_cn_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18707,6 +19435,19 @@
                 "Minor defects",
                 "Significant defect"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -18885,6 +19626,19 @@
               "id": "cb_safety_hazard",
               "label": "Safety hazard",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -19107,6 +19861,19 @@
               "id": "cb_safety_hazard",
               "label": "Safety hazard",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -19321,6 +20088,19 @@
               "id": "cb_causing_damp",
               "label": "Causing damp",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -19741,6 +20521,19 @@
               "id": "e5fo_a_small_opening",
               "label": "a small opening",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20061,6 +20854,19 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repair now",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20280,6 +21086,19 @@
               "conditionalOn": "rc_vr_iss_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20496,6 +21315,19 @@
               "conditionalOn": "e9rr_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20578,6 +21410,19 @@
               "id": "rc_vgi_misaligned",
               "label": "poorly aligned",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20601,6 +21446,19 @@
               "id": "cb_causing_damp",
               "label": "Causing damp",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20619,6 +21477,19 @@
                 "Repair soon",
                 "Repair now"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -20636,6 +21507,19 @@
               "options": [
                 "Repair soon",
                 "Repair now"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -20807,6 +21691,19 @@
               "id": "cb_causing_damp",
               "label": "Causing damp",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -21274,6 +22171,19 @@
                 "Repaired soon",
                 "Repaired now"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -21739,6 +22649,19 @@
                 "Wall Ties defects",
                 "Repair defect"
               ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -21961,6 +22884,19 @@
               "conditionalOn": "e9rf_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -22026,6 +22962,19 @@
               "id": "e1l_pc_centre",
               "label": "centre",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -22864,6 +23813,19 @@
               "conditionalOn": "e9rd_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -22935,6 +23897,19 @@
               "conditionalOn": "cb_other_423",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -23061,6 +24036,19 @@
               "options": [
                 "Minor Defect",
                 "Significant Defect"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             }
           ]
@@ -23348,6 +24336,19 @@
               "id": "cb_not_inspected",
               "label": "Cavity Wall Insulation",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -23415,6 +24416,19 @@
               "id": "e9rs_d_defective",
               "label": "defective",
               "type": "checkbox"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -23684,6 +24698,19 @@
               "type": "text",
               "conditionalOn": "actv_trees=Tree defects noted&e4td_other",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -23733,6 +24760,19 @@
               "conditionalOn": "e9rn_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -24113,6 +25153,19 @@
               "conditionalOn": "e9rh_d_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         },
@@ -24868,6 +25921,19 @@
               "conditionalOn": "cb_other_il",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
             }
           ]
         }

@@ -19,6 +19,8 @@
 /// paragraph group.
 library;
 
+import '../../../property_inspection/domain/inspection_phrase_engine.dart' show numberAgreementForBankKey;
+
 class ParagraphComposer {
   ParagraphComposer(Map<String, String> phraseTexts) {
     _build(phraseTexts);
@@ -67,16 +69,20 @@ class ParagraphComposer {
       final group = _groupOf[groupKey];
       if (group == null) return; // sub-code not referenced by its master
 
-      for (final segment in template.split(_brSplit)) {
-        final regex = _templateToRegex(segment);
-        if (regex == null) continue;
-        _matchers.add(_SubPhraseMatcher(
-          master: master,
-          group: group,
-          literalLength: _literalLength(segment),
-          regex: regex,
-          insertionOrder: insertionOrder++,
-        ));
+      // A sentence made singular or plural by the answers ("(s)" resolved) is still this sub-phrase.
+      final wordings = numberAgreementForBankKey(key)?.variants(template).toSet() ?? {template};
+      for (final wording in wordings) {
+        for (final segment in wording.split(_brSplit)) {
+          final regex = _templateToRegex(segment);
+          if (regex == null) continue;
+          _matchers.add(_SubPhraseMatcher(
+            master: master,
+            group: group,
+            literalLength: _literalLength(segment),
+            regex: regex,
+            insertionOrder: insertionOrder++,
+          ));
+        }
       }
     });
 

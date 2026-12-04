@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import '../../../core/utils/number_to_words.dart';
 import 'models/inspection_models.dart';
+import 'number_agreement.dart';
 import 'option_labels.dart';
+
+export 'number_agreement.dart' show AgreementFix, NumberAgreement, kNumberAgreement;
 
 part 'inspection_verbatim_spec.dart';
 
@@ -29,14 +32,18 @@ class InspectionPhraseEngine {
   /// The sentences of the verbatim rules of [screenId] with the wording taken from [textFor] (a rule's own sentence,
   /// null or blank = switched off) instead of this engine's bank. The Valuation report asks the same rules, with the
   /// same ticks and gates, and brings its own wording.
+  ///
+  /// [keepWording] names rules whose sentence stays exactly as the bank has it, "(s)" included, even where the answers say how
+  /// many there are (the Valuation chimney sentence is joined to the next one by its wording).
   List<String> verbatimPhrasesWithTexts(
     String screenId,
     Map<String, String> answers,
-    String? Function(VerbatimRule rule) textFor,
-  ) =>
+    String? Function(VerbatimRule rule) textFor, {
+    Set<String> keepWording = const {},
+  }) =>
       [
-        ..._verbatimPhrases(screenId, answers, first: true, textFor: textFor),
-        ..._verbatimPhrases(screenId, answers, first: false, textFor: textFor),
+        ..._verbatimPhrases(screenId, answers, first: true, textFor: textFor, keepWording: keepWording),
+        ..._verbatimPhrases(screenId, answers, first: false, textFor: textFor, keepWording: keepWording),
       ];
 
   /// True when the screen is driven by verbatim PDF rules (see inspection_verbatim_spec.dart).
@@ -66,15 +73,31 @@ class InspectionPhraseEngine {
         answers = {...answers, 'android_material_design_spinner': formatPriceBracketed(price)};
       }
     }
-    return _refinePhrases(
-      screenId,
-      answers,
-      [
-        ..._verbatimPhrases(screenId, answers, first: true),
-        ..._buildPhrasesRaw(screenId, answers),
-        ..._verbatimPhrases(screenId, answers, first: false),
-      ],
-    );
+    return [
+      ..._refinePhrases(
+        screenId,
+        answers,
+        [
+          ..._verbatimPhrases(screenId, answers, first: true),
+          ..._buildPhrasesRaw(screenId, answers),
+          ..._verbatimPhrases(screenId, answers, first: false),
+        ],
+      ),
+      ..._recommendedPriority(answers),
+    ];
+  }
+
+  /// The dropdown "Recommended Action / Priority" every repair screen has (client, 4 Dec 2026).
+  static const recommendedPriorityField = 'actv_recommended_priority';
+
+  /// The line printed after a repair screen's sentences once a value is chosen; the label is the bank's own text
+  /// (`{RECOMMENDED_ACTION_PRIORITY}`), a blank text switches it off. Nothing chosen prints nothing.
+  List<String> _recommendedPriority(Map<String, String> answers) {
+    final value = OptionLabels.say(answers, recommendedPriorityField);
+    if (value.isEmpty) return const [];
+    final text = (_phraseTexts['{RECOMMENDED_ACTION_PRIORITY}'] ?? '').trim();
+    if (text.isEmpty) return const [];
+    return [text.replaceAll('{PRIORITY}', value)];
   }
 
   List<String> _buildPhrasesRaw(
@@ -1323,7 +1346,7 @@ class InspectionPhraseEngine {
         .replaceAll(RegExp(r' {2,}'), ' ');
     return _split(tidied);
   }
-
+
   List<String> _otherJoineryConditionRating(Map<String, String> answers) {
     final rating = _firstNonEmpty(answers, const ['actv_condition', 'llMainContainer']);
     if (rating.isEmpty) return const [];
@@ -1396,7 +1419,7 @@ class InspectionPhraseEngine {
 
     return phrases;
   }
-
+
   List<String> _fireplacesMain(Map<String, String> answers) {
     final phrases = <String>[];
     final rating = _cleanLower(OptionLabels.say(answers, 'android_material_design_spinner4'));
@@ -1588,7 +1611,7 @@ class InspectionPhraseEngine {
     }
     return '${prefix}_NOTED';
   }
-
+
   static bool _isChecked(String? value) {
     final v = (value ?? '').trim().toLowerCase();
     return v == 'true' || v == '1' || v == 'yes';
@@ -1728,14 +1751,14 @@ class InspectionPhraseEngine {
   }
 
   // ── Section D: About the Property ──────────────────────────────
-
+
   // ── New methods for uncovered screens ──────────────────────────
 
-  // Section D: Residential garden (combined front/rear/communal)
-  // Section D: Topography
-  // Section D: Internal Wall
-  // Section D: Listed Building
-  // Section D: Other Service
+  // Section D: Residential garden (combined front/rear/communal)
+  // Section D: Topography
+  // Section D: Internal Wall
+  // Section D: Listed Building
+  // Section D: Other Service
   // Section F: woodwork legacy phrase passthrough
   // Section R: room counts
   List<String> _roomCounts(Map<String, String> answers, String floorName) {
@@ -1764,7 +1787,7 @@ class InspectionPhraseEngine {
     return ['$floorName floor: ${counts.join(', ')}.'];
   }
 
-  // Section E: roof covering summary
+  // Section E: roof covering summary
   // Section E: roof covering main screen
   List<String> _roofCoveringMainScreen(Map<String, String> answers) {
     final locations = <String>[];
@@ -1812,7 +1835,7 @@ class InspectionPhraseEngine {
   // Section E: outside door repair location (failed glazing / inadequate lock)
   // Section E: legacy outside doors safety glass status screen
   // Section E: legacy outside doors wall sealing screen
-  // Section A: overall opinion
+  // Section A: overall opinion
   static String _addCommasHelper(int value) {
     final digits = value.abs().toString();
     final buffer = StringBuffer();

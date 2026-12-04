@@ -131,6 +131,8 @@ class ValuationPhraseEngine {
 
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep
   /// printing theirs through [_buildPhrasesLegacy], which is empty for the new ticks.
+  static const _keepStackWording = {'e1_stack_construction', 'e1_stack_appearance', 'e1_stack_pots'};
+
   List<String> _screenPhrases(String screenId, Map<String, String> answers) {
     // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
     // client's own Valuation sentence for each, one bank key per rule.
@@ -139,6 +141,8 @@ class ValuationPhraseEngine {
         screenId,
         {...answers, ...?kValuationAlwaysTicked[screenId], ..._wallTypeAnswers(screenId, answers)},
         (rule) => kValuationRetiredRules.contains(rule.id) ? null : _catalog.textOf(valuationRuleKey(screenId, rule.id)),
+        // the chimney sentence is joined to the next one by its wording ("... brick and some or all the stacks are ...")
+        keepWording: _keepStackWording,
       );
       if (screenId == _stacksScreen) return _joinStackSentences(phrases);
       // The client's list reads "... concrete walls / precast concrete panels / other walls": the panels are not "walls".

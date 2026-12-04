@@ -14539,6 +14539,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
     Map<String, String> answers, {
     required bool first,
     String? Function(VerbatimRule rule)? textFor,
+    Set<String> keepWording = const {},
   }) {
     final out = <String>[];
     String? lastRuleId;
@@ -14564,6 +14565,12 @@ extension _VerbatimSpec on InspectionPhraseEngine {
               : _phraseTexts['$master::${rule.sub}']) ??
           '';
       if (text.trim().isEmpty) continue;
+      final agreement = keepWording.contains(rule.id) ? null : kNumberAgreement[rule.id];
+      if (agreement != null) {
+        // "(s)" where the answers say how many there are; otherwise the sentence stays as the bank has it.
+        final plural = _numberOf(agreement, rule, screenId, answers);
+        if (plural != null) text = agreement.apply(text, plural);
+      }
       var complete = true;
       var count = 0;
       var anyFilled = false;
@@ -14606,6 +14613,26 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       lastRuleId = rule.id;
     }
     return out;
+  }
+
+  /// Several things (true), one (false) or not known (null) for the sentence of [rule]: from the "Number of stacks"
+  /// dropdown, or from how many choices of the token that lists the things are ticked. Words typed under "Other" that name
+  /// several things in one item ("kitchen and garage") make the number unknown.
+  bool? _numberOf(
+    NumberAgreement agreement,
+    VerbatimRule rule,
+    String screenId,
+    Map<String, String> answers,
+  ) {
+    final field = agreement.countField;
+    if (field != null) return NumberAgreement.ofNumberDropdown(answers[field]);
+    final token = rule.tokens.where((t) => t.token == agreement.countToken).firstOrNull;
+    if (token == null) return null;
+    final items = _verbatimTokenItems(screenId, token, answers);
+    if (items.isEmpty) return null;
+    final given = {...token.options.values, ...token.legacy.values};
+    if (items.any((i) => !given.contains(i) && NumberAgreement.typedWordsNameSeveral(i))) return null;
+    return items.length > 1;
   }
 
   String _joinWithPrefixes(
@@ -14689,3 +14716,20 @@ extension _VerbatimSpec on InspectionPhraseEngine {
     return items;
   }
 }
+
+/// The number agreement of the sentence with this bank key (`{MASTER}::{SUB}`), if it has one. The paragraph matchers of the
+/// report accept the sentence as it reads for one thing and for several.
+NumberAgreement? numberAgreementForBankKey(String bankKey) => _agreementByBankKey[bankKey];
+
+final Map<String, NumberAgreement> _agreementByBankKey = () {
+  final out = <String, NumberAgreement>{};
+  for (final r in kVerbatimRules) {
+    final a = kNumberAgreement[r.id];
+    if (a == null) continue;
+    final masters = r.master == '@chimney' ? const ['{E_CHIMNEY_SINGLE_STACK}', '{E_CHIMNEY_MULTI_STACK}'] : [r.master];
+    for (final m in masters) {
+      out['$m::${r.sub}'] = a;
+    }
+  }
+  return out;
+}();

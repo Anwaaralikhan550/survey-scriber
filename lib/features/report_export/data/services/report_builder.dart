@@ -558,7 +558,7 @@ class ReportBuilder {
           .replaceAll(RegExp(r'\s+'), ' ')
           .replaceAll(RegExp(r'[^\w\s]'), '')
           .trim();
-      if (key.isEmpty || seen.contains(key)) continue;
+      if (key.isEmpty || (seen.contains(key) && !isRecommendedPriorityLine(phrase))) continue;
       seen.add(key);
       result.add(phrase);
     }
@@ -1604,7 +1604,7 @@ class ReportBuilder {
           .replaceAll(RegExp(r'[^\w\s]'), '')
           .trim();
       if (key.isEmpty) continue;
-      if (seen.contains(key)) continue;
+      if (seen.contains(key) && !isRecommendedPriorityLine(cleaned)) continue;
       seen.add(key);
       out.add(cleaned);
     }
@@ -1664,8 +1664,16 @@ class ReportBuilder {
       return _composeParagraphs(phrases);
     }
     if (phrases.length <= 1) return phrases;
-    final paragraph = phrases.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim();
-    return paragraph.isEmpty ? const [] : <String>[paragraph];
+    // A repair's priority line stays its own paragraph after the joined sentences.
+    final paragraph = phrases
+        .where((p) => !isRecommendedPriorityLine(p))
+        .join(' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return [
+      if (paragraph.isNotEmpty) paragraph,
+      ...phrases.where(isRecommendedPriorityLine),
+    ];
   }
 
   bool _looksLikeRawOptionDump(String phrase) {

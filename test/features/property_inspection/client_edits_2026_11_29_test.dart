@@ -256,7 +256,7 @@ void main() {
   group('13 Roof / Heavy roof says "too heavy"', () {
     const s = 'activity_inside_property_repair_heavy_roof';
     test('tick label and sentence', () {
-      expect(labels(s), ['Too heavy']);
+      expect(labels(s), ['Too heavy', 'Recommended Action / Priority']); // the priority dropdown (client, 4 Dec 2026) is last on every repair screen
       expect(say(s, ticks(['cb_not_inspected'])), startsWith('Too heavy: The roof covering is too heavy and has caused the roof structure'));
     });
   });

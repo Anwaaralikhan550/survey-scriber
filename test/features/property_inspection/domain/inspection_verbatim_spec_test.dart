@@ -128,8 +128,21 @@ void main() {
         return a;
       }
 
-      String expected(Map<String, String> values, {int count = 1}) {
+      // [counted] is the token whose choices were varied: with [count] choices of it ticked a sentence that has a number
+      // agreement reads for several things; the "Number of stacks" dropdown decides by its own value.
+      String expected(Map<String, String> values, {int count = 1, String? counted}) {
         var s = template!;
+        final agreement = kNumberAgreement[rule.id];
+        if (agreement != null) {
+          bool? plural;
+          if (agreement.countToken != null) {
+            plural = counted == agreement.countToken ? count > 1 : false;
+          } else {
+            final dropdown = rule.tokens.where((x) => x.dropdown == agreement.countField).firstOrNull;
+            if (dropdown != null) plural = NumberAgreement.ofNumberDropdown(values[dropdown.token]);
+          }
+          if (plural != null) s = agreement.apply(s, plural);
+        }
         values.forEach((token, v) {
           final tok = rule.tokens.firstWhere((x) => x.token == token);
           final shown = tok.cap && v.isNotEmpty
@@ -209,7 +222,7 @@ void main() {
           a[ids[1]] = 'true';
           final two = '${t.options[ids[0]]} and ${t.options[ids[1]]}';
           expect(run(a),
-              contains(expected({...firstValues(), t.token: two}, count: 2)));
+              contains(expected({...firstValues(), t.token: two}, count: 2, counted: t.token)));
           if (t.otherCheckbox != null) {
             final b = base()..removeWhere((k, _) => t.options.containsKey(k));
             b[t.otherCheckbox!] = 'true';

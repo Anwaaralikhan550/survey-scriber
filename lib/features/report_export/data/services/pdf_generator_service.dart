@@ -124,7 +124,7 @@ class PdfGeneratorService {
           .replaceAll(RegExp(r'[^\w\s]'), '')
           .trim();
       if (dedupeKey.isEmpty) continue;
-      if (dedupe && seen.contains(dedupeKey)) continue;
+      if (dedupe && seen.contains(dedupeKey) && !isRecommendedPriorityLine(phrase)) continue;
       seen.add(dedupeKey);
 
       final isSubheading = phrase.startsWith(_mergedSubheadingPrefix);

@@ -24,6 +24,11 @@ const clientParagraphGroups = <String>{
 final _labelStart =
     RegExp(r"(?<=[.!?)])\s+(?=[A-Z][A-Za-z0-9&/'() -]{0,48}:\s)");
 
+/// The "Recommended Action / Priority: <value>" line a repair screen prints once a value is chosen (client, 4 Dec 2026).
+/// Every repair screen has its own line, so equal lines inside one element are separate answers, not repeats.
+bool isRecommendedPriorityLine(String phrase) =>
+    phrase.trimLeft().toLowerCase().startsWith('recommended action / priority:');
+
 List<String> applyClientParagraphRules(
   String groupId,
   List<String> phrases, {
@@ -59,6 +64,10 @@ const _otherJoineryRepair = <String>['Repair: ', 'Hazards: '];
 List<String> _otherJoineryParagraphs(List<String> items) {
   int rank(String p) {
     final text = p.trimLeft();
+    // A repair's priority line belongs to the Repair paragraph above it, so it follows Repair and Hazards.
+    if (isRecommendedPriorityLine(text)) {
+      return _otherJoineryOrder.length + 1 + _otherJoineryRepair.length;
+    }
     final lead = _otherJoineryOrder.indexWhere(text.startsWith);
     if (lead >= 0) return lead;
     final tail = _otherJoineryRepair.indexWhere(text.startsWith);
@@ -233,11 +242,14 @@ List<String> _chimneyParagraphs(List<String> items) {
   return out;
 }
 
-/// "The property has two stack(s)" and "The chimney stack(s) are located ..."
-/// become one sentence, as in the client's corrected text.
+/// "The property has two stacks" and "The chimney stacks are located ..."
+/// become one sentence, as in the client's corrected text. The sentences read "stack(s)" when the number of stacks is
+/// not known and "stack" or "stacks" when it is.
+final _stacksLocated = RegExp(r'^The chimney stack(?:\(s\)|s)? (?:are|is) located');
+final _stackNumber = RegExp(r'stack(?:\(s\)|s)?\.$');
+
 String _joinDescription(String current, String next) {
-  const located = 'The chimney stack(s) are located';
-  if (next.startsWith(located) && current.endsWith('stack(s).')) {
+  if (_stacksLocated.hasMatch(next) && _stackNumber.hasMatch(current)) {
     final number = current.substring(0, current.length - 1);
     return '$number, and the${next.substring(3)}';
   }

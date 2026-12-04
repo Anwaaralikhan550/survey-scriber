@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 2336,
+   "distinctEmitted": 2828,
    "approvedLegacyBank": 119,
-   "approvedCurrentBankOnly": 2190,
+   "approvedCurrentBankOnly": 2682,
    "unapproved": 0
   }
  },
@@ -582,13 +582,13 @@
    "sectionKey": "H",
    "screenId": "activity_grounds_garage_garage_repair",
    "title": "Garage Defects",
-   "dataFieldCount": 19,
-   "permutationCount": 21,
+   "dataFieldCount": 20,
+   "permutationCount": 32,
    "severities": [],
    "phraseStats": {
-    "total": 15,
+    "total": 21,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 15,
+    "approvedCurrentBankOnly": 21,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -620,13 +620,13 @@
    "sectionKey": "H",
    "screenId": "activity_grounds_other_repair_fence",
    "title": "Fence",
-   "dataFieldCount": 15,
-   "permutationCount": 17,
+   "dataFieldCount": 16,
+   "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 9,
+    "total": 15,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
+    "approvedCurrentBankOnly": 15,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -639,15 +639,20 @@
    "sectionKey": "H",
    "screenId": "activity_grounds_other_repair_shed_repair",
    "title": "Shed Repair",
-   "dataFieldCount": 9,
-   "permutationCount": 11,
+   "dataFieldCount": 10,
+   "permutationCount": 22,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 1,
-    "approvedCurrentBankOnly": 0,
+    "approvedCurrentBankOnly": 6,
     "unapproved": 0
-   }
+   },
+   "editedBankSamples": [
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
+   ]
   },
   {
    "sectionKey": "H",
@@ -705,13 +710,13 @@
    "sectionKey": "H",
    "screenId": "activity_grounds_other_repair_shed",
    "title": "Shed",
-   "dataFieldCount": 16,
-   "permutationCount": 26,
+   "dataFieldCount": 17,
+   "permutationCount": 37,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -793,30 +798,32 @@
    "sectionKey": "H",
    "screenId": "activity_other_repair_outbuilding",
    "title": "Outbuilding",
-   "dataFieldCount": 16,
-   "permutationCount": 18,
+   "dataFieldCount": 17,
+   "permutationCount": 29,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair outbuilding: Parts of the shed, workshop, annex, summer house, office, studio and sample detail permanent outbuilding are damaged, have broken parts, is unstable, is rotted in places, have missing sections and sample detail. This should be repaired soon, and if the defects are significant or present a hazard, it should be promptly repaired."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "H",
    "screenId": "activity_other_repair_retaining_walls",
    "title": "Retaining Walls",
-   "dataFieldCount": 11,
-   "permutationCount": 13,
+   "dataFieldCount": 12,
+   "permutationCount": 24,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 14,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 14,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -860,30 +867,32 @@
    "sectionKey": "H",
    "screenId": "activity_other_repair_shrinkable_clay",
    "title": "Shrinkable Clay",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Subsoil: The exact nature of the subsoil has not been investigated as part of this survey. However, the subsoil in the area may include shrinkable clay. Where present, this type of subsoil can be susceptible to seasonal moisture changes, which may result in movement due to shrinking during dry periods and expansion during wetter conditions."
+    "Subsoil: The exact nature of the subsoil has not been investigated as part of this survey. However, the subsoil in the area may include shrinkable clay. Where present, this type of subsoil can be susceptible to seasonal moisture changes, which may result in movement due to shrinking during dry periods and expansion during wetter conditions.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
    "sectionKey": "H",
    "screenId": "activity_other_repair_nearby_trees",
    "title": "Nearby Trees",
-   "dataFieldCount": 12,
-   "permutationCount": 20,
+   "dataFieldCount": 13,
+   "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 16,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 16,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1195,13 +1204,13 @@
    "sectionKey": "G",
    "screenId": "activity_services_drainage_repair_chamber_cover",
    "title": "Drainage Repairs",
-   "dataFieldCount": 35,
-   "permutationCount": 37,
+   "dataFieldCount": 36,
+   "permutationCount": 48,
    "severities": [],
    "phraseStats": {
-    "total": 25,
+    "total": 31,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 25,
+    "approvedCurrentBankOnly": 31,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1233,13 +1242,13 @@
    "sectionKey": "G",
    "screenId": "activity_services_electricity_repair_electrical_hazard",
    "title": "Electrical Hazard",
-   "dataFieldCount": 6,
-   "permutationCount": 8,
+   "dataFieldCount": 7,
+   "permutationCount": 19,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1288,17 +1297,19 @@
    "sectionKey": "G",
    "screenId": "activity_services_heating_repair_main_screen",
    "title": "Repairs",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair: The radiator(s) and pipework in the lounge, bedroom, bathroom and sample detail areas are leaking, damaged and sample detail and may be causing damp to nearby elements. Although this is not yet serious, the problem can quickly get worse and damage other parts of the property. You should ask an appropriately qualified person to check this now and promptly resolve the situation. Where a significant leak has occurred causing damage to other parts of the property, this may indicate more widespread defects within the installation. A suitably qualified plumber/heating engineer should investigate the cause, carry out any necessary repairs, and inspect the remainder of the system without delay."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -1430,13 +1441,13 @@
    "sectionKey": "G",
    "screenId": "activity_services_water_repair_main_screen",
    "title": "Repairs",
-   "dataFieldCount": 9,
-   "permutationCount": 11,
+   "dataFieldCount": 10,
+   "permutationCount": 22,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 13,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
+    "approvedCurrentBankOnly": 13,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1544,35 +1555,38 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_floors_repair_floor_repair",
    "title": "Floor Repair",
-   "dataFieldCount": 21,
-   "permutationCount": 25,
+   "dataFieldCount": 22,
+   "permutationCount": 36,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom, hallway and sample detail is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten, poorly ventilated and sample detail, and the defect(s) is considered minor. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional.",
-    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom, hallway and sample detail is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten, poorly ventilated and sample detail, and the defect(s) is considered significant. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_built_in_fittings_repair_fittings",
    "title": "Repair Fitting",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Fittings defects: One or more cupboard doors or drawers require adjustment, repair, replacement due to wear or damage."
+    "Fittings defects: One or more cupboard doors or drawers require adjustment, repair, replacement due to wear or damage.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -1598,13 +1612,13 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wood_work_door_sampling",
    "title": "Door Repair",
-   "dataFieldCount": 1,
-   "permutationCount": 7,
+   "dataFieldCount": 2,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1861,13 +1875,13 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_timber_structure",
    "title": "Repair Timber Structure",
-   "dataFieldCount": 6,
-   "permutationCount": 8,
+   "dataFieldCount": 7,
+   "permutationCount": 19,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1934,27 +1948,32 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_ceilings_repairs_ceilings",
    "title": "Repair Ceilings",
-   "dataFieldCount": 27,
-   "permutationCount": 31,
+   "dataFieldCount": 28,
+   "permutationCount": 42,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 2,
-    "approvedCurrentBankOnly": 0,
+    "approvedCurrentBankOnly": 6,
     "unapproved": 0
-   }
+   },
+   "editedBankSamples": [
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
+   ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_inside_property_ceilings_repairs_ornamental_plaster",
    "title": "Ornamental Plaster",
-   "dataFieldCount": 7,
-   "permutationCount": 9,
+   "dataFieldCount": 8,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1967,13 +1986,13 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wap_repair_condensation",
    "title": "Condensation",
-   "dataFieldCount": 6,
-   "permutationCount": 8,
+   "dataFieldCount": 7,
+   "permutationCount": 19,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2004,48 +2023,51 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_floors_repair_floor_laminate_wood_floor",
    "title": "Laminate / Wood flooring",
-   "dataFieldCount": 16,
-   "permutationCount": 18,
+   "dataFieldCount": 17,
+   "permutationCount": 29,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Laminate/Wood floor defects: The laminate or wood flooring to the lounge, bedroom, kitchen, bathroom, utility room, hallway and sample detail areas are worn, damaged, poorly fitted, incomplete, cracked, lifted and sample detail. These should be repaired or replaced soon."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_fire_places_repair_blocked_fireplace",
    "title": "Blocked Fireplace",
-   "dataFieldCount": 8,
-   "permutationCount": 12,
+   "dataFieldCount": 9,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Vented blocked fireplace: The fireplace(s) in the lounge, dining room, bedroom, kitchen, hallway and sample detail are vented.",
-    "Unvented blocked fireplace: The fireplace(s) in the lounge, dining room, bedroom, kitchen, hallway and sample detail have been sealed, but no ventilation to the redundant flue was evident. Unventilated flues can trap moisture, increasing the risk of dampness, condensation, and deterioration of the chimney structure. A suitably qualified contractor should inspect the flue and install appropriate permanent ventilation, such as ventilating air bricks or flue vents, where required. This work should be carried out soon to reduce the risk of moisture-related defects."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_built_in_fittings_repair_defective_sealants",
    "title": "Defective Sealants",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
+   "dataFieldCount": 6,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2058,30 +2080,32 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_ww_wood_work_repair",
    "title": "WoodWork Repair",
-   "dataFieldCount": 23,
-   "permutationCount": 25,
+   "dataFieldCount": 24,
+   "permutationCount": 36,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Defect noted: One or more internal joinery elements, including doors, locks, door frames, skirting boards, architraves, the staircase, balustrades, handrails, window boards, timber cladding, cupboards, built-in joinery and sample detail, were found to be worn, loose, poorly fitted, damaged, inadequately secured, missing, affected by decay and sample detail. Where the defects are minor, repairs can be undertaken as part of routine maintenance. Otherwise, where the defects are significant or affect safety, security or normal operation, repairs or replacement should be carried out without delay by a suitably qualified contractor."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_bathroom_fittings_repair",
    "title": "Repairs",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 13,
+    "total": 19,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 13,
+    "approvedCurrentBankOnly": 19,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2094,17 +2118,19 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_other_repair",
    "title": "Repairs",
-   "dataFieldCount": 18,
-   "permutationCount": 20,
+   "dataFieldCount": 19,
+   "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair: The entry stairs, landing, balcony, hallway, shared lobby, fire lobby, common room and sample detail areas are worn, damaged, creaking, badly cracked, sloping, missing in places, in disrepair and sample detail. These should be repaired soon, and if the defect is considered significant, it should be promptly investigated by a qualified person and repaired."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -2225,13 +2251,13 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_floors_repair_floor_vibration",
    "title": "Floor Vibration",
-   "dataFieldCount": 8,
-   "permutationCount": 10,
+   "dataFieldCount": 9,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2244,32 +2270,32 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_fire_places_repair_removed_cb",
    "title": "Removed CB",
-   "dataFieldCount": 15,
-   "permutationCount": 17,
+   "dataFieldCount": 16,
+   "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Removed Chimney Breasts: Evidence was observed that a chimney breast has been partially removed. The adequacy of concealed structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate Building Regulation approval and completion certification were obtained where applicable. Where structural adequacy is uncertain, further investigation by an appropriately qualified structural engineer is recommended.",
     "Removed Chimney Breasts: Evidence was observed that a chimney breast has been removed. The adequacy of concealed structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate Building Regulation approval and completion certification were obtained where applicable. Where structural adequacy is uncertain, further investigation by an appropriately qualified structural engineer is recommended.",
-    "Removed Chimney Breasts: Evidence was observed that a chimney breast has been partially removed and removed. The adequacy of concealed structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate Building Regulation approval and completion certification were obtained where applicable. Where structural adequacy is uncertain, further investigation by an appropriately qualified structural engineer is recommended."
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_built_in_fittings_repair_moulding_noted",
    "title": "Defects",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 11,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 11,
+    "total": 17,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
+    "approvedCurrentBankOnly": 17,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2409,15 +2435,20 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_wap_repairs_walls",
    "title": "Repair Walls",
-   "dataFieldCount": 29,
-   "permutationCount": 33,
+   "dataFieldCount": 30,
+   "permutationCount": 44,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 2,
-    "approvedCurrentBankOnly": 0,
+    "approvedCurrentBankOnly": 6,
     "unapproved": 0
-   }
+   },
+   "editedBankSamples": [
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
+   ]
   },
   {
    "sectionKey": "F",
@@ -2440,48 +2471,51 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_floors_repair_sloping_floor",
    "title": "Sloping Floor",
-   "dataFieldCount": 9,
-   "permutationCount": 13,
+   "dataFieldCount": 10,
+   "permutationCount": 24,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room, hallway and sample detail rooms are slightly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment.",
-    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room, hallway and sample detail rooms are significantly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_fire_places_repair_boiler_flue",
    "title": "Boiler Flue",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Boiler Flues: Where a heating appliance discharges through an external wall or roof, the visible flue terminal should be secure, adequately positioned, and free from obvious obstruction. The installation has not been assessed."
+    "Boiler Flues: Where a heating appliance discharges through an external wall or roof, the visible flue terminal should be secure, adequately positioned, and free from obvious obstruction. The installation has not been assessed.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_fire_places_defects",
    "title": "Fireplace defects",
-   "dataFieldCount": 7,
-   "permutationCount": 9,
+   "dataFieldCount": 8,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 14,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 14,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2494,34 +2528,38 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_fire_places_dampness",
    "title": "Dampness",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken."
+    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wood_work_repair_infestation",
    "title": "Infestation",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Wood-Boring Insects: I found minor and significant evidence of active and historic wood-boring insect activity in parts of the staircase, floorboards, skirting, under stairs, cupboards and sample detail in the sample detail. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -2585,18 +2623,19 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_insect_infestation",
    "title": "Insect infestation",
-   "dataFieldCount": 3,
-   "permutationCount": 7,
+   "dataFieldCount": 4,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "No Wood-boring: No visible evidence of active wood-boring insect infestation was observed in the accessible roof timbers. Roof space is intrinsically a dusty place, and such evidence may be concealed by dust and insulation. Historic flight holes may be present and are not necessarily indicative of active infestation.",
-    "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -2694,13 +2733,13 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_timber_rot",
    "title": "Timber rot",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
+   "dataFieldCount": 6,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2768,17 +2807,19 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_under_size_timber",
    "title": "Undersize timber",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme."
+    "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -2856,17 +2897,19 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_heavy_roof",
    "title": "Heavy roof",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
+    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -2909,13 +2952,13 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_removed_chimney_breast",
    "title": "Removed Chimney Breast",
-   "dataFieldCount": 8,
-   "permutationCount": 16,
+   "dataFieldCount": 9,
+   "permutationCount": 27,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 16,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 16,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -2928,18 +2971,19 @@
    "sectionKey": "F",
    "screenId": "activity_inside_property_repair_party_walls",
    "title": "Party Wall Problem",
-   "dataFieldCount": 1,
-   "permutationCount": 5,
+   "dataFieldCount": 2,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Partially missing: The party wall within the roof space is incomplete, leaving gaps that could allow fire to spread between this and the neighbouring property. The wall should be extended to the underside of the roof covering and all gaps suitably fire-stopped as soon as possible. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property.",
-    "Largely missing: The party wall within the roof space is missing, creating a risk of fire spread between this and the neighbouring property and reducing security between the properties. The wall should be rebuilt to the underside of the roof covering and all gaps appropriately fire-stopped without delay. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property."
+    "Largely missing: The party wall within the roof space is missing, creating a risk of fire spread between this and the neighbouring property and reducing security between the properties. The wall should be rebuilt to the underside of the roof covering and all gaps appropriately fire-stopped without delay. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property.",
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -3438,13 +3482,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_flashing",
    "title": "Flashing",
-   "dataFieldCount": 2,
-   "permutationCount": 6,
+   "dataFieldCount": 3,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3495,19 +3539,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_tiles",
    "title": "Repair Tiles",
-   "dataFieldCount": 11,
-   "permutationCount": 15,
+   "dataFieldCount": 12,
+   "permutationCount": 26,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Leaking: The roof covering has extensive defects that are likely to allow water penetration into the building and may present a safety risk. Urgent repair is required. You should instruct a suitably qualified roofing contractor to carry out a detailed inspection, identify the full extent of the defects, and undertake the necessary remedial works without delay.",
-    "Repair soon: One or more tiles, slates, are loose, missing, lifted, slipped, cracked, broken, distorted and sample detail. This should be repaired soon. You should contact a qualified roofing contractor to carry out further investigation and replace or repair damaged covering.",
-    "Repair now: One or more tiles, slates, roof covering sections are severely or significantly loose, missing, lifted, slipped, cracked, broken, distorted and sample detail. Given the extent of the defect, this should be repaired now. The fixings on older roofs can weaken and result in more future maintenance. In some cases, it may be economical to replace the whole roof covering rather than continuing to repair. You should contact a qualified roofing contractor to carry out further investigation and recommend remedial work."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -3533,13 +3577,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_spalling",
    "title": "Spalling",
-   "dataFieldCount": 2,
-   "permutationCount": 8,
+   "dataFieldCount": 3,
+   "permutationCount": 19,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3571,17 +3615,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_windows_repairs_repair_window",
    "title": "Repair window",
-   "dataFieldCount": 18,
-   "permutationCount": 20,
+   "dataFieldCount": 19,
+   "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair windows: The window(s) in the lounge, dining room, bedroom, kitchen and sample detail have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and sample detail. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -3624,13 +3670,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_chimney_dish_aerial",
    "title": "Aerial",
-   "dataFieldCount": 9,
-   "permutationCount": 13,
+   "dataFieldCount": 10,
+   "permutationCount": 24,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 13,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
+    "approvedCurrentBankOnly": 13,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3681,19 +3727,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_lintel",
    "title": "Windows",
-   "dataFieldCount": 12,
-   "permutationCount": 16,
+   "dataFieldCount": 13,
+   "permutationCount": 27,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
     "Significant defect: The defects observed are significant and have caused, or are likely to cause, movement or damage to the adjoining masonry. Further investigation by a suitably qualified contractor is recommended. Repairs may include repairing or replacing the lintel or rebuilding the brick arch, together with making good the surrounding masonry. The extent of the work required may increase once the lintel has been exposed.",
-    "Lintel defect: The lintel (the beam supporting the masonry above a window opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -3833,51 +3879,57 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_out_side_doors_repairs_repair_out_side_doors",
    "title": "Repair doors",
-   "dataFieldCount": 17,
-   "permutationCount": 19,
+   "dataFieldCount": 18,
+   "permutationCount": 30,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair doors: The door(s) in the lounge, dining room, bedroom, kitchen and sample detail have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the doors, repairs should be undertaken without delay. Severely damaged doors should be repaired or replaced immediately."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_conservatory_porch_repairs",
    "title": "Repair conservatory",
-   "dataFieldCount": 19,
-   "permutationCount": 21,
+   "dataFieldCount": 20,
+   "permutationCount": 32,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s), rainwater goods and sample detail are cracked, damaged, rotten, leaking, damp, have failed, are misted, present a safety hazard and sample detail. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_conservatory_porch_repairs__porch",
    "title": "Repair porch",
-   "dataFieldCount": 19,
-   "permutationCount": 21,
+   "dataFieldCount": 20,
+   "permutationCount": 32,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s), rainwater goods and sample detail are cracked, damaged, rotten, leaking, damp, have failed, are misted over, present a safety hazard and sample detail. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4017,13 +4069,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_spreading_repair",
    "title": "Roof Spreading",
-   "dataFieldCount": 4,
-   "permutationCount": 6,
+   "dataFieldCount": 5,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4150,17 +4202,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_wall",
    "title": "Wall",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Walls: The balcony, carport, roof terrace, staircase and sample detail wall(s) are cracked, are damaged, are unstable, have eroded render and sample detail. Repairs should be carried out as soon as practicable to prevent further deterioration and maintain their structural integrity. Any movement-related cracking should be investigated if considered progressive."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4186,13 +4240,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_chimney_repair_flaunching",
    "title": "Flaunching",
-   "dataFieldCount": 2,
-   "permutationCount": 6,
+   "dataFieldCount": 3,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4205,13 +4259,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_chimney_dish_aerial__satellite",
    "title": "Satellite",
-   "dataFieldCount": 9,
-   "permutationCount": 13,
+   "dataFieldCount": 10,
+   "permutationCount": 24,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 13,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
+    "approvedCurrentBankOnly": 13,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4243,36 +4297,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_flat_roof",
    "title": "Flat Roof Repair",
-   "dataFieldCount": 10,
-   "permutationCount": 14,
+   "dataFieldCount": 11,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair Flat roof: The flat roof covering is weathered, blistered, split, torn, worn, ponding, damaged and sample detail. Repairs or replacement should be undertaken before further deterioration results in water penetration. To replace the covering, the work will have to meet the requirements of the building regulations. This may increase the amount of repair work.",
-    "Repair Flat roof: The flat roof covering is weathered, blistered, split, torn, worn, ponding, damaged and sample detail. Causing damp – The observed defect is causing damp penetration to the building below. The flat roof covering needs repair or replacement now. To do this, the work will have to meet the requirements of the Building Regulations. This may increase the amount of repair work (see section J1 - Risk to Building)."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_rwg__repair_pipes_gutters",
    "title": "Repair pipes and gutters",
-   "dataFieldCount": 8,
-   "permutationCount": 12,
+   "dataFieldCount": 9,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Damaged Sections: Sections of the gutters or downpipes are cracked, distorted, broken, split, missing and sample detail. This should be repaired soon. Repairs or replacement should be undertaken to maintain the weather resistance of the building.",
-    "Damaged Sections: Sections of the gutters or downpipes are cracked, distorted, broken, split, missing and sample detail. This should be repaired now. Repairs or replacement should be undertaken to maintain the weather resistance of the building."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4313,18 +4369,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_rwg_defective_connections",
    "title": "Defective connections",
-   "dataFieldCount": 8,
-   "permutationCount": 12,
+   "dataFieldCount": 9,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Defective Connections: One or more gutter or downpipe joints and connections are loose, missing, leaking, displaced, defective and sample detail. This should be repaired soon. Repairs should be undertaken to maintain the effectiveness of the rainwater system.",
-    "Defective Connections: One or more gutter or downpipe joints and connections are loose, missing, leaking, displaced, defective and sample detail. This should be repaired now. Repairs should be undertaken to maintain the effectiveness of the rainwater system."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4369,37 +4426,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_lintel__door",
    "title": "Door",
-   "dataFieldCount": 12,
-   "permutationCount": 16,
+   "dataFieldCount": 13,
+   "permutationCount": 27,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
     "Significant defect: The defects observed are significant and have caused, or are likely to cause, movement or damage to the adjoining masonry. Further investigation by a suitably qualified contractor is recommended. Repairs may include repairing or replacing the lintel or rebuilding the brick arch, together with making good the surrounding masonry. The extent of the work required may increase once the lintel has been exposed.",
-    "Lintel defect: The lintel (the beam supporting the masonry above a door opening), including a brick arch where applicable, in the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, cracked, or distorted."
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_joinery_and_finishes_repairs",
    "title": "Repairs",
-   "dataFieldCount": 22,
-   "permutationCount": 24,
+   "dataFieldCount": 23,
+   "permutationCount": 35,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Hazards: The above defect is a safety hazard. This should be repaired now.",
-    "Repair: The fascias, soffits, barge boards, verge clips, timber cladding and sample detail to the main building, back addition, extension, bay window, garage and sample detail are rotted, damaged, poorly secured, incomplete, missing and sample detail. Repairs should be carried out as soon as practicable to restore their integrity and prevent further deterioration, moisture ingress, or the risk of sections becoming detached. Any decayed timber should be cut out and replaced, defective fixings renewed, and all exposed timber surfaces properly prepared, treated, and redecorated to provide long-term protection."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -4463,19 +4521,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_parapet_wall",
    "title": "Parapet Wall Repair",
-   "dataFieldCount": 14,
-   "permutationCount": 18,
+   "dataFieldCount": 15,
+   "permutationCount": 29,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Safety hazard: This is a safety hazard, and parts of the parapet wall may fall to the ground and cause injury to people or property damage (see section J3 - Risk to People).",
-    "Repair parapet: The rendering, copping, flashing and sample detail of the parapet(s) of the roof are damaged, loose, partly missing, cracked, poorly secured and sample detail. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the verge tiles, and this can increase the amount of repair work.",
-    "Repair parapet: The rendering, copping, flashing and sample detail of the parapet(s) of the roof are damaged, loose, partly missing, cracked, poorly secured and sample detail. This should be repaired now. Adjacent parts of the roof covering may have to be disturbed to repair the verge tiles, and this can increase the amount of repair work."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -4501,13 +4559,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_render",
    "title": "Render",
-   "dataFieldCount": 7,
-   "permutationCount": 9,
+   "dataFieldCount": 8,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 14,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 14,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4670,17 +4728,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_windows_repairs_no_fire_escape_risk",
    "title": "No fire escape window",
-   "dataFieldCount": 8,
-   "permutationCount": 10,
+   "dataFieldCount": 9,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Fire Trap Risk: The design of the window(s) does not provide a suitable means of escape in the event of a fire. The affected window(s) in the lounge, dining room, bedroom, study and sample detail have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4778,17 +4838,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_chimney_pots",
    "title": "Chimney Pots",
-   "dataFieldCount": 2,
-   "permutationCount": 6,
+   "dataFieldCount": 3,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair pot: One or several pots fitted to the main building chimney stack are broken and partly missing. To replace the pot, you will have to renew the cement bedding around the base, called the flaunching, which holds the pot in place. The chimney pot may also be connected to a chimney flue that serves a heating appliance below, and a suitable replacement must be used."
+    "Repair pot: One or several pots fitted to the main building chimney stack are broken and partly missing. To replace the pot, you will have to renew the cement bedding around the base, called the flaunching, which holds the pot in place. The chimney pot may also be connected to a chimney flue that serves a heating appliance below, and a suitable replacement must be used.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -4814,17 +4876,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_verge",
    "title": "Verge Repair",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair verge: The mortar, tiles, slates, clips, caps and sample detail items along the edge of the roof, called the verge, are damaged, cracked, loose and sample detail. This should be repaired soon and, if significant, repaired promptly. Adjacent parts of the roof covering may have to be disturbed to repair the verge, and this can increase the amount of repair work. This should be repaired soon."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4850,17 +4914,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_roof",
    "title": "Roof",
-   "dataFieldCount": 16,
-   "permutationCount": 18,
+   "dataFieldCount": 17,
+   "permutationCount": 29,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repairs Roof: The flashing, roof tile, sheet, or slate covering of the roof over the carport, balcony, canopy and sample detail is missing, slipped, cracked, lifted, in disrepair, leaking, damaged, poorly secured, dilapidated and sample detail. Repairs should be undertaken as soon as practicable by a competent roofing contractor to prevent water ingress, further deterioration, and the risk of loose materials becoming dislodged."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -4885,31 +4951,32 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_valley_gutters",
    "title": "Valley Gutter Repair",
-   "dataFieldCount": 8,
-   "permutationCount": 12,
+   "dataFieldCount": 9,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Repair valley gutters: The valley gutter at the junction of the roofs to all, front, side and rear of the building is blocked, has loose mortar and poorly aligned. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the gutter, and this can increase the amount of repair work. This should be repaired soon.",
-    "Repair valley gutters: The valley gutter at the junction of the roofs to all, front, side and rear of the building is blocked, has loose mortar and poorly aligned. This should be repaired now. Adjacent parts of the roof covering may have to be disturbed to repair the gutter, and this can increase the amount of repair work. This should be repaired soon."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_flashing",
    "title": "Flashing Repair",
-   "dataFieldCount": 2,
-   "permutationCount": 6,
+   "dataFieldCount": 3,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -4922,36 +4989,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_ridge_tiles",
    "title": "Ridge Tiles Repair",
-   "dataFieldCount": 1,
-   "permutationCount": 5,
+   "dataFieldCount": 2,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
-    "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired now. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done."
+    "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired now. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_roof_repair_hip_tiles",
    "title": "Hip Tiles Repair",
-   "dataFieldCount": 1,
-   "permutationCount": 5,
+   "dataFieldCount": 2,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
-    "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired now. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done."
+    "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired now. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -5013,13 +5082,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_pointing",
    "title": "Pointing",
-   "dataFieldCount": 8,
-   "permutationCount": 10,
+   "dataFieldCount": 9,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 13,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 7,
+    "approvedCurrentBankOnly": 13,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -5180,18 +5249,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_chimney_repointing",
    "title": "Re-pointing",
-   "dataFieldCount": 2,
-   "permutationCount": 6,
+   "dataFieldCount": 3,
+   "permutationCount": 17,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work.",
-    "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired now. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work."
+    "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired now. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work.",
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -5310,18 +5380,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_wall_the_repair",
    "title": "Wall Tie Repair",
-   "dataFieldCount": 1,
-   "permutationCount": 5,
+   "dataFieldCount": 2,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Wall Ties defects: Parts of the walls to the side of the property show evidence of previous cavity wall tie repairs. No further repairs appear necessary based on my visual inspection, and the property should be maintained in the normal way. You should ask your legal adviser to confirm whether any guarantees, warranties or completion certificates are available for these works. If satisfactory documentation is not available, you should instruct a suitably qualified specialist to inspect the walls and confirm that the repairs remain satisfactory.",
-    "Repair defect: Some signs may be consistent with defective cavity wall ties. Defective wall ties can affect the stability of cavity walls if left untreated. You should instruct a suitably qualified specialist to conduct a detailed inspection, confirm the condition of the wall ties, and recommend any necessary remedial works. Your legal adviser should also establish whether any guarantees or warranties are available in relation to previous repairs, if applicable."
+    "Repair defect: Some signs may be consistent with defective cavity wall ties. Defective wall ties can affect the stability of cavity walls if left untreated. You should instruct a suitably qualified specialist to conduct a detailed inspection, confirm the condition of the wall ties, and recommend any necessary remedial works. Your legal adviser should also establish whether any guarantees or warranties are available in relation to previous repairs, if applicable.",
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -5362,17 +5433,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_floor",
    "title": "Floor",
-   "dataFieldCount": 8,
-   "permutationCount": 10,
+   "dataFieldCount": 9,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Floor: The floor surface, timbers, or decking of the balcony, carport, roof terrace and staircase floor is split, cracked and sample detail. The defective areas should be repaired promptly to maintain a weatherproof surface, prevent water penetration into the structure below, and reduce the risk of trip hazards."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -5398,13 +5471,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_repair_chimney_disrepair",
    "title": "Chimney in Disrepair",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
+   "dataFieldCount": 6,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 5,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -5642,17 +5715,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_drains",
    "title": "Drains",
-   "dataFieldCount": 12,
-   "permutationCount": 14,
+   "dataFieldCount": 13,
+   "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Drains: The balcony, carport, roof terrace, staircase and sample detail drains are too small, blocked, poorly drained, damaged and sample detail, resulting in rainwater ponding. Standing water can accelerate deterioration of the waterproof covering and increase the risk of water penetration into the building. The drainage outlets should be cleared, repaired, or upgraded as necessary to ensure efficient disposal of rainwater, and thereafter maintained regularly."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -5676,36 +5751,38 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_thin_slim_wall",
    "title": "Thin|slim Wall",
-   "dataFieldCount": 7,
-   "permutationCount": 9,
+   "dataFieldCount": 8,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Thin wall: The external wall to the front, rear and side walls of the main building, extension and sample detail is not thick enough and vulnerable to damp problems and heat loss. This substandard construction should be improved soon. In some cases, rebuilding the wall to modern standards may be the only economic option."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_window_sills",
    "title": "Windows Sills",
-   "dataFieldCount": 18,
-   "permutationCount": 22,
+   "dataFieldCount": 19,
+   "permutationCount": 33,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 9,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 9,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Minor Defect: Localised defects were observed. Repairs should be carried out to prevent further deterioration and maintain effective weather protection.",
     "Significant Defect: The windowsill(s) is significantly damaged or defective and may be allowing water penetration into the building. Prompt repair or replacement by a suitably qualified contractor is recommended. Associated repairs to the surrounding masonry or window frame may also be required.",
-    "Windowsill defect: The windowsill(s) to the front, side, rear and sample detail wall of the main building, back addition, extension, bay window and sample detail is damaged, rotten, cracked, distorted and sample detail."
+    "Recommended Action / Priority: Immediate"
    ]
   },
   {
@@ -5822,17 +5899,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_cavity_wall_insulation",
    "title": "Cavity Wall Insulation",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Cavity Wall Insulation: There is evidence that cavity wall insulation has been installed. Your legal adviser should verify the type of insulation used, the date of installation, and whether any guarantees or warranties are available. If it is confirmed that foam cavity wall insulation has been installed, please note that this type of insulation has been associated with problems in some properties. These may include deterioration of the insulation over time, allowing moisture to bridge the cavity and resulting in internal dampness, or contributing to the accelerated corrosion of wall ties where conditions are conducive. The availability of any guarantees or warranties should also be confirmed."
+    "Cavity Wall Insulation: There is evidence that cavity wall insulation has been installed. Your legal adviser should verify the type of insulation used, the date of installation, and whether any guarantees or warranties are available. If it is confirmed that foam cavity wall insulation has been installed, please note that this type of insulation has been associated with problems in some properties. These may include deterioration of the insulation over time, allowing moisture to bridge the cavity and resulting in internal dampness, or contributing to the accelerated corrosion of wall ties where conditions are conducive. The availability of any guarantees or warranties should also be confirmed.",
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
@@ -5873,13 +5952,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_steps_landing",
    "title": "Steps landing",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
+   "dataFieldCount": 6,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 6,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -5964,31 +6043,32 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_main_wall_repairs_near_by_tress",
    "title": "Nearby Tree",
-   "dataFieldCount": 6,
-   "permutationCount": 10,
+   "dataFieldCount": 7,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 8,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 8,
     "unapproved": 0
    },
    "editedBankSamples": [
     "Trees: There are trees located close to the property. I noted no obvious signs to suggest that they have caused significant damage to the property. However, it would be prudent to implement a programme of management to control their future growth. Trees can affect building foundations and below-ground services, particularly where shrinkable subsoils are present.",
-    "Tree defects noted: There are trees located close to the property, and I noted defects that may be associated with their influence, including cracking, distortion, heave and sample detail. Although the cause cannot be confirmed during a visual inspection, further investigation by a suitably qualified structural engineer and, where appropriate, an arboriculturist is recommended to establish whether the trees are contributing to the observed defects and to advise on any necessary remedial works."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent"
    ]
   },
   {
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_decorations",
    "title": "Stair/Steps Decoration",
-   "dataFieldCount": 5,
-   "permutationCount": 7,
+   "dataFieldCount": 6,
+   "permutationCount": 18,
    "severities": [],
    "phraseStats": {
-    "total": 4,
+    "total": 10,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 4,
+    "approvedCurrentBankOnly": 10,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -6161,17 +6241,19 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_other_repairs_hand_rails",
    "title": "Hand rails",
-   "dataFieldCount": 15,
-   "permutationCount": 17,
+   "dataFieldCount": 16,
+   "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Handrails: The handrail(s) of the balcony, Juliet balcony, terrace, stairs and sample detail are inadequate, poorly secured, incomplete, loose, corroded, rotten, damaged and sample detail and may not provide adequate protection against falls. This presents a safety risk. The defective handrail(s) should be repaired, replaced, or redecorated with a suitably designed and securely fixed handrail that complies with current safety standards."
+    "Recommended Action / Priority: Immediate",
+    "Recommended Action / Priority: Urgent",
+    "Recommended Action / Priority: Short-term"
    ]
   },
   {
@@ -6494,13 +6576,13 @@
    "sectionKey": "E",
    "screenId": "activity_outside_property_out_side_doors_repairs_inadequate_lock_location",
    "title": "Inadequate lock",
-   "dataFieldCount": 9,
-   "permutationCount": 11,
+   "dataFieldCount": 10,
+   "permutationCount": 22,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 14,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 14,
     "unapproved": 0
    },
    "editedBankSamples": [

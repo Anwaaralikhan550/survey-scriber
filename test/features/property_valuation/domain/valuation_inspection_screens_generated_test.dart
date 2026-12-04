@@ -116,7 +116,7 @@ const List<_Case> _cases = [
   ('f6_general', 'activity_in_side_property_built_in_fittings', {'cb_general_maintenance': 'true'}, '', false),
   ('g1_meter', 'activity_service_about_electricity', {'g1m_under_the_stairs': 'true', 'g1m_in_an_outside_box': 'true'}, 'Meter: There is a mains electricity supply connected to the property, and the meter unit is located under the stairs and in an outside box.', false),
   ('g1_meter_nf', 'activity_service_about_electricity', {'cb_electricity_not_inspected': 'true'}, '', false),
-  ('g1_cu', 'activity_service_about_electricity', {'g1c_under_the_stairs': 'true', 'g1c_in_the_entrance_hall': 'true'}, 'Consumer unit: There is a consumer unit(s) installed under the stairs and in the entrance hall.', false),
+  ('g1_cu', 'activity_service_about_electricity', {'g1c_under_the_stairs': 'true', 'g1c_in_the_entrance_hall': 'true'}, 'Consumer unit: There are consumer units installed under the stairs and in the entrance hall.', false),
   ('g1_cu_nf', 'activity_service_about_electricity', {'cb_fuse_not_inspected': 'true'}, '', false),
   ('g1_rcd', 'activity_service_about_electricity', {}, '', false),
   ('g1_dated', 'activity_service_about_electricity', {'cb_dated_electrical_system': 'true'}, 'Dated or Old: The installation appears to comprise dated or older electrical components and would require upgrading to current standards.', false),

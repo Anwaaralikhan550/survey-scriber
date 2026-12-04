@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../../property_inspection/domain/number_agreement.dart';
+
 /// Versioned, reviewable phrase-bank metadata for valuation narratives.
 ///
 /// A catalog is deliberately separate from the inspection phrase bank: this
@@ -131,8 +133,16 @@ class ValuationPhraseTemplate {
         retired: json['retired'] == true,
       );
 
+  /// True for the sentence as the bank has it and as it reads when "(s)" is resolved to one or several things.
   bool matches(String normalizedText) {
-    final normalizedTemplate = text
+    // the id is `VB.<screen>.<RULE_ID>`; a sentence made from an Inspection rule with a number agreement has its variants
+    final agreement = kNumberAgreement[id.split('.').last.toLowerCase()];
+    final wordings = agreement == null ? [text] : agreement.variants(text).toSet().toList();
+    return wordings.any((wording) => _matchesWording(wording, normalizedText));
+  }
+
+  bool _matchesWording(String wording, String normalizedText) {
+    final normalizedTemplate = wording
         .replaceAll('[free text]', '{FREE_TEXT}')
         .replaceAll('[number]', '{NUMBER}')
         .replaceAll(RegExp(r'\s+'), ' ')
