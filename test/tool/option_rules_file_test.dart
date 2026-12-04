@@ -9,6 +9,7 @@ import 'package:survey_scriber/features/property_inspection/domain/inspection_ph
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 import 'package:survey_scriber/features/property_inspection/presentation/widgets/inspection_fields.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_inspection_screens.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_merged_screens.dart';
 
 const _file = 'tool/phrase_portal/public/assets/trees/option_rules.json';
 
@@ -48,15 +49,20 @@ Map<String, dynamic> _generate() {
         },
     },
     // The Valuation form's imported Inspection screens (client, 29 Nov 2026) have the Inspection rules.
-    'valuation': {
-      ..._valuation,
-      for (final screen in inspection.keys.toList()..sort())
-        if (kValuationInspectionScreens.contains(screen))
-          screen: {
-            for (final field in inspection[screen]!.keys.toList()..sort())
-              field: inspection[screen]![field]!.toList()..sort(),
-          },
-    },
+    // A screen the form folded into another (client, 3 Dec 2026) is listed under the screen that holds it now.
+    'valuation': () {
+      final out = <String, Map<String, List<String>>>{
+        for (final e in _valuation.entries) e.key: {...e.value},
+      };
+      for (final screen in inspection.keys.toList()..sort()) {
+        if (!kValuationInspectionScreens.contains(screen)) continue;
+        final fields = out[kValuationHeldBy[screen] ?? screen] ??= {};
+        for (final field in inspection[screen]!.keys.toList()..sort()) {
+          fields[field] = inspection[screen]![field]!.toList()..sort();
+        }
+      }
+      return out;
+    }(),
   };
 }
 

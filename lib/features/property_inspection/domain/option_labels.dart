@@ -29,6 +29,14 @@ class OptionLabels {
 
   bool get isEmpty => _byScreen.isEmpty;
 
+  /// These labels also for [screens]: a form screen that holds other screens carries the words an admin chose for its
+  /// fields, while the rules still ask by the id of the screen they were written for.
+  OptionLabels alsoFor(Iterable<String> screens, String from) {
+    final fields = _byScreen[from];
+    if (fields == null) return this;
+    return OptionLabels({..._byScreen, for (final s in screens) if (s != from) s: fields});
+  }
+
   /// The words for [value], or [value] itself when it was not renamed.
   String show(String screenId, String fieldId, String value) =>
       _byScreen[screenId]?[fieldId]?[value] ?? value;

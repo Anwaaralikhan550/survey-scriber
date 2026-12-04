@@ -1,6 +1,9 @@
 """Client answers of 3 Dec 2026 and the marked file "Valuation Edit Dec3.docx": tree edits of the Valuation form.
 Each step is idempotent and can be run again. From the repo root:  python tool/valuation_tree/dec4_edits.py
   D1  Valuation screen fields, Valuation Analysis title, outside Limitations, Heating boilers, Gas "Meter"
+  D3  Chimney Stacks Condition becomes part of Chimney Stacks
+  D4  Floor, Roof Structure and Walls and Partitions hold their subs (DPC, Sub Floor Vents / Wood Boring, Timber Decay /
+      Internal Decorations, Damp)
 """
 import json
 import re
@@ -86,9 +89,83 @@ def d1(t):
         t.raw = t.raw[:a] + body + t.raw[b:]
 
 
+def fields_range(t, node_id):
+    """(start, end) of the text between the brackets of the node's "fields" array."""
+    a, b = t.span(node_id)
+    key = '"fields": ['
+    i = t.raw.index(key, a)
+    start = i + len(key)
+    depth = 1
+    in_str = False
+    j = start
+    while j < b:
+        c = t.raw[j]
+        if in_str:
+            if c == '\\':
+                j += 1
+            elif c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c == '[':
+            depth += 1
+        elif c == ']':
+            depth -= 1
+            if depth == 0:
+                return start, j
+        j += 1
+    raise ValueError(f'{node_id}: fields array not closed')
+
+
+def absorb(t, primary, held, have):
+    """The fields of the screen `held` follow the fields of `primary` (the text is copied as it is), the screen goes."""
+    if held not in have:
+        return
+    hs, he = fields_range(t, held)
+    moved = t.raw[hs:he].rstrip()
+    ps, pe = fields_range(t, primary)
+    inner = t.raw[ps:pe]
+    trail = inner[len(inner.rstrip()):]
+    t.raw = t.raw[:ps] + inner.rstrip() + ',' + moved + trail + t.raw[pe:]
+    t.remove(held)
+    have.discard(held)
+
+
+def d4(t):
+    have = ids(t)
+    # Roof Structure: Wood Boring and Timber Decay are its subs; each gets a heading of its own
+    if 'label_wood_boring' not in have and 'activity_inside_property_repair_insect_infestation' in have:
+        t.add_before('actv_insect_infestation', {'id': 'label_wood_boring', 'label': 'Wood Boring', 'type': 'label'})
+        have.add('label_wood_boring')
+    if 'label_timber_decay_sub' not in have and 'activity_inside_property_repair_timber_rot' in have:
+        t.add_before('label_timber_decay', {'id': 'label_timber_decay_sub', 'label': 'Timber Decay', 'type': 'label'})
+        have.add('label_timber_decay_sub')
+    absorb(t, 'activity_inside_property_about_roof_structure', 'activity_inside_property_repair_insect_infestation', have)
+    absorb(t, 'activity_inside_property_about_roof_structure', 'activity_inside_property_repair_timber_rot', have)
+    # Floor: DPC and Sub Floor Vents (their own headings are the first field of each)
+    absorb(t, 'val_floor_ext', 'val_dpc', have)
+    absorb(t, 'val_floor_ext', 'val_sub_floor_vents', have)
+    # Walls and Partitions: Internal Decorations and Damp
+    absorb(t, 'activity_inside_property_wap_walls', 'val_decorations_int', have)
+    absorb(t, 'activity_inside_property_wap_walls', 'val_damp_meter', have)
+
+
+def d3(t):
+    have = ids(t)
+    # Chimney Stacks Condition: its two fields (Condition, No repair needed) follow the stack fields; the screen goes
+    if 'activity_outside_property_condition' in have:
+        condition = t.get('android_material_design_spinner3')
+        norepair = t.get('cb_e1l_norepair')
+        t.add_after('actv_stack_number', condition)
+        t.add_after('android_material_design_spinner3', norepair)
+        t.remove('activity_outside_property_condition')
+
+
 def main():
     t = Tree(VAL)
     d1(t)
+    d3(t)
+    d4(t)
     t.save()
     print('ok')
 

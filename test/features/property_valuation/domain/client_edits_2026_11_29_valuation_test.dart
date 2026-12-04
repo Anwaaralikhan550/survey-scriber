@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 import 'package:survey_scriber/features/property_valuation/data/valuation_repository.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_inspection_screens.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_merged_screens.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_catalog.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 import 'package:survey_scriber/features/report_export/data/services/report_builder.dart';
@@ -25,10 +26,10 @@ void main() {
   List<String> phrases(String screen, Map<String, String> a) => engine.buildPhrases(screen, a);
 
   group('tree', () {
-    test('bundled version 10; every imported Inspection screen is in the Valuation tree, none of the replaced ones', () {
-      expect(ValuationRepository.bundledVersion, 10);
+    test('bundled version 11; every imported Inspection screen is in the Valuation tree or held by a screen that is, none of the replaced ones', () {
+      expect(ValuationRepository.bundledVersion, 11);
       for (final id in kValuationInspectionScreens) {
-        expect(nodes.containsKey(id), isTrue, reason: id);
+        expect(nodes.containsKey(id) || nodes.containsKey(kValuationHeldBy[id]), isTrue, reason: id);
       }
       for (final id in const [
         'val_pitched_roof', 'val_flat_roof', 'val_other_roof', 'val_rainwater_goods', 'val_chimney_stacks',

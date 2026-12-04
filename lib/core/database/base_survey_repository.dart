@@ -44,6 +44,23 @@ abstract class BaseSurveyRepository {
   /// Expose the database to subclasses that need it (e.g. condition ratings).
   AppDatabase get db => _db;
 
+  /// Screens a newer tree folded into another screen: the screen -> the screens it holds, itself first. Answers, notes and
+  /// edited phrases a survey saved on the held screens carry over to the screen that holds them now.
+  Map<String, List<String>> get mergedScreens => const {};
+
+  /// [own] (saved on [screenId]) plus what the screens it absorbed held; [absorbed] is by screen id, each already migrated.
+  Map<String, String> mergeAbsorbedAnswers(
+    String screenId,
+    Map<String, String> own,
+    Map<String, Map<String, String>> absorbed,
+  ) =>
+      own;
+
+  List<String> _heldScreens(String screenId) {
+    final all = mergedScreens[screenId];
+    return all == null ? const [] : all.skip(1).toList(growable: false);
+  }
+
   /// Clear cached tree so next loadTree() re-reads from disk.
   void invalidateCache() {
     _treeCache = null;
@@ -138,6 +155,10 @@ abstract class BaseSurveyRepository {
       for (var i = 0; i < section.nodes.length; i += 1) {
         final node = section.nodes[i];
         final old = previous[node.id];
+        final held = _carryHeldScreens(old, [
+          for (final id in _heldScreens(node.id))
+            if (previous[id] != null) previous[id]!,
+        ]);
         entries.add(InspectionV2ScreensCompanion.insert(
           id: '${surveyId}_$_idPrefix${node.id}',
           surveyId: surveyId,
@@ -150,9 +171,9 @@ abstract class BaseSurveyRepository {
           displayOrder: i,
           createdAt: old?.createdAt ?? now,
           isCompleted: Value(old?.isCompleted ?? false),
-          phraseOutput: Value(old?.phraseOutput),
-          phraseEditedManually: Value(old?.phraseEditedManually ?? false),
-          userNote: Value(old?.userNote),
+          phraseOutput: Value(held.phraseOutput),
+          phraseEditedManually: Value(held.manual),
+          userNote: Value(held.note),
           updatedAt: Value(old?.updatedAt),
         ));
       }
@@ -174,6 +195,39 @@ abstract class BaseSurveyRepository {
     await updateSurveyProgress(surveyId, totalOverride: totalScreens);
 
     return true;
+  }
+
+  /// The note and the phrase text of a screen after it absorbed [heldRows] (the rows of the screens it holds now). A note is
+  /// kept in full. Phrases the surveyor edited by hand on any of them stay as they were printed, one after the other,
+  /// and the screen keeps them as its own edited text; otherwise the sentences are made again from the answers.
+  ({String? note, String? phraseOutput, bool manual}) _carryHeldScreens(
+    InspectionV2Screen? own,
+    List<InspectionV2Screen> heldRows,
+  ) {
+    if (heldRows.isEmpty) {
+      return (note: own?.userNote, phraseOutput: own?.phraseOutput, manual: own?.phraseEditedManually ?? false);
+    }
+    final rows = [if (own != null) own, ...heldRows];
+    final notes = [
+      for (final r in rows)
+        if ((r.userNote ?? '').trim().isNotEmpty) r.userNote!,
+    ];
+    final note = notes.isEmpty ? null : notes.join('\n\n');
+    if (!rows.any((r) => r.phraseEditedManually && (r.phraseOutput ?? '').isNotEmpty)) {
+      return (note: note, phraseOutput: own?.phraseOutput, manual: false);
+    }
+    final lines = <String>[];
+    for (final r in rows) {
+      final raw = r.phraseOutput;
+      if (raw == null || raw.isEmpty) continue;
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is List) lines.addAll(decoded.map((e) => '$e'));
+      } catch (_) {
+        // Not a phrase list: nothing to carry.
+      }
+    }
+    return (note: note, phraseOutput: jsonEncode(lines), manual: true);
   }
 
   Future<List<InspectionV2Screen>> getNodesForSection(
@@ -238,7 +292,13 @@ abstract class BaseSurveyRepository {
     }
     return {
       for (final entry in result.entries)
-        entry.key: migrateLegacyAnswers(entry.key, entry.value),
+        entry.key: migrateLegacyAnswers(
+          entry.key,
+          mergeAbsorbedAnswers(entry.key, entry.value, {
+            for (final held in _heldScreens(entry.key))
+              if (result[held] != null) held: migrateLegacyAnswers(held, result[held]!),
+          }),
+        ),
     };
   }
 
@@ -259,7 +319,20 @@ abstract class BaseSurveyRepository {
           ..where((tbl) =>
               tbl.surveyId.equals(surveyId) & tbl.screenId.equals(screenId)))
         .get();
-    final answers = {for (final row in rows) row.fieldKey: row.value ?? ''};
+    var answers = {for (final row in rows) row.fieldKey: row.value ?? ''};
+    final held = _heldScreens(screenId);
+    if (held.isNotEmpty) {
+      final heldRows = await (_db.select(_db.inspectionV2Answers)
+            ..where((tbl) => tbl.surveyId.equals(surveyId) & tbl.screenId.isIn(held)))
+          .get();
+      final byScreen = <String, Map<String, String>>{};
+      for (final row in heldRows) {
+        (byScreen[row.screenId] ??= {})[row.fieldKey] = row.value ?? '';
+      }
+      answers = mergeAbsorbedAnswers(screenId, answers, {
+        for (final e in byScreen.entries) e.key: migrateLegacyAnswers(e.key, e.value),
+      });
+    }
     final moved = movedAnswers[screenId];
     if (moved == null) return migrateLegacyAnswers(screenId, answers);
 

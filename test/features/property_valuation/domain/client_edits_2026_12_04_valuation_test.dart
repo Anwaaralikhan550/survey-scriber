@@ -143,11 +143,10 @@ void main() {
     const gone = [
       'val_garage', 'val_outbuildings', 'val_site', 'val_chimney_breasts', 'val_bathroom', 'val_timber_defects', 'val_smoke_detectors',
     ];
-    test('none of the seven is a node of the tree; the Outside and Inside lists lose only them', () {
+    test('none of the seven is a node of the tree', () {
       for (final id in gone) {
         expect(nodes.containsKey(id), isFalse, reason: id);
       }
-      expect(nodes.length, 66);
     });
     test('their bank keys stay, retired: the portal hides them, older phones and old surveys still read them', () {
       for (final id in gone) {

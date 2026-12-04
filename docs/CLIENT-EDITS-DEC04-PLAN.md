@@ -82,7 +82,7 @@ Golden/equivalence (merged == purane screens ka jod), generated per-rule tests, 
 | D0 | DONE (live: no valuation tree override published, only valuation_phrases v31 + inspection trees; baseline = last full gate at 1cd1b7a/63ae0a2) |
 | D1 | DONE (tree: Valuation 5 fields + Valuation amount, Valuation Analysis and Comments, outside Limitations -2, Heating -2, Gas label Meter via optionLabels; engine: no pence; tests 627 pass incl. golden, portal 43) |
 | D2 | DONE (7 screens off the tree, keys retired, sidecars regenerated, portal pins 50 dropdowns; also fixed the Dec-1 gap in option_labels_report_test: 9 fixed-sentence options allow-listed; 633 flutter + 43 portal pass) |
-| D3 | pending |
+| D3 | DONE (framework: kValuationMergedScreens + engine composer + OptionLabels.alsoFor + repository merge of answers/notes/edited phrases; Chimney Condition inside Chimney Stacks; tree bundledVersion 11; 4691 baseline cases identical; 5030 flutter tests pass; 3 Inspection Nearby Trees tests in client_edits_2026_11_12_test.dart fail at HEAD already, unrelated, not touched) |
 | D4 | pending |
 | D5 | pending |
 | D6 | pending |

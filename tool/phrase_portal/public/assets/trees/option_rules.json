@@ -806,13 +806,22 @@
     "Wood boring noted"
    ]
   },
-  "activity_outside_property_condition": {
+  "activity_outside_property_stacks": {
    "android_material_design_spinner3": [
     "Fair",
     "Good",
     "Poor",
     "Reasonable",
     "Very poor"
+   ],
+   "actv_stack_appearance": [
+    "dummy"
+   ],
+   "actv_stack_number": [
+    "Multiple",
+    "One",
+    "Three",
+    "Two"
    ]
   },
   "activity_outside_property_main_wall_repairs_near_by_tress": {
@@ -840,17 +849,6 @@
     "Poor",
     "Reasonable",
     "Very poor"
-   ]
-  },
-  "activity_outside_property_stacks": {
-   "actv_stack_appearance": [
-    "dummy"
-   ],
-   "actv_stack_number": [
-    "Multiple",
-    "One",
-    "Three",
-    "Two"
    ]
   },
   "activity_outside_property_windows_aboutwindow": {

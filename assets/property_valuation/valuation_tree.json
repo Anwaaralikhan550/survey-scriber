@@ -684,16 +684,7 @@
                 "Three",
                 "Multiple"
               ]
-            }
-          ]
-        },
-        {
-          "id": "activity_outside_property_condition",
-          "title": "Chimney Stacks Condition",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 3,
-          "fields": [
+            },
             {
               "id": "android_material_design_spinner3",
               "label": "Condition",

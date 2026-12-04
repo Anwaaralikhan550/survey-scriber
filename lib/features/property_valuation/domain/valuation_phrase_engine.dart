@@ -3,6 +3,7 @@ import '../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../property_inspection/domain/models/inspection_models.dart';
 import '../../property_inspection/domain/option_labels.dart';
 import 'valuation_inspection_screens.dart';
+import 'valuation_merged_screens.dart';
 import 'valuation_phrase_catalog.dart';
 import 'valuation_verbatim.dart';
 import 'valuation_verbatim_spec.dart';
@@ -88,9 +89,20 @@ class ValuationPhraseEngine {
         .toList(growable: false);
   }
 
+  /// A screen of the form that holds other screens (see [kValuationMergedScreens]) prints what each of them prints, in the
+  /// order of the form; any other screen prints its own sentences.
+  List<String> _buildPhrasesRaw(String screenId, Map<String, String> answers) {
+    final held = kValuationMergedScreens[screenId];
+    if (held == null) return _screenPhrases(screenId, answers);
+    // The rules ask for dropdown words by the id of the screen they were written for: the words chosen for the merged
+    // screen apply to each screen it holds.
+    final engine = ValuationPhraseEngine.catalog(_catalog, optionLabels: optionLabels.alsoFor(held, screenId));
+    return [for (final id in held) ...engine._screenPhrases(id, answers)];
+  }
+
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep
   /// printing theirs through [_buildPhrasesLegacy], which is empty for the new ticks.
-  List<String> _buildPhrasesRaw(String screenId, Map<String, String> answers) {
+  List<String> _screenPhrases(String screenId, Map<String, String> answers) {
     // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
     // client's own Valuation sentence for each, one bank key per rule.
     if (kValuationInspectionScreens.contains(screenId)) {
