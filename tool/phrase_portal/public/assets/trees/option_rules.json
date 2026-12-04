@@ -730,7 +730,7 @@
   }
  },
  "valuation": {
-  "val_sub_floor_vents": {
+  "val_floor_ext": {
    "actv_sub_floor_vents": [
     "Adequate",
     "Inadequate"
@@ -740,14 +740,32 @@
     "Reasonable",
     "Fair",
     "Very poor"
+   ],
+   "actv_condition_floor_ext": [
+    "Good",
+    "Reasonable",
+    "Fair",
+    "Very poor"
+   ],
+   "actv_condition_dpc": [
+    "Good",
+    "Reasonable",
+    "Fair",
+    "Very poor"
    ]
   },
-  "val_damp_meter": {
+  "activity_inside_property_wap_walls": {
    "actv_damp_meter": [
     "Damp Found",
     "No damp"
    ],
    "actv_condition_damp": [
+    "Good",
+    "Reasonable",
+    "Fair",
+    "Very poor"
+   ],
+   "actv_condition_dec_int": [
     "Good",
     "Reasonable",
     "Fair",
@@ -768,22 +786,6 @@
     "Very poor"
    ]
   },
-  "val_floor_ext": {
-   "actv_condition_floor_ext": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_dpc": {
-   "actv_condition_dpc": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
   "val_decorations_ext": {
    "actv_condition_dec_ext": [
     "Good",
@@ -792,15 +794,7 @@
     "Very poor"
    ]
   },
-  "val_decorations_int": {
-   "actv_condition_dec_int": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "activity_inside_property_repair_insect_infestation": {
+  "activity_inside_property_about_roof_structure": {
    "actv_insect_infestation": [
     "No wood-boring",
     "Wood boring noted"

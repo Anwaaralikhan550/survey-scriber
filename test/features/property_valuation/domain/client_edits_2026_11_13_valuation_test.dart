@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:survey_scriber/features/property_inspection/domain/legacy_answer_migration.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_answer_validator.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_merged_screens.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 
 void main() {
@@ -273,8 +274,9 @@ void main() {
       for (final id in condIds) {
         final screen = screenOf(id);
         final notes = screens[screen]!.values.where((f) => (f['conditionalOn'] as String? ?? '').startsWith('$id='));
-        // 30 Nov 2026: the screens imported from Inspection follow the client file and have no Notes box.
-        if (screen.startsWith('val_')) {
+        // 30 Nov 2026: the screens imported from Inspection follow the client file and have no Notes box. The Valuation
+        // screens with a condition list of their own name it actv_condition_<screen>, also when a screen holds them (3 Dec).
+        if (id.startsWith('actv_condition_')) {
           expect(notes, hasLength(1), reason: id);
           expect(notes.single['conditionalOn'], '$id=Fair|$id=Poor|$id=Very poor', reason: id);
         } else {
@@ -286,7 +288,7 @@ void main() {
       for (final id in condIds) {
         final screen = screenOf(id);
         if (screen == 'val_decorations_ext') continue; // own client sentence, tested in V11
-        if (!screen.startsWith('val_')) {
+        if (!id.startsWith('actv_condition_')) {
           // imported screens: the client sentence names the chosen word
           for (final c in ['Good', 'Reasonable', 'Fair', 'Poor', 'Very poor']) {
             expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' || screen.startsWith('outside_property_about_roof_layout') ? 's' : ''} in ${c.toLowerCase()} condition'),
@@ -324,7 +326,7 @@ void main() {
 
   group('V11 Outside Property: the client sentences', () {
     List<String> labelsOf(String screen, String from, String to) {
-      final f = screens[screen]!;
+      final f = screens[kValuationHeldBy[screen] ?? screen]!;
       final ids = f.keys.toList();
       return [for (final id in ids.sublist(ids.indexOf(from), ids.indexOf(to) + 1)) f[id]!['label'] as String];
     }
@@ -453,7 +455,7 @@ void main() {
 
   group('V13 Inside Property: the client sentences', () {
     List<String> labelsOf(String screen, String from, String to) {
-      final f = screens[screen]!;
+      final f = screens[kValuationHeldBy[screen] ?? screen]!;
       final ids = f.keys.toList();
       return [for (final id in ids.sublist(ids.indexOf(from), ids.indexOf(to) + 1)) f[id]!['label'] as String];
     }
@@ -505,7 +507,7 @@ void main() {
       expect(labelsOf('val_damp_meter', 'cb_ds_rainwater', 'cb_ds_other'),
           ['defective rainwater goods', 'blocked gullies', 'leaking pipework', 'bridged damp-proof course', 'other']);
       for (final id in ['cb_dw_lounge', 'cb_ds_rainwater']) {
-        expect(screens['val_damp_meter']![id]!['conditionalOn'], 'actv_damp_meter=Damp Found');
+        expect(screens[kValuationHeldBy['val_damp_meter']]![id]!['conditionalOn'], 'actv_damp_meter=Damp Found');
       }
       expect(say('val_damp_meter', {'actv_damp_meter': 'Damp Found', 'cb_dw_lounge': 'true', 'cb_dw_bathroom': 'true'}),
           'Elevated moisture readings were recorded to sections of the wall surfaces in lounge and bathroom.');
@@ -522,7 +524,7 @@ void main() {
 
   group('V14 Services: the client sentences', () {
     List<String> labelsOf(String screen, String from, String to) {
-      final f = screens[screen]!;
+      final f = screens[kValuationHeldBy[screen] ?? screen]!;
       final ids = f.keys.toList();
       return [for (final id in ids.sublist(ids.indexOf(from), ids.indexOf(to) + 1)) f[id]!['label'] as String];
     }

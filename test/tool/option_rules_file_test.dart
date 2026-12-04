@@ -51,9 +51,10 @@ Map<String, dynamic> _generate() {
     // The Valuation form's imported Inspection screens (client, 29 Nov 2026) have the Inspection rules.
     // A screen the form folded into another (client, 3 Dec 2026) is listed under the screen that holds it now.
     'valuation': () {
-      final out = <String, Map<String, List<String>>>{
-        for (final e in _valuation.entries) e.key: {...e.value},
-      };
+      final out = <String, Map<String, List<String>>>{};
+      for (final e in _valuation.entries) {
+        (out[kValuationHeldBy[e.key] ?? e.key] ??= {}).addAll(e.value);
+      }
       for (final screen in inspection.keys.toList()..sort()) {
         if (!kValuationInspectionScreens.contains(screen)) continue;
         final fields = out[kValuationHeldBy[screen] ?? screen] ??= {};

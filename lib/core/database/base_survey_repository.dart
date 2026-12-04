@@ -290,6 +290,10 @@ abstract class BaseSurveyRepository {
       result[entry.key] =
           mergeMovedAnswers(entry.key, result[entry.key] ?? const {}, old);
     }
+    // A survey whose answers sit only on the screens a merged screen holds still has that screen's answers.
+    for (final primary in mergedScreens.keys) {
+      if (!result.containsKey(primary) && _heldScreens(primary).any(result.containsKey)) result[primary] = {};
+    }
     return {
       for (final entry in result.entries)
         entry.key: migrateLegacyAnswers(

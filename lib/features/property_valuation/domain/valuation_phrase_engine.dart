@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../../../core/utils/number_to_words.dart';
 import '../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../property_inspection/domain/models/inspection_models.dart';
@@ -68,6 +70,11 @@ class ValuationPhraseEngine {
       _buildPhrasesRaw(screenId, optionLabels.withWords(screenId, answers)),
     );
   }
+
+  /// What [screenId] prints on its own, without the screens it holds (see [kValuationMergedScreens]).
+  @visibleForTesting
+  List<String> buildPhrasesWithoutHeld(String screenId, Map<String, String> answers) =>
+      _cleanupPhrases(_screenPhrases(screenId, optionLabels.withWords(screenId, answers)));
 
   /// What to print for a dropdown; `_val` is what rules compare against.
   static String _say(Map<String, String> a, String key) => OptionLabels.say(a, key);

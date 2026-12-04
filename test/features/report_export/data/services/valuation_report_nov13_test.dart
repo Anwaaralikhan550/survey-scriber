@@ -79,8 +79,11 @@ void main() {
     expect(ids('E'), isNot(contains('val_outbuildings')));
     expect(ids('F'), containsAll([
       'activity_inside_property_about_roof_structure', 'inside_property_ceilings_about_ceilings',
-      'activity_inside_property_wap_walls', 'activity_in_side_property_floors_about_floor', 'val_damp_meter',
+      'activity_inside_property_wap_walls', 'activity_in_side_property_floors_about_floor',
     ]));
+    // 3 Dec 2026: Damp is a sub of Walls and Partitions, DPC and Sub Floor Vents of Floor.
+    expect(ids('F'), isNot(contains('val_damp_meter')));
+    expect(ids('E'), isNot(contains('val_dpc')));
     expect(ids('F'), isNot(contains('val_bathroom')));
     expect(ids('F'), isNot(contains('activity_outside_property_windows_aboutwindow')));
     expect(ids('G'), containsAll([

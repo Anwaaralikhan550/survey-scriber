@@ -9,6 +9,7 @@ import 'package:survey_scriber/features/property_inspection/domain/inspection_ph
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 import 'package:survey_scriber/features/property_inspection/domain/option_labels.dart';
 import 'package:survey_scriber/features/property_inspection/presentation/widgets/inspection_fields.dart';
+import 'package:survey_scriber/features/property_valuation/domain/valuation_merged_screens.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_catalog.dart';
 import 'package:survey_scriber/features/report_export/data/services/report_builder.dart';
@@ -194,6 +195,12 @@ const _picksAWrittenSentence = {
   // Condition sentences of the valuation are written in the engine (client, 13 Nov 2026).
 };
 
+/// [_picksAWrittenSentence] names an option by the screen it was on; a screen the form folded into another (3 Dec 2026) keeps
+/// its entries under the screen that holds it.
+bool _picksWrittenSentence(String screen, String field, String option) =>
+    _picksAWrittenSentence.contains('$screen/$field/$option') ||
+    kValuationHeldBy.entries.any((e) => e.value == screen && _picksAWrittenSentence.contains('${e.key}/$field/$option'));
+
 class _Miss {
   _Miss(this.screen, this.field, this.option, this.problem);
   final String screen;
@@ -263,7 +270,7 @@ List<_Miss> _sweep(
           if (other.isEmpty) continue;
           final withOther = build(node.id, {...base, field.id: other}, OptionLabels.empty);
           if (_holds(withOther, option)) continue; // fixed wording, not this answer
-          if (_picksAWrittenSentence.contains('${node.id}/${field.id}/$option')) continue;
+          if (_picksWrittenSentence(node.id, field.id, option)) continue;
           if (_isBankWording(plain, option, bank)) continue;
           if (!labelled.any((p) => p.toLowerCase().contains(_mark.toLowerCase()))) {
             misses.add(_Miss(node.id, field.id, option, 'old words still printed: ${plain.firstWhere((p) => _holds([p], option))}'));

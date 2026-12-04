@@ -7,6 +7,16 @@
 const Map<String, List<String>> kValuationMergedScreens = {
   // Chimney Stacks Condition is part of Chimney Stacks.
   'activity_outside_property_stacks': ['activity_outside_property_stacks', 'activity_outside_property_condition'],
+  // Floor: DPC and Sub Floor Vents are subs of it.
+  'val_floor_ext': ['val_floor_ext', 'val_dpc', 'val_sub_floor_vents'],
+  // Roof Structure: Wood Boring and Timber Decay are subs of it.
+  'activity_inside_property_about_roof_structure': [
+    'activity_inside_property_about_roof_structure',
+    'activity_inside_property_repair_insect_infestation',
+    'activity_inside_property_repair_timber_rot',
+  ],
+  // Walls and Partitions: Internal Decorations and Damp are subs of it.
+  'activity_inside_property_wap_walls': ['activity_inside_property_wap_walls', 'val_decorations_int', 'val_damp_meter'],
 };
 
 /// Held screen -> the screen of the form that holds it now.

@@ -4,10 +4,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:survey_scriber/features/property_valuation/domain/valuation_merged_screens.dart';
+
 Map<String, Map<String, String>> valuationSampleAnswers() {
   final old = (jsonDecode(File('tmp/client-edits-2026-11-13/answers_cur.json').readAsStringSync()) as Map<String, dynamic>)
       .map((k, v) => MapEntry(k, (v as Map<String, dynamic>).map((a, b) => MapEntry(a, '$b'))));
-  return {
+  final all = <String, Map<String, String>>{
     ...old,
     'accommodation_summary': {'cb_single': 'true', 'cb_ob_office': 'true', 'cb_external_garden': 'true', 'cb_gd_rear': 'true'},
     // Outside Property
@@ -45,4 +47,6 @@ Map<String, Map<String, String>> valuationSampleAnswers() {
       'g4l_kitchen': 'true',
     },
   };
+  // A survey is read with the answers of the screens a merged screen holds (3 Dec 2026), as the repository does.
+  return {for (final e in all.entries) e.key: mergeValuationAnswers(e.key, e.value, all)};
 }

@@ -52,6 +52,37 @@ void main() {
     });
   });
 
+  group('the subs of the merged screens (client, 3 Dec 2026)', () {
+    List<String> labels(String id) => [for (final f in nodes[id]!.fields) if (f.type == InspectionFieldType.label) f.label];
+    test('Floor: its own heading, then DPC, then Sub Floor Vents', () {
+      expect(labels('val_floor_ext'), ['Floor', 'Damp Proof Course', 'Sub Floor Vents']);
+    });
+    test('Roof Structure: Wood Boring and Timber Decay follow, each under its own heading', () {
+      final l = labels('activity_inside_property_about_roof_structure');
+      expect(l.indexOf('Wood Boring'), greaterThan(0));
+      expect(l.indexOf('Timber Decay'), greaterThan(l.indexOf('Wood Boring')));
+      final ids = [for (final f in nodes['activity_inside_property_about_roof_structure']!.fields) f.id];
+      expect(ids.indexOf('label_wood_boring') + 1, ids.indexOf('actv_insect_infestation'));
+      expect(ids.indexOf('label_timber_decay_sub') + 1, ids.indexOf('label_timber_decay'));
+    });
+    test('Walls and Partitions: Internal Decorations, then Damp', () {
+      final l = labels('activity_inside_property_wap_walls');
+      expect(l.indexOf('Internal Decorations'), greaterThan(l.indexOf('Wall finish comprises')));
+      expect(l.indexOf('Damp'), greaterThan(l.indexOf('Internal Decorations')));
+    });
+    test('a merged screen prints the sentences of its parts one after the other, in the order of the form', () {
+      final out = engine.buildPhrases('activity_inside_property_wap_walls', {
+        'f3m_solid_masonry': 'true',
+        'actv_condition_dec_int': 'Good',
+        'actv_damp_meter': 'Damp Not Found',
+      });
+      expect(out.length, greaterThanOrEqualTo(3));
+      expect(out.first, startsWith('Description: The walls are formed of solid masonry'));
+      expect(out[out.length - 2].toLowerCase(), contains('internal decorations'));
+      expect(out.last, 'Damp meter readings indicated: damp not found.');
+    });
+  });
+
   group('sentences', () {
     test('every case the screens printed before the merge prints the same on the merged screen', () {
       final file = File(_baselinePath);
@@ -65,7 +96,12 @@ void main() {
           expect(rows, isNotNull, reason: 'no baseline for $held');
           for (final row in rows!) {
             final answers = _asMerged(e.key, held, (row[0] as Map).map((k, v) => MapEntry('$k', '$v')));
-            final expected = (row[1] as List).map((x) => '$x').toList();
+            // The baseline holds the printed sentences of this screen; the screens it is merged with print what they
+            // print for the same answers (answers saved by older builds can hold a tick of another of the screens).
+            final expected = [
+              for (final id in e.value)
+                if (id == held) ...(row[1] as List).map((x) => '$x') else ...engine.buildPhrasesWithoutHeld(id, answers),
+            ];
             final got = engine.buildPhrases(e.key, answers);
             checked++;
             if (jsonEncode(got) != jsonEncode(expected)) diffs.add('${e.key} <- $held $answers\n  was: $expected\n  now: $got');
@@ -205,6 +241,28 @@ void main() {
       final after = await row(db, stacks);
       expect(after.phraseEditedManually, isTrue);
       expect(jsonDecode(after.phraseOutput!), ['Stacks as written.', 'Condition as written.']);
+    });
+
+    test('every held screen: what a survey saved there shows and prints on the screen that holds it', () async {
+      const saved = {
+        'activity_outside_property_condition': {'android_material_design_spinner3': 'Good'},
+        'val_dpc': {'actv_condition_dpc': 'Good'},
+        'val_sub_floor_vents': {'actv_condition_sub_floor': 'Fair'},
+        'activity_inside_property_repair_insect_infestation': {'actv_insect_infestation': 'Wood boring noted'},
+        'activity_inside_property_repair_timber_rot': {'f1r_wet_rot': 'true'},
+        'val_decorations_int': {'actv_condition_dec_int': 'Good'},
+        'val_damp_meter': {'actv_damp_meter': 'Damp Not Found'},
+      };
+      expect(saved.keys.toSet(), kValuationHeldBy.keys.toSet(), reason: 'a held screen without a case');
+      for (final e in saved.entries) {
+        final (_, repo) = await open();
+        await repo.saveScreenAnswers(surveyId: survey, screenId: e.key, answers: e.value);
+        final primary = kValuationHeldBy[e.key]!;
+        final shown = await repo.getScreenAnswersMap(survey, primary);
+        expect(shown, e.value, reason: e.key);
+        expect((await repo.getAllAnswersForSurvey(survey))[primary], e.value, reason: e.key);
+        expect(engine.buildPhrases(primary, shown), containsAll(engine.buildPhrases(e.key, shown)), reason: e.key);
+      }
     });
 
     test('nothing edited by hand: the sentences are made again from the answers', () async {
