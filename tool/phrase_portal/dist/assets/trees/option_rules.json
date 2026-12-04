@@ -730,7 +730,7 @@
   }
  },
  "valuation": {
-  "val_sub_floor_vents": {
+  "val_floor_ext": {
    "actv_sub_floor_vents": [
     "Adequate",
     "Inadequate"
@@ -740,38 +740,32 @@
     "Reasonable",
     "Fair",
     "Very poor"
-   ]
-  },
-  "val_gas": {
-   "actv_gas_supply": [
-    "Mains",
-    "None"
    ],
-   "actv_condition_gas": [
+   "actv_condition_floor_ext": [
+    "Good",
+    "Reasonable",
+    "Fair",
+    "Very poor"
+   ],
+   "actv_condition_dpc": [
     "Good",
     "Reasonable",
     "Fair",
     "Very poor"
    ]
   },
-  "val_water": {
-   "actv_water_supply": [
-    "Mains",
-    "Private"
-   ],
-   "actv_condition_water": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_damp_meter": {
+  "activity_inside_property_wap_walls": {
    "actv_damp_meter": [
     "Damp Found",
     "No damp"
    ],
    "actv_condition_damp": [
+    "Good",
+    "Reasonable",
+    "Fair",
+    "Very poor"
+   ],
+   "actv_condition_dec_int": [
     "Good",
     "Reasonable",
     "Fair",
@@ -784,75 +778,22 @@
     "Reasonable with repair"
    ]
   },
-  "val_pitched_roof": {
-   "actv_condition_pitched_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_flat_roof": {
-   "actv_condition_flat_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_other_roof": {
-   "actv_condition_other_roof": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_flashings": {
+  "outside_property_roof_covering": {
    "actv_condition_flashings": [
     "Good",
     "Reasonable",
     "Fair",
     "Very poor"
-   ]
-  },
-  "val_rainwater_goods": {
-   "actv_condition_rainwater": [
-    "Good",
-    "Reasonable",
+   ],
+   "actv_roof_type": [
+    "Mansard",
+    "Pitched"
+   ],
+   "actv_condition": [
     "Fair",
-    "Very poor"
-   ]
-  },
-  "val_chimney_stacks": {
-   "actv_condition_chimney": [
     "Good",
+    "Poor",
     "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_walls_type": {
-   "actv_condition_walls": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_floor_ext": {
-   "actv_condition_floor_ext": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_dpc": {
-   "actv_condition_dpc": [
-    "Good",
-    "Reasonable",
-    "Fair",
     "Very poor"
    ]
   },
@@ -864,124 +805,78 @@
     "Very poor"
    ]
   },
-  "val_garage": {
-   "actv_condition_garage": [
-    "Good",
-    "Reasonable",
+  "activity_outside_property_main_walls": {
+   "actv_wall_type": [
+    "Cavity blockwork",
+    "Cavity brick",
+    "Solid brick",
+    "Timber frame"
+   ],
+   "actv_trees": [
+    "Tree defects noted",
+    "Trees"
+   ],
+   "actv_status": [
+    "Damp found",
+    "No damp found"
+   ],
+   "actv_ews1": [
+    "EWS1 form not required",
+    "EWS1 form required"
+   ]
+  },
+  "activity_inside_property_about_roof_structure": {
+   "actv_insect_infestation": [
+    "No wood-boring",
+    "Wood boring noted"
+   ]
+  },
+  "activity_outside_property_stacks": {
+   "android_material_design_spinner3": [
     "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
+    "Very poor"
+   ],
+   "actv_stack_appearance": [
+    "dummy"
+   ],
+   "actv_stack_number": [
+    "Multiple",
+    "One",
+    "Three",
+    "Two"
+   ]
+  },
+  "activity_outside_property_rwg_about": {
+   "actv_condition": [
+    "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
     "Very poor"
    ]
   },
-  "val_outbuildings": {
-   "actv_condition_outbuildings": [
-    "Good",
-    "Reasonable",
-    "Fair",
+  "activity_outside_property_windows_aboutwindow": {
+   "actv_condition": [
     "Very poor"
+   ],
+   "actv_status": [
+    "BS EN noted",
+    "No BS EN"
    ]
   },
-  "val_site": {
-   "actv_condition_site": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
+  "activity_services_main_gas": {
+   "actv_condition": [
+    "Metre",
+    "Metre not found"
    ]
   },
-  "val_drainage": {
-   "actv_condition_drainage": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_roof_space": {
-   "actv_condition_roof_space": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_ceilings": {
-   "actv_condition_ceilings": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_walls_internal": {
-   "actv_condition_walls_int": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_chimney_breasts": {
-   "actv_condition_chimney_br": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_external_joinery": {
-   "actv_condition_ext_joinery": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_kitchen": {
-   "actv_condition_kitchen": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_bathroom": {
-   "actv_condition_bathroom": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_decorations_int": {
-   "actv_condition_dec_int": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_timber_defects": {
-   "actv_condition_timber": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_electric_material": {
-   "actv_condition_electric": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ]
-  },
-  "val_hot_water_central_heating": {
-   "actv_condition_hw_ch": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
+  "activity_services_water_main_water": {
+   "actv_g3_stopcock": [
+    "Not found",
+    "Stopcock found"
    ]
   }
  }

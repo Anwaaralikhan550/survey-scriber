@@ -5118,21 +5118,24 @@
       "text": "The roof covering is formed in {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_flat_roof.FLAT_ROOF_COVERING": {
       "screenId": "val_flat_roof",
       "text": "The flat roof covering is formed in {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_other_roof.COVERING": {
       "screenId": "val_other_roof",
       "text": "The other roof covering is formed in {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_other_roof.COVERING_NAMED": {
       "screenId": "val_other_roof",
@@ -5140,14 +5143,16 @@
       "allowedTokens": [
         "{LIST}",
         "{NAME}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_rainwater_goods.COMPRISE": {
       "screenId": "val_rainwater_goods",
       "text": "The rainwater goods comprise {LIST}, and associated fittings.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_chimney_stacks.BUILT_APPEAR": {
       "screenId": "val_chimney_stacks",
@@ -5155,35 +5160,40 @@
       "allowedTokens": [
         "{APPEAR}",
         "{BUILT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_chimney_stacks.BUILT": {
       "screenId": "val_chimney_stacks",
       "text": "The property is installed with chimney stack(s) of {BUILT} construction.",
       "allowedTokens": [
         "{BUILT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_chimney_stacks.APPEAR": {
       "screenId": "val_chimney_stacks",
       "text": "The chimney stack(s) appear {APPEAR}.",
       "allowedTokens": [
         "{APPEAR}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_type.EXTERNAL_WALLS": {
       "screenId": "val_walls_type",
       "text": "External walls: The external walls are constructed of {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_external_joinery.WINDOWS": {
       "screenId": "val_external_joinery",
       "text": "The windows are formed of {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_garage.OTHER_GARAGE": {
       "screenId": "val_garage",
@@ -5191,47 +5201,54 @@
       "allowedTokens": [
         "{ARTICLE}",
         "{TEXT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_garage.INCORPORATES": {
       "screenId": "val_garage",
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.INCORPORATES": {
       "screenId": "val_outbuildings",
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_roof_space.ROOF_STRUCTURE": {
       "screenId": "val_roof_space",
       "text": "The roof structure is formed in {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_internal.WALLS": {
       "screenId": "val_walls_internal",
       "text": "The walls are formed in {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_electric_material.MAINS_METER": {
       "screenId": "val_electric_material",
       "text": "There is a mains electricity supply connected to the property, and the meter unit is located {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_electric_material.METER_DATED": {
       "screenId": "val_electric_material",
       "text": "The meter unit is dated.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_limitations.VISUAL_ONLY": {
       "screenId": "val_limitations",
@@ -5253,7 +5270,8 @@
       "text": "The property is served by an {FUEL} heating system.",
       "allowedTokens": [
         "{FUEL}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_oil_lpg.SERVED_TANK": {
       "screenId": "val_oil_lpg",
@@ -5261,7 +5279,8 @@
       "allowedTokens": [
         "{FUEL}",
         "{TANK}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_oil_lpg.SERVED_WHERE": {
       "screenId": "val_oil_lpg",
@@ -5269,7 +5288,8 @@
       "allowedTokens": [
         "{FUEL}",
         "{WHERE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_oil_lpg.SERVED_TANK_WHERE": {
       "screenId": "val_oil_lpg",
@@ -5278,21 +5298,24 @@
         "{FUEL}",
         "{TANK}",
         "{WHERE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.HEATED": {
       "screenId": "val_hot_water_central_heating",
       "text": "The property is heated by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.HOT_WATER": {
       "screenId": "val_hot_water_central_heating",
       "text": "The hot water is provided by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_decorations_ext.WALLS_APPEAR": {
       "screenId": "val_decorations_ext",
@@ -5313,7 +5336,8 @@
       "text": "The worktops comprise {WHAT}.",
       "allowedTokens": [
         "{WHAT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_kitchen.WORKTOPS_WHERE": {
       "screenId": "val_kitchen",
@@ -5321,14 +5345,16 @@
       "allowedTokens": [
         "{WHAT}",
         "{WHERE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_bathroom.INCORPORATES": {
       "screenId": "val_bathroom",
       "text": "The property incorporates {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_damp_meter.READINGS_TAKEN": {
       "screenId": "val_damp_meter",
@@ -5376,19 +5402,22 @@
       "text": "There is a mains gas connection to the property, and the meter unit is located {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_water.MAINS_SUPPLY": {
       "screenId": "val_water",
       "text": "There is an independent mains water supply to the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.STOPCOCK": {
       "screenId": "val_water",
       "text": "The stopcock within the property is located {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.overall_condition.PLEASED_REASONABLE": {
       "screenId": "overall_condition",
@@ -5402,7 +5431,7 @@
     },
     "VB.overall_condition.RESTRICTIONS": {
       "screenId": "overall_condition",
-      "text": "The following restrictions or matters that may affect the value or use of the property should be noted: {RESTRICTIONS}",
+      "text": "Notes on the overall condition: {RESTRICTIONS}",
       "allowedTokens": [
         "{RESTRICTIONS}"
       ]
@@ -5464,7 +5493,8 @@
       "text": "The chimney stacks are of {MATERIALS} construction.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_dpc.DESCRIPTION": {
       "screenId": "val_dpc",
@@ -5485,14 +5515,16 @@
       "text": "The ceilings are of {MATERIALS} construction.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_internal.DESCRIPTION": {
       "screenId": "val_walls_internal",
       "text": "The internal walls and partitions are of {MATERIALS} construction.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_decorations_int.DESCRIPTION": {
       "screenId": "val_decorations_int",
@@ -5501,51 +5533,23 @@
         "{MATERIALS}"
       ]
     },
-    "VB.general_details.AT_INSPECTION": {
-      "screenId": "general_details",
-      "text": "At the time of inspection, the property {LIST}.",
-      "allowedTokens": [
-        "{LIST}"
-      ]
-    },
-    "VB.general_details.AT_INSPECTION_STATUS": {
-      "screenId": "general_details",
-      "text": "was {STATUS}",
-      "allowedTokens": [
-        "{STATUS}"
-      ]
-    },
-    "VB.general_details.AT_INSPECTION_FINISHES": {
-      "screenId": "general_details",
-      "text": "had {FINISHES} finishes",
-      "allowedTokens": [
-        "{FINISHES}"
-      ]
-    },
-    "VB.general_details.AT_INSPECTION_CARPETED": {
-      "screenId": "general_details",
-      "text": "was {CARPETED} carpeted throughout",
-      "allowedTokens": [
-        "{CARPETED}"
-      ]
-    },
     "VB.general_details.PURPOSE": {
       "screenId": "general_details",
-      "text": "The purpose of this valuation is for {REASON}.",
+      "text": "The inspection has been carried out for the purpose of calculating the {REASON} value of the subject property.",
       "allowedTokens": [
         "{REASON}"
       ]
     },
     "VB.general_details.WEATHER": {
       "screenId": "general_details",
-      "text": "At the time of my inspection, the weather conditions were {WEATHER}.",
+      "text": "Weather: At the time of my inspection, the weather was {WEATHER}.",
       "allowedTokens": [
         "{WEATHER}"
       ]
     },
     "VB.general_details.WEATHER_NOTE": {
       "screenId": "general_details",
-      "text": "It should be noted that certain defects may be more or less apparent depending on the prevailing weather conditions at the time of inspection.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.general_details.TENURE": {
@@ -5557,12 +5561,12 @@
     },
     "VB.general_details.TENURE_ADVICE": {
       "screenId": "general_details",
-      "text": "Your legal adviser should confirm the precise terms and any obligations arising from the tenure.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.general_details.PROPERTY_TYPE": {
       "screenId": "general_details",
-      "text": "The property is {ARTICLE} {TYPE}.",
+      "text": "Property type: The property is {ARTICLE} {TYPE}.",
       "allowedTokens": [
         "{ARTICLE}",
         "{TYPE}"
@@ -5570,7 +5574,7 @@
     },
     "VB.general_details.PROPERTY_TYPE_BEDROOM": {
       "screenId": "general_details",
-      "text": "The property is {ARTICLE} {TYPE} providing {BEDROOMS} bedroom.",
+      "text": "Property type: The property is {ARTICLE} {TYPE} with {BEDROOMS} bedroom.",
       "allowedTokens": [
         "{ARTICLE}",
         "{BEDROOMS}",
@@ -5579,7 +5583,7 @@
     },
     "VB.general_details.PROPERTY_TYPE_BEDROOMS": {
       "screenId": "general_details",
-      "text": "The property is {ARTICLE} {TYPE} providing {BEDROOMS} bedrooms.",
+      "text": "Property type: The property is {ARTICLE} {TYPE} with {BEDROOMS} bedrooms.",
       "allowedTokens": [
         "{ARTICLE}",
         "{BEDROOMS}",
@@ -5627,7 +5631,7 @@
     },
     "VB.general_details.CONSTRUCTION": {
       "screenId": "general_details",
-      "text": "The property is believed to be constructed using {LIST}.",
+      "text": "Type: The property is believed to be built using {LIST} construction.",
       "allowedTokens": [
         "{LIST}"
       ]
@@ -5654,24 +5658,24 @@
     },
     "VB.general_details.YEAR_BUILT": {
       "screenId": "general_details",
-      "text": "The property is understood to have been built in {YEAR}.",
+      "text": "Year built: The property is understood to have been built in {YEAR}.",
       "allowedTokens": [
         "{YEAR}"
       ]
     },
     "VB.general_details.YEAR_UNKNOWN": {
       "screenId": "general_details",
-      "text": "The exact construction date is unknown.",
+      "text": "Year built: The exact construction date is unknown.",
       "allowedTokens": []
     },
     "VB.general_details.YEAR_TAIL": {
       "screenId": "general_details",
-      "text": "This assessment is based on available information, the apparent age and style of construction, and a visual inspection only. Unless documentary evidence is available, the stated age should be regarded as an approximation.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.general_details.EXTENDED_WHEN": {
       "screenId": "general_details",
-      "text": "The property has been extended in {YEAR} to provide {LIST} accommodation.",
+      "text": "Extended: The property has been extended in {YEAR} to provide {LIST} accommodation.",
       "allowedTokens": [
         "{LIST}",
         "{YEAR}"
@@ -5679,21 +5683,21 @@
     },
     "VB.general_details.EXTENDED": {
       "screenId": "general_details",
-      "text": "The property has been extended to provide {LIST} accommodation.",
+      "text": "Extended: The property has been extended to provide {LIST} accommodation.",
       "allowedTokens": [
         "{LIST}"
       ]
     },
     "VB.general_details.EXTENDED_YEAR": {
       "screenId": "general_details",
-      "text": "The property has been extended in {YEAR}.",
+      "text": "Extended: The property has been extended in {YEAR}.",
       "allowedTokens": [
         "{YEAR}"
       ]
     },
     "VB.general_details.LISTED_BUILDING": {
       "screenId": "general_details",
-      "text": "The property is understood to be a listed building.",
+      "text": "Listed building: The property is understood to be a listed building. Where the property is listed, your legal adviser should advise you regarding the implications for future alterations, repairs, and maintenance.",
       "allowedTokens": []
     },
     "VB.no_of_rooms.ACCOMMODATION": {
@@ -5701,7 +5705,8 @@
       "text": "The property provides accommodation comprising {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.accommodation_summary.NO_PARKING": {
       "screenId": "accommodation_summary",
@@ -5710,36 +5715,14 @@
     },
     "VB.accommodation_summary.PARKING": {
       "screenId": "accommodation_summary",
-      "text": "Off-street parking is provided by way of {LIST}.",
+      "text": "Parking: The property comes with {LIST}.",
       "allowedTokens": [
         "{LIST}"
       ]
     },
-    "VB.accommodation_summary.OUTBUILDINGS_DESC": {
-      "screenId": "accommodation_summary",
-      "text": "The property includes external outbuildings comprising {DESC}.",
-      "allowedTokens": [
-        "{DESC}"
-      ]
-    },
-    "VB.accommodation_summary.OUTBUILDINGS_INSPECTED": {
-      "screenId": "accommodation_summary",
-      "text": "These were inspected as part of this survey where accessible.",
-      "allowedTokens": []
-    },
-    "VB.accommodation_summary.OUTBUILDINGS": {
-      "screenId": "accommodation_summary",
-      "text": "The property includes external outbuildings, which were inspected as part of this survey where accessible.",
-      "allowedTokens": []
-    },
     "VB.accommodation_summary.GARDEN": {
       "screenId": "accommodation_summary",
-      "text": "The property benefits from garden areas to the front and/or rear.",
-      "allowedTokens": []
-    },
-    "VB.accommodation_summary.GARDEN_INSPECTED": {
-      "screenId": "accommodation_summary",
-      "text": "The gardens were inspected as part of this survey.",
+      "text": "The property benefits from garden areas.",
       "allowedTokens": []
     },
     "VB.val_pitched_roof.LEGACY_COVERING": {
@@ -5747,65 +5730,76 @@
       "text": "The main roof is of pitched construction, covered with {MATERIALS} materials, which is a typical covering for a property of this age and construction type.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_pitched_roof.LEGACY_COVERING_INSPECTED": {
       "screenId": "val_pitched_roof",
       "text": "The roof surfaces were inspected from ground level using binoculars where necessary to supplement the visual assessment.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_pitched_roof.PARTIAL_VIEW": {
       "screenId": "val_pitched_roof",
       "text": "Only a partial view of the roof was possible from ground level due to the height and configuration of the building.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_pitched_roof.PARTIAL_VIEW_SCAFFOLD": {
       "screenId": "val_pitched_roof",
       "text": "A more detailed inspection from a scaffold or elevated platform may reveal additional defects not visible from the ground.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_pitched_roof.PARTIAL_VIEW_SPECIALIST": {
       "screenId": "val_pitched_roof",
       "text": "A specialist roofing inspection should be considered as part of the property's ongoing maintenance regime.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_pitched_roof.VISIBILITY": {
       "screenId": "val_pitched_roof",
       "text": "The visibility from ground level was {VISIBILITY}.",
       "allowedTokens": [
         "{VISIBILITY}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_pitched_roof.VENTILATION": {
       "screenId": "val_pitched_roof",
       "text": "Roof ventilation is provided and appears {VENTILATION}.",
       "allowedTokens": [
         "{VENTILATION}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_flat_roof.LEGACY_COVERING": {
       "screenId": "val_flat_roof",
       "text": "The flat roof covering is of {MATERIALS} construction.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_flat_roof.LEGACY_LIFESPAN": {
       "screenId": "val_flat_roof",
       "text": "Flat roof coverings have a comparatively limited serviceable lifespan and require regular maintenance checks.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_flat_roof.LEGACY_REPAIRS": {
       "screenId": "val_flat_roof",
       "text": "Even where the general condition may appear satisfactory, repairs or replacement should be anticipated in the future.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_other_roof.LEGACY_COVERING": {
       "screenId": "val_other_roof",
       "text": "The secondary roof is covered with {MATERIALS} materials, which is consistent with the original building specification for a property of this age and type.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_other_roof.LEGACY_COVERING_NAMED": {
       "screenId": "val_other_roof",
@@ -5813,70 +5807,82 @@
       "allowedTokens": [
         "{MATERIALS}",
         "{NAME}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_other_roof.LEGACY_COVERING_INSPECTED": {
       "screenId": "val_other_roof",
       "text": "The roof surfaces were inspected from ground level using binoculars where necessary to supplement the visual assessment.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_other_roof.PARTIAL_VIEW": {
       "screenId": "val_other_roof",
       "text": "Only a partial view of the secondary roof was possible from ground level due to the height and configuration of the building.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_other_roof.PARTIAL_VIEW_ELEVATED": {
       "screenId": "val_other_roof",
       "text": "A more detailed inspection from an elevated position may reveal additional defects not visible from the ground.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_other_roof.VENTILATION": {
       "screenId": "val_other_roof",
       "text": "Roof ventilation to the secondary roof is provided and appears {VENTILATION}.",
       "allowedTokens": [
         "{VENTILATION}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_type.LEGACY_WALLS": {
       "screenId": "val_walls_type",
       "text": "The principal external walls comprise {MATERIALS} construction, which is consistent with the original building specification for a property of this age and type.",
       "allowedTokens": [
         "{MATERIALS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_type.THICKNESS": {
       "screenId": "val_walls_type",
       "text": "The measured wall thickness is approximately {THICKNESS}, which is consistent with the identified construction type.",
       "allowedTokens": [
         "{THICKNESS}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_type.MOVEMENT_EXAMINED": {
       "screenId": "val_walls_type",
       "text": "A careful examination was made of all accessible wall surfaces for evidence of structural movement, including cracking, distortion, bulging, or displacement of masonry.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_walls_type.MOVEMENT_NOTED": {
       "screenId": "val_walls_type",
       "text": "Evidence of building movement was noted: {MOVEMENT}.",
       "allowedTokens": [
         "{MOVEMENT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_walls_type.MOVEMENT_CONSISTENT": {
       "screenId": "val_walls_type",
       "text": "So far as can be seen from this single inspection, the movement appears to be generally consistent with properties of this age and type of construction.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_walls_type.FURTHER_MOVEMENT_RISK": {
       "screenId": "val_walls_type",
       "text": "There is considered to be a risk of further progressive movement.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_walls_type.FURTHER_MOVEMENT_ENGINEER": {
       "screenId": "val_walls_type",
       "text": "A specialist structural engineer's report is strongly recommended before exchange of contracts to assess the significance of the movement and advise on any necessary remedial measures.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_wall_tie_corrosion.EVIDENCE": {
       "screenId": "val_wall_tie_corrosion",
@@ -5947,7 +5953,8 @@
     "VB.val_garage.LEGACY_BLOCK": {
       "screenId": "val_garage",
       "text": "The property includes a block of garages, which was inspected as part of this survey.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_garage.LEGACY_GARAGE": {
       "screenId": "val_garage",
@@ -5955,139 +5962,164 @@
       "allowedTokens": [
         "{COUNT}",
         "{TYPE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.LEGACY_OUTBUILDINGS": {
       "screenId": "val_outbuildings",
       "text": "The property includes outbuildings comprising {DESC}.",
       "allowedTokens": [
         "{DESC}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_outbuildings.LEGACY_OUTBUILDINGS_INSPECTED": {
       "screenId": "val_outbuildings",
       "text": "The outbuildings were inspected as part of this survey where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.BOUNDARIES": {
       "screenId": "val_site",
       "text": "The site boundaries are defined by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_site.BOUNDARIES_INSPECTED": {
       "screenId": "val_site",
       "text": "The boundaries were inspected from within the site and from adjacent public areas where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.WELL_DEFINED": {
       "screenId": "val_site",
       "text": "The boundaries appear well defined and clearly identifiable on the ground.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.WELL_DEFINED_LEGAL": {
       "screenId": "val_site",
       "text": "Your legal adviser should confirm the precise extent of the boundaries from the title deeds.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES": {
       "screenId": "val_site",
       "text": "Trees were noted within root influencing distance of the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES_TPO": {
       "screenId": "val_site",
       "text": "Your legal adviser should confirm whether any Tree Preservation Orders are in place.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_site.TREES_ADVICE": {
       "screenId": "val_site",
       "text": "The proximity of the trees may influence the property's foundations and drainage, and specialist arboricultural advice should be obtained if any works to the trees are proposed.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_drainage.SERVED": {
       "screenId": "val_drainage",
       "text": "The property is served by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_drainage.SERVED_NOT_TESTED": {
       "screenId": "val_drainage",
       "text": "The drainage system was not tested as part of this inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_drainage.TEST_REQUIRED": {
       "screenId": "val_drainage",
       "text": "A full drainage survey, including a CCTV inspection of the underground pipework, is recommended to confirm the condition, adequacy, and functionality of the system.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_drainage.TEST_REQUIRED_LEGAL": {
       "screenId": "val_drainage",
       "text": "Your legal adviser should confirm any shared drainage responsibilities and associated maintenance obligations.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_roof_space.NO_ACCESS": {
       "screenId": "val_roof_space",
       "text": "Access to the roof space was not possible at the time of inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_roof_space.NO_ACCESS_ASSESS": {
       "screenId": "val_roof_space",
       "text": "Accordingly, the condition of the roof timbers, insulation, water tanks, and any associated pipework could not be assessed.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_roof_space.NO_ACCESS_LIMITATION": {
       "screenId": "val_roof_space",
       "text": "This should be considered a limitation of this inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_roof_space.LEGACY_ENTERED": {
       "screenId": "val_roof_space",
       "text": "The roof space was entered and inspected where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_roof_space.LEGACY_STRUCTURE": {
       "screenId": "val_roof_space",
       "text": "The roof structure is of {LIST} construction, which is consistent with the original building specification for a property of this age and type.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_roof_space.LIMITED": {
       "screenId": "val_roof_space",
       "text": "The inspection of the roof space was limited by {LIST}, which prevented a full examination of all areas.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_roof_space.LIMITED_CONCEALED": {
       "screenId": "val_roof_space",
       "text": "Concealed defects may exist in those areas that could not be inspected.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_chimney_breasts.ARE": {
       "screenId": "val_chimney_breasts",
       "text": "The chimney breasts within the property are {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_chimney_breasts.NO_VENTS_RISK": {
       "screenId": "val_chimney_breasts",
       "text": "Where chimney breasts have been sealed without adequate ventilation, there is a significant risk of condensation and dampness accumulating within the redundant flue.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_chimney_breasts.NO_VENTS_GRILLES": {
       "screenId": "val_chimney_breasts",
       "text": "Appropriate ventilation grilles should be installed to each sealed fireplace opening to ensure adequate air circulation.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_chimney_breasts.REMOVED": {
       "screenId": "val_chimney_breasts",
       "text": "Where chimney breasts have been removed at lower levels, your legal adviser should confirm that Building Regulations approval was obtained for the works and that adequate structural support has been provided to the remaining chimney stack and breast above.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_external_joinery.LEGACY_FRAME_GLAZING": {
       "screenId": "val_external_joinery",
@@ -6095,26 +6127,30 @@
       "allowedTokens": [
         "{FRAMES}",
         "{GLAZING}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_external_joinery.LEGACY_FRAME": {
       "screenId": "val_external_joinery",
       "text": "The windows and external joinery are of {FRAMES} frame construction.",
       "allowedTokens": [
         "{FRAMES}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_external_joinery.LEGACY_GLAZING": {
       "screenId": "val_external_joinery",
       "text": "The windows and external joinery are of {GLAZING}.",
       "allowedTokens": [
         "{GLAZING}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_external_joinery.LEGACY_INSPECTED": {
       "screenId": "val_external_joinery",
       "text": "The windows were inspected from both the interior and exterior of the property where accessible.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_damp_meter.LEGACY_FOUND_METER": {
       "screenId": "val_damp_meter",
@@ -6160,171 +6196,202 @@
       "text": "Evidence of {LIST} was noted during the inspection.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_timber_defects.SERIOUS": {
       "screenId": "val_timber_defects",
       "text": "This is a potentially serious defect which, if left untreated, may spread and cause significant damage to the building fabric.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_timber_defects.SPECIALIST": {
       "screenId": "val_timber_defects",
       "text": "A specialist timber and damp report is strongly recommended before exchange of contracts to establish the full extent of the defect, the risk of spread, and the cost of remedial treatment.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_electric_material.WIRING": {
       "screenId": "val_electric_material",
       "text": "Where visible, the electrical wiring is {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_electric_material.WIRING_LIMITED": {
       "screenId": "val_electric_material",
       "text": "Only a limited visual inspection of the electrical installation was possible, as the majority of the wiring is concealed within the building fabric.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_electric_material.AGE": {
       "screenId": "val_electric_material",
       "text": "The electrical installation appears {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_electric_material.AGE_EICR": {
       "screenId": "val_electric_material",
       "text": "A current Electrical Installation Condition Report (EICR), carried out by a competent electrician registered with an appropriate Part P scheme, should be obtained to confirm the safety and adequacy of the installation.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_gas.MAINS": {
       "screenId": "val_gas",
       "text": "The property is connected to mains gas supply.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_gas.MAINS_NOT_TESTED": {
       "screenId": "val_gas",
       "text": "The gas installation was not tested as part of this inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_gas.MAINS_CERTIFICATE": {
       "screenId": "val_gas",
       "text": "A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained to confirm the safety and adequacy of the installation.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_gas.NONE": {
       "screenId": "val_gas",
       "text": "The property does not have a gas supply connected at the present time.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_gas.OTHER": {
       "screenId": "val_gas",
       "text": "The gas supply is {SUPPLY}.",
       "allowedTokens": [
         "{SUPPLY}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_gas.OTHER_CERTIFICATE": {
       "screenId": "val_gas",
       "text": "A current Gas Safety Certificate, issued by a Gas Safe registered engineer, should be obtained.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.MAINS": {
       "screenId": "val_water",
       "text": "The property is connected to mains water supply.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.MAINS_NOT_TESTED": {
       "screenId": "val_water",
       "text": "The water supply system was not tested as part of this inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.PRIVATE": {
       "screenId": "val_water",
       "text": "The property is served by a private water supply.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.PRIVATE_LEGAL": {
       "screenId": "val_water",
       "text": "Your legal adviser should confirm the adequacy, quality, and any regulatory requirements associated with the private supply, including water testing and maintenance obligations.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_water.OTHER": {
       "screenId": "val_water",
       "text": "The water supply is {SUPPLY}.",
       "allowedTokens": [
         "{SUPPLY}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_water.OTHER_LEGAL": {
       "screenId": "val_water",
       "text": "Your legal adviser should confirm the terms and adequacy of this supply.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.FUEL": {
       "screenId": "val_hot_water_central_heating",
       "text": "The hot water and central heating system is fuelled by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.HEAT": {
       "screenId": "val_hot_water_central_heating",
       "text": "Heat is distributed throughout the property by {LIST}.",
       "allowedTokens": [
         "{LIST}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.NO_HEATING": {
       "screenId": "val_hot_water_central_heating",
       "text": "No central heating system is installed within the property at the present time.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.COVERAGE": {
       "screenId": "val_hot_water_central_heating",
       "text": "The system provides {COVERAGE} central heating coverage to the accommodation.",
       "allowedTokens": [
         "{COVERAGE}"
-      ]
+      ],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.NOT_TESTED": {
       "screenId": "val_hot_water_central_heating",
       "text": "The heating system was not tested as part of this inspection.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.SERVICE_RECORD": {
       "screenId": "val_hot_water_central_heating",
       "text": "A current service record should be obtained to confirm the system has been regularly maintained.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_hot_water_central_heating.SERVICED_ANNUALLY": {
       "screenId": "val_hot_water_central_heating",
       "text": "The boiler and associated system should be serviced annually by a suitably qualified engineer in accordance with the manufacturer's instructions and current regulations.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.MAINS_NOTED": {
       "screenId": "val_smoke_detectors",
       "text": "Mains-powered smoke detectors were noted to be installed within the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.MAINS_TESTING": {
       "screenId": "val_smoke_detectors",
       "text": "The detectors should be tested regularly in accordance with the manufacturer's guidelines and replaced in accordance with the recommended service life.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.MAINS_CO": {
       "screenId": "val_smoke_detectors",
       "text": "Carbon monoxide detectors should also be installed where gas or solid fuel appliances are present.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.NOT_CONFIRMED": {
       "screenId": "val_smoke_detectors",
       "text": "I was unable to confirm the presence of mains-powered smoke detectors within the property.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.val_smoke_detectors.NOT_CONFIRMED_RECOMMEND": {
       "screenId": "val_smoke_detectors",
       "text": "It is strongly recommended that appropriate smoke detectors are installed on every floor, along with carbon monoxide detectors where gas or solid fuel appliances are present, in accordance with current Building Regulations and fire safety guidance.",
-      "allowedTokens": []
+      "allowedTokens": [],
+      "retired": true
     },
     "VB.overall_condition.OVERALL_CONDITION": {
       "screenId": "overall_condition",
@@ -6335,64 +6402,64 @@
     },
     "VB.valuation.PURCHASE_PRICE": {
       "screenId": "valuation",
-      "text": "Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of {AMOUNT} appears reasonable in current market conditions.",
+      "text": "Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of {AMOUNT} appears reasonable in current market conditions.",
       "allowedTokens": [
         "{AMOUNT}"
       ]
     },
     "VB.valuation.ESTIMATED_VALUE": {
       "screenId": "valuation",
-      "text": "The pre-inspection estimated value provided to us was {AMOUNT}.",
+      "text": "",
       "allowedTokens": [
         "{AMOUNT}"
       ]
     },
     "VB.valuation.OPEN_MARKET_VALUE": {
       "screenId": "valuation",
-      "text": "In my opinion, the open market value of the property, subject to the assumptions, special assumptions, and conditions set out in this report, is considered to be adequate security for the proposed mortgage advance.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.valuation.OPEN_MARKET_VALUE_PURPOSE": {
       "screenId": "valuation",
-      "text": "The valuation opinion is provided for the stated purpose and remains subject to the assumptions, special assumptions, and limiting conditions in this report.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.valuation.SHARE_VALUE": {
       "screenId": "valuation",
-      "text": "The value attributable to the applicant's share of the property is assessed at {AMOUNT}.",
+      "text": "",
       "allowedTokens": [
         "{AMOUNT}"
       ]
     },
     "VB.valuation.SHARE_PERCENT": {
       "screenId": "valuation",
-      "text": "The applicant's share represents {PERCENT}% of the whole property.",
+      "text": "",
       "allowedTokens": [
         "{PERCENT}"
       ]
     },
     "VB.valuation.AFTER_WORKS": {
       "screenId": "valuation",
-      "text": "The estimated market value of the property following satisfactory completion of the recommended essential repair works is {AMOUNT}.",
+      "text": "",
       "allowedTokens": [
         "{AMOUNT}"
       ]
     },
     "VB.valuation.RETENTION": {
       "screenId": "valuation",
-      "text": "A retention of {AMOUNT} is recommended to cover the cost of the essential repair works identified in this report.",
+      "text": "",
       "allowedTokens": [
         "{AMOUNT}"
       ]
     },
     "VB.valuation.RETENTION_RELEASE": {
       "screenId": "valuation",
-      "text": "The retention should not be released until satisfactory completion of the works has been confirmed.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.valuation.SUITABLE_SECURITY": {
       "screenId": "valuation",
-      "text": "In my opinion, the property provides suitable security for mortgage lending purposes, subject to the conditions and recommendations set out in this report.",
+      "text": "",
       "allowedTokens": []
     },
     "VB.valuation.REINSTATEMENT_DEFINITION": {
@@ -6410,16 +6477,1113 @@
       "text": "The estimated reinstatement cost for this property is {AMOUNT}.",
       "allowedTokens": [
         "{AMOUNT}"
-      ]
+      ],
+      "retired": true
     },
     "VB.valuation.HIGHER_REINSTATEMENT": {
       "screenId": "valuation",
-      "text": "The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.",
+      "text": "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.",
       "allowedTokens": []
     },
     "VB.scan_floor_plan.SCANNED": {
       "screenId": "scan_floor_plan",
       "text": "Floor plan scanned during the valuation inspection.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_stacks.E1_STACK_CONSTRUCTION": {
+      "screenId": "activity_outside_property_stacks",
+      "text": "Description: The chimney stack(s) are constructed of {CS_STACK_CONSTRUCTION}.",
+      "allowedTokens": [
+        "{CS_STACK_CONSTRUCTION}"
+      ]
+    },
+    "VB.activity_outside_property_stacks.E1_STACK_APPEARANCE": {
+      "screenId": "activity_outside_property_stacks",
+      "text": "Some or all the stacks are {CS_STACK_APPEARANCE}.",
+      "allowedTokens": [
+        "{CS_STACK_APPEARANCE}"
+      ]
+    },
+    "VB.activity_outside_property_stacks.E1_STACK_DUMMY": {
+      "screenId": "activity_outside_property_stacks",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_stacks.E1_STACK_POTS": {
+      "screenId": "activity_outside_property_stacks",
+      "text": "",
+      "allowedTokens": [
+        "{CS_STACK_POT_TYPES}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout.E2_DESC_PITCHED": {
+      "screenId": "outside_property_about_roof_layout",
+      "text": "Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.",
+      "allowedTokens": [
+        "{RC_LOCATION}",
+        "{RC_MATERIAL}",
+        "{RC_TYPE}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout.E2_COND_PITCHED": {
+      "screenId": "outside_property_about_roof_layout",
+      "text": "Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RC_TYPE_CONDITION}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout.E2_OLD_PITCHED": {
+      "screenId": "outside_property_about_roof_layout",
+      "text": "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout.E2_ASBESTOS_PITCHED": {
+      "screenId": "outside_property_about_roof_layout",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__mansard.E2_DESC_MANSARD": {
+      "screenId": "outside_property_about_roof_layout__mansard",
+      "text": "Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.",
+      "allowedTokens": [
+        "{RC_LOCATION}",
+        "{RC_MATERIAL}",
+        "{RC_TYPE}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__mansard.E2_COND_MANSARD": {
+      "screenId": "outside_property_about_roof_layout__mansard",
+      "text": "Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RC_TYPE_CONDITION}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__mansard.E2_OLD_MANSARD": {
+      "screenId": "outside_property_about_roof_layout__mansard",
+      "text": "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__mansard.E2_ASBESTOS_MANSARD": {
+      "screenId": "outside_property_about_roof_layout__mansard",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__flat.E2_FLAT_DESC": {
+      "screenId": "outside_property_about_roof_layout__flat",
+      "text": "Flat roof coverings: The flat roof covering over the building is formed in {RC_MATERIAL}.",
+      "allowedTokens": [
+        "{RC_MATERIAL}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__flat.E2_FLAT_COND": {
+      "screenId": "outside_property_about_roof_layout__flat",
+      "text": "Condition: Where visible, the roof appears in {RC_TYPE_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RC_TYPE_CONDITION}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__flat.E2_FLAT_FELT": {
+      "screenId": "outside_property_about_roof_layout__flat",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__flat.E2_FLAT_NOREPAIR": {
+      "screenId": "outside_property_about_roof_layout__flat",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__flat.E2_FLAT_OLD": {
+      "screenId": "outside_property_about_roof_layout__flat",
+      "text": "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_rwg_about.E3_DESC": {
+      "screenId": "activity_outside_property_rwg_about",
+      "text": "Description: The rainwater goods comprise {RWG_TYPE} gutters, downpipes, and associated fittings.",
+      "allowedTokens": [
+        "{RWG_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_rwg_about.E3_COND": {
+      "screenId": "activity_outside_property_rwg_about",
+      "text": "Condition: Where visible, the rainwater goods appear in {RWG_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{RWG_CONDITION}"
+      ]
+    },
+    "VB.activity_outside_property_rwg_about.E3_ASBESTOS": {
+      "screenId": "activity_outside_property_rwg_about",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_rwg_about.E3_SHARED": {
+      "screenId": "activity_outside_property_rwg_about",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_rwg_about.E3_GENERAL": {
+      "screenId": "activity_outside_property_rwg_about",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_about_wall.E4_DESC_SOLID": {
+      "screenId": "activity_outside_property_main_walls_about_wall",
+      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "allowedTokens": [
+        "{WALL_LOCATION}",
+        "{WALL_THICKNESS}",
+        "{WALL_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall.E4_FINISH_SOLID": {
+      "screenId": "activity_outside_property_main_walls_about_wall",
+      "text": "",
+      "allowedTokens": [
+        "{WALL_FINISHED}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall.E4_COND_SOLID": {
+      "screenId": "activity_outside_property_main_walls_about_wall",
+      "text": "Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION_VALUE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall.E4_PAINTED_SOLID": {
+      "screenId": "activity_outside_property_main_walls_about_wall",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_DESC_CBRICK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "allowedTokens": [
+        "{WALL_LOCATION}",
+        "{WALL_THICKNESS}",
+        "{WALL_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_FINISH_CBRICK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+      "text": "",
+      "allowedTokens": [
+        "{WALL_FINISHED}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_COND_CBRICK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+      "text": "Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION_VALUE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_PAINTED_CBRICK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_DESC_CBLOCK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "allowedTokens": [
+        "{WALL_LOCATION}",
+        "{WALL_THICKNESS}",
+        "{WALL_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_FINISH_CBLOCK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+      "text": "",
+      "allowedTokens": [
+        "{WALL_FINISHED}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_COND_CBLOCK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+      "text": "Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION_VALUE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_PAINTED_CBLOCK": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_DESC_STUD": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "allowedTokens": [
+        "{WALL_LOCATION}",
+        "{WALL_THICKNESS}",
+        "{WALL_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_FINISH_STUD": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+      "text": "",
+      "allowedTokens": [
+        "{WALL_FINISHED}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_COND_STUD": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+      "text": "Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION_VALUE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_PAINTED_STUD": {
+      "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_about_wall__other.E4_DESC_OTHER": {
+      "screenId": "activity_outside_property_main_walls_about_wall__other",
+      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "allowedTokens": [
+        "{WALL_LOCATION}",
+        "{WALL_THICKNESS}",
+        "{WALL_TYPE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__other.E4_FINISH_OTHER": {
+      "screenId": "activity_outside_property_main_walls_about_wall__other",
+      "text": "",
+      "allowedTokens": [
+        "{WALL_FINISHED}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__other.E4_COND_OTHER": {
+      "screenId": "activity_outside_property_main_walls_about_wall__other",
+      "text": "Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION_VALUE}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_about_wall__other.E4_PAINTED_OTHER": {
+      "screenId": "activity_outside_property_main_walls_about_wall__other",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_cladding.E4_CLADDING": {
+      "screenId": "activity_outside_property_main_walls_cladding",
+      "text": "Cladding: The external wall finish or cladding comprises {WALL_CLADDING}.",
+      "allowedTokens": [
+        "{WALL_CLADDING}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_ews1.E4_EWS1": {
+      "screenId": "activity_outside_property_main_walls_ews1",
+      "text": "",
+      "allowedTokens": [
+        "{EWS1_EXTENT}",
+        "{EWS1_TYPES}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_ews1.E4_EWS1_NOT": {
+      "screenId": "activity_outside_property_main_walls_ews1",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_ews1.E4_EWS1_REQ": {
+      "screenId": "activity_outside_property_main_walls_ews1",
+      "text": "EWS1 form required: The external wall construction observed during my inspection indicates that a detailed assessment of the external wall system may be required to confirm compliance with current fire safety requirements. Where required, confirmation of the fire performance of the external wall system can only be provided by a suitably qualified fire safety professional following a detailed assessment and, where applicable, the issue of a valid EWS1 form.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_MOISTURE": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a hand-held electronic moisture meter.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_NODAMP": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_DAMP": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "Damp found: Elevated moisture readings were recorded to sections of the internal wall surfaces that include {DAMP_LOCATIONS}.",
+      "allowedTokens": [
+        "{DAMP_LOCATIONS}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_PEN": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "Penetrating damp cause: This may have been affected by penetrating damp probably caused by {DAMP_CAUSES}. When the problem has been resolved, the wall may need to be repaired.",
+      "allowedTokens": [
+        "{DAMP_CAUSES}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_REPAIR_OPTS": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "",
+      "allowedTokens": [
+        "{DAMP_REPAIRS}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_INVESTIGATE": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_RISING": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_damp.E4_DRAIN": {
+      "screenId": "activity_outside_property_main_walls_damp",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_wall_repairs_near_by_tress.E4_TREES": {
+      "screenId": "activity_outside_property_main_wall_repairs_near_by_tress",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_wall_repairs_near_by_tress.E4_TREE_DEFECTS": {
+      "screenId": "activity_outside_property_main_wall_repairs_near_by_tress",
+      "text": "Tree defects noted: There are trees located close to the property, and I noted defects that may be associated with their influence, including {TREE_DEFECTS}.",
+      "allowedTokens": [
+        "{TREE_DEFECTS}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_0": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Minor subsidence: Diagonally stepped and other similar cracks were noted to the external elevations of the property. Evidence of previous repairs, including localised repointing and repairs to the bay and other wall sections, was also observed.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_1": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Significant subsidence: Significant diagonally stepped and other similar cracks associated with structural movement were noted to the building, the corresponding internal walls, and the party walls.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_2": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection, I cannot be categorical that none has occurred, as all buildings are subject to some degree of movement, such as normal settlement and seasonal thermal or moisture-related movement. It is also possible that evidence of movement, including cracks, may be concealed by floor coverings, decorations, fitted furniture, or other obstructions.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_3": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Normal defects: I noted no evidence of any significant recent or progressive structural movement within the property. However, there are signs that the property has experienced some historic movement, as evidenced by cracking to external and internal wall surfaces, at junctions and around openings.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_RECENT": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from settlement, seasonal soil moisture changes, nearby vegetation, point loading, etc. and this is considered structurally significant.",
+      "allowedTokens": [
+        "{MOVE_CAUSES}",
+        "{MOVE_LOCATIONS}",
+        "{MOVE_WALLS}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_RECURRING": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been affected by previous movement. However, recent cracking suggests that movement may have recurred.",
+      "allowedTokens": [
+        "{MOVE_LOCATIONS_RECURRING}"
+      ]
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_THERMAL": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Differential Thermal Movement: Some of the observed cracking is consistent with differential thermal settlement or movement between the replacement windows and doors and the surrounding wall construction.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_main_walls_movements.E4_MV_RODS": {
+      "screenId": "activity_outside_property_main_walls_movements",
+      "text": "Restraint steel rods: Lateral restraint steel rods have been installed to address previous structural movement. Based on my visual inspection, the installation appears longstanding, and I noted no evidence of recent or progressive movement associated with the areas inspected.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_DESC": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "Description: The windows are formed of {WIN_TYPES} framed units.",
+      "allowedTokens": [
+        "{WIN_TYPES}"
+      ]
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_GLAZING": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "Glazing: The glazing comprises {WIN_GLAZING}.",
+      "allowedTokens": [
+        "{WIN_GLAZING}"
+      ]
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_BS_NO": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_BS_YES": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_CONDITION": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "Condition: Where visible, the windows appear in {WIN_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WIN_CONDITION}"
+      ]
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_VERY_POOR": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_REPLACEMENT": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_OLD_SASH": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_windows_aboutwindow.E5_SEALS": {
+      "screenId": "activity_outside_property_windows_aboutwindow",
+      "text": "",
+      "allowedTokens": [
+        "{SEAL_CONDITION}"
+      ]
+    },
+    "VB.activity_inside_property_loft_converted.F1_LOFT": {
+      "screenId": "activity_inside_property_loft_converted",
+      "text": "Loft converted: The original roof structure has been substantially altered to form the loft conversion, with most structural elements now concealed from view. Consequently, I am unable to comment on the condition of the concealed areas. Your legal advisers must verify that all necessary planning permissions, Building Regulations approvals, and required interim and final inspections were obtained for the conversion before you commit to the purchase.",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_DESC": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "Description: The roof structure is formed in {RS_CONSTRUCTION} construction.",
+      "allowedTokens": [
+        "{RS_CONSTRUCTION}"
+      ]
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_COND": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "Condition: Where visible, the roof structure appears in {RS_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RS_CONDITION}"
+      ]
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_SPRAY": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "Spray foam insulation: Spray foam insulation has been applied to the underside of the roof, fully or partially concealing the roof structure and preventing a full inspection of the roof covering and timbers. This may adversely affect the property's mortgageability, insurability and future saleability, as many lenders and insurers require specialist reports or removal of the insulation before accepting the property.",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_WATER": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_SOILPIPE": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_about_roof_structure.F1_GENERAL": {
+      "screenId": "activity_inside_property_about_roof_structure",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_repair_timber_rot.F1_ROT": {
+      "screenId": "activity_inside_property_repair_timber_rot",
+      "text": "Timber Decay: Evidence of {TIMBER_DECAY} timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
+      "allowedTokens": [
+        "{TIMBER_DECAY}"
+      ]
+    },
+    "VB.activity_inside_property_repair_insect_infestation.F1_WB_NO": {
+      "screenId": "activity_inside_property_repair_insect_infestation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_repair_insect_infestation.F1_WB_YES": {
+      "screenId": "activity_inside_property_repair_insect_infestation",
+      "text": "Wood Boring Noted: Evidence of {WB_ACTIVITY} wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates.",
+      "allowedTokens": [
+        "{WB_ACTIVITY}"
+      ]
+    },
+    "VB.inside_property_ceilings_about_ceilings.F2_DESC": {
+      "screenId": "inside_property_ceilings_about_ceilings",
+      "text": "Description: The ceilings are formed in {CEILING_MATERIALS} ceilings. The ceiling finishes comprise {CEILING_FINISHES} finishes.",
+      "allowedTokens": [
+        "{CEILING_FINISHES}",
+        "{CEILING_MATERIALS}"
+      ]
+    },
+    "VB.inside_property_ceilings_about_ceilings.F2_COND": {
+      "screenId": "inside_property_ceilings_about_ceilings",
+      "text": "Condition: Where visible, the ceilings appear in {CEILING_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{CEILING_CONDITION}"
+      ]
+    },
+    "VB.inside_property_ceilings_about_ceilings.F2_LATH": {
+      "screenId": "inside_property_ceilings_about_ceilings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.inside_property_ceilings_about_ceilings.F2_TEXTURED": {
+      "screenId": "inside_property_ceilings_about_ceilings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.inside_property_ceilings_about_ceilings.F2_GENERAL": {
+      "screenId": "inside_property_ceilings_about_ceilings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_wap_walls.F3_DESC": {
+      "screenId": "activity_inside_property_wap_walls",
+      "text": "Description: The walls are formed of {WALL_CONSTRUCTION} construction.",
+      "allowedTokens": [
+        "{WALL_CONSTRUCTION}",
+        "{WALL_FINISH}"
+      ]
+    },
+    "VB.activity_inside_property_wap_walls.F3_COND": {
+      "screenId": "activity_inside_property_wap_walls",
+      "text": "Condition: Where visible, the walls and partitions appear in {WALL_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{WALL_CONDITION}"
+      ]
+    },
+    "VB.activity_inside_property_wap_walls.F3_LATH": {
+      "screenId": "activity_inside_property_wap_walls",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_wap_walls.F3_TEXTURED": {
+      "screenId": "activity_inside_property_wap_walls",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_wap_walls.F3_GENERAL": {
+      "screenId": "activity_inside_property_wap_walls",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_in_side_property_floors_about_floor.F4_DESC": {
+      "screenId": "activity_in_side_property_floors_about_floor",
+      "text": "Description: The floors are formed in {FLOOR_CONSTRUCTION} construction.",
+      "allowedTokens": [
+        "{FLOOR_CONSTRUCTION}",
+        "{FLOOR_FINISHES}"
+      ]
+    },
+    "VB.activity_in_side_property_floors_about_floor.F4_COND": {
+      "screenId": "activity_in_side_property_floors_about_floor",
+      "text": "Condition: Where visible, the floors appear in {FLOOR_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{FLOOR_CONDITION}"
+      ]
+    },
+    "VB.activity_in_side_property_floors_about_floor.F4_GENERAL": {
+      "screenId": "activity_in_side_property_floors_about_floor",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_WORKTOPS": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "Worktop(s): The {WT_ROOMS} worktops are built from {WORKTOP_MATERIALS} material.",
+      "allowedTokens": [
+        "{WORKTOP_MATERIALS}",
+        "{WT_ROOMS}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_FITTINGS": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "Fittings: The {FT_ROOMS} wall and base units are built from {FITTING_MATERIALS} material.",
+      "allowedTokens": [
+        "{FITTING_MATERIALS}",
+        "{FT_ROOMS}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_COND": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "Condition: Where visible, they appear in {FITTING_CONDITION} condition.",
+      "allowedTokens": [
+        "{FITTING_CONDITION}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_SINK": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": [
+        "{SINK_CONDITION}",
+        "{SINK_MATERIAL}",
+        "{SINK_ROOMS}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_APPLIANCES": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": [
+        "{APPLIANCES}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_EXTRACTOR": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": [
+        "{EXTRACTOR_STATE}"
+      ]
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_GENERAL": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_service_about_electricity.G1_METER": {
+      "screenId": "activity_service_about_electricity",
+      "text": "Meter: There is a mains electricity supply connected to the property, and the meter unit is located {ELE_METER_LOCATION}.",
+      "allowedTokens": [
+        "{ELE_METER_LOCATION}"
+      ]
+    },
+    "VB.activity_service_about_electricity.G1_METER_NF": {
+      "screenId": "activity_service_about_electricity",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_service_about_electricity.G1_CU": {
+      "screenId": "activity_service_about_electricity",
+      "text": "Consumer unit: There is a consumer unit(s) installed {ELE_CU_LOCATION}.",
+      "allowedTokens": [
+        "{ELE_CU_LOCATION}"
+      ]
+    },
+    "VB.activity_service_about_electricity.G1_CU_NF": {
+      "screenId": "activity_service_about_electricity",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_service_about_electricity.G1_RCD": {
+      "screenId": "activity_service_about_electricity",
+      "text": "",
+      "allowedTokens": [
+        "{ELE_RCD}"
+      ]
+    },
+    "VB.activity_service_about_electricity.G1_DATED": {
+      "screenId": "activity_service_about_electricity",
+      "text": "Dated or Old: The installation appears to comprise dated or older electrical components and would require upgrading to current standards.",
+      "allowedTokens": []
+    },
+    "VB.activity_service_about_electricity.G1_GENERAL": {
+      "screenId": "activity_service_about_electricity",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_main_gas.G2_SMELL": {
+      "screenId": "activity_services_main_gas",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_main_gas.G2_CAPPED": {
+      "screenId": "activity_services_main_gas",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_main_gas.G2_METER": {
+      "screenId": "activity_services_main_gas",
+      "text": "Gas meter: There is a mains gas connection to the property, and the meter unit is located {GAS_METER_LOCATION}.",
+      "allowedTokens": [
+        "{GAS_METER_LOCATION}"
+      ]
+    },
+    "VB.activity_services_main_gas.G2_METER_NF": {
+      "screenId": "activity_services_main_gas",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_main_gas.G2_DATED": {
+      "screenId": "activity_services_main_gas",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_oil.G2_OIL": {
+      "screenId": "activity_services_oil",
+      "text": "Oil tank: The property is served by an oil-fired heating system with a {OIL_TANK_TYPE} storage tank located at the {OIL_TANK_LOCATION}.",
+      "allowedTokens": [
+        "{OIL_TANK_LOCATION}",
+        "{OIL_TANK_TYPE}"
+      ]
+    },
+    "VB.activity_services_oil.G2_OLD_TANK": {
+      "screenId": "activity_services_oil",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_main_water.G3_STOPCOCK": {
+      "screenId": "activity_services_water_main_water",
+      "text": "Stopcock found: There is an independent mains water supply to the property. The stopcock within the property is located {WATER_STOPCOCK_LOCATION}.",
+      "allowedTokens": [
+        "{WATER_STOPCOCK_LOCATION}"
+      ]
+    },
+    "VB.activity_services_water_main_water.G3_NOT_FOUND": {
+      "screenId": "activity_services_water_main_water",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_main_water.G3_LEAD": {
+      "screenId": "activity_services_water_main_water",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.G4_NO_HEATING": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.G4_NOT_FOUND": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.G4_COMMUNAL": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.G4_BOILER": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Boiler: The property is heated by a {HEAT_BOILER_TYPE} that is installed in {HEAT_BOILER_LOCATION}.",
+      "allowedTokens": [
+        "{HEAT_BOILER_LOCATION}",
+        "{HEAT_BOILER_TYPE}"
+      ],
+      "retired": true
+    },
+    "VB.activity_services_heating_about_heating.G4_EMITTERS": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": [
+        "{HEAT_EMITTERS}"
+      ]
+    },
+    "VB.activity_services_heating_about_heating.G4_ROOM_HEATERS": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": [
+        "{HEAT_ROOM_HEATERS}"
+      ]
+    },
+    "VB.activity_services_heating_about_heating.G4_OLD_BOILER": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.G4_FORCED_AIR": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Forced Air Heating: The property is heated by a forced air heating system with the main unit located in the {HEAT_FORCED_AIR_LOCATION}. Warm air is distributed throughout the property via a network of ducts and vents. The installation was inspected visually only, and no operational testing or assessment of efficiency was undertaken. The property must be maintained in the normal way.",
+      "allowedTokens": [
+        "{HEAT_FORCED_AIR_LOCATION}"
+      ],
+      "retired": true
+    },
+    "VB.activity_services_heating_about_heating.G4_ASHP": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Air Source Heat Pump: The property is heated by an air source heat pump with the internal unit located in the {HEAT_ASHP_INTERNAL_LOC} and the external unit located to the {HEAT_ASHP_EXTERNAL_LOC} of the property. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
+      "allowedTokens": [
+        "{HEAT_ASHP_EXTERNAL_LOC}",
+        "{HEAT_ASHP_INTERNAL_LOC}"
+      ],
+      "retired": true
+    },
+    "VB.activity_services_heating_about_heating.G4_GSHP": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Ground Source Heat Pump: The property is heated by a ground source heat pump with the internal unit located in the {HEAT_GSHP_INTERNAL_LOC}. The associated ground collectors or boreholes are below ground and could not be inspected. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
+      "allowedTokens": [
+        "{HEAT_GSHP_INTERNAL_LOC}"
+      ],
+      "retired": true
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_NOT_FOUND": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_COMMUNAL": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_BOILER": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "Water heating: The hot water is provided by the {HEAT_WATER_BOILER_TYPE} that is installed in the {HEAT_WATER_BOILER_LOCATION}.",
+      "allowedTokens": [
+        "{HEAT_WATER_BOILER_LOCATION}",
+        "{HEAT_WATER_BOILER_TYPE}"
+      ]
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_IMMERSION": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "Electric Immersion: The hot water is provided by an insulated cylinder located in the {HEAT_CYLINDER_LOCATION}. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
+      "allowedTokens": [
+        "{HEAT_CYLINDER_LOCATION}"
+      ]
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_POOR_INS": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_POINT_OF_USE": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_SEPTIC": {
+      "screenId": "activity_services_drainage",
+      "text": "Septic Tank: The property is connected to a septic tank.",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_CESSPIT": {
+      "screenId": "activity_services_drainage",
+      "text": "Septic Tank: The property is connected to a cesspit.",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_PUBLIC": {
+      "screenId": "activity_services_drainage",
+      "text": "Septic Tank: The property is connected to a public sewer.",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_NO_DEFECTS": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_CHAMBER": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": [
+        "{DRAIN_CHAMBER_FINDING}"
+      ]
+    },
+    "VB.activity_services_drainage.G6_NOT_INSPECTED": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_SHARED": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_SVP": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": [
+        "{DRAIN_SVP_LOCATION}",
+        "{DRAIN_SVP_MATERIAL}"
+      ]
+    },
+    "VB.activity_services_drainage.G6_SVP_VISIBLE": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": [
+        "{DRAIN_SVP_VISIBLE_IN}"
+      ]
+    },
+    "VB.activity_outside_property_stacks.E1L_NUMBER": {
+      "screenId": "activity_outside_property_stacks",
+      "text": "",
+      "allowedTokens": [
+        "{CS_NUMBER}"
+      ]
+    },
+    "VB.activity_outside_property_condition.E1L_CONDITION": {
+      "screenId": "activity_outside_property_condition",
+      "text": "Condition: Where visible, the chimney stack(s) appear in {CS_STACK_CONDITION} condition, consistent with their age and construction.",
+      "allowedTokens": [
+        "{CS_STACK_CONDITION}"
+      ]
+    },
+    "VB.activity_outside_property_condition.E1L_NOREPAIR": {
+      "screenId": "activity_outside_property_condition",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_limitation.E0_GROUND": {
+      "screenId": "activity_outside_property_limitation",
+      "text": "My inspection of the exterior was carried out from ground level and other reasonably accessible positions.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_limitation.E0_VANTAGE": {
+      "screenId": "activity_outside_property_limitation",
+      "text": "My inspection was restricted by the surrounding elements, including the layout of the area, and available vantage points from which I was able to view the property.",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_limitation.E0_LIMITED": {
+      "screenId": "activity_outside_property_limitation",
+      "text": "",
+      "allowedTokens": [
+        "{E0_LIMITS}"
+      ]
+    },
+    "VB.activity_outside_property_limitation.E0_RESTRICTED": {
+      "screenId": "activity_outside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_outside_property_limitation.E0_BINOCULARS": {
+      "screenId": "activity_outside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_CONCEALED": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_ROOFSPACE": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_MOISTURE": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_VISUAL": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_LIMITED": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "The inspection of the internal accommodation was limited by {F0_LIMITS}.",
+      "allowedTokens": [
+        "{F0_LIMITS}"
+      ]
+    },
+    "VB.activity_inside_property_limitation.F0_ROOFAVAIL": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_inside_property_limitation.F0_RNFI": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": [
+        "{F0_RNFI_REASONS}"
+      ]
+    },
+    "VB.activity_inside_property_limitation.F0_UNSAFE": {
+      "screenId": "activity_inside_property_limitation",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.general_details.STATUS": {
+      "screenId": "general_details",
+      "text": "Status: At the time of my inspection, the property was {STATUS}.",
+      "allowedTokens": [
+        "{STATUS}"
+      ]
+    },
+    "VB.general_details.FINISHES": {
+      "screenId": "general_details",
+      "text": "At the time of the inspection, the property is {FINISHES}, and the floors are {CARPETED}.",
+      "allowedTokens": [
+        "{CARPETED}",
+        "{FINISHES}"
+      ]
+    },
+    "VB.general_details.FINISHES_ONLY": {
+      "screenId": "general_details",
+      "text": "At the time of the inspection, the property is {FINISHES}.",
+      "allowedTokens": [
+        "{FINISHES}"
+      ]
+    },
+    "VB.general_details.FLOORS_ONLY": {
+      "screenId": "general_details",
+      "text": "At the time of the inspection, the floors are {CARPETED}.",
+      "allowedTokens": [
+        "{CARPETED}"
+      ]
+    },
+    "VB.general_details.CONCRETE_ADVISORY": {
+      "screenId": "general_details",
+      "text": "Concrete/Precast Concrete Walls: Where the property is of concrete or precast concrete panel construction, some lenders may regard this as non-standard forms of construction. Consequently, the availability of mortgage finance may be more limited than for traditionally constructed properties. Further enquiries to your lender or broker are recommended.",
+      "allowedTokens": []
+    },
+    "VB.accommodation_summary.GARAGE": {
+      "screenId": "accommodation_summary",
+      "text": "Garage: The property comes with {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.OUTBUILDING": {
+      "screenId": "accommodation_summary",
+      "text": "Outbuilding: The external structures on the grounds include {LIST}.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.accommodation_summary.GARDEN_AREAS": {
+      "screenId": "accommodation_summary",
+      "text": "The property benefits from garden areas to the {LIST} of the property.",
+      "allowedTokens": [
+        "{LIST}"
+      ]
+    },
+    "VB.general_details.PARTY_NONE": {
+      "screenId": "general_details",
+      "text": "I am not aware of any conflict of interest in this instruction as defined by the current RICS Valuations Professional Standards incorporating the RICS Valuation - Global Professional Standards and the RICS Rules of Conduct. Should any conflict become apparent before completion of the inspection or report, you will be informed immediately.",
+      "allowedTokens": []
+    },
+    "VB.general_details.PARTY_CONFLICT": {
+      "screenId": "general_details",
+      "text": "I suspect that a conflict-of-interest issue may exist in this transaction as defined by current RICS Valuation Standards and the RICS Rules of Conduct. I am known to one or more persons connected to the property owner or to an interest in the property.",
+      "allowedTokens": []
+    },
+    "VB.activity_services_heating_about_heating.BOILER_CLIENT": {
+      "screenId": "activity_services_heating_about_heating",
+      "text": "Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.",
+      "allowedTokens": [
+        "{LOCATION}",
+        "{TYPE}"
+      ]
+    },
+    "VB.valuation.REINSTATEMENT_COST": {
+      "screenId": "valuation",
+      "text": "Reinstatement cost: {AMOUNT}.",
+      "allowedTokens": [
+        "{AMOUNT}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_DESC_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.",
+      "allowedTokens": [
+        "{RC_LOCATION}",
+        "{RC_MATERIAL}",
+        "{RC_TYPE}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_COND_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RC_TYPE_CONDITION}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_OLD_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__other.E2_ASBESTOS_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "",
       "allowedTokens": []
     }
   }
