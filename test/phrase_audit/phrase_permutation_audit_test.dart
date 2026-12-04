@@ -706,6 +706,11 @@ bool Function(String) composedValuationMatcher(ValuationPhraseCatalog catalog) {
   final fixed = <String>{};
   for (final t in catalog.templates.values) {
     if (t.retired || t.text.trim().isEmpty) continue;
+    // The client's wall list reads "... concrete walls / precast concrete panels": the panels are not "walls" (1 Dec 2026).
+    // The engine drops the word for that one type, so that exact sentence is approved with the template it comes from.
+    if (t.text.contains('{WALL_TYPE} walls.')) {
+      fixed.add(normalizeForMatch(t.text.replaceFirst('{WALL_TYPE} walls.', 'precast concrete panels.')));
+    }
     final r = templateToRegex(t.text);
     if (r != null) {
       // A filled-in token never runs across the end of a sentence, so one template cannot swallow an invented sentence.
