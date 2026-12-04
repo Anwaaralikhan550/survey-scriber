@@ -1,3 +1,5 @@
+import '../../property_inspection/domain/option_labels.dart';
+
 /// Screens the client folded into one (marked file "Valuation Edit Dec3.docx", 3 Dec 2026).
 ///
 /// Each entry is a screen of the Valuation form and the screens it now holds, in the order of the form, the screen itself
@@ -32,7 +34,29 @@ const Map<String, List<String>> kValuationMergedScreens = {
     'activity_outside_property_main_wall_repairs_near_by_tress',
     'val_wall_tie_corrosion',
   ],
+  // Roof Covering: one screen, the roof type (Pitched, Mansard, Other) is a list on it; Flat Roof and Flashings are subs.
+  kValuationRoofScreen: [kValuationRoofScreen, _roofPitched, _roofMansard, _roofFlat, 'val_flashings'],
 };
+
+/// The Roof Covering screen of the Valuation form (client, 3 Dec 2026).
+const String kValuationRoofScreen = 'outside_property_roof_covering';
+
+const String _roofPitched = 'outside_property_about_roof_layout';
+const String _roofMansard = 'outside_property_about_roof_layout__mansard';
+const String _roofOther = 'outside_property_about_roof_layout__other';
+const String _roofFlat = 'outside_property_about_roof_layout__flat';
+
+/// The Flat Roof screen's fields that share an id with the Pitched ones: the id the rules use -> the id on Roof Covering.
+const Map<String, String> kValuationRoofFlatFields = {
+  'label_rc_material': 'label_rc_material_flat',
+  'cb_other_78': 'cb_other_78_flat',
+  'etRoofMaterialOther': 'etRoofMaterialOther_flat',
+  'actv_condition': 'actv_condition_flat',
+  'cb_old_roof_covering': 'cb_old_roof_covering_flat',
+};
+
+/// Held screen -> its fields that have another id on the screen that holds it (rule id -> id on that screen).
+const Map<String, Map<String, String>> kValuationRenamedFields = {_roofFlat: kValuationRoofFlatFields};
 
 /// The Main Walls screen of the Valuation form (client, 3 Dec 2026): the wall type, then Cladding, EWS1, Damp, Movements,
 /// Nearby Tree and Wall Tie Corrosion as subs.
@@ -89,12 +113,30 @@ List<String> valuationAbsorbedScreens(String screenId) {
 /// Walls prints the one construction screen its wall type stands for (the Other construction rules when no type is
 /// chosen: its description needs the type's words, the rest prints on its own fields), then each sub.
 List<String> valuationSourcesFor(String screenId, Map<String, String> answers) {
+  if (screenId == kValuationRoofScreen) {
+    // The roof type picks the rules of its screen; with no type the Other roof rules print what needs no type (the
+    // condition, the old covering). The flat roof and the flashings print on their own fields.
+    final type = (answers['actv_roof_type'] ?? '').trim();
+    return [if (type == 'Pitched') _roofPitched else if (type == 'Mansard') _roofMansard else _roofOther, _roofFlat, 'val_flashings'];
+  }
   if (screenId != kValuationWallsScreen) return kValuationMergedScreens[screenId] ?? [screenId];
   final type = (answers['actv_wall_type'] ?? '').trim();
   return [kValuationWallTypeScreens[type] ?? _wallsOther, ..._wallSubScreens];
 }
 
 bool _hasAnswers(Map<String, String>? m) => m != null && m.isNotEmpty;
+
+/// [rules] ids -> the ids the held screen's fields have on the screen that holds it (keys of [kValuationRenamedFields]).
+Map<String, String> _renamedBack(String heldScreen) => {
+      for (final e in (kValuationRenamedFields[heldScreen] ?? const <String, String>{}).entries) e.value: e.key,
+    };
+
+/// The answers the rules of held screen [source] read, from [answers] of the screen that holds it: the ids it had to change
+/// are put back.
+Map<String, String> valuationAnswersFor(String source, Map<String, String> answers) {
+  final back = _renamedBack(source);
+  return back.isEmpty ? answers : OptionLabels.withIds(answers, back);
+}
 
 /// [own] (what is saved on the screen itself) plus what a survey saved before the merge holds on the screens the form
 /// folded into it. A field that has its own saved answer keeps it, so a box the surveyor cleared stays cleared.
@@ -106,6 +148,7 @@ Map<String, String> mergeValuationAnswers(
   final sources = valuationAbsorbedScreens(screenId);
   if (sources.isEmpty) return own;
   if (screenId == kValuationWallsScreen) return _mergeWalls(own, absorbed);
+  if (screenId == kValuationRoofScreen) return _mergeRoof(own, absorbed);
   final out = Map<String, String>.from(own);
   for (final source in sources) {
     final old = absorbed[source];
@@ -146,6 +189,36 @@ Map<String, String> _mergeWalls(Map<String, String> own, Map<String, Map<String,
     final old = absorbed[screen];
     if (old == null) continue;
     for (final e in old.entries) {
+      out.putIfAbsent(e.key, () => e.value);
+    }
+  }
+  return out;
+}
+
+/// Roof Covering: the Pitched and the Mansard screens had the same fields, so the roof type is the screen that held answers
+/// (Pitched first) and its fields are taken from it alone; once Roof Covering has answers of its own nothing of them is taken
+/// over. The Flat Roof fields that share an id with them come over under the ids they have on Roof Covering. Flashings come
+/// over as they are.
+Map<String, String> _mergeRoof(Map<String, String> own, Map<String, Map<String, String>> absorbed) {
+  final out = Map<String, String>.from(own);
+  if (own.isEmpty) {
+    for (final entry in const {_roofPitched: 'Pitched', _roofMansard: 'Mansard'}.entries) {
+      final old = absorbed[entry.key];
+      if (!_hasAnswers(old)) continue;
+      out.addAll(old!);
+      out['actv_roof_type'] = entry.value;
+      break;
+    }
+  }
+  final flat = absorbed[_roofFlat];
+  if (flat != null) {
+    for (final e in flat.entries) {
+      out.putIfAbsent(kValuationRoofFlatFields[e.key] ?? e.key, () => e.value);
+    }
+  }
+  final flashings = absorbed['val_flashings'];
+  if (flashings != null) {
+    for (final e in flashings.entries) {
       out.putIfAbsent(e.key, () => e.value);
     }
   }

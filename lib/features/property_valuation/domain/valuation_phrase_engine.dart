@@ -78,9 +78,13 @@ class ValuationPhraseEngine {
     final words = optionLabels.withWords(screenId, answers);
     final held = kValuationMergedScreens[screenId];
     if (held == null) return [(screen: screenId, phrases: _cleanupPhrases(_screenPhrases(screenId, words)))];
-    final engine = ValuationPhraseEngine.catalog(_catalog, optionLabels: optionLabels.alsoFor(held, screenId));
+    final engine = ValuationPhraseEngine.catalog(
+      _catalog,
+      optionLabels: optionLabels.alsoFor(held, screenId, renamed: kValuationRenamedFields),
+    );
     return [
-      for (final id in valuationSourcesFor(screenId, answers)) (screen: id, phrases: _cleanupPhrases(engine._screenPhrases(id, words))),
+      for (final id in valuationSourcesFor(screenId, answers))
+        (screen: id, phrases: _cleanupPhrases(engine._screenPhrases(id, valuationAnswersFor(id, words)))),
     ];
   }
 
@@ -116,8 +120,13 @@ class ValuationPhraseEngine {
     if (held == null) return _screenPhrases(screenId, answers);
     // The rules ask for dropdown words by the id of the screen they were written for: the words chosen for the merged
     // screen apply to each screen it holds.
-    final engine = ValuationPhraseEngine.catalog(_catalog, optionLabels: optionLabels.alsoFor(held, screenId));
-    return [for (final id in valuationSourcesFor(screenId, answers)) ...engine._screenPhrases(id, answers)];
+    final engine = ValuationPhraseEngine.catalog(
+      _catalog,
+      optionLabels: optionLabels.alsoFor(held, screenId, renamed: kValuationRenamedFields),
+    );
+    return [
+      for (final id in valuationSourcesFor(screenId, answers)) ...engine._screenPhrases(id, valuationAnswersFor(id, answers)),
+    ];
   }
 
   /// Client list sentences (13 Nov 2026) come first; surveys saved with the earlier ticks keep
@@ -150,13 +159,20 @@ class ValuationPhraseEngine {
   static const _stacksScreen = 'activity_outside_property_stacks';
   static const _heatingScreen = 'activity_services_heating_about_heating';
   static const _wallsOtherScreen = 'activity_outside_property_main_walls_about_wall__other';
+  static const _roofOtherScreen = 'outside_property_about_roof_layout__other';
 
   /// The client's wall types (solid masonry, cavity, steel frame, concrete, precast concrete panels, other) that have no
   /// screen of their own are a dropdown on the Other walls screen; the Inspection rule words the typed type.
   static Map<String, String> _wallTypeAnswers(String screenId, Map<String, String> answers) {
-    if (screenId != _wallsOtherScreen) return const {};
-    final type = _say(answers, 'actv_wall_type');
-    if (type.isEmpty || !OptionLabels.named(answers, 'actv_wall_type')) return const {};
+    // The Other roof type (client, 3 Dec 2026) is worded the same way: its typed words complete the Pitched sentence.
+    final field = screenId == _wallsOtherScreen
+        ? 'actv_wall_type'
+        : screenId == _roofOtherScreen
+            ? 'actv_roof_type'
+            : null;
+    if (field == null) return const {};
+    final type = _say(answers, field);
+    if (type.isEmpty || !OptionLabels.named(answers, field)) return const {};
     return {'other': type.toLowerCase()};
   }
 

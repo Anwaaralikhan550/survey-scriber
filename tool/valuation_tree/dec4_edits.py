@@ -5,6 +5,7 @@ Each step is idempotent and can be run again. From the repo root:  python tool/v
   D4  Floor, Roof Structure and Walls and Partitions hold their subs (DPC, Sub Floor Vents / Wood Boring, Timber Decay /
       Internal Decorations, Damp)
   D5  Main Walls: one screen with the wall type list and the subs Cladding, EWS1, Damp, Movements, Nearby Tree, Wall Tie
+  D6  Roof Covering: one screen with the roof type list (Pitched, Mansard, Other) and the subs Flat Roof, Flashings
 """
 import json
 import re
@@ -201,6 +202,43 @@ def d5(t):
     t.set(WALLS, 'title', 'Main Walls')
 
 
+ROOF = 'outside_property_roof_covering'
+ROOF_PITCHED = 'outside_property_about_roof_layout'
+ROOF_MANSARD = 'outside_property_about_roof_layout__mansard'
+ROOF_FLAT = 'outside_property_about_roof_layout__flat'
+# the Flat Roof fields that share an id with the Pitched ones get their own id on the merged screen
+FLAT_IDS = ['label_rc_material', 'cb_other_78', 'etRoofMaterialOther', 'actv_condition', 'cb_old_roof_covering']
+
+
+def d6(t):
+    have = ids(t)
+    if ROOF in have or ROOF_PITCHED not in have:
+        return
+    t.remove(ROOF_MANSARD)  # the Mansard screen had the Pitched screen's fields
+    have.discard(ROOF_MANSARD)
+    # Flat Roof: its shared ids change, the heading of the sub goes in front of its fields
+    a, b = t.span(ROOF_FLAT)
+    flat = t.raw[a:b]
+    for fid in FLAT_IDS:
+        old = '"id": "%s"' % fid
+        assert flat.count(old) == 1, fid
+        flat = flat.replace(old, '"id": "%s_flat"' % fid)
+    assert flat.count('"conditionalOn": "cb_other_78"') == 1
+    flat = flat.replace('"conditionalOn": "cb_other_78"', '"conditionalOn": "cb_other_78_flat"')
+    t.raw = t.raw[:a] + flat + t.raw[b:]
+    prepend_field(t, ROOF_FLAT, {'id': 'label_roof_flat', 'label': 'Flat Roof', 'type': 'label'})
+    absorb(t, ROOF_PITCHED, ROOF_FLAT, have)
+    absorb(t, ROOF_PITCHED, 'val_flashings', have)
+    # the roof type list comes first
+    prepend_field(t, ROOF_PITCHED, {
+        'id': 'actv_roof_type_other_text', 'label': 'Other', 'type': 'text', 'conditionalOn': 'actv_roof_type=Other',
+        'conditionalValue': '', 'conditionalMode': 'show'})
+    prepend_field(t, ROOF_PITCHED, {'id': 'actv_roof_type', 'label': 'Roof type', 'type': 'dropdown',
+                                    'options': ['Pitched', 'Mansard', 'Other']})
+    t.set(ROOF_PITCHED, 'id', ROOF)
+    t.set(ROOF, 'title', 'Roof Covering')
+
+
 def d3(t):
     have = ids(t)
     # Chimney Stacks Condition: its two fields (Condition, No repair needed) follow the stack fields; the screen goes
@@ -218,6 +256,7 @@ def main():
     d3(t)
     d4(t)
     d5(t)
+    d6(t)
     t.save()
     print('ok')
 

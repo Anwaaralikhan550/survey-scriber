@@ -197,6 +197,9 @@ const _picksAWrittenSentence = {
   'activity_outside_property_main_walls/actv_wall_type/Cavity brick',
   'activity_outside_property_main_walls/actv_wall_type/Timber frame',
   'activity_outside_property_main_walls/actv_wall_type/Cavity blockwork',
+  // Roof Covering (3 Dec 2026): Pitched and Mansard are worded by their own rules ("the pitched roof covering to ...").
+  'outside_property_roof_covering/actv_roof_type/Pitched',
+  'outside_property_roof_covering/actv_roof_type/Mansard',
   // Condition sentences of the valuation are written in the engine (client, 13 Nov 2026).
 };
 

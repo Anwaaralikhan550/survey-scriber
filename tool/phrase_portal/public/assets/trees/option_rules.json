@@ -778,11 +778,22 @@
     "Reasonable with repair"
    ]
   },
-  "val_flashings": {
+  "outside_property_roof_covering": {
    "actv_condition_flashings": [
     "Good",
     "Reasonable",
     "Fair",
+    "Very poor"
+   ],
+   "actv_roof_type": [
+    "Mansard",
+    "Pitched"
+   ],
+   "actv_condition": [
+    "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
     "Very poor"
    ]
   },
@@ -866,15 +877,6 @@
    "actv_g3_stopcock": [
     "Not found",
     "Stopcock found"
-   ]
-  },
-  "outside_property_about_roof_layout__flat": {
-   "actv_condition": [
-    "Fair",
-    "Good",
-    "Poor",
-    "Reasonable",
-    "Very poor"
    ]
   }
  }

@@ -22,7 +22,7 @@ Map<String, String> _asMerged(String primary, String held, Map<String, String> a
 
 /// Merged screens that print one of the screens they hold (the wall type decides which): what the other held screens would
 /// print for the same answers is not part of the sentences.
-const _oneOfTheHeld = {kValuationWallsScreen};
+const _oneOfTheHeld = {kValuationWallsScreen, kValuationRoofScreen};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -105,6 +105,8 @@ void main() {
             // Before, the Solid brick, Cavity brick, Cavity block and Timber frame screens printed their description with
             // nothing filled in. Main Walls prints it once a wall type is chosen (client list, 3 Dec 2026).
             if (saved.isEmpty && e.key == kValuationWallsScreen) continue;
+            // The Pitched roof screen printed nothing for an empty one, but Roof Covering needs a type for its description.
+            if (saved.isEmpty && e.key == kValuationRoofScreen) continue;
             final answers = _asMerged(e.key, held, saved);
             // The baseline holds the printed sentences of this screen; the screens it is merged with print what they
             // print for the same answers (answers saved by older builds can hold a tick of another of the screens).
@@ -275,6 +277,10 @@ void main() {
         'activity_outside_property_main_walls_movements': {'mv_normal_defects': 'true'},
         'activity_outside_property_main_wall_repairs_near_by_tress': {'actv_trees': 'Tree defects noted'},
         'val_wall_tie_corrosion': {'cb_wall_tie_corrosion': 'true'},
+        'outside_property_about_roof_layout': {'actv_condition': 'Good'},
+        'outside_property_about_roof_layout__mansard': {'actv_condition': 'Fair'},
+        'outside_property_about_roof_layout__flat': {'actv_condition': 'Good', 'cb_mineral_felt': 'true', 'cb_old_roof_covering': 'true'},
+        'val_flashings': {'actv_condition_flashings': 'Good'},
       };
       // The wall type the earlier construction screen stood for is read with the answers.
       const wallType = {
@@ -282,17 +288,24 @@ void main() {
         'activity_outside_property_main_walls_about_wall__cavity_brick_wall': 'Cavity brick',
         'activity_outside_property_main_walls_about_wall__cavity_block_wall': 'Cavity blockwork',
         'activity_outside_property_main_walls_about_wall__cavity_stud_wall': 'Timber frame',
+        'outside_property_about_roof_layout': 'Pitched',
+        'outside_property_about_roof_layout__mansard': 'Mansard',
       };
+      // The Flat Roof fields that share an id with the Pitched ones are read under the id they have on Roof Covering.
+      const flatRead = {'actv_condition': 'actv_condition_flat', 'cb_old_roof_covering': 'cb_old_roof_covering_flat'};
       expect(saved.keys.toSet(), kValuationHeldBy.keys.toSet(), reason: 'a held screen without a case');
       for (final e in saved.entries) {
         final (_, repo) = await open();
         await repo.saveScreenAnswers(surveyId: survey, screenId: e.key, answers: e.value);
         final primary = kValuationHeldBy[e.key]!;
         final shown = await repo.getScreenAnswersMap(survey, primary);
-        final expectedShown = {...e.value, if (wallType.containsKey(e.key)) 'actv_wall_type': wallType[e.key]!};
+        final expectedShown = {
+          for (final f in e.value.entries) (e.key == 'outside_property_about_roof_layout__flat' ? flatRead[f.key] ?? f.key : f.key): f.value,
+          if (wallType.containsKey(e.key)) (e.key.contains('roof') ? 'actv_roof_type' : 'actv_wall_type'): wallType[e.key]!,
+        };
         expect(shown, expectedShown, reason: e.key);
         expect((await repo.getAllAnswersForSurvey(survey))[primary], expectedShown, reason: e.key);
-        expect(engine.buildPhrases(primary, shown), containsAll(engine.buildPhrases(e.key, shown)), reason: e.key);
+        expect(engine.buildPhrases(primary, shown), containsAll(engine.buildPhrases(e.key, e.value)), reason: e.key);
       }
     });
 

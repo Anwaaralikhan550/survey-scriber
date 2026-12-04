@@ -31,10 +31,47 @@ class OptionLabels {
 
   /// These labels also for [screens]: a form screen that holds other screens carries the words an admin chose for its
   /// fields, while the rules still ask by the id of the screen they were written for.
-  OptionLabels alsoFor(Iterable<String> screens, String from) {
+  ///
+  /// [renamed] names, for a held screen, the fields that have another id on the merged screen (rule id -> id on the merged
+  /// screen): the rules of that screen ask for the words of the field by the id they know.
+  OptionLabels alsoFor(
+    Iterable<String> screens,
+    String from, {
+    Map<String, Map<String, String>> renamed = const {},
+  }) {
     final fields = _byScreen[from];
     if (fields == null) return this;
-    return OptionLabels({..._byScreen, for (final s in screens) if (s != from) s: fields});
+    Map<String, Map<String, String>> forScreen(String screen) {
+      final renames = renamed[screen];
+      if (renames == null) return fields;
+      final out = {...fields};
+      renames.forEach((ruleId, mergedId) {
+        final words = fields[mergedId];
+        if (words == null) {
+          out.remove(ruleId);
+        } else {
+          out[ruleId] = words;
+        }
+      });
+      return out;
+    }
+
+    return OptionLabels({..._byScreen, for (final s in screens) if (s != from) s: forScreen(s)});
+  }
+
+  /// [answers] as the rules of a screen read them when its fields have other ids on the screen that holds them: [ids] maps
+  /// the id in [answers] to the id the rules use. The words chosen for an option move with their field.
+  static Map<String, String> withIds(Map<String, String> answers, Map<String, String> ids) {
+    final out = {...answers};
+    ids.forEach((from, to) {
+      out.remove(to);
+      out.remove('$_sayPrefix$to');
+      final value = answers[from];
+      if (value != null) out[to] = value;
+      final words = answers['$_sayPrefix$from'];
+      if (words != null) out['$_sayPrefix$to'] = words;
+    });
+    return out;
   }
 
   /// The words for [value], or [value] itself when it was not renamed.

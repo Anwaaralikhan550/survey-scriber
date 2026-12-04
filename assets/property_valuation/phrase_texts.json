@@ -7559,6 +7559,32 @@
       "allowedTokens": [
         "{AMOUNT}"
       ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_DESC_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.",
+      "allowedTokens": [
+        "{RC_LOCATION}",
+        "{RC_MATERIAL}",
+        "{RC_TYPE}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_COND_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with its age and construction.",
+      "allowedTokens": [
+        "{RC_TYPE_CONDITION}"
+      ]
+    },
+    "VB.outside_property_about_roof_layout__other.E2_OLD_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful life and will need to be stripped and renewed soon. If re-covered in heavier materials the timbers may need to be strengthened to comply with current Building Regulations. Further, although functioning satisfactorily, older roof coverings should be expected to require increased maintenance and eventual replacement as part of their normal service life.",
+      "allowedTokens": []
+    },
+    "VB.outside_property_about_roof_layout__other.E2_ASBESTOS_OTHER": {
+      "screenId": "outside_property_about_roof_layout__other",
+      "text": "",
+      "allowedTokens": []
     }
   }
 }

@@ -70,7 +70,7 @@ void main() {
     final doc = build();
     List<String> ids(String key) => [for (final s in doc.sections.where((s) => s.key == key)) for (final sc in s.screens) sc.screenId];
     expect(ids('E'), containsAll([
-      'activity_outside_property_rwg_about', 'activity_outside_property_stacks',
+      'outside_property_roof_covering', 'activity_outside_property_rwg_about', 'activity_outside_property_stacks',
       'activity_outside_property_main_walls', 'activity_outside_property_windows_aboutwindow',
       'val_decorations_ext', 'val_floor_ext',
     ]));
@@ -94,7 +94,7 @@ void main() {
     expect(ids('S'), ['val_sv_roof', 'val_sv_damp', 'val_sv_other']); // the ones with answers
     expect(ids('valuation_completion'), ['valuation']);
     final outside = doc.sections.firstWhere((s) => s.key == 'E').screens;
-    expect(outside.map((s) => s.title), contains('Roof Covering - Pitched'));
+    expect(outside.map((s) => s.title), contains('Roof Covering'));
     expect(outside.map((s) => s.title), contains('External Decorations/finishes'));
   });
 

@@ -151,14 +151,15 @@ void main() {
   group('A5 three roofs, three sentences', () {
     test('Pitched no longer offers the flat-roof materials; Flat has them', () {
       // 30 Nov 2026: the imported Inspection roof covering screens replace the three old roof screens.
-      final p = screens['outside_property_about_roof_layout']!;
+      // 3 Dec 2026: one Roof Covering screen; the flat-roof materials are the Flat Roof sub, after its heading.
+      final f = screens['outside_property_roof_covering']!;
+      final ids = f.keys.toList();
       for (final gone in ['cb_mineral_felt', 'cb_rubber', 'cb_single_ply_membrane']) {
-        expect(p.keys, isNot(contains(gone)), reason: gone);
+        expect(ids.indexOf(gone), greaterThan(ids.indexOf('label_roof_flat')), reason: gone);
       }
-      final f = screens['outside_property_about_roof_layout__flat']!;
       expect([f['cb_mineral_felt']!['label'], f['cb_rubber']!['label'], f['cb_single_ply_membrane']!['label']],
           ['mineral felt', 'rubber membrane', 'single-ply membrane']);
-      expect(f['etRoofMaterialOther']!['conditionalOn'], 'cb_other_78');
+      expect(f['etRoofMaterialOther_flat']!['conditionalOn'], 'cb_other_78_flat');
       expect(screens.keys, isNot(contains('val_pitched_roof')));
       expect(screens.keys, isNot(contains('val_flat_roof')));
     });

@@ -705,13 +705,31 @@
           ]
         },
         {
-          "id": "outside_property_about_roof_layout",
-          "title": "Roof Covering - Pitched",
+          "id": "outside_property_roof_covering",
+          "title": "Roof Covering",
           "type": "screen",
           "parentId": "outside_property",
           "order": 4,
           "fields": [
             {
+              "id": "actv_roof_type",
+              "label": "Roof type",
+              "type": "dropdown",
+              "options": [
+                "Pitched",
+                "Mansard",
+                "Other"
+              ]
+            },
+            {
+              "id": "actv_roof_type_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "actv_roof_type=Other",
+              "conditionalValue": "",
+              "conditionalMode": "show"
+            },
+            {
               "id": "label_rc_location",
               "label": "Location",
               "type": "label"
@@ -828,145 +846,14 @@
               "id": "cb_old_roof_covering",
               "label": "Old roof covering",
               "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "outside_property_about_roof_layout__mansard",
-          "title": "Roof Covering - Mansard",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 5,
-          "fields": [
+            },
             {
-              "id": "label_rc_location",
-              "label": "Location",
+              "id": "label_roof_flat",
+              "label": "Flat Roof",
               "type": "label"
             },
             {
-              "id": "cb_main_building",
-              "label": "main building",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_extension",
-              "label": "extension",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_loc_porch",
-              "label": "porch",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_bay_window",
-              "label": "bay window",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_22",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "etRoofLocationOther",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_22",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "label_rc_material",
-              "label": "Material",
-              "type": "label"
-            },
-            {
-              "id": "rc_mat_original_clay",
-              "label": "original clay tiles",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_mat_replacement_clay",
-              "label": "replacement clay tiles",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_concrete",
-              "label": "concrete tiles",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_natural",
-              "label": "natural slate",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_mat_artificial_slate",
-              "label": "artificial slate",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_mat_fibre_cement",
-              "label": "fibre cement slates",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_mat_aluminium",
-              "label": "aluminium sheets",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_composite",
-              "label": "composite slate",
-              "type": "checkbox"
-            },
-            {
-              "id": "rc_mat_asbestos_sheet",
-              "label": "asbestos sheet",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_other_78",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "etRoofMaterialOther",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "cb_other_78",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            },
-            {
-              "id": "actv_condition",
-              "label": "Condition",
-              "type": "dropdown",
-              "options": [
-                "Good",
-                "Reasonable",
-                "Fair",
-                "Poor",
-                "Very poor"
-              ]
-            },
-            {
-              "id": "cb_old_roof_covering",
-              "label": "Old roof covering",
-              "type": "checkbox"
-            }
-          ]
-        },
-        {
-          "id": "outside_property_about_roof_layout__flat",
-          "title": "Roof Covering - Flat",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 6,
-          "fields": [
-            {
-              "id": "label_rc_material",
+              "id": "label_rc_material_flat",
               "label": "Material",
               "type": "label"
             },
@@ -1011,20 +898,20 @@
               "type": "checkbox"
             },
             {
-              "id": "cb_other_78",
+              "id": "cb_other_78_flat",
               "label": "Other",
               "type": "checkbox"
             },
             {
-              "id": "etRoofMaterialOther",
+              "id": "etRoofMaterialOther_flat",
               "label": "Other",
               "type": "text",
-              "conditionalOn": "cb_other_78",
+              "conditionalOn": "cb_other_78_flat",
               "conditionalValue": "true",
               "conditionalMode": "show"
             },
             {
-              "id": "actv_condition",
+              "id": "actv_condition_flat",
               "label": "Condition",
               "type": "dropdown",
               "options": [
@@ -1036,10 +923,21 @@
               ]
             },
             {
-              "id": "cb_old_roof_covering",
+              "id": "cb_old_roof_covering_flat",
               "label": "Old roof covering",
               "type": "checkbox"
-            }
+            },
+            { "id": "label_flashings", "label": "Flashings", "type": "label" },
+            { "id": "cb_lead_fl", "label": "Lead", "type": "checkbox" },
+            { "id": "cb_zinc_fl", "label": "Zinc", "type": "checkbox" },
+            { "id": "cb_mortar_fl", "label": "Mortar", "type": "checkbox" },
+            { "id": "cb_capped_fl", "label": "Capped", "type": "checkbox" },
+            { "id": "cb_vented_fl", "label": "Vented", "type": "checkbox" },
+            { "id": "cb_other_429", "label": "Other", "type": "checkbox" },
+            { "id": "et_other_222", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_429" },
+            { "id": "actv_condition_flashings", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
+            { "id": "et_notes_flashings", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_flashings=Fair|actv_condition_flashings=Poor|actv_condition_flashings=Very poor" },
+            { "id": "et_general_remarks_flashings", "label": "General Remarks", "type": "text" }
           ]
         },
         {
@@ -2019,26 +1917,6 @@
                 "Very poor"
               ]
             }
-          ]
-        },
-        {
-          "id": "val_flashings",
-          "title": "Flashings",
-          "type": "screen",
-          "parentId": "outside_property",
-          "order": 101,
-          "fields": [
-            { "id": "label_flashings", "label": "Flashings", "type": "label" },
-            { "id": "cb_lead_fl", "label": "Lead", "type": "checkbox" },
-            { "id": "cb_zinc_fl", "label": "Zinc", "type": "checkbox" },
-            { "id": "cb_mortar_fl", "label": "Mortar", "type": "checkbox" },
-            { "id": "cb_capped_fl", "label": "Capped", "type": "checkbox" },
-            { "id": "cb_vented_fl", "label": "Vented", "type": "checkbox" },
-            { "id": "cb_other_429", "label": "Other", "type": "checkbox" },
-            { "id": "et_other_222", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_429" },
-            { "id": "actv_condition_flashings", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_flashings", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_flashings=Fair|actv_condition_flashings=Poor|actv_condition_flashings=Very poor" },
-            { "id": "et_general_remarks_flashings", "label": "General Remarks", "type": "text" }
           ]
         },
         {

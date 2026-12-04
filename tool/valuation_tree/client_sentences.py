@@ -29,6 +29,11 @@ S = {
                         'its age and construction.'),
     'e2_old_pitched': OLD_ROOF,
     'e2_old_mansard': OLD_ROOF,
+    # Roof type "Other" (client, 3 Dec 2026): the same sentences, its typed words complete {RC_TYPE}
+    'e2_desc_other': 'Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.',
+    'e2_cond_other': ('Condition: Where visible, the roof covering appears in {RC_TYPE_CONDITION} condition, consistent with '
+                      'its age and construction.'),
+    'e2_old_other': OLD_ROOF,
     'e2_flat_desc': 'Flat roof coverings: The flat roof covering over the building is formed in {RC_MATERIAL}.',
     'e2_flat_cond': ('Condition: Where visible, the roof appears in {RC_TYPE_CONDITION} condition, consistent with its age '
                      'and construction.'),

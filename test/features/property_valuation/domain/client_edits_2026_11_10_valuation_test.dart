@@ -33,7 +33,7 @@ void main() {
 
     test('C4 Flat Roof has no Roof Ventilation', () {
       // 30 Nov 2026: the Valuation tree uses the Inspection roof screens; none has a ventilation field.
-      expect(fields['outside_property_about_roof_layout__flat']!.keys, isNot(contains('actv_roof_ventilation_fr')));
+      expect(fields['outside_property_roof_covering']!.keys, isNot(contains('actv_roof_ventilation_fr')));
       expect(
         engine.buildPhrases('outside_property_about_roof_layout__flat', {'actv_roof_ventilation_fr': 'Sufficient'}).join(' '),
         isNot(contains('Roof ventilation')),

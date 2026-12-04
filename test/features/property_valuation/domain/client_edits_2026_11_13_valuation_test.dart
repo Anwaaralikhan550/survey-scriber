@@ -263,9 +263,12 @@ void main() {
         for (final f in e.value.entries)
           if (f.value['label'] == 'Condition' && f.value['type'] == 'dropdown') f.key,
     ];
+    // The Valuation screens with a condition list of their own name it actv_condition_<screen> (the Flat Roof of Roof Covering
+    // carries the Inspection list under the id actv_condition_flat).
+    bool ownList(String id) => id.startsWith('actv_condition_') && id != 'actv_condition_flat';
     String screenOf(String field) => screens.entries.firstWhere((e) => e.value.containsKey(field)).key;
-    test('all 19 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls)', () {
-      expect(condIds, hasLength(19));
+    test('all 18 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls, Pitched and Mansard one roof)', () {
+      expect(condIds, hasLength(18));
       for (final id in condIds) {
         expect(screens[screenOf(id)]![id]!['options'], five, reason: id);
       }
@@ -276,7 +279,7 @@ void main() {
         final notes = screens[screen]!.values.where((f) => (f['conditionalOn'] as String? ?? '').startsWith('$id='));
         // 30 Nov 2026: the screens imported from Inspection follow the client file and have no Notes box. The Valuation
         // screens with a condition list of their own name it actv_condition_<screen>, also when a screen holds them (3 Dec).
-        if (id.startsWith('actv_condition_')) {
+        if (ownList(id)) {
           expect(notes, hasLength(1), reason: id);
           expect(notes.single['conditionalOn'], '$id=Fair|$id=Poor|$id=Very poor', reason: id);
         } else {
@@ -288,10 +291,10 @@ void main() {
       for (final id in condIds) {
         final screen = screenOf(id);
         if (screen == 'val_decorations_ext') continue; // own client sentence, tested in V11
-        if (!id.startsWith('actv_condition_')) {
+        if (!ownList(id)) {
           // imported screens: the client sentence names the chosen word
           for (final c in ['Good', 'Reasonable', 'Fair', 'Poor', 'Very poor']) {
-            expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' || screen.startsWith('outside_property_about_roof_layout') ? 's' : ''} in ${c.toLowerCase()} condition'),
+            expect(say(screen, {id: c}), contains('appear${screen == 'activity_inside_property_about_roof_structure' || screen == 'outside_property_roof_covering' ? 's' : ''} in ${c.toLowerCase()} condition'),
                 reason: '$screen $id $c');
           }
           continue;
@@ -432,7 +435,7 @@ void main() {
 
   group('V12 Flat Roof and Main Wall (handwritten note)', () {
     test('Flat Roof has no Partial View and no Visibility Condition', () {
-      final f = screens['outside_property_about_roof_layout__flat']!.keys;
+      final f = screens['outside_property_roof_covering']!.keys;
       for (final gone in ['cb_partial_view_fr', 'actv_visibility_condition_fr', 'et_visibility_notes_fr']) {
         expect(f, isNot(contains(gone)));
       }
