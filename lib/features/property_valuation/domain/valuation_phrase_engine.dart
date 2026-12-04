@@ -2478,14 +2478,17 @@ class ValuationPhraseEngine {
   //  VALUATION & COMPLETION
   // ═══════════════════════════════════════════════════════════════════════
 
+  /// "£517,000 (Five Hundred and Seventeen Thousand Pounds)": figures and words, no pence.
+  String _wholePounds(String amount) =>
+      formatPriceBracketed(amount).replaceFirst('.00 [', ' [').replaceAll('[', '(').replaceAll(']', ')');
+
   List<String> _valuation(Map<String, String> answers) {
     final phrases = <String>[];
 
     final purchasePrice = _val(answers, 'et_purchase_price');
     if (purchasePrice.isNotEmpty) {
-      // Client sentence (13 Nov 2026): amount in figures and words.
-      final amount = formatPriceBracketed(purchasePrice).replaceAll('[', '(').replaceAll(']', ')');
-      _put(phrases, _k('VB.valuation.PURCHASE_PRICE', {'{AMOUNT}': amount}));
+      // Client sentence (13 Nov 2026): amount in figures and words, whole pounds only (client, 3 Dec 2026).
+      _put(phrases, _k('VB.valuation.PURCHASE_PRICE', {'{AMOUNT}': _wholePounds(purchasePrice)}));
     }
     final estimatedValue = _val(answers, 'et_estimated_value');
     if (estimatedValue.isNotEmpty) {
@@ -2532,15 +2535,10 @@ class ValuationPhraseEngine {
 
     final reinstatement = _val(answers, 'et_reinstatement_value');
     if (reinstatement.isNotEmpty) {
-      // "£517,000 (Five Hundred and Seventeen Thousand Pounds)": figures and words, no pence.
-      final amount = formatPriceBracketed(reinstatement)
-          .replaceFirst('.00 [', ' [')
-          .replaceAll('[', '(')
-          .replaceAll(']', ')');
       _put(
           phrases,
           joinSentences([
-            _k('VB.valuation.REINSTATEMENT_COST', {'{AMOUNT}': amount}),
+            _k('VB.valuation.REINSTATEMENT_COST', {'{AMOUNT}': _wholePounds(reinstatement)}),
             _k('VB.valuation.REINSTATEMENT_DEFINITION'),
             _k('VB.valuation.REINSTATEMENT_DIFFERS'),
           ]));

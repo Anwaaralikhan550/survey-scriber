@@ -612,13 +612,15 @@ void main() {
     test('Valuation: the client sentence with the amount in figures and words', () {
       expect(say('valuation', {'et_purchase_price': '325000'}),
           'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
-          '£325,000.00 (Three Hundred and Twenty Five Thousand Pounds) appears reasonable in current market conditions.');
+          '£325,000 (Three Hundred and Twenty Five Thousand Pounds) appears reasonable in current market conditions.');
       expect(say('valuation', {'et_purchase_price': '£1,250,500'}),
-          contains('£1,250,500.00 (One Million Two Hundred and Fifty Thousand Five Hundred Pounds)'));
+          contains('£1,250,500 (One Million Two Hundred and Fifty Thousand Five Hundred Pounds)'));
       expect(say('valuation', {}), isEmpty);
     });
-    test('Valuation: the other fields stay, their sentences are switched off', () {
-      expect(screens['valuation']!.keys, containsAll(['et_estimated_value', 'cb_open_market_value', 'et_value_of_share', 'et_share', 'et_after_works_value', 'et_retention', 'cb_suitable_security']));
+    test('Valuation: the other fields are gone from the form (client, 3 Dec); old saved answers print nothing', () {
+      for (final id in ['et_estimated_value', 'cb_open_market_value', 'et_value_of_share', 'et_share', 'et_after_works_value', 'et_retention', 'cb_suitable_security']) {
+        expect(screens['valuation']!.keys, isNot(contains(id)), reason: id);
+      }
       // 30 Nov: only the purchase-price and reinstatement sentences print (the rest are empty in the Valuation bank).
       expect(say('valuation', {'et_retention': '5000'}), isEmpty);
     });

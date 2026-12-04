@@ -574,18 +574,8 @@
               "type": "checkbox"
             },
             {
-              "id": "e0l_health_and_safety_considerations",
-              "label": "health and safety considerations",
-              "type": "checkbox"
-            },
-            {
               "id": "cb_e0_restricted",
               "label": "No direct access to the rear",
-              "type": "checkbox"
-            },
-            {
-              "id": "cb_e0_binoculars",
-              "label": "Binoculars / nothing opened up",
               "type": "checkbox"
             }
           ]
@@ -3766,7 +3756,11 @@
               "options": [
                 "Metre",
                 "Metre not found"
-              ]
+              ],
+              "optionLabels": {
+                "Metre": "Meter",
+                "Metre not found": "Meter not found"
+              }
             },
             {
               "id": "label_gas_meter_location",
@@ -4025,16 +4019,6 @@
             {
               "id": "g4b_conventional_boiler",
               "label": "conventional boiler",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4b_sealed_boiler_system",
-              "label": "sealed boiler system",
-              "type": "checkbox"
-            },
-            {
-              "id": "g4b_electrical_boiler",
-              "label": "electrical boiler",
               "type": "checkbox"
             },
             {
@@ -4808,16 +4792,8 @@
           "parentId": null,
           "order": 1,
           "fields": [
-            { "id": "label_purchase_info", "label": "Purchase Information", "type": "label" },
-            { "id": "et_purchase_price", "label": "Purchase Price", "type": "text" },
-            { "id": "et_estimated_value", "label": "Estimated Value (Pre-Inspection)", "type": "text" },
-            { "id": "label_valuation_figures", "label": "Valuation Figures", "type": "label" },
-            { "id": "cb_open_market_value", "label": "Open Market Value", "type": "checkbox" },
-            { "id": "et_value_of_share", "label": "Value of Share", "type": "text" },
-            { "id": "et_share", "label": "Share (%)", "type": "number" },
-            { "id": "et_after_works_value", "label": "After Works Value", "type": "text" },
-            { "id": "et_retention", "label": "Retention", "type": "text" },
-            { "id": "cb_suitable_security", "label": "Suitable Security", "type": "checkbox" },
+            { "id": "label_purchase_info", "label": "Valuation", "type": "label" },
+            { "id": "et_purchase_price", "label": "Valuation amount", "type": "text" },
             { "id": "label_reinstatement", "label": "Reinstatement", "type": "label" },
             { "id": "et_reinstatement_value", "label": "Reinstatement Value", "type": "text" },
             { "id": "cb_higher_reinstatement", "label": "Higher Reinstatement Value", "type": "checkbox" }
@@ -4835,12 +4811,12 @@
         },
         {
           "id": "general_remarks",
-          "title": "Inspection notes",
+          "title": "Valuation Analysis and Comments",
           "type": "screen",
           "parentId": null,
           "order": 3,
           "fields": [
-            { "id": "et_general_remarks", "label": "Inspection notes", "type": "text" }
+            { "id": "et_general_remarks", "label": "Valuation Analysis and Comments (300 words)", "type": "text" }
           ]
         },
         {

@@ -298,7 +298,7 @@ void main() {
       expect(f['cb_higher_reinstatement']!['label'], 'Higher Reinstatement Value');
       expect(f['cb_higher_reinstatement']!['type'], 'checkbox');
       final ids = f.keys.toList();
-      expect(ids.indexOf('et_reinstatement_value') > ids.indexOf('cb_suitable_security'), isTrue);
+      expect(ids.indexOf('et_reinstatement_value') > ids.indexOf('et_purchase_price'), isTrue);
     });
     test('figures and words, exactly the client sentence', () {
       expect(say('valuation', {'et_reinstatement_value': '517000'}),
@@ -322,7 +322,7 @@ void main() {
       expect(say('valuation', {}), '');
       expect(say('valuation', {'et_purchase_price': '400000'}),
           'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
-          '£400,000.00 (Four Hundred Thousand Pounds) appears reasonable in current market conditions.');
+          '£400,000 (Four Hundred Thousand Pounds) appears reasonable in current market conditions.');
     });
   });
 }

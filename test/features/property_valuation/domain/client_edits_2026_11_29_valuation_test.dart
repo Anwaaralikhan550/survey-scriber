@@ -46,11 +46,11 @@ void main() {
       final restrictions = nodes['overall_condition']!.fields.firstWhere((f) => f.id == 'et_restrictions');
       expect(restrictions.label, 'Notes');
     });
-    test('Valuation and Completions: General Remarks is one text box, Inspection notes', () {
+    test('Valuation and Completions: General Remarks is one text box, Valuation Analysis and Comments (client, 3 Dec)', () {
       final n = nodes['general_remarks']!;
-      expect(n.title, 'Inspection notes');
+      expect(n.title, 'Valuation Analysis and Comments');
       expect(n.fields.map((f) => f.id), ['et_general_remarks']);
-      expect(n.fields.single.label, 'Inspection notes');
+      expect(n.fields.single.label, 'Valuation Analysis and Comments (300 words)');
     });
     test('accommodation is one screen per floor, as the client table', () {
       final floors = nodes.values.where((n) => n.parentId == 'activity_no_of_room_on_each_floor').map((n) => n.title).toList();
@@ -220,7 +220,7 @@ void main() {
         'et_reinstatement_value': '517000',
         'cb_higher_reinstatement': 'true',
       }).join(' ');
-      expect(out, contains('the agreed purchase price of £635,000.00 (Six Hundred and Thirty Five Thousand Pounds) appears reasonable'));
+      expect(out, contains('the agreed purchase price of £635,000 (Six Hundred and Thirty Five Thousand Pounds) appears reasonable'));
       expect(out, contains('The reinstatement cost of your home represents the estimated cost of completely rebuilding the property'));
       expect(out, contains('The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.'));
       for (final gone in const ['pre-inspection estimated value', 'open market value', 'applicant\'s share', 'retention', 'suitable security', 'following satisfactory completion']) {
