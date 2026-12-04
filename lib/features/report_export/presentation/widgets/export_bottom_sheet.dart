@@ -15,6 +15,7 @@ class ExportBottomSheet extends ConsumerStatefulWidget {
     required this.surveyId,
     required this.surveyTitle,
     required this.reportType,
+    this.showEditOnComputer = true,
     super.key,
   });
 
@@ -22,11 +23,15 @@ class ExportBottomSheet extends ConsumerStatefulWidget {
   final String surveyTitle;
   final ReportType reportType;
 
+  /// Offer "Edit on a computer" once the report is made (off on the editor page itself).
+  final bool showEditOnComputer;
+
   static Future<void> show(
     BuildContext context, {
     required String surveyId,
     required String surveyTitle,
     required ReportType reportType,
+    bool showEditOnComputer = true,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -39,6 +44,7 @@ class ExportBottomSheet extends ConsumerStatefulWidget {
         surveyId: surveyId,
         surveyTitle: surveyTitle,
         reportType: reportType,
+        showEditOnComputer: showEditOnComputer,
       ),
     );
   }
@@ -193,6 +199,7 @@ class _ExportBottomSheetState extends ConsumerState<ExportBottomSheet> {
         surveyTitle: widget.surveyTitle,
         reportType: widget.reportType,
         config: config,
+        showEditOnComputer: widget.showEditOnComputer,
       );
     }
   }

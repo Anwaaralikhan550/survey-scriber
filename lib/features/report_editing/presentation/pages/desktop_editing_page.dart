@@ -176,6 +176,7 @@ class _DesktopEditingPageState extends ConsumerState<DesktopEditingPage> with Wi
         surveyId: widget.surveyId,
         surveyTitle: title,
         reportType: widget.isValuation ? ReportType.valuation : ReportType.inspection,
+        showEditOnComputer: false,
       );
 
   Future<void> _confirmReset() async {

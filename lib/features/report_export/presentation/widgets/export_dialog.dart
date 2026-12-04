@@ -23,6 +23,7 @@ class ExportDialog extends ConsumerStatefulWidget {
     required this.surveyTitle,
     required this.reportType,
     required this.config,
+    this.showEditOnComputer = true,
     super.key,
   });
 
@@ -31,12 +32,17 @@ class ExportDialog extends ConsumerStatefulWidget {
   final ReportType reportType;
   final ExportConfig config;
 
+  /// The finished dialog offers the remote editor link ("Edit on a computer"). Off when the dialog is opened from the
+  /// editor page itself.
+  final bool showEditOnComputer;
+
   static Future<void> show(
     BuildContext context, {
     required String surveyId,
     required String surveyTitle,
     required ReportType reportType,
     required ExportConfig config,
+    bool showEditOnComputer = true,
   }) {
     return showDialog(
       context: context,
@@ -47,6 +53,7 @@ class ExportDialog extends ConsumerStatefulWidget {
         surveyTitle: surveyTitle,
         reportType: reportType,
         config: config,
+        showEditOnComputer: showEditOnComputer,
       ),
     );
   }
@@ -111,6 +118,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         result: state.result!,
         surveyTitle: widget.surveyTitle,
         reportType: widget.reportType,
+        showEditOnComputer: widget.showEditOnComputer,
       );
     }
 
@@ -288,11 +296,13 @@ class _SuccessDialog extends StatefulWidget {
     required this.result,
     required this.surveyTitle,
     required this.reportType,
+    required this.showEditOnComputer,
   });
 
   final ExportResult result;
   final String surveyTitle;
   final ReportType reportType;
+  final bool showEditOnComputer;
 
   @override
   State<_SuccessDialog> createState() => _SuccessDialogState();
@@ -508,6 +518,21 @@ class _SuccessDialogState extends State<_SuccessDialog> {
                 ),
               ),
 
+              // ── Edit on a computer (the remote editor link) ──
+              if (widget.showEditOnComputer)
+                TextButton.icon(
+                  key: const Key('export_edit_on_computer'),
+                  onPressed: () => _onEditOnComputer(context),
+                  icon: Icon(Icons.computer_rounded, size: 20, color: primary),
+                  label: Text(
+                    'Edit on a computer',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: primary,
+                    ),
+                  ),
+                ),
+
               const SizedBox(height: 4),
 
               // ── Done button ──
@@ -628,6 +653,20 @@ class _SuccessDialogState extends State<_SuccessDialog> {
   void _onViewAllReports(BuildContext context) {
     Navigator.of(context).pop();
     GoRouter.of(context).push(Routes.pdfHistory);
+  }
+
+  /// Open the page that makes the link for editing this report in a web browser (same as the survey's options menu and the
+  /// computer button of the Reports list).
+  void _onEditOnComputer(BuildContext context) {
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    router.push(
+      Routes.surveyDesktopEditingPath(
+        result.surveyId,
+        valuation: reportType == ReportType.valuation,
+        title: surveyTitle,
+      ),
+    );
   }
 }
 

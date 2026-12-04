@@ -86,7 +86,7 @@ Golden/equivalence (merged == purane screens ka jod), generated per-rule tests, 
 | D4 | DONE (Floor + DPC + Sub Floor Vents, Roof Structure + Wood Boring + Timber Decay, Walls and Partitions + Internal Decorations + Damp; 25480 baseline cases identical; fixed getAllAnswersForSurvey for held-only surveys; 668 tests pass, portal 43) |
 | D5 | DONE (Main Walls = new id activity_outside_property_main_walls: wall type list of 9 + hidden Cavity blockwork, subs Cladding/EWS1/Damp/Movements/Nearby Tree/Wall Tie; 52594 baseline cases identical (only the empty Solid-brick screen no longer prints its description); report keeps each part's paragraphs; old surveys read via type inference; 688 tests pass, portal 43) |
 | D6 | DONE (Roof Covering = new id outside_property_roof_covering: roof type Pitched/Mansard/Other, subs Flat Roof (5 shared ids renamed _flat) + Flashings; Other type uses 4 new bank keys with the Pitched wording; 63382 baseline cases identical; 708 tests pass, portal 43) |
-| D7 | pending |
+| D7 | DONE (export-success dialog: Edit on a computer button, hidden when opened from the editor page; widget tests; reports card + editor tests green) |
 | D8 | pending |
 | D9 | pending |
 | D10 | pending |
