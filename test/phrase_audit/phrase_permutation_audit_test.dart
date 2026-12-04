@@ -249,8 +249,11 @@ ApprovedBank loadApprovedBank() {
   ) as Map<String, dynamic>;
   final currentPhraseTexts =
       currentJson.map((k, v) => MapEntry(k, v?.toString() ?? ''));
-  final currentTexts =
-      currentPhraseTexts.values.where((t) => t.trim().isNotEmpty).toList();
+  // A sentence whose "(s)" the answers resolve (client, 4 Dec 2026) is the same approved sentence, for one or for several.
+  final currentTexts = <String>[
+    for (final e in currentPhraseTexts.entries)
+      if (e.value.trim().isNotEmpty) ...(numberAgreementForBankKey(e.key)?.variants(e.value).toSet() ?? {e.value}),
+  ];
 
   return ApprovedBank(
     legacyTemplates: compile(legacyTexts),
@@ -711,12 +714,16 @@ bool Function(String) composedValuationMatcher(ValuationPhraseCatalog catalog) {
     if (t.text.contains('{WALL_TYPE} walls.')) {
       fixed.add(normalizeForMatch(t.text.replaceFirst('{WALL_TYPE} walls.', 'precast concrete panels.')));
     }
-    final r = templateToRegex(t.text);
-    if (r != null) {
-      // A filled-in token never runs across the end of a sentence, so one template cannot swallow an invented sentence.
-      regexes.add(RegExp(r.pattern.replaceAll(r'(.*?)', r'((?:(?![.!?]\s).)*?)')));
-    } else {
-      fixed.add(normalizeForMatch(t.text));
+    // a sentence whose "(s)" the answers resolve is the same sentence, for one or for several (client, 4 Dec 2026)
+    final agreement = kNumberAgreement[t.id.split('.').last.toLowerCase()];
+    for (final wording in agreement?.variants(t.text).toSet() ?? {t.text}) {
+      final r = templateToRegex(wording);
+      if (r != null) {
+        // A filled-in token never runs across the end of a sentence, so one template cannot swallow an invented sentence.
+        regexes.add(RegExp(r.pattern.replaceAll(r'(.*?)', r'((?:(?![.!?]\s).)*?)')));
+      } else {
+        fixed.add(normalizeForMatch(wording));
+      }
     }
   }
   final cache = <String, bool>{};

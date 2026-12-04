@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 2828,
+   "distinctEmitted": 2834,
    "approvedLegacyBank": 119,
-   "approvedCurrentBankOnly": 2682,
+   "approvedCurrentBankOnly": 2688,
    "unapproved": 0
   }
  },
@@ -465,8 +465,8 @@
    },
    "editedBankSamples": [
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental feature(s) that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding. Where environmental concerns exist, you should make your own enquiries before legal commitment.",
-    "Local environment: I observed the following environmental feature(s) that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Railway line. Where environmental concerns exist, you should make your own enquiries before legal commitment."
+    "Local environment: I observed the following environmental feature that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding. Where environmental concerns exist, you should make your own enquiries before legal commitment.",
+    "Local environment: I observed the following environmental feature that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Railway line. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
   },
   {
@@ -3467,9 +3467,9 @@
    "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 19,
+    "total": 25,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 19,
+    "approvedCurrentBankOnly": 25,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -3645,7 +3645,7 @@
    },
    "editedBankSamples": [
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
-    "Conservatory: The conservatory(s) is located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
+    "Conservatory: The conservatories are located to the front, side, rear and sample detail of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed, steel framed and sample detail wall sections."
    ]
   },
   {
@@ -4231,9 +4231,9 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Location: The chimney stack(s) are located to the front.",
-    "Location: The chimney stack(s) are located to the rear.",
-    "Location: The chimney stack(s) are located to the side."
+    "Location: The chimney stack is located to the front.",
+    "Location: The chimney stack is located to the rear.",
+    "Location: The chimney stack is located to the side."
    ]
   },
   {
@@ -5409,7 +5409,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Floor: The floor is of solid concrete, suspended timber and sample detail construction, and the floor is covered with timber, carpet, tiles, laminated flooring, vinyl and sample detail covering(s)."
+    "Floor: The floor is of solid concrete, suspended timber and sample detail construction, and the floor is covered with timber, carpet, tiles, laminated flooring, vinyl and sample detail coverings."
    ]
   },
   {
@@ -5426,7 +5426,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Floor: The floor is of solid concrete, suspended timber and sample detail construction, and the floor is covered with timber, carpet, tiles, laminated flooring, vinyl and sample detail covering(s)."
+    "Floor: The floor is of solid concrete, suspended timber and sample detail construction, and the floor is covered with timber, carpet, tiles, laminated flooring, vinyl and sample detail coverings."
    ]
   },
   {
@@ -5481,9 +5481,9 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Poor chimney condition: The chimney stack(s) on the front of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
-    "Poor chimney condition: The chimney stack(s) on the rear of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
-    "Poor chimney condition: The chimney stack(s) on the side of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it."
+    "Poor chimney condition: The chimney stack on the front of the building is in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
+    "Poor chimney condition: The chimney stack on the rear of the building is in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
+    "Poor chimney condition: The chimney stack on the side of the building is in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it."
    ]
   },
   {
@@ -6159,7 +6159,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Removed chimney or pots: The chimney stack(s) or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stack(s) received appropriate statutory approvals where required from the local council and advise on the implications."
+    "Removed chimney or pots: The chimney stacks or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stacks received appropriate statutory approvals where required from the local council and advise on the implications."
    ]
   },
   {
@@ -6215,7 +6215,7 @@
    },
    "editedBankSamples": [
     "No repair required: No repair is currently needed, and this is not considered to be structurally significant. The timber used in older roofs can gradually change shape or distort during normal use. Also, heavier replacement tiles can cause minor deflection to the roof line in some instances. This does not currently appear to be a problem and is considered normal for this type of roof. Should further deflection or distortion occur, you should arrange for inspection by a qualified person.",
-    "Repair defect: The surface of the front, rear and side roof slope(s) of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building)."
+    "Repair defect: The surface of the front, rear and side roof slopes of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building)."
    ]
   },
   {

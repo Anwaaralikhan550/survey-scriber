@@ -1,0 +1,3 @@
+valuation_p2.png|PDF page 2: Chimney Stacks (with Condition), Roof Covering (Flat Roof, Flashings), Main Walls (Cladding, Wall Tie), Floor (DPC, Sub Floor Vents), each one element
+valuation_p3.png|PDF page 3: Roof Structure, Walls and Partitions, consumer unit by places, amount without pence, Valuation Analysis and Comments
+valuation_word_p3.png|The same page 3 in the Word file (opened and exported by Microsoft Word)

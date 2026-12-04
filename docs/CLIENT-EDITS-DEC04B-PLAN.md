@@ -63,5 +63,14 @@ User ka hukum (4 Dec): "naya kaam pehle wale ki tarah end to end karo aur pure d
 ## Progress
 | Step | Status |
 |---|---|
-| P0 | in progress |
-| P1-P10 | not started |
+| P0 | DONE (plan, memory; baseline in worktree: 5059 pass, 3 known Inspection fails + 1 worktree-only PDF font fail; live: Inspection tree override v16 has baseBundledVersion 13 = inactive; Inspection bank edited by the client in the portal every few minutes: v233-235 at 13:52, v296-298 at 16:47-16:53) |
+| P1 | DONE: 82 screens (79 id-named minus the Risks one + 4 under Repairs groups; the plan said 83, the Risks screen is not a repair element), tool/inspection_tree/dec4b_priority.py idempotent, bundledVersion 15 |
+| P2 | DONE: bank key {RECOMMENDED_ACTION_PRIORITY}, engine line, 3 dedupes exempt (negative control run), E8 order, condense, editor block; real app, real PDF and Word checked |
+| P3 | DONE: lib/features/property_inspection/domain/number_agreement.dart: 20 Inspection rules + Valuation consumer unit; Valuation chimney sentences keep "(s)" (joined sentence); not-known number keeps the bank text |
+| P4 | DONE: composer variants, chimney join, Valuation catalog variants, audit matchers (both trees), generated test, golden: GOLDEN_UPDATE drops the held-screen entries, so only the 488 consumer unit cases were patched from GOLDEN_DIFF_OUT |
+| P5 | DONE: node --test tool/phrase_portal/test.js 43/43 |
+| P6 | DONE: full suite 6131 pass, the 3 known Nearby Trees fails + 3 of this round fixed (editor block test uuid, golden baseline, audit variants) and re-run green |
+| P7 | DONE: web build, real-app proof 10/10 Valuation checks + 9/9 Inspection checks; real PDF and Word reports made and looked at |
+| P8 | DONE: tmp/client-edits-2026-12-04b/Proof-Pack-Valuation-Edit-Dec3.pdf (18 pages, every page looked at), Screenshots zip, sent |
+| P9 | release: see below |
+| P10 | Client-Reply-Valuation-2026-12-04-part2.docx made |

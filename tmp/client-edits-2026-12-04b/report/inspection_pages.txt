@@ -1,0 +1,4 @@
+inspection_p4.png|PDF page 4: chimney stacks (two), the Recommended Action / Priority line after each repair, fire trap risk (windows)
+inspection_p5.png|PDF page 5: more repair elements with their priority line, blocked fireplace
+inspection_p6.png|PDF page 6: consumer units installed under the stairs and in the entrance hall
+inspection_word_p3.png|The same as page 4, in the Word file (opened and exported by Microsoft Word)

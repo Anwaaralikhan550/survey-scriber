@@ -8,6 +8,7 @@ import 'package:survey_scriber/features/property_inspection/data/inspection_repo
 import 'package:survey_scriber/features/property_inspection/domain/inspection_phrase_engine.dart';
 import 'package:survey_scriber/features/property_inspection/domain/models/inspection_models.dart';
 import 'package:survey_scriber/features/property_inspection/domain/option_labels.dart';
+import 'package:survey_scriber/features/report_editing/domain/report_blocks_mapper.dart';
 import 'package:survey_scriber/features/report_export/data/services/client_paragraph_rules.dart';
 import 'package:survey_scriber/features/report_export/data/services/report_builder.dart';
 import 'package:survey_scriber/features/report_export/data/services/report_data_service.dart';
@@ -114,7 +115,7 @@ void main() {
 
   group('the report', () {
     final survey = Survey(
-      id: 'p-1',
+      id: '0b6a3f5e-6f3c-4d2e-9d3a-1c2b3d4e5f60',
       title: '1 Test Road',
       type: SurveyType.inspection,
       status: SurveyStatus.completed,
@@ -189,6 +190,27 @@ void main() {
         'Hazards: A fall from height is possible.',
         '$_label: Urgent',
       ]);
+    });
+
+    test('the remote editor gets the line as a block of its own', () {
+      final doc = ReportBuilder(inspectionPhraseEngine: engine).build(
+        V2RawReportData(
+          survey: survey,
+          tree: tree,
+          allAnswers: {
+            'activity_outside_property_windows_repairs_repair_window': {'e5rl_lounge': 'true', 'e5rd_are_rotten': 'true', _field: 'Short-term'},
+          },
+          screenStates: const {'activity_outside_property_windows_repairs_repair_window': true},
+          photoFilePaths: const [],
+          signatureRows: const [],
+        ),
+        const ExportConfig(includePhotos: false, includeSignatures: false, includeRecommendations: false),
+      );
+      final blocks = [
+        for (final s in ReportBlocksMapper.toSections(doc)) for (final b in (s['blocks'] as List).cast<Map<String, dynamic>>()) b['text'] as String,
+      ];
+      expect(blocks.where(_isLine).toList(), ['$_label: Short-term']);
+      expect(blocks.any((b) => b.startsWith('Repair windows:') && !b.contains(_label)), isTrue);
     });
 
     test('a screen with no priority chosen adds no line', () {
