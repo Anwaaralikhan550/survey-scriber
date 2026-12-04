@@ -848,13 +848,8 @@
               "type": "checkbox"
             },
             {
-              "id": "label_roof_flat",
-              "label": "Flat Roof",
-              "type": "label"
-            },
-            {
               "id": "label_rc_material_flat",
-              "label": "Material",
+              "label": "Flat Roof",
               "type": "label"
             },
             {
@@ -1460,13 +1455,8 @@
               "conditionalMode": "show"
             },
             {
-              "id": "label_walls_movements",
-              "label": "Movements",
-              "type": "label"
-            },
-            {
               "id": "label_movement_status",
-              "label": "Movement status",
+              "label": "Movements",
               "type": "label"
             },
             {
@@ -2236,13 +2226,8 @@
               "conditionalMode": "show"
             },
             {
-              "id": "label_timber_decay_sub",
-              "label": "Timber Decay",
-              "type": "label"
-            },
-            {
               "id": "label_timber_decay",
-              "label": "Evidence of",
+              "label": "Timber Decay",
               "type": "label"
             },
             {

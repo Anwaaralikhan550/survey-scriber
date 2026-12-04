@@ -68,7 +68,25 @@ void main() {
       expect(l.indexOf('Timber Decay'), greaterThan(l.indexOf('Wood Boring')));
       final ids = [for (final f in nodes['activity_inside_property_about_roof_structure']!.fields) f.id];
       expect(ids.indexOf('label_wood_boring') + 1, ids.indexOf('actv_insect_infestation'));
-      expect(ids.indexOf('label_timber_decay_sub') + 1, ids.indexOf('label_timber_decay'));
+      expect(nodes['activity_inside_property_about_roof_structure']!.fields.firstWhere((f) => f.id == 'label_timber_decay').label, 'Timber Decay');
+    });
+    test('the form hides a heading that is followed by another heading: every sub heading is followed by a field', () {
+      const headings = {
+        'val_floor_ext': ['label_dpc', 'label_sub_floor_vents'],
+        'activity_inside_property_about_roof_structure': ['label_wood_boring', 'label_timber_decay'],
+        'activity_inside_property_wap_walls': ['label_decorations_int', 'label_damp_meter'],
+        kValuationWallsScreen: ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees', 'label_wall_tie'],
+        kValuationRoofScreen: ['label_rc_material_flat', 'label_flashings'],
+      };
+      for (final e in headings.entries) {
+        final fields = nodes[e.key]!.fields;
+        for (final h in e.value) {
+          final i = fields.indexWhere((f) => f.id == h);
+          expect(i, greaterThanOrEqualTo(0), reason: '${e.key} $h');
+          expect(fields[i].type, InspectionFieldType.label, reason: h);
+          expect(fields[i + 1].type, isNot(InspectionFieldType.label), reason: '$h is hidden when a heading follows it');
+        }
+      }
     });
     test('Walls and Partitions: Internal Decorations, then Damp', () {
       final l = labels('activity_inside_property_wap_walls');

@@ -49,9 +49,9 @@ void main() {
       final ids = fieldIds(roof);
       expect(ids.toSet().length, ids.length, reason: 'no field id twice');
       final labels = [for (final f in nodes[roof]!.fields) if (f.type == InspectionFieldType.label) f.label];
-      expect(labels, ['Location', 'Material', 'Flat Roof', 'Material', 'Flashings']);
+      expect(labels, ['Location', 'Material', 'Flat Roof', 'Flashings']);
       for (final id in kValuationRoofFlatFields.values) {
-        expect(ids.indexOf(id), greaterThan(ids.indexOf('label_roof_flat')), reason: id);
+        expect(ids.indexOf(id), greaterThanOrEqualTo(ids.indexOf('label_rc_material_flat')), reason: id);
       }
       expect(field(roof, 'etRoofMaterialOther_flat').conditionalOn, 'cb_other_78_flat');
       expect(field(roof, 'etRoofMaterialOther').conditionalOn, 'cb_other_78');

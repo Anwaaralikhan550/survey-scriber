@@ -155,7 +155,7 @@ void main() {
       final f = screens['outside_property_roof_covering']!;
       final ids = f.keys.toList();
       for (final gone in ['cb_mineral_felt', 'cb_rubber', 'cb_single_ply_membrane']) {
-        expect(ids.indexOf(gone), greaterThan(ids.indexOf('label_roof_flat')), reason: gone);
+        expect(ids.indexOf(gone), greaterThan(ids.indexOf('label_rc_material_flat')), reason: gone);
       }
       expect([f['cb_mineral_felt']!['label'], f['cb_rubber']!['label'], f['cb_single_ply_membrane']!['label']],
           ['mineral felt', 'rubber membrane', 'single-ply membrane']);

@@ -62,7 +62,7 @@ void main() {
     });
     test('Cladding, EWS1, Damp, Movements, Nearby Tree and Wall Tie Corrosion follow as subs, each under its heading', () {
       final ids = fieldIds(walls);
-      const headings = ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_walls_movements', 'label_walls_trees', 'label_wall_tie'];
+      const headings = ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees', 'label_wall_tie'];
       var last = ids.indexOf('label_wall_finished');
       for (final h in headings) {
         expect(ids.indexOf(h), greaterThan(last), reason: h);

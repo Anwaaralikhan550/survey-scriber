@@ -6,6 +6,7 @@ Each step is idempotent and can be run again. From the repo root:  python tool/v
       Internal Decorations, Damp)
   D5  Main Walls: one screen with the wall type list and the subs Cladding, EWS1, Damp, Movements, Nearby Tree, Wall Tie
   D6  Roof Covering: one screen with the roof type list (Pitched, Mansard, Other) and the subs Flat Roof, Flashings
+  (fix_headings: no sub heading in front of another heading, the form hides those)
 """
 import json
 import re
@@ -139,9 +140,9 @@ def d4(t):
     if 'label_wood_boring' not in have and 'activity_inside_property_repair_insect_infestation' in have:
         t.add_before('actv_insect_infestation', {'id': 'label_wood_boring', 'label': 'Wood Boring', 'type': 'label'})
         have.add('label_wood_boring')
-    if 'label_timber_decay_sub' not in have and 'activity_inside_property_repair_timber_rot' in have:
-        t.add_before('label_timber_decay', {'id': 'label_timber_decay_sub', 'label': 'Timber Decay', 'type': 'label'})
-        have.add('label_timber_decay_sub')
+    # Timber Decay's own heading ("Evidence of") is the sub heading: the form hides a label that is followed by another label
+    if 'label_timber_decay' in have:
+        t.set('label_timber_decay', 'label', 'Timber Decay')
     absorb(t, 'activity_inside_property_about_roof_structure', 'activity_inside_property_repair_insect_infestation', have)
     absorb(t, 'activity_inside_property_about_roof_structure', 'activity_inside_property_repair_timber_rot', have)
     # Floor: DPC and Sub Floor Vents (their own headings are the first field of each)
@@ -190,7 +191,7 @@ def d5(t):
         ('activity_outside_property_main_walls_cladding', None),
         ('activity_outside_property_main_walls_ews1', {'id': 'label_walls_ews1', 'label': 'EWS1', 'type': 'label'}),
         ('activity_outside_property_main_walls_damp', {'id': 'label_walls_damp', 'label': 'Damp', 'type': 'label'}),
-        ('activity_outside_property_main_walls_movements', {'id': 'label_walls_movements', 'label': 'Movements', 'type': 'label'}),
+        ('activity_outside_property_main_walls_movements', None),
         ('activity_outside_property_main_wall_repairs_near_by_tress', {'id': 'label_walls_trees', 'label': 'Nearby Tree', 'type': 'label'}),
         ('val_wall_tie_corrosion', None),
     ]
@@ -200,6 +201,7 @@ def d5(t):
         absorb(t, WALLS_SOLID, node, have)
     t.set(WALLS_SOLID, 'id', WALLS)
     t.set(WALLS, 'title', 'Main Walls')
+    t.set('label_movement_status', 'label', 'Movements')  # the screen's own heading is the sub heading
 
 
 ROOF = 'outside_property_roof_covering'
@@ -226,7 +228,7 @@ def d6(t):
     assert flat.count('"conditionalOn": "cb_other_78"') == 1
     flat = flat.replace('"conditionalOn": "cb_other_78"', '"conditionalOn": "cb_other_78_flat"')
     t.raw = t.raw[:a] + flat + t.raw[b:]
-    prepend_field(t, ROOF_FLAT, {'id': 'label_roof_flat', 'label': 'Flat Roof', 'type': 'label'})
+    t.set('label_rc_material_flat', 'label', 'Flat Roof')  # its own heading is the sub heading
     absorb(t, ROOF_PITCHED, ROOF_FLAT, have)
     absorb(t, ROOF_PITCHED, 'val_flashings', have)
     # the roof type list comes first
@@ -250,6 +252,18 @@ def d3(t):
         t.remove('activity_outside_property_condition')
 
 
+def fix_headings(t):
+    """The form hides a label that is followed by another label, so the sub headings are the screens' own headings."""
+    have = ids(t)
+    for gone in ['label_roof_flat', 'label_timber_decay_sub', 'label_walls_movements']:
+        if gone in have:
+            t.remove(gone)
+            have.discard(gone)
+    for oid, text in [('label_rc_material_flat', 'Flat Roof'), ('label_timber_decay', 'Timber Decay'), ('label_movement_status', 'Movements')]:
+        if oid in have:
+            t.set(oid, 'label', text)
+
+
 def main():
     t = Tree(VAL)
     d1(t)
@@ -257,6 +271,7 @@ def main():
     d4(t)
     d5(t)
     d6(t)
+    fix_headings(t)
     t.save()
     print('ok')
 
