@@ -72,5 +72,5 @@ User ka hukum (4 Dec): "naya kaam pehle wale ki tarah end to end karo aur pure d
 | P6 | DONE: full suite 6131 pass, the 3 known Nearby Trees fails + 3 of this round fixed (editor block test uuid, golden baseline, audit variants) and re-run green |
 | P7 | DONE: web build, real-app proof 10/10 Valuation checks + 9/9 Inspection checks; real PDF and Word reports made and looked at |
 | P8 | DONE: tmp/client-edits-2026-12-04b/Proof-Pack-Valuation-Edit-Dec3.pdf (18 pages, every page looked at), Screenshots zip, sent |
-| P9 | release: see below |
+| P9 | DONE: pushed main (94e1c50 + portal dist 97e7a2a); live Inspection bank v302 to v303 after pg_dump ss-inspbank-before-20261204_180335.dump (one key added, 1283 to 1284, the client's edits of v302 kept; served checksum 6aded8defbee, engine on the live bank = bundled bank); portal deployed BUILD 94e1c50, meta inspection 15, tree 82 screens; APK v24 arm64 33.3 MB (tool/phrase_audit/output/SurveyScriber-v24-arm64.apk, not committed), contents checked; local servers and docker stopped |
 | P10 | Client-Reply-Valuation-2026-12-04-part2.docx made |
