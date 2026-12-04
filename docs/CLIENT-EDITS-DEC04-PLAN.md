@@ -89,6 +89,6 @@ Golden/equivalence (merged == purane screens ka jod), generated per-rule tests, 
 | D7 | DONE (export-success dialog: Edit on a computer button, hidden when opened from the editor page; widget tests; reports card + editor tests green) |
 | D8 | DONE (sidecars regenerated per step, portal pins 46 dropdowns, node test 43 pass, backend config.v2-tree spec 32 pass) |
 | D9 | DONE (golden 148541 cases 0 differ; permutation audit 0 findings after approving the client's precast sentence; full flutter suite 6090 pass, 3 fail = Inspection Nearby Trees tests client_edits_2026_11_12 N19/C14 that already failed before this round, not touched; analyze: no errors) |
-| D10 | pending |
+| D10 | DONE (real app in a browser: survey filled on the OLD build's screens (v22), same browser profile opened by the NEW build: all six merged screens show the old ticks and print every old sentence; Main Walls/Roof type lists, Meter, Limitations, Heating, Valuation screen (no pence), Valuation Analysis, section lists checked: 18/18; sub headings were hidden by the form (heading followed by heading): fixed and re-checked on screenshots; real PDF pages looked at (Main Walls, Roof Covering, Floor, Roof Structure, Walls and Partitions, Chimney, Valuation); editor round trip on a merged screen as data test; export button as widget test) |
 | D11 | pending |
 | D12 | pending |

@@ -47,15 +47,35 @@ const go = async (page, hash, wait = 4500) => {
 };
 const screenHash = (V, id) => `#/survey/${V}/valuation/section/${SEC}/screen/${id}`;
 const labels = async (page) => (await F.nodes(page)).map((n) => n.label).filter(Boolean);
-/** Sentences of the Live Preview: the long words on screen. */
+/** Sentences of the Live Preview: the text of the leaf accessibility nodes (the preview paragraph has no label of its own). */
+const leafTexts = (page) => page.evaluate(() => [...document.querySelectorAll('flt-semantics')]
+  .filter((e) => !e.querySelector('flt-semantics'))
+  .map((e) => (e.textContent || e.getAttribute('aria-label') || '').trim()).filter(Boolean));
 const preview = async (page) => {
-  const ls = await labels(page);
   const out = [];
-  for (const l of ls) if (l.length > 45 && /[.]$/.test(l) && !out.includes(l)) out.push(l);
+  for (const l of await leafTexts(page)) {
+    // the preview is the generated paragraph(s): sentences that end with a full stop and are longer than a field label
+    if (l.length > 45 && /[.]$/.test(l) && !out.includes(l)) out.push(l);
+  }
   return out;
 };
+/** Scrolls until the words sit above the pinned Live Preview panel (the panel covers the bottom 200 px). */
+async function bring(page, what) {
+  for (let i = 0; i < 45; i += 1) {
+    if (i === 24) { for (let k = 0; k < 6; k += 1) await F.scroll(page, -2500, 195, 400); }
+    const nodes = await F.nodes(page);
+    const all = nodes.filter((n) => (what instanceof RegExp ? what.test(n.label) : n.label === what) && n.y >= 60);
+    const limit = nodes.some((x) => x.label === 'Live Preview') ? 500 : 720;
+    const ok = all.find((n) => n.y >= 80 && n.y < limit);
+    if (ok) return ok;
+    const below = all.find((n) => n.y >= limit);
+    if (below) await F.scroll(page, Math.max(120, below.y - 320));
+    else await F.scroll(page, 260);
+  }
+  return null;
+}
 async function tapLabel(page, what, opts = {}) {
-  const n = await F.scrollTo(page, what, 30, 260);
+  const n = await bring(page, what);
   if (!n) throw new Error('not found on screen: ' + what + ' :: ' + (await labels(page)).join(' | ').slice(0, 500));
   await page.mouse.click(n.x + n.w / 2, n.y + n.h / 2);
   await sleep(opts.wait || 650);
@@ -68,7 +88,11 @@ async function tick(page, words, opts = {}) {
 async function isTicked(page, words) {
   const all = await F.nodes(page);
   const n = all.find((x) => x.label === words);
-  return n ? { checked: n.checked, selected: n.selected, role: n.role } : null;
+  if (!n) return null;
+  if (n.role === 'radio') return { checked: n.checked, selected: n.selected, role: n.role };
+  // a tick: the words are a group, its box is the checkbox node on the same row
+  const box = all.filter((x) => x.role === 'checkbox' && x.y >= n.y - 2 && x.y <= n.y + 40).sort((p, q) => p.y - q.y)[0];
+  return box ? { checked: box.checked, selected: box.selected, role: 'checkbox' } : { checked: n.checked, selected: n.selected, role: n.role };
 }
 
 const SCREENS_A = [
@@ -98,13 +122,18 @@ async function phaseA(browser) {
   const me = psql(`select id from users where email='${EMAIL}'`);
   const stamp = String(Date.now()).slice(-6);
   const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
-  const hour = 8 + (Number(stamp) % 9);
-  const vb = (await call('POST', 'scheduling/bookings', tok, {
-    surveyorId: me, date: day(Number(stamp) % 700 + 30 + Math.floor(Math.random() * 400)), startTime: `${hour}:00`, endTime: `${hour + 1}:00`, surveyType: 'valuation',
-    jobRef: `D10-${stamp}`, clientName: 'Grace Hill', propertyAddress: '1 High St, Leeds, LS1 4AB',
-    addressLine: '1 High St', city: 'Leeds', postcode: 'LS1 4AB',
-  })).data;
+  let vb = {};
+  for (let attempt = 0; attempt < 8 && !vb.surveyId; attempt += 1) {
+    const hour = 8 + ((Number(stamp) + attempt * 3) % 9);
+    vb = (await call('POST', 'scheduling/bookings', tok, {
+      surveyorId: me, date: day(Number(stamp) % 700 + 40 + attempt * 11 + Math.floor(Math.random() * 300)), startTime: `${hour}:00`, endTime: `${hour + 1}:00`, surveyType: 'valuation',
+      jobRef: `D10-${stamp}-${attempt}`, clientName: 'Grace Hill', propertyAddress: '1 High St, Leeds, LS1 4AB',
+      addressLine: '1 High St', city: 'Leeds', postcode: 'LS1 4AB',
+    })).data;
+    if (!vb.surveyId) note('booking attempt ' + attempt + ' failed: ' + JSON.stringify(vb).slice(0, 200));
+  }
   check('valuation booking made', !!vb.surveyId, JSON.stringify(vb).slice(0, 120));
+  if (!vb.surveyId) throw new Error('no survey: stop');
   const V = vb.surveyId;
   const page = await F.openApp(browser);
   await F.login(page, EMAIL);
@@ -130,6 +159,9 @@ async function phaseA(browser) {
     if (id.endsWith('cavity_brick_wall') || id.endsWith('layout__mansard')) {
       // completed screens must stay completed on the merged screen
       try { await F.tap(page, /^Mark Complete$/i, { wait: 2500 }); } catch (e) { note('Mark Complete: ' + String(e).slice(0, 120)); }
+    } else {
+      // the answers are kept when the surveyor saves
+      try { await F.tap(page, /^Save Draft$/i, { wait: 2500 }); } catch (e) { check(`old screen ${id} saved`, false, String(e).slice(0, 200)); }
     }
   }
   fs.writeFileSync(STATE, JSON.stringify({ V, before, EMAIL }, null, 2));
@@ -139,13 +171,25 @@ async function phaseA(browser) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  // One browser profile on disk: the app's database (IndexedDB) survives between runs, so phase B can be run again alone.
+  const PROFILE = 'E:/survey-scriber/tmp/client-edits-2026-12-04/profile';
+  if (phases.includes('A')) fs.rmSync(PROFILE, { recursive: true, force: true });
+  const pctx = await chromium.launchPersistentContext(PROFILE, {
+    headless: true,
+    executablePath: 'C:/Users/DELL/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe',
+    viewport: { width: 390, height: 844 },
+  });
+  const browser = { newContext: async () => pctx, close: async () => pctx.close() };
   let ctx = null;
   try {
     if (phases.includes('A')) ctx = await phaseA(browser);
     if (phases.includes('B')) {
       const mod = require('./e2e_b.js');
-      await mod.run({ browser, ctx, L, F, serve, stop, NEW, STATE, OUT, go, screenHash, labels, preview, tapLabel, tick, isTicked, shot, EMAIL, SEC });
+      await mod.run({ browser, ctx, L, F, serve, stop, NEW, STATE, OUT, go, screenHash, labels, preview, bring, leafTexts, tapLabel, tick, isTicked, shot, EMAIL, SEC });
+    }
+    if (phases.includes('C')) {
+      const modc = require('./e2e_c.js');
+      await modc.run({ browser, page: ctx ? ctx.page : null, L, F, serve, stop, NEW, STATE, OUT, go, screenHash, labels, preview, bring, leafTexts, tapLabel, tick, isTicked, shot, EMAIL, SEC });
     }
   } catch (e) {
     console.log('FATAL ' + (e && e.stack || e));

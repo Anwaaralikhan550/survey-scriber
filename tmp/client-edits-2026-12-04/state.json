@@ -1,0 +1,54 @@
+{
+  "V": "d781b451-fa01-4a98-a8c3-3ba528d86175",
+  "before": {
+    "activity_outside_property_main_walls_about_wall__cavity_brick_wall": [
+      "Description: The external walls of the building are constructed of cavity brick walls."
+    ],
+    "activity_outside_property_main_walls_cladding": [
+      "Cladding: The external wall finish or cladding comprises timber cladding."
+    ],
+    "outside_property_about_roof_layout__mansard": [
+      "Description: The mansard roof covering to the main building is covered with natural slate."
+    ],
+    "outside_property_about_roof_layout__flat": [
+      "Flat roof coverings: The flat roof covering over the building is formed in mineral felt.\n\nCondition: Where visible, the roof appears in poor condition, consistent with its age and construction."
+    ],
+    "val_flashings": [
+      "The flashings are of lead construction, which is consistent with the original building specification for a property of this age and type.\n\nThe flashings are considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration."
+    ],
+    "val_floor_ext": [
+      "Floors are of solid concrete.\n\nThe floors have been assessed as fair."
+    ],
+    "val_dpc": [
+      "The damp proof course is of felt type.\n\nThe damp proof course is considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration."
+    ],
+    "val_sub_floor_vents": [
+      "Sub-floor ventilation is provided by airbricks at appropriate intervals and appears adequate for the size and configuration of the property. Adequate ventilation is essential to prevent the build-up of moisture beneath the floor, which can lead to timber decay and fungal attack.\n\nThe sub-floor ventilation is considered reasonable for a property of this age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be carried out in the normal way to preserve the current condition."
+    ],
+    "activity_outside_property_stacks": [
+      "Description: The chimney stack(s) are constructed of brick and some or all the stacks are original."
+    ],
+    "activity_outside_property_condition": [
+      "Condition: Where visible, the chimney stack(s) appear in good condition, consistent with their age and construction."
+    ],
+    "activity_inside_property_about_roof_structure": [
+      "Description: The roof structure is formed in traditional cut timber construction."
+    ],
+    "activity_inside_property_repair_timber_rot": [
+      "Timber Decay: Evidence of wet rot timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot."
+    ],
+    "activity_inside_property_wap_walls": [
+      "Description: The walls are formed of solid masonry construction."
+    ],
+    "val_decorations_int": [
+      "The internal decorations comprise painted finishes throughout.\n\nThe internal decorations are considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration."
+    ],
+    "val_damp_meter": [
+      "Damp meter readings indicated: damp not found."
+    ],
+    "val_wall_tie_corrosion": [
+      "Evidence of wall tie corrosion was noted during the inspection, as indicated by horizontal cracking in the mortar bed joints at regular intervals. This is a potentially serious structural defect which, if left untreated, may compromise the structural integrity of the external wall leaves. A specialist survey by a qualified wall tie specialist is strongly recommended before exchange of contracts to assess the extent of the corrosion and advise on remedial measures."
+    ]
+  },
+  "EMAIL": "e2e.field@example.com"
+}
