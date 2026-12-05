@@ -1281,5 +1281,11 @@
   "{K1_VALUATION}::{K1_MARKET_VALUE}": "Market Value: The opinion of market value reflects market conditions at the date of inspection and valuation. In some locations, limited housing supply and strong buyer demand may result in competitive bidding and prices above asking levels. Should market conditions change, or the property's condition deteriorate, its resale value may be adversely affected.",
   "{K1_VALUATION}::{K1_FLATS}": "Flats: Unless confirmed otherwise by your legal adviser, the valuation has been prepared on the assumption that the property is held on a lease with an unexpired term of approximately 90 years and that there are no onerous lease terms or unusual liabilities that would adversely affect its value.",
   "{K1_VALUATION}::{K1_LEASE_LENGTH}": "Lease Length: The lease is assumed to have a satisfactory unexpired term, and no immediate action is considered necessary. However, the value and marketability of leasehold properties diminish as the lease term reduces. Once the unexpired term approaches or falls below 80 years, the cost of extending the lease can increase significantly and the property's value and mortgageability may be adversely affected. You should seek advice on extending the lease well before it reaches this point. Your legal adviser should confirm the remaining lease term and advise on any implications before you proceed with the purchase.",
-  "{RECOMMENDED_ACTION_PRIORITY}": "Recommended Action / Priority: {PRIORITY}"
+  "{RECOMMENDED_ACTION_PRIORITY}": "Recommended Action / Priority: {PRIORITY}",
+  "{RECOMMENDED_ACTION_PRIORITY}::{IMMEDIATE}": "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+  "{RECOMMENDED_ACTION_PRIORITY}::{URGENT}": "Urgent: Action required urgently to prevent significant deterioration, damage or risk.",
+  "{RECOMMENDED_ACTION_PRIORITY}::{SHORT_TERM}": "Short-term: Repairs should be undertaken within a relatively short period following purchase or identification.",
+  "{RECOMMENDED_ACTION_PRIORITY}::{PLANNED}": "Planned: Routine repairs or maintenance that should be incorporated into planned property maintenance.",
+  "{RECOMMENDED_ACTION_PRIORITY}::{MONITOR}": "Monitor: No immediate repair is recommended, but the condition should be monitored for deterioration or change.",
+  "{RECOMMENDED_ACTION_PRIORITY}::{INVESTIGATE}": "Investigate: Further investigation is required before the extent of the defect; its cause or appropriate remedial action can be established."
 }

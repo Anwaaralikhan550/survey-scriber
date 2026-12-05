@@ -4,6 +4,7 @@ import '../../../core/utils/number_to_words.dart';
 import 'models/inspection_models.dart';
 import 'number_agreement.dart';
 import 'option_labels.dart';
+import 'recommended_priority_lines.dart';
 
 export 'number_agreement.dart' show AgreementFix, NumberAgreement, kNumberAgreement;
 
@@ -90,14 +91,38 @@ class InspectionPhraseEngine {
   /// The dropdown "Recommended Action / Priority" every repair screen has (client, 4 Dec 2026).
   static const recommendedPriorityField = 'actv_recommended_priority';
 
-  /// The line printed after a repair screen's sentences once a value is chosen; the label is the bank's own text
-  /// (`{RECOMMENDED_ACTION_PRIORITY}`), a blank text switches it off. Nothing chosen prints nothing.
+  /// The bank key of the line each value prints (client, 5 Dec 2026: "Immediate: Action required immediately to address an
+  /// immediate danger or serious safety concern."): the word and its meaning from the client's table.
+  static const _priorityLineKeys = {
+    'Immediate': '{RECOMMENDED_ACTION_PRIORITY}::{IMMEDIATE}',
+    'Urgent': '{RECOMMENDED_ACTION_PRIORITY}::{URGENT}',
+    'Short-term': '{RECOMMENDED_ACTION_PRIORITY}::{SHORT_TERM}',
+    'Planned': '{RECOMMENDED_ACTION_PRIORITY}::{PLANNED}',
+    'Monitor': '{RECOMMENDED_ACTION_PRIORITY}::{MONITOR}',
+    'Investigate': '{RECOMMENDED_ACTION_PRIORITY}::{INVESTIGATE}',
+  };
+
+  /// The line printed after a repair screen's sentences once a value is chosen: the bank's line of that value (a blank
+  /// text switches that value off). Words an admin chose for the option replace the word the line starts with. A value with
+  /// no line of its own (an option added later) prints the old label and the value (`{RECOMMENDED_ACTION_PRIORITY}`).
+  /// Nothing chosen prints nothing.
   List<String> _recommendedPriority(Map<String, String> answers) {
     final value = OptionLabels.say(answers, recommendedPriorityField);
     if (value.isEmpty) return const [];
-    final text = (_phraseTexts['{RECOMMENDED_ACTION_PRIORITY}'] ?? '').trim();
-    if (text.isEmpty) return const [];
-    return [text.replaceAll('{PRIORITY}', value)];
+    final stored = (answers[recommendedPriorityField] ?? '').trim();
+    final own = _phraseTexts[_priorityLineKeys[stored]];
+    String line;
+    if (own != null) {
+      line = own.trim();
+      if (line.isEmpty) return const [];
+      if (value != stored && line.startsWith('$stored:')) line = '$value:${line.substring(stored.length + 1)}';
+    } else {
+      final text = (_phraseTexts['{RECOMMENDED_ACTION_PRIORITY}'] ?? '').trim();
+      if (text.isEmpty) return const [];
+      line = text.replaceAll('{PRIORITY}', value);
+    }
+    RecommendedPriorityLines.made(line);
+    return [line];
   }
 
   List<String> _buildPhrasesRaw(
@@ -1346,7 +1371,7 @@ class InspectionPhraseEngine {
         .replaceAll(RegExp(r' {2,}'), ' ');
     return _split(tidied);
   }
-
+
   List<String> _otherJoineryConditionRating(Map<String, String> answers) {
     final rating = _firstNonEmpty(answers, const ['actv_condition', 'llMainContainer']);
     if (rating.isEmpty) return const [];
@@ -1751,7 +1776,7 @@ class InspectionPhraseEngine {
   }
 
   // ── Section D: About the Property ──────────────────────────────
-
+
   // ── New methods for uncovered screens ──────────────────────────
 
   // Section D: Residential garden (combined front/rear/communal)

@@ -32,3 +32,9 @@
 {H_OTHER}::{H2_TREES_EFFECTS_PARTS},client 29 Nov 2026: Nearby trees effects and defects each optional (own key so phones on an older app keep the old key)
 {ISSUE_GUARANTEES}::{I2_OTHERS_TEXTED},client 29 Nov 2026: Guarantees Others has a text box (own key so phones on an older app keep the old key)
 {RECOMMENDED_ACTION_PRIORITY},client 4 Dec 2026: Recommended Action / Priority on every repair screen; one line "Recommended Action / Priority: <value>" printed after the screen sentences when a value is chosen (label wording from the client file; own key so the label can be edited in the portal)
+{RECOMMENDED_ACTION_PRIORITY}::{IMMEDIATE},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording
+{RECOMMENDED_ACTION_PRIORITY}::{URGENT},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording
+{RECOMMENDED_ACTION_PRIORITY}::{SHORT_TERM},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording
+{RECOMMENDED_ACTION_PRIORITY}::{PLANNED},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording
+{RECOMMENDED_ACTION_PRIORITY}::{MONITOR},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording
+{RECOMMENDED_ACTION_PRIORITY}::{INVESTIGATE},client 5 Dec 2026 (answer 10): the line a repair screen prints for this Recommended Action / Priority value, the word and its meaning from the client table, in the client wording

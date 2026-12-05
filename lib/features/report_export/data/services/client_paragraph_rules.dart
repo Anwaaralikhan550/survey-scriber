@@ -6,6 +6,7 @@
 /// phrase bank is not changed; this runs on the finished text of the element.
 library;
 
+import '../../../property_inspection/domain/recommended_priority_lines.dart';
 import 'pdf_shared_utils.dart';
 
 const _chimneyGroup = 'group_e1_chimney_5';
@@ -24,10 +25,18 @@ const clientParagraphGroups = <String>{
 final _labelStart =
     RegExp(r"(?<=[.!?)])\s+(?=[A-Z][A-Za-z0-9&/'() -]{0,48}:\s)");
 
-/// The "Recommended Action / Priority: <value>" line a repair screen prints once a value is chosen (client, 4 Dec 2026).
+final _priorityLine = RegExp(
+  r'^(?:immediate|urgent|short-term|planned|monitor|investigate|recommended action / priority):\s',
+  caseSensitive: false,
+);
+
+/// The "<value>: <meaning>" line (for example "Urgent: Action required urgently ...") a repair screen prints once a value
+/// is chosen (client, 4 and 5 Dec 2026); the first bank of 4 Dec printed "Recommended Action / Priority: <value>".
 /// Every repair screen has its own line, so equal lines inside one element are separate answers, not repeats.
+/// The words of the line can be changed (renamed options, an edited line in the phrase portal): a line the engine made is
+/// one whatever it says.
 bool isRecommendedPriorityLine(String phrase) =>
-    phrase.trimLeft().toLowerCase().startsWith('recommended action / priority:');
+    _priorityLine.hasMatch(phrase.trimLeft()) || RecommendedPriorityLines.wasMade(phrase);
 
 List<String> applyClientParagraphRules(
   String groupId,
