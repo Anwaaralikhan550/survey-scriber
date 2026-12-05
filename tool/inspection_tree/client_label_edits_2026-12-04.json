@@ -1,0 +1,278 @@
+[
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1mi_rotten_window_frame_s",
+  "was": "rotten window frame(s)",
+  "label": "rotten window frame"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1mi_damaged_door_s",
+  "was": "damaged door(s)",
+  "label": "damaged door"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_door_s_in_disrepair",
+  "was": "door(s) in disrepair",
+  "label": "door in disrepair"
+ },
+ {
+  "screen": "activity_grounds_other_repair_shed",
+  "field": "label_h2_shed_material",
+  "was": "Shed(s) of",
+  "label": "Shed of"
+ },
+ {
+  "screen": "activity_grounds_other_repair_shed",
+  "field": "label_h2_shed_roof",
+  "was": "Roof(s) are",
+  "label": "Roof is"
+ },
+ {
+  "screen": "activity_services_heating_repair_main_screen",
+  "field": "g4ri_radiator_s",
+  "was": "radiator(s)",
+  "label": "radiator"
+ },
+ {
+  "screen": "activity_in_side_property_wood_work_second",
+  "field": "f7i_wardrobe_s",
+  "was": "wardrobe(s)",
+  "label": "wardrobe"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8r_family_bathroom_s",
+  "was": "family bathroom(s)",
+  "label": "family bathroom"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8r_shower_room_s",
+  "was": "shower room(s)",
+  "label": "shower room"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8r_ensuite_shower_room_s",
+  "was": "ensuite shower room(s)",
+  "label": "ensuite shower room"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8r_ensuite_bathroom_s",
+  "was": "ensuite bathroom(s)",
+  "label": "ensuite bathroom"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8r_separate_toilet_s",
+  "was": "separate toilet(s)",
+  "label": "separate toilet"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8s_bathtub_s",
+  "was": "bathtub(s)",
+  "label": "bathtub"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8s_shower_s",
+  "was": "shower(s)",
+  "label": "shower"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8s_wash_hand_basin_s",
+  "was": "wash hand basin(s)",
+  "label": "wash hand basin"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8s_wcs",
+  "was": "WCs",
+  "label": "WC"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_second",
+  "field": "f8s_bidet_s",
+  "was": "bidet(s)",
+  "label": "bidet"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "label_fan_rooms",
+  "was": "Fan(s) installed in",
+  "label": "Fan installed in"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "f8f_family_bathroom_s",
+  "was": "family bathroom(s)",
+  "label": "family bathroom"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "f8f_shower_room_s",
+  "was": "shower room(s)",
+  "label": "shower room"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "f8f_ensuite_shower_room_s",
+  "was": "ensuite shower room(s)",
+  "label": "ensuite shower room"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "f8f_ensuite_bathroom_s",
+  "was": "ensuite bathroom(s)",
+  "label": "ensuite bathroom"
+ },
+ {
+  "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+  "field": "f8f_separate_toilet_s",
+  "was": "separate toilet(s)",
+  "label": "separate toilet"
+ },
+ {
+  "screen": "activity_in_side_property_fire_places_repair_blocked_fireplace",
+  "field": "label_blocked_locations",
+  "was": "Fireplace(s) in",
+  "label": "Fireplace in"
+ },
+ {
+  "screen": "activity_inside_property_other_basement_damp",
+  "field": "label_basement_damp_areas",
+  "was": "Dampness noted on",
+  "label": "Dampness noted"
+ },
+ {
+  "screen": "activity_inside_property_other_basement_damp",
+  "field": "f9bdm_lower_walls",
+  "was": "lower walls",
+  "label": "the lower walls"
+ },
+ {
+  "screen": "activity_inside_property_other_basement_damp",
+  "field": "f9bdm_upper_walls",
+  "was": "upper walls",
+  "label": "the upper walls"
+ },
+ {
+  "screen": "activity_inside_property_other_basement_damp",
+  "field": "f9bdm_exposed_floor_joists",
+  "was": "exposed floor joists",
+  "label": "the exposed floor joists"
+ },
+ {
+  "screen": "activity_outside_property_windows_repairs_repair_window",
+  "field": "e5rd_have_damaged_lock_s",
+  "was": "have damaged lock(s)",
+  "label": "have damaged lock"
+ },
+ {
+  "screen": "activity_outside_property_windows_repairs_repair_window",
+  "field": "e5rd_have_missing_lock_s",
+  "was": "have missing lock(s)",
+  "label": "have missing lock"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall",
+  "field": "e4w_loc_extension_s",
+  "was": "extension(s)",
+  "label": "extension"
+ },
+ {
+  "screen": "activity_outside_property_out_side_doors_repairs_repair_out_side_doors",
+  "field": "e6rd_have_damaged_lock_s",
+  "was": "have damaged lock(s)",
+  "label": "have damaged lock"
+ },
+ {
+  "screen": "activity_outside_property_out_side_doors_repairs_repair_out_side_doors",
+  "field": "e6rd_have_missing_lock_s",
+  "was": "have missing lock(s)",
+  "label": "have missing lock"
+ },
+ {
+  "screen": "activity_outside_property_conservatory_porch_repairs",
+  "field": "e7cre_door_s",
+  "was": "door(s)",
+  "label": "door"
+ },
+ {
+  "screen": "activity_outside_property_conservatory_porch_repairs",
+  "field": "e7cre_window_s",
+  "was": "window(s)",
+  "label": "window"
+ },
+ {
+  "screen": "activity_outside_property_conservatory_porch_repairs",
+  "field": "e7cre_wall_s",
+  "was": "wall(s)",
+  "label": "wall"
+ },
+ {
+  "screen": "activity_outside_property_conservatory_porch_repairs__porch",
+  "field": "e7pre_window_s",
+  "was": "window(s)",
+  "label": "window"
+ },
+ {
+  "screen": "activity_outside_property_conservatory_porch_repairs__porch",
+  "field": "e7pre_wall_s",
+  "was": "wall(s)",
+  "label": "wall"
+ },
+ {
+  "screen": "activity_outside_property_other_repairs_wall",
+  "field": "label_e9_r_structures",
+  "was": "Wall(s) of",
+  "label": "Wall of"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
+  "field": "e4w_loc_extension_s",
+  "was": "extension(s)",
+  "label": "extension"
+ },
+ {
+  "screen": "activity_outside_property_windows_repairs_no_fire_escape_risk",
+  "field": "label_fire_locations",
+  "was": "Window(s) in",
+  "label": "Window in"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
+  "field": "e4w_loc_extension_s",
+  "was": "extension(s)",
+  "label": "extension"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
+  "field": "e4w_loc_extension_s",
+  "was": "extension(s)",
+  "label": "extension"
+ },
+ {
+  "screen": "activity_outside_property_repair_chimney_disrepair",
+  "field": "label_cs_poor_locations",
+  "was": "Chimney stack(s) on the",
+  "label": "Chimney stack on the"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall__other",
+  "field": "e4w_loc_extension_s",
+  "was": "extension(s)",
+  "label": "extension"
+ },
+ {
+  "screen": "activity_outside_property_other_repairs_hand_rails",
+  "field": "label_e9_r_structures",
+  "was": "Handrail(s) of",
+  "label": "Handrail of"
+ }
+]

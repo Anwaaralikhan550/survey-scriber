@@ -148,8 +148,9 @@ void main() {
       }
       expect(ids(c).where((i) => i.startsWith('e7pre_') || i.startsWith('e7prd_')), isEmpty);
       expect(ids(p).where((i) => i.startsWith('e7cre_') || i.startsWith('e7crd_')), isEmpty);
-      expect(labels(c), containsAll(['door(s)', 'window(s)', 'glazing', 'cracked', 'are misted']));
-      expect(labels(p), containsAll(['door', 'window(s)', 'glazing', 'cracked', 'are misted over']));
+      // 4 Dec 2026: the client dropped "(s)" from door, window and wall in the admin (client_label_edits_2026-12-04.json).
+      expect(labels(c), containsAll(['door', 'window', 'glazing', 'cracked', 'are misted']));
+      expect(labels(p), containsAll(['door', 'window', 'glazing', 'cracked', 'are misted over']));
     });
     test('each prints standalone', () {
       expect(say(c, ticks(['e7cre_roof', 'e7crd_leaking'])), startsWith('Repair conservatory: The conservatory roof are leaking.'));

@@ -2382,7 +2382,7 @@
             },
             {
               "id": "h1mi_rotten_window_frame_s",
-              "label": "rotten window frame(s)",
+              "label": "rotten window frame",
               "type": "checkbox"
             },
             {
@@ -2397,7 +2397,7 @@
             },
             {
               "id": "h1mi_damaged_door_s",
-              "label": "damaged door(s)",
+              "label": "damaged door",
               "type": "checkbox"
             },
             {
@@ -2450,7 +2450,7 @@
             },
             {
               "id": "h1si_door_s_in_disrepair",
-              "label": "door(s) in disrepair",
+              "label": "door in disrepair",
               "type": "checkbox"
             },
             {
@@ -3070,7 +3070,7 @@
             },
             {
               "id": "label_h2_shed_material",
-              "label": "Shed(s) of",
+              "label": "Shed of",
               "type": "label"
             },
             {
@@ -3103,7 +3103,7 @@
             },
             {
               "id": "label_h2_shed_roof",
-              "label": "Roof(s) are",
+              "label": "Roof is",
               "type": "label"
             },
             {
@@ -7262,7 +7262,7 @@
             },
             {
               "id": "g4ri_radiator_s",
-              "label": "radiator(s)",
+              "label": "radiator",
               "type": "checkbox"
             },
             {
@@ -9100,7 +9100,7 @@
             },
             {
               "id": "f7i_wardrobe_s",
-              "label": "wardrobe(s)",
+              "label": "wardrobe",
               "type": "checkbox"
             },
             {
@@ -9186,27 +9186,27 @@
             },
             {
               "id": "f8r_family_bathroom_s",
-              "label": "family bathroom(s)",
+              "label": "family bathroom",
               "type": "checkbox"
             },
             {
               "id": "f8r_shower_room_s",
-              "label": "shower room(s)",
+              "label": "shower room",
               "type": "checkbox"
             },
             {
               "id": "f8r_ensuite_shower_room_s",
-              "label": "ensuite shower room(s)",
+              "label": "ensuite shower room",
               "type": "checkbox"
             },
             {
               "id": "f8r_ensuite_bathroom_s",
-              "label": "ensuite bathroom(s)",
+              "label": "ensuite bathroom",
               "type": "checkbox"
             },
             {
               "id": "f8r_separate_toilet_s",
-              "label": "separate toilet(s)",
+              "label": "separate toilet",
               "type": "checkbox"
             },
             {
@@ -9234,27 +9234,27 @@
             },
             {
               "id": "f8s_bathtub_s",
-              "label": "bathtub(s)",
+              "label": "bathtub",
               "type": "checkbox"
             },
             {
               "id": "f8s_shower_s",
-              "label": "shower(s)",
+              "label": "shower",
               "type": "checkbox"
             },
             {
               "id": "f8s_wash_hand_basin_s",
-              "label": "wash hand basin(s)",
+              "label": "wash hand basin",
               "type": "checkbox"
             },
             {
               "id": "f8s_wcs",
-              "label": "WCs",
+              "label": "WC",
               "type": "checkbox"
             },
             {
               "id": "f8s_bidet_s",
-              "label": "bidet(s)",
+              "label": "bidet",
               "type": "checkbox"
             },
             {
@@ -9370,42 +9370,42 @@
             },
             {
               "id": "label_fan_rooms",
-              "label": "Fan(s) installed in",
+              "label": "Fan installed in",
               "type": "label",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
             },
             {
               "id": "f8f_family_bathroom_s",
-              "label": "family bathroom(s)",
+              "label": "family bathroom",
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
             },
             {
               "id": "f8f_shower_room_s",
-              "label": "shower room(s)",
+              "label": "shower room",
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
             },
             {
               "id": "f8f_ensuite_shower_room_s",
-              "label": "ensuite shower room(s)",
+              "label": "ensuite shower room",
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
             },
             {
               "id": "f8f_ensuite_bathroom_s",
-              "label": "ensuite bathroom(s)",
+              "label": "ensuite bathroom",
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
             },
             {
               "id": "f8f_separate_toilet_s",
-              "label": "separate toilet(s)",
+              "label": "separate toilet",
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
@@ -10709,7 +10709,7 @@
             },
             {
               "id": "label_blocked_locations",
-              "label": "Fireplace(s) in",
+              "label": "Fireplace in",
               "type": "label",
               "conditionalOn": "actv_status=Vented|actv_status=Unvented",
               "conditionalMode": "show"
@@ -13523,17 +13523,17 @@
           "fields": [
             {
               "id": "label_basement_damp_areas",
-              "label": "Dampness noted on",
+              "label": "Dampness noted",
               "type": "label"
             },
             {
               "id": "f9bdm_lower_walls",
-              "label": "lower walls",
+              "label": "the lower walls",
               "type": "checkbox"
             },
             {
               "id": "f9bdm_upper_walls",
-              "label": "upper walls",
+              "label": "the upper walls",
               "type": "checkbox"
             },
             {
@@ -13543,7 +13543,7 @@
             },
             {
               "id": "f9bdm_exposed_floor_joists",
-              "label": "exposed floor joists",
+              "label": "the exposed floor joists",
               "type": "checkbox"
             },
             {
@@ -16242,12 +16242,12 @@
             },
             {
               "id": "e5rd_have_damaged_lock_s",
-              "label": "have damaged lock(s)",
+              "label": "have damaged lock",
               "type": "checkbox"
             },
             {
               "id": "e5rd_have_missing_lock_s",
-              "label": "have missing lock(s)",
+              "label": "have missing lock",
               "type": "checkbox"
             },
             {
@@ -16758,7 +16758,7 @@
             },
             {
               "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
+              "label": "extension",
               "type": "checkbox"
             },
             {
@@ -17410,12 +17410,12 @@
             },
             {
               "id": "e6rd_have_damaged_lock_s",
-              "label": "have damaged lock(s)",
+              "label": "have damaged lock",
               "type": "checkbox"
             },
             {
               "id": "e6rd_have_missing_lock_s",
-              "label": "have missing lock(s)",
+              "label": "have missing lock",
               "type": "checkbox"
             },
             {
@@ -17499,12 +17499,12 @@
             },
             {
               "id": "e7cre_door_s",
-              "label": "door(s)",
+              "label": "door",
               "type": "checkbox"
             },
             {
               "id": "e7cre_window_s",
-              "label": "window(s)",
+              "label": "window",
               "type": "checkbox"
             },
             {
@@ -17524,7 +17524,7 @@
             },
             {
               "id": "e7cre_wall_s",
-              "label": "wall(s)",
+              "label": "wall",
               "type": "checkbox"
             },
             {
@@ -17637,7 +17637,7 @@
             },
             {
               "id": "e7pre_window_s",
-              "label": "window(s)",
+              "label": "window",
               "type": "checkbox"
             },
             {
@@ -17657,7 +17657,7 @@
             },
             {
               "id": "e7pre_wall_s",
-              "label": "wall(s)",
+              "label": "wall",
               "type": "checkbox"
             },
             {
@@ -18592,7 +18592,7 @@
           "fields": [
             {
               "id": "label_e9_r_structures",
-              "label": "Wall(s) of",
+              "label": "Wall of",
               "type": "label"
             },
             {
@@ -19264,7 +19264,7 @@
             },
             {
               "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
+              "label": "extension",
               "type": "checkbox"
             },
             {
@@ -20471,7 +20471,7 @@
           "fields": [
             {
               "id": "label_fire_locations",
-              "label": "Window(s) in",
+              "label": "Window in",
               "type": "label"
             },
             {
@@ -21121,7 +21121,7 @@
             },
             {
               "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
+              "label": "extension",
               "type": "checkbox"
             },
             {
@@ -22413,7 +22413,7 @@
             },
             {
               "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
+              "label": "extension",
               "type": "checkbox"
             },
             {
@@ -22940,7 +22940,7 @@
             },
             {
               "id": "label_cs_poor_locations",
-              "label": "Chimney stack(s) on the",
+              "label": "Chimney stack on the",
               "type": "label"
             },
             {
@@ -23052,7 +23052,7 @@
             },
             {
               "id": "e4w_loc_extension_s",
-              "label": "extension(s)",
+              "label": "extension",
               "type": "checkbox"
             },
             {
@@ -25065,7 +25065,7 @@
           "fields": [
             {
               "id": "label_e9_r_structures",
-              "label": "Handrail(s) of",
+              "label": "Handrail of",
               "type": "label"
             },
             {

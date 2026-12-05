@@ -41,6 +41,17 @@ void main() {
 
   walk(tree);
 
+  // The client re-worded 46 field labels in the admin on 4 Dec 2026 ("radiator(s)" became "radiator"). They are part of the
+  // form now (tool/inspection_tree/dec5_client_labels.py), so the form shows her wording where the PDF said the older one.
+  final clientLabels = <String, ({String was, String label})>{
+    for (final e in jsonDecode(File('tool/inspection_tree/client_label_edits_2026-12-04.json').readAsStringSync()) as List)
+      '${e['screen']}|${e['field']}': (was: e['was'] as String, label: e['label'] as String),
+  };
+  String formLabel(String screen, String id, String pdfLabel) {
+    final e = clientLabels['$screen|$id'];
+    return e != null && e.was == pdfLabel ? e.label : pdfLabel;
+  }
+
   String collapse(String t) => t.replaceAll(RegExp(r'\s+'), ' ').trim();
 
   /// Mirrors what the engine does to bank text before it reaches the report.
@@ -100,7 +111,7 @@ void main() {
               final f = fields![id];
               expect(f, isNotNull, reason: id);
               expect(f!['type'], 'checkbox', reason: id);
-              expect(f['label'], label, reason: id);
+              expect(f['label'], formLabel(rule.screen, id, label), reason: id);
             });
             if (t.otherCheckbox != null) {
               expect(fields![t.otherCheckbox]!['type'], 'checkbox');

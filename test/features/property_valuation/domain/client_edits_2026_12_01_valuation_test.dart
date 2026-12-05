@@ -85,7 +85,7 @@ void main() {
         'et_reinstatement_value': '635000',
         'cb_higher_reinstatement': 'true',
       });
-      expect(out[0], startsWith('Valuation: Based on an analysis of recent comparable sales'));
+      expect(out[0], "The valuation of £635,000 (Six Hundred and Thirty-Five Thousand Pounds) represents my professional opinion of the property's Market Value as at the valuation date and is supported by the comparable evidence considered.");
       expect(out[1], startsWith('Reinstatement cost: £635,000 (Six Hundred and Thirty Five Thousand Pounds). The reinstatement cost of your home represents'));
       expect(out[1], endsWith('to reconstruct the building to its current form.'));
       expect(out[2], 'Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.');
