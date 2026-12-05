@@ -1,4 +1,4 @@
-// The valuation bank the live server serves after the 4 Dec 2026 publish (v32, tmp/client-edits-2026-12-04/live_bank_v32.json)
+// The valuation bank the live server serves after the 5 Dec 2026 publish (v33, tmp/client-edits-2026-12-05/live_bank_v33.json)
 // drives the engine for the merged screens exactly as the bundled bank does, and a portal edit of one of its sentences
 // reaches the merged screen. Skipped when the dump is not there.
 import 'dart:convert';
@@ -10,7 +10,7 @@ import 'package:survey_scriber/features/property_valuation/domain/valuation_phra
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 
 void main() {
-  final live = File('tmp/client-edits-2026-12-04/live_bank_v32.json');
+  final live = File('tmp/client-edits-2026-12-05/live_bank_v33.json');
   if (!live.existsSync()) {
     test('live bank dump missing', () {}, skip: 'no dump');
     return;
@@ -50,8 +50,8 @@ void main() {
       {'f3m_solid_masonry': 'true', 'cb_paint_di': 'true', 'actv_condition_dec_int': 'Good', 'actv_damp_meter': 'Damp Not Found'},
     ],
     'valuation': [
-      // the price sentence is new on 5 Dec 2026 (client, answer 6): the v32 dump has the old one until the next publish
-      {'et_reinstatement_value': '517000'},
+      // the price sentence of 5 Dec 2026 (client, answer 6) is on the live bank
+      {'et_purchase_price': '635000', 'et_reinstatement_value': '517000'},
     ],
     // surveys saved on the screens the form no longer has still print from the live bank
     'val_garage': [
@@ -73,7 +73,7 @@ void main() {
       }
     }
     // ignore: avoid_print
-    print('live bank v32: $checked cases print the same as the bundled bank');
+    print('live bank v33: $checked cases print the same as the bundled bank');
   });
 
   test('the live bank has the Other roof sentences and keeps the screens the form dropped, retired', () {
