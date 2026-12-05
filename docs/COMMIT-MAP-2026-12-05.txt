@@ -1,0 +1,116 @@
+History of main rewritten on 5 Dec 2026: every *.apk was removed from all commits (old builds v3-v20 and the release/ copies).
+The 298 oldest commits keep their hashes; the commits below have new hashes. Notes, docs and memory that name an old hash: use this map.
+Nothing else changed: for every commit the tree differs from the old one only by .apk files (checked commit by commit).
+Backup of the old history: E:\survey-scriber-backup\survey-scriber-before-apk-purge-20261205.bundle (git bundle --all).
+
+old     new     subject
+
+1daf75f 1630868 Client file 4 Dec (1): release done (Inspection bank v303, portal 94e1c50, APK v24); live bank check
+97e7a2a 473ff1b Portal build 94e1c50: Inspection tree 15 (Recommended Action / Priority), bank baselines
+94e1c50 6135e71 Client file 4 Dec (1): tests for the editor block and the variant-aware audit, golden baseline with the consumer unit change, reply and proof pack
+47f735b fbed29f Client file 4 Dec (1): Recommended Action / Priority on 82 repair screens; singular/plural where the answers say how many
+e592b23 1e48335 Client reply for the 3 Dec file (version 23); plan progress D11-D12
+a7c1e12 0d9a1de Live check of the valuation bank published as v32: engine on the served bank prints the same as the bundled bank for the changed screens
+82dcaa6 72dd4c9 Phrase audit output after the 3 Dec changes (0 findings)
+12f0f44 4cfd5f0 Real-app proof of the 3 Dec client changes (old-build survey opened by the new build, new screens, report pages) and the remote editor round trip on a merged screen (D10)
+2a166b5 e4f13d9 Valuation: the merged screens' sub headings are the screens' own headings (the form hides a heading that is followed by another heading)
+cd504e8 2c6b90a Phrase audit approves the client's precast wall sentence with its template; progress D8-D9; E2E driver scripts
+4e99028 0d6b763 Export dialog: Edit on a computer button opens the remote editor link page (D7)
+243c949 12759d1 Valuation: one Roof Covering screen with the roof type list (Pitched, Mansard, Other) and the Flat Roof and Flashings subs (D6)
+fafc8a7 a420d8d Valuation: one Main Walls screen with the client's wall type list and the Cladding, EWS1, Damp, Movements, Nearby Tree and Wall Tie Corrosion subs (D5)
+9667401 6a8d25d Valuation: Floor, Roof Structure and Walls and Partitions hold their subs (DPC, Sub Floor Vents, Wood Boring, Timber Decay, Internal Decorations, Damp) (D4)
+e875a56 e84a81b Valuation: merged-screen framework (answers, notes and edited phrases carry over), Chimney Stacks Condition inside Chimney Stacks, tree version 11 (D3)
+a45a21c f82b2a6 Valuation: Garage, Outbuildings, Site, Chimney Breasts, Bathroom, Timber Defects, Smoke Detectors leave the form; keys retired, answers kept (D2)
+a127b91 997877f Valuation form edits from the client's 3 Dec answers and marked file: five-field Valuation screen, price without pence, Valuation Analysis and Comments, two Limitations options and two boilers removed, Gas option reads Meter (D1)
+63ae0a2 f4e6d44 Plan note: APK v22 carries the precast wording fix
+1cd1b7a b7b1656 Valuation: precast concrete panels print without 'walls', as in the client's list (client answers 1 Dec)
+7a5834a d7ef89f Client answers 1 Dec: plan finished, reply to the client (S7-S9)
+d56c463 2078b4f Valuation: retire the keys the Boiler sentence replaced, new Reinstatement cost key; older phones keep their wording (client answers 1 Dec)
+722ed94 161deec Stop tracking built APKs (v19/v20 were added by mistake in b454b23)
+b454b23 d3aa234 Valuation tree version 10, golden baseline reviewed and rewritten, option rules and portal test updated (client answers 1 Dec, S6)
+dff0adb 5e2893e Valuation: Weather list, Main Walls types, one Heating boiler sentence (client answers 1 Dec, S2-S5)
+209ae3e 1c1f485 Valuation: chimney one sentence, client typo fixes, Valuation/Reinstatement labels and order (client answers 1 Dec, S1)
+be4f430 478f9d7 Merge branch 'valuation-import-wip'
+e53b257 8f0dabc Valuation: tests moved to the client's wording and new screens, golden baseline rewritten
+22fe24a 835138a Valuation: Ground/Other Structures title, portal option rules for the imported screens, plan notes
+25736ad 72ed59a Valuation: party disclosure, PDF/Word skip per-floor field lists, audit guards know the imported rules, new tests
+efba86a 3a20671 Valuation: per-floor accommodation, Ground/Other Structures wording, General Details order, Condition/notes; tools
+9ec4b17 37c629c Valuation: Inspection screens reworded with the client's own sentences (one bank key per rule), General Details wording, Condition and Inspection notes changes
+815bcf4 d038e36 Client edits 29 Nov: valuation finding and state
+24c6bba c947b01 WIP (not for main): Valuation form imports Inspection screens; sentences still to be written to the client's wording
+45b3635 35882ba Client edits 29 Nov: deploy log and valuation decisions
+f7462e8 d771440 Portal dist rebuilt for the 30 Nov deploy
+a060ef4 8de80f4 Client edits 29 Nov: spec tests extended for optional tokens, portal option rules regenerated, inspection tree version 14, new bank keys for nearby trees and guarantees
+347d5b3 9f37d7b Client edits 29 Nov: progress
+ca40b38 c177d8c Untrack scratch tests added by mistake
+e5806d2 27e08e1 Client edits 29 Nov I19: report e-mail subject is 'Inspection Report - <job ref>' (Valuation Report for valuations), compose sheet shows the same
+e7bbd36 1725950 Client edits 29 Nov I18: Guarantees 'Others' text capture
+1220f33 7b0d497 Client edits 29 Nov I16+I17: 'has been formed' removed; Walls and Partitions gets a Repairs group with Repair Walls
+15eb884 ac91c8b Client edits 29 Nov I15: Dampness options are separate ticks (penetrating and rising together), old answers migrate
+cae8ec7 876989c Client edits 29 Nov I12-I14: Moisture readings (Inside limitations) removed; Heavy roof 'Too heavy'; Roof timber notching removed
+5a50e9a 11c4638 Client edits 29 Nov I11: Knotweed management options shown under Found
+41911df 41978db Client edits 29 Nov I10: Nearby trees effects/defects sentence prints with partial ticks; Other text capture
+b1d14dd 52f0f36 Client edits 29 Nov I8+I9: Other Joinery Decorations after Condition; Defective Joinery minor impact damage removed
+e36f02f bc0de9b Client edits 29 Nov I7: Repair conservatory and Repair porch are separate sections (old answers migrate)
+e67550e 8c3f424 Client edits 29 Nov I5+I6: conservatory/porch roof single/double glazed; no 'and' between glazing and frame in walls, doors and windows
+a2ce73e 9931bc4 Client edits 29 Nov I3: Rendered / pebble dash masonry section removed from About Wall
+f22b818 4979ae4 Client edits 29 Nov I2: Roof Covering Summary prints Roof fit for purpose and End of useful life
+aacf69a 5b53626 Client edits 29 Nov I1: Dummy chimney moved to Appearance on the stacks screen
+fbc33f1 d94a7b0 Client edits 29 Nov I4: Repair window 'have other defects' captures text; tree text-edit helpers
+2114082 8c24ca3 Client edits 29 Nov: plan (inspection items, valuation = client's own report, weekly tally)
+e8ecef1 0f82e3b Client summary for the valuation bank migration (28 Nov)
+ca7f067 98c8b88 Valuation bank migration M7/M10 local: portal UI driven in Chrome, report text identical to pre-migration, real sync chain test, findings
+26532b4 1737273 Valuation bank migration M9: switched-off sentences are gone from the Word report (5 report tests); portal README; progress
+b2f9a74 8f95827 Valuation bank migration M8: no rewriting of bank wording (F1: Help to Buy), 773 old entries retired, audit approves only live bank templates, Other-box and token-leak tests
+93d7430 98282c4 Valuation bank migration M6: legacy answers keep their old wording (258 saved-survey cases from the pre-migration baseline)
+9f28727 25dd977 Valuation bank migration C4: services, heating, smoke detectors, overall condition, valuation money sentences (54 keys); no-hardcoded-text gate green; golden 0 differ
+c74088c 706694a Valuation bank migration C3: outside/inside legacy builders (65 keys, one key per sentence), dead _internalFittings removed; golden 0 differ
+6c404a7 2d92126 Valuation bank migration: progress after C1 and C2
+68ab0c8 15cce6d Valuation bank migration C2: general details, rooms, accommodation and the generic screen helper (43 keys) come from the bank; golden 0 differ
+0b1c2e7 4cf629a Valuation bank migration C1: client lead + override sentences (15 screens, 50 keys) come from the bank; golden 0 differ
+fb39d4d 2fd3eb8 Valuation bank migration: progress (M7/M9 parts, safeguard 2 proof), no-hardcoded-text gate test (red until M3-M5 done)
+72961c0 48f45c3 Reports list: remote editor (Edit on a computer) button on every finished survey; options menu says Remote editor
+265fdc4 1539eab Valuation bank migration M7 (part): backend accepts an empty text (sentence off) and retired flag; portal hides retired entries, shows 'Hidden in report', restores app wording, merges new app keys
+ffb61a7 00f2497 Valuation bank migration: fillValuationTemplate helper for bank sentences with computed values
+8d4ac46 6dd36d1 Valuation bank migration M2: condition wording (7 ratings, 23 sentences) comes from the bank; start-up preloads the bundled bank
+044dc3e 19890fb Valuation bank migration M1: rule framework (tokens, switched-off sentences, clean joining), retired flag in the bank
+82ad251 5ac84a6 Valuation bank migration M0: locked plan, progress file, golden baseline of every valuation sentence
+6746ead 06412ba Portal dist rebuilt for the 23 Nov edits; progress record
+003eaf0 57da9ec Client 23 Nov: Lintel Windows has its own key (older phones keep the old one), valuation weather templates approved, inspection tree v13, live bank publish script
+1a1e05b 7ee971e Client 23 Nov item 6: E8 Other Joinery paragraph order (Inspected first, timber items above Asbestos Cement, Repair last)
+95ad9ed a8eb09c Client 23 Nov item 5: Outside Doors Description and material on one line; BS EN noted sentence printed once
+3d9e6d1 14d6289 Client 23 Nov item 4: Large Outbuilding has one screen per type, each with the full set of options; old answers move to each ticked type
+8ff3a80 b1781f5 Client 23 Nov item 3: Valuation Weather has the full Inspection list (valuation tree v8); portal report_nodes and pin updated for the merged wall screen
+68eab14 9ca724c Client 23 Nov item 2: Lintel Windows says window opening, Door says door opening
+49a25a5 9cca206 Client 23 Nov item 1: Main Wall Wall Finished (rendered + pebble dash in one), after Description before Condition
+4b85c9c 69545ac Portal and editor: show the SurveyScriber logo instead of the S badge, add favicon; deploy uploads PNGs
+b9990d0 d897119 Portal: search finds (s)/plural/dash forms and points to the other tab; ledger: record 7 client-superseded option rows
+7c3d715 d4af44a Editor: fix redo, ask before replacing a colleague's text, section indicators, phone layout
+fc2c821 4b4b496 Client delivery report for Remote Editor v1.4
+e2a6271 80fdaa8 Editor: send photo changes one at a time (no false 409 on quick edits); final acceptance run
+31b4126 084f693 Add nightly encrypted backup script (db + storage, 30-day rolling, optional off-server copy)
+bd4e013 fc49e17 Editor on a shared nginx server: http-level file with unique names only, site file, root setup script
+cfef71f a360043 Remote Editor v1.4 R10: acceptance map and full verification
+a72bf7f 512ac31 Remote Editor v1.4 R9: editor site live-ready (local), deploy notes, backup policy, old-dump list
+232b610 d91e9b5 Remote Editor v1.4 R8: retention, warnings, purge queue, legal hold
+bca6700 14bef84 Remote Editor v1.4 R7: complete archive export and restore
+0e367c5 2ae78a8 Remote Editor v1.4 R6: pictures and signatures are never destroyed
+ce5ecc8 f573ef0 Remote Editor v1.4 R5: stale phone writes refused (REST + sync push), changes-since-version API, held-back notice and per-screen conflict choice on the phone
+510a960 ec3185e Remote Editor v1.4 R4: reviewer display name (editor prompt, session, audit, review entries, phone labels)
+288e15e 56c0794 Remote Editor v1.4 R3: field-level audit (before/after) in the save transaction, append-only, owner read API
+6e1ff10 3aebacf Remote Editor v1.4 R2: immutable original snapshot (DB trigger), original and final documents from the phone
+6e67cb7 21ba8d3 Remote Editor v1.4 R1: report_files, verified atomic storage, original/final document upload and download
+c165e26 b7ff367 Remote Editor v1.4: locked plan R0-R10, data-mapping note, progress file, spec copy
+7ba8e6b b97aafa Valuation 17 Nov A6, A7, A10, A11: Limitations under Restrictions, blank FBS Valuation Matrix (app, PDF, Word, desktop editor), Reinstatement Value, final checks
+1d28c61 88d9749 Valuation 17 Nov A1-A5, A8, A9: tick boxes instead of pop-up lists, Oil/LPG tank, Electricity Dated, extension date, three roofs, rainwater fixed text, wet rot tick
+1dad543 3d48bfe Desktop editing D8: acceptance, security, load and deployment verification
+fa71bc0 a7dc562 Desktop editing D6+D7: AI wording suggestions, finalise and reopen (backend, editor, phone) with tests and proof
+7342d55 b2e27f9 Desktop editing D5: review workflow (backend, editor Review tab, phone owner approval) with tests and proof
+cfc9885 354fde6 Desktop editing D4: photograph manager (browser), photo sync (phone), image processing
+85c1885 9f5b207 Desktop editing D3: Edit on a computer screen, report-to-blocks mapping, synchronise into reports
+51d0c0e b5003dc Desktop editing D2: browser report editor (React + Tiptap) and backend support
+ed4c53c 6816106 Desktop editing D1: report/edit-link/session/version schema, owner + editor API, tests
+ef8cbf2 fa5d6b5 Desktop editing: locked plan, progress file, Track C reply to client confirmations
+e3e015f e3ceafa Valuation Nov-13: client questions updated (13 items), portal dist
+54cf0d0 20194bf Valuation Nov-13 V19: Significant Valuation Consideration section (client updated file)
+26dd4fd a43ea31 Valuation Nov-13 V18: final checks, MATCH table, client questions, report_nodes regenerated
