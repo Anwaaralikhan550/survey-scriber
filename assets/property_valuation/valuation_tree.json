@@ -921,18 +921,7 @@
               "id": "cb_old_roof_covering_flat",
               "label": "Old roof covering",
               "type": "checkbox"
-            },
-            { "id": "label_flashings", "label": "Flashings", "type": "label" },
-            { "id": "cb_lead_fl", "label": "Lead", "type": "checkbox" },
-            { "id": "cb_zinc_fl", "label": "Zinc", "type": "checkbox" },
-            { "id": "cb_mortar_fl", "label": "Mortar", "type": "checkbox" },
-            { "id": "cb_capped_fl", "label": "Capped", "type": "checkbox" },
-            { "id": "cb_vented_fl", "label": "Vented", "type": "checkbox" },
-            { "id": "cb_other_429", "label": "Other", "type": "checkbox" },
-            { "id": "et_other_222", "label": "Other (describe)", "type": "text", "conditionalOn": "cb_other_429" },
-            { "id": "actv_condition_flashings", "label": "Condition", "type": "dropdown", "options": ["Good", "Reasonable", "Fair", "Poor", "Very poor"] },
-            { "id": "et_notes_flashings", "label": "Notes", "type": "text", "conditionalOn": "actv_condition_flashings=Fair|actv_condition_flashings=Poor|actv_condition_flashings=Very poor" },
-            { "id": "et_general_remarks_flashings", "label": "General Remarks", "type": "text" }
+            }
           ]
         },
         {
@@ -1750,10 +1739,7 @@
               "type": "text",
               "conditionalOn": "actv_trees=Tree defects noted&e4td_other",
               "conditionalMode": "show"
-            },
-            { "id": "label_wall_tie", "label": "Wall Tie Corrosion", "type": "label" },
-            { "id": "cb_wall_tie_corrosion", "label": "Wall Tie Corrosion", "type": "checkbox" },
-            { "id": "et_general_remarks_wall_tie", "label": "General Remarks", "type": "text" }
+            }
           ]
         },
         {

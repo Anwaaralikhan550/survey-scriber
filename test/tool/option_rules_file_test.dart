@@ -18,7 +18,6 @@ const _valuation = <String, Map<String, List<String>>>{
   'val_sub_floor_vents': {'actv_sub_floor_vents': ['Adequate', 'Inadequate'], 'actv_condition_sub_floor': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_damp_meter': {'actv_damp_meter': ['Damp Found', 'No damp'], 'actv_condition_damp': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'overall_condition': {'actv_overall_condition': ['Reasonable', 'Reasonable with repair']},
-  'val_flashings': {'actv_condition_flashings': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_floor_ext': {'actv_condition_floor_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_dpc': {'actv_condition_dpc': ['Good', 'Reasonable', 'Fair', 'Very poor']},
   'val_decorations_ext': {'actv_condition_dec_ext': ['Good', 'Reasonable', 'Fair', 'Very poor']},

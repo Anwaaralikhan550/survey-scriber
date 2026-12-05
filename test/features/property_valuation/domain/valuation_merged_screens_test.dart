@@ -75,8 +75,8 @@ void main() {
         'val_floor_ext': ['label_dpc', 'label_sub_floor_vents'],
         'activity_inside_property_about_roof_structure': ['label_wood_boring', 'label_timber_decay'],
         'activity_inside_property_wap_walls': ['label_decorations_int', 'label_damp_meter'],
-        kValuationWallsScreen: ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees', 'label_wall_tie'],
-        kValuationRoofScreen: ['label_rc_material_flat', 'label_flashings'],
+        kValuationWallsScreen: ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees'],
+        kValuationRoofScreen: ['label_rc_material_flat'],
       };
       for (final e in headings.entries) {
         final fields = nodes[e.key]!.fields;

@@ -45,17 +45,28 @@ void main() {
       expect(field(roof, 'actv_roof_type_other_text').conditionalOn, 'actv_roof_type=Other');
       expect(fieldIds(roof).take(2), ['actv_roof_type', 'actv_roof_type_other_text']);
     });
-    test('Location and Material, then the Flat Roof sub, then Flashings; the flat fields have ids of their own', () {
+    test('Location and Material, then the Flat Roof sub; the flat fields have ids of their own', () {
       final ids = fieldIds(roof);
       expect(ids.toSet().length, ids.length, reason: 'no field id twice');
       final labels = [for (final f in nodes[roof]!.fields) if (f.type == InspectionFieldType.label) f.label];
-      expect(labels, ['Location', 'Material', 'Flat Roof', 'Flashings']);
+      expect(labels, ['Location', 'Material', 'Flat Roof']);
       for (final id in kValuationRoofFlatFields.values) {
         expect(ids.indexOf(id), greaterThanOrEqualTo(ids.indexOf('label_rc_material_flat')), reason: id);
       }
       expect(field(roof, 'etRoofMaterialOther_flat').conditionalOn, 'cb_other_78_flat');
       expect(field(roof, 'etRoofMaterialOther').conditionalOn, 'cb_other_78');
       expect(field(roof, 'actv_condition_flat').options, field(roof, 'actv_condition').options);
+    });
+    test('Flashings are not on the form (client, 5 Dec 2026, answer 4: "Remove the flashing"); a survey that has them still prints them', () {
+      final ids = fieldIds(roof);
+      for (final gone in const [
+        'label_flashings', 'cb_lead_fl', 'cb_zinc_fl', 'cb_mortar_fl', 'cb_capped_fl', 'cb_vented_fl', 'cb_other_429',
+        'et_other_222', 'actv_condition_flashings', 'et_notes_flashings', 'et_general_remarks_flashings',
+      ]) {
+        expect(ids, isNot(contains(gone)), reason: gone);
+      }
+      expect(ids.last, 'cb_old_roof_covering_flat', reason: 'the Flat Roof sub is the last now');
+      expect(phrases('val_flashings', {'cb_lead_fl': 'true', 'actv_condition_flashings': 'Good'}), isNotEmpty);
     });
   });
 

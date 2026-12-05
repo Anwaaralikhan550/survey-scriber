@@ -267,8 +267,8 @@ void main() {
     // carries the Inspection list under the id actv_condition_flat).
     bool ownList(String id) => id.startsWith('actv_condition_') && id != 'actv_condition_flat';
     String screenOf(String field) => screens.entries.firstWhere((e) => e.value.containsKey(field)).key;
-    test('all 18 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls, Pitched and Mansard one roof)', () {
-      expect(condIds, hasLength(18));
+    test('all 17 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls, Pitched and Mansard one roof; 5 Dec: Flashings left the form)', () {
+      expect(condIds, hasLength(17));
       for (final id in condIds) {
         expect(screens[screenOf(id)]![id]!['options'], five, reason: id);
       }

@@ -60,16 +60,24 @@ void main() {
       expect(fieldIds(walls).indexOf('actv_wall_type'), 0);
       expect(fieldIds(walls).indexOf('actv_wall_type_other_text'), 1);
     });
-    test('Cladding, EWS1, Damp, Movements, Nearby Tree and Wall Tie Corrosion follow as subs, each under its heading', () {
+    test('Cladding, EWS1, Damp, Movements and Nearby Tree follow as subs, each under its heading', () {
       final ids = fieldIds(walls);
-      const headings = ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees', 'label_wall_tie'];
+      const headings = ['label_wall_cladding', 'label_walls_ews1', 'label_walls_damp', 'label_movement_status', 'label_walls_trees'];
       var last = ids.indexOf('label_wall_finished');
       for (final h in headings) {
         expect(ids.indexOf(h), greaterThan(last), reason: h);
         last = ids.indexOf(h);
       }
-      expect([for (final h in headings) field(walls, h).label], ['Cladding', 'EWS1', 'Damp', 'Movements', 'Nearby Tree', 'Wall Tie Corrosion']);
+      expect([for (final h in headings) field(walls, h).label], ['Cladding', 'EWS1', 'Damp', 'Movements', 'Nearby Tree']);
       expect(ids.toSet().length, ids.length, reason: 'no field id twice');
+    });
+    test('Wall Tie Corrosion is not on the form (client, 5 Dec 2026, answer 3: "No Remove"); a survey that has it still prints it', () {
+      final ids = fieldIds(walls);
+      for (final gone in const ['label_wall_tie', 'cb_wall_tie_corrosion', 'et_general_remarks_wall_tie']) {
+        expect(ids, isNot(contains(gone)), reason: gone);
+      }
+      expect(ids.last, 'e4td_other_text', reason: 'Nearby Tree is the last sub now');
+      expect(phrases('val_wall_tie_corrosion', {'cb_wall_tie_corrosion': 'true'}), isNotEmpty);
     });
 
     test('every type of the list prints its words; the panels are not walls', () {
