@@ -188,9 +188,9 @@ GENERAL_DETAILS = {
     # Heating: the client's Boiler sentence has one list (boiler types, heat pumps, forced air) and one location list
     'VB.activity_services_heating_about_heating.BOILER_CLIENT': 'Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.',
     # Valuation and Completions: labels and order as in the client's samples (1 Dec 2026)
-    'VB.valuation.PURCHASE_PRICE': ('Valuation: Based on an analysis of recent comparable sales for similar properties in the '
-                                    'locality, the agreed purchase price of {AMOUNT} appears reasonable in current market '
-                                    'conditions.'),
+    # client answer 6 (5 Dec 2026): her sentence, no "Valuation:" label
+    'VB.valuation.PURCHASE_PRICE': ("The valuation of {AMOUNT} represents my professional opinion of the property's Market Value as "
+                                    'at the valuation date and is supported by the comparable evidence considered.'),
     'VB.valuation.REINSTATEMENT_COST': 'Reinstatement cost: {AMOUNT}.',
     'VB.valuation.HIGHER_REINSTATEMENT': ('Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is '
                                           'not unusual and does not indicate an error.'),

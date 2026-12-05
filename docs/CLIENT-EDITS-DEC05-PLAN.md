@@ -47,4 +47,5 @@ Purane 11 points file mein ab nahi, wo jaise hain waise rahte hain. Pichhla kaam
 ## Progress
 | Step | Status |
 |---|---|
-| S0 | started |
+| S0 | DONE (plan, memory; baseline = the 4 Dec state: 6131 pass, 3 known Nearby Trees fails) |
+| S1 | DONE: tool/valuation_tree/dec5_edits.py (idempotent), 14 fields out of the Valuation tree (Wall Tie 3, Flashings 11), bundledVersion 12, option_rules sidecar regenerated, 7 tests updated (counts 18 to 17, headings, version pins); e39b72e. Valuation tests ran 582 pass; the only non-test failures were Dart VM out-of-memory compile crashes (box has 0.7 GB free): rerun alone, green |

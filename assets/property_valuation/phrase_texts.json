@@ -6402,7 +6402,7 @@
     },
     "VB.valuation.PURCHASE_PRICE": {
       "screenId": "valuation",
-      "text": "Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of {AMOUNT} appears reasonable in current market conditions.",
+      "text": "The valuation of {AMOUNT} represents my professional opinion of the property's Market Value as at the valuation date and is supported by the comparable evidence considered.",
       "allowedTokens": [
         "{AMOUNT}"
       ]

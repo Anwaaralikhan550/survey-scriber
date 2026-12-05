@@ -223,7 +223,7 @@ void main() {
         'et_reinstatement_value': '517000',
         'cb_higher_reinstatement': 'true',
       }).join(' ');
-      expect(out, contains('the agreed purchase price of £635,000 (Six Hundred and Thirty Five Thousand Pounds) appears reasonable'));
+      expect(out, contains('The valuation of £635,000 (Six Hundred and Thirty-Five Thousand Pounds) represents my professional opinion'));
       expect(out, contains('The reinstatement cost of your home represents the estimated cost of completely rebuilding the property'));
       expect(out, contains('The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error.'));
       for (final gone in const ['pre-inspection estimated value', 'open market value', 'applicant\'s share', 'retention', 'suitable security', 'following satisfactory completion']) {

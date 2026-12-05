@@ -47,15 +47,22 @@ void main() {
         'et_after_works_value': '590000', 'et_retention': '5000', 'cb_suitable_security': 'true',
       }), isEmpty);
     });
-    test('the amount prints in figures and words, no pence (client, Q7)', () {
-      const lead = 'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of ';
-      const tail = ' appears reasonable in current market conditions.';
+    test('the amount prints in figures and words, no pence (client, Q7), in the client sentence of 5 Dec 2026 with the hyphen', () {
+      const lead = 'The valuation of ';
+      const tail = " represents my professional opinion of the property's Market Value as at the valuation date and is supported by the comparable evidence considered.";
       expect(phrases('valuation', {'et_purchase_price': '635000'}),
-          ['$lead£635,000 (Six Hundred and Thirty Five Thousand Pounds)$tail']);
+          ['$lead£635,000 (Six Hundred and Thirty-Five Thousand Pounds)$tail']);
       expect(phrases('valuation', {'et_purchase_price': '£635,000'}),
-          ['$lead£635,000 (Six Hundred and Thirty Five Thousand Pounds)$tail']);
+          ['$lead£635,000 (Six Hundred and Thirty-Five Thousand Pounds)$tail']);
       expect(phrases('valuation', {'et_purchase_price': '635000.00'}),
-          ['$lead£635,000 (Six Hundred and Thirty Five Thousand Pounds)$tail']);
+          ['$lead£635,000 (Six Hundred and Thirty-Five Thousand Pounds)$tail']);
+      // the hyphen joins tens and units only
+      expect(phrases('valuation', {'et_purchase_price': '221021'}).single,
+          contains('(Two Hundred and Twenty-One Thousand Twenty-One Pounds)'));
+      expect(phrases('valuation', {'et_purchase_price': '550000'}).single, contains('(Five Hundred and Fifty Thousand Pounds)'));
+      // the old wording of the sentence is gone
+      expect(phrases('valuation', {'et_purchase_price': '635000'}).single, isNot(contains('agreed purchase price')));
+      expect(phrases('valuation', {'et_purchase_price': '635000'}).single, isNot(startsWith('Valuation:')));
       expect(phrases('valuation', {'et_purchase_price': '1250500'}).single,
           contains('£1,250,500 (One Million Two Hundred and Fifty Thousand Five Hundred Pounds)'));
       for (final out in [
@@ -68,6 +75,9 @@ void main() {
     test('the reinstatement sentence is unchanged', () {
       expect(phrases('valuation', {'et_reinstatement_value': '517000'}).single,
           startsWith('Reinstatement cost: £517,000 (Five Hundred and Seventeen Thousand Pounds).'));
+      // the hyphen of 5 Dec 2026 is for the valuation sentence only
+      expect(phrases('valuation', {'et_reinstatement_value': '521000'}).single,
+          startsWith('Reinstatement cost: £521,000 (Five Hundred and Twenty One Thousand Pounds).'));
     });
   });
 

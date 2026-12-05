@@ -322,8 +322,8 @@ void main() {
     test('nothing entered prints nothing; the other Valuation sentences are unchanged', () {
       expect(say('valuation', {}), '');
       expect(say('valuation', {'et_purchase_price': '400000'}),
-          'Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of '
-          '£400,000 (Four Hundred Thousand Pounds) appears reasonable in current market conditions.');
+          "The valuation of £400,000 (Four Hundred Thousand Pounds) represents my professional opinion of the property's Market Value as at "
+          'the valuation date and is supported by the comparable evidence considered.');
     });
   });
 }

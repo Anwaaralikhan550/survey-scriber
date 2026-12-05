@@ -50,7 +50,8 @@ void main() {
       {'f3m_solid_masonry': 'true', 'cb_paint_di': 'true', 'actv_condition_dec_int': 'Good', 'actv_damp_meter': 'Damp Not Found'},
     ],
     'valuation': [
-      {'et_purchase_price': '635000', 'et_reinstatement_value': '517000'},
+      // the price sentence is new on 5 Dec 2026 (client, answer 6): the v32 dump has the old one until the next publish
+      {'et_reinstatement_value': '517000'},
     ],
     // surveys saved on the screens the form no longer has still print from the live bank
     'val_garage': [

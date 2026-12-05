@@ -2534,13 +2534,18 @@ class ValuationPhraseEngine {
   String _wholePounds(String amount) =>
       formatPriceBracketed(amount).replaceFirst('.00 [', ' [').replaceAll('[', '(').replaceAll(']', ')');
 
+  static final _tensAndUnits = RegExp(r'\b(Twenty|Thirty|Forty|Fifty|Sixty|Seventy|Eighty|Ninety) (One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\b');
+
+  /// "Thirty Five" becomes "Thirty-Five": the client writes the words of the valuation with hyphens (answer 6, 5 Dec 2026).
+  String _hyphenated(String words) => words.replaceAllMapped(_tensAndUnits, (m) => '${m[1]}-${m[2]}');
+
   List<String> _valuation(Map<String, String> answers) {
     final phrases = <String>[];
 
     final purchasePrice = _val(answers, 'et_purchase_price');
     if (purchasePrice.isNotEmpty) {
-      // Client sentence (13 Nov 2026): amount in figures and words, whole pounds only (client, 3 Dec 2026).
-      _put(phrases, _k('VB.valuation.PURCHASE_PRICE', {'{AMOUNT}': _wholePounds(purchasePrice)}));
+      // Client sentence (13 Nov 2026, replaced 5 Dec 2026): amount in figures and words, whole pounds only (client, 3 Dec 2026).
+      _put(phrases, _k('VB.valuation.PURCHASE_PRICE', {'{AMOUNT}': _hyphenated(_wholePounds(purchasePrice))}));
     }
     final estimatedValue = _val(answers, 'et_estimated_value');
     if (estimatedValue.isNotEmpty) {
