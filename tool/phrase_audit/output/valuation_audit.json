@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 385,
+   "distinctEmitted": 371,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 379,
+   "approvedCurrentBankOnly": 367,
    "unapproved": 0
   }
  },
@@ -195,13 +195,13 @@
    "sectionKey": "property_inspection",
    "screenId": "outside_property_roof_covering",
    "title": "Roof Covering",
-   "dataFieldCount": 43,
-   "permutationCount": 73,
+   "dataFieldCount": 33,
+   "permutationCount": 55,
    "severities": [],
    "phraseStats": {
-    "total": 35,
+    "total": 23,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 34,
+    "approvedCurrentBankOnly": 23,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -233,13 +233,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_main_walls",
    "title": "Main Walls",
-   "dataFieldCount": 102,
-   "permutationCount": 138,
+   "dataFieldCount": 100,
+   "permutationCount": 136,
    "severities": [],
    "phraseStats": {
-    "total": 44,
+    "total": 42,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 43,
+    "approvedCurrentBankOnly": 42,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -706,7 +706,7 @@
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Valuation: Based on an analysis of recent comparable sales for similar properties in the locality, the agreed purchase price of sample detail appears reasonable in current market conditions.",
+    "The valuation of sample detail represents my professional opinion of the property's Market Value as at the valuation date and is supported by the comparable evidence considered.",
     "Reinstatement cost: sample detail. The reinstatement cost of your home represents the estimated cost of completely rebuilding the property if it is destroyed, for example, by fire. This figure differs from the market value of the property, as it relates solely to the cost of materials and labour required to reconstruct the building to its current form.",
     "Higher Reinstatement cost: The reinstatement cost exceeds the purchase price; this is not unusual and does not indicate an error."
    ]

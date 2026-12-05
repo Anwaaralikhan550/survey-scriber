@@ -104,7 +104,7 @@ test('both real trees: every dropdown is listed', () => {
   const inspection = load('assets/property_inspection/inspection_tree.json');
   const valuation = load('assets/property_valuation/valuation_tree.json');
   assert.ok(TL.dropdowns(inspection).length >= 195); // 196 before the Pebble dash screen was merged into Rendered masonry (client, 23 Nov 2026)
-  assert.strictEqual(TL.dropdowns(valuation).length, 46); // 56 before six Condition screens left the form and four wall screens were folded into Main Walls (client, 3 Dec 2026); 55 before the Other-construction dropdown (client, 1 Dec 2026); 50 before the Inspection screens were imported into the Valuation form (client, 29 Nov 2026)
+  assert.strictEqual(TL.dropdowns(valuation).length, 45); // 46 before the Flashings condition left the form (client, 5 Dec 2026); 56 before six Condition screens left the form and four wall screens were folded into Main Walls (client, 3 Dec 2026); 55 before the Other-construction dropdown (client, 1 Dec 2026); 50 before the Inspection screens were imported into the Valuation form (client, 29 Nov 2026)
   assert.deepStrictEqual(TL.problems(inspection), []);
   assert.deepStrictEqual(TL.problems(valuation), []);
 });

@@ -182,7 +182,7 @@
    "phrases": [
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental feature(s) that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
+    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
   },
   {
@@ -216,7 +216,7 @@
    "phrases": [
     "Condition rating is: 1.",
     "The element(s) are performing their intended function, and no significant defects were observed. Routine maintenance appropriate to the age and construction should be expected.",
-    "Description: The chimney stack(s) are constructed of brick, stone and rendered masonry. The chimney stack(s) appear original. The chimney stack(s) are fitted with clay pots, terracotta pots, metal flues, cowls and caps. The property has one stack(s), and the chimney stack(s) are located to the front, rear, side and centre.",
+    "Description: The chimney stack is constructed of brick, stone and rendered masonry. The chimney stack appears original. The chimney stack is fitted with clay pots, terracotta pots, metal flues, cowls and caps. The property has one stack, and the chimney stacks are located to the front, rear, side and centre.",
     "Flashings: The waterproofing between the chimney stack and the roof covering (called the flashing) appears to be formed in lead, lead substitute, mortar, bricks and tiles. Where visible, the flashings appear in good condition. Defective flashings may allow water penetration and should be repaired by an appropriately qualified roofing contractor.",
     "Flaunching: The cement bedding around the base of the chimney pot (called flaunching) appears to be formed in mortar, bricks, concrete and tiles. Where visible, the flaunching appears in good condition. Defective flaunching may permit water penetration and reduce the stability of chimney pots. Repairs should be undertaken as part of routine maintenance or sooner where deterioration is significant.",
     "Pointing Condition: The mortar joints to the chimney stack appear in good, reasonable, weathered, eroded and poor condition(s). Weathered or eroded pointing should be renewed to reduce further deterioration and water penetration.",
@@ -228,18 +228,25 @@
     "Leaning chimney location: The leaning chimney stack is located to the front, rear, side and centre.",
     "Repair required: At present, the observed chimney movement appears significant, and action is required now. You should contact a qualified person to inspect the chimney and recommend remedial action, which may involve rebuilding the chimney.",
     "Not fully inspected: The chimney stack(s) could not be fully inspected because of height, restricted access, adjacent buildings, roof configuration and health and safety restrictions. I cannot fully comment on their condition. Comments are limited to those areas visible from accessible inspection positions.",
-    "Removed chimney or pots: The chimney stack(s) or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stack(s) received appropriate statutory approvals where required from the local council and advise on the implications.",
+    "Removed chimney or pots: The chimney stacks or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stacks received appropriate statutory approvals where required from the local council and advise on the implications.",
     "Aerials and satellite dishes: An aerial and a satellite dish are attached to the chimney stack. Where secure, no action is currently required.",
     "Chimney Defects: One or more chimney defects were observed, including: loose flashings, missing flashings, cracked flaunching, missing mortar, spalled bricks, damaged pointing, loose chimney pots, broken chimney pots, vegetation growth, open flues, loose aerial fixings and loose satellite dish fixings. Repairs should be undertaken by an appropriately qualified roofing contractor to prevent further deterioration and water penetration.",
     "Repair flashing: The waterproofing between the chimney stack and the roof covering is damaged or defective. This should be repaired soon, depending on the severity of the defect. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the extent of the work.",
     "Causing damp: This is causing damp penetration to the adjoining building elements.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair flaunching: The cement bedding around the base of the chimney pot (called flaunching) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair pot: One or several pots fitted to the main building chimney stack are broken and partly missing. To replace the pot, you will have to renew the cement bedding around the base, called the flaunching, which holds the pot in place. The chimney pot may also be connected to a chimney flue that serves a heating appliance below, and a suitable replacement must be used.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work.",
-    "Poor chimney condition: The chimney stack(s) on the front, rear, side and centre of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Poor chimney condition: The chimney stacks on the front, rear, side and centre of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair soon: This should be repaired soon.",
     "Repair aerial: The aerial attached to the property is loose, rusted, damaged and dangling.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair satellite dish: The satellite dish attached to the property is loose, rusted, damaged and dangling.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
     "Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
     "sample detail",
@@ -275,19 +282,28 @@
     "Coping: The parapet coping is formed in stone, tiles, concrete, engineering brick and metal.",
     "Condition: Where visible, these elements appear in good condition. Defective copings or pointing should be repaired to prevent water penetration. Routine maintenance appropriate to the age of the wall should be expected.",
     "Roof line deflection: Minor undulation or deflection to all, front, rear and side roof slopes were observed. Such distortion is not uncommon in properties of this age and, unless accompanied by evidence of progressive movement, is not necessarily of structural significance.",
-    "Repair defect: The surface of the front, rear and side roof slope(s) of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building).",
+    "Repair defect: The surface of the front, rear and side roof slopes of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building).",
     "Repair soon: One or more tiles, slates, are loose, missing, lifted, slipped, cracked, broken and distorted. This should be repaired soon. You should contact a qualified roofing contractor to carry out further investigation and replace or repair damaged covering.",
     "Leaking: The roof covering has extensive defects that are likely to allow water penetration into the building and may present a safety risk. Urgent repair is required. You should instruct a suitably qualified roofing contractor to carry out a detailed inspection, identify the full extent of the defects, and undertake the necessary remedial works without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Roof Spreading: The roof slopes to all, front, side and rear of the building appear uneven or undulating, and the adjoining wall appears distorted, cracked, bowing or leaning outwards. These are visual indicators that may be consistent with roof spread and suggest that the roof timber structure may require strengthening. I recommend that you instruct a suitably qualified structural engineer or roofing specialist to carry out further investigation and advise on any necessary remedial work without undue delay (see section J1 - Risk to Building).",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair Flat roof: The flat roof covering is weathered, blistered, split, torn, worn, ponding and damaged. Repairs or replacement should be undertaken before further deterioration results in water penetration. To replace the covering, the work will have to meet the requirements of the building regulations. This may increase the amount of repair work.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair parapet: The rendering, copping and flashing of the parapet(s) of the roof are damaged, loose, partly missing, cracked and poorly secured. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the verge tiles, and this can increase the amount of repair work.",
     "Safety hazard: This is a safety hazard, and parts of the parapet wall may fall to the ground and cause injury to people or property damage (see section J3 - Risk to People).",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair verge: The mortar, tiles, slates, clips and caps items along the edge of the roof, called the verge, are damaged, cracked and loose. This should be repaired soon and, if significant, repaired promptly. Adjacent parts of the roof covering may have to be disturbed to repair the verge, and this can increase the amount of repair work. This should be repaired soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair valley gutters: The valley gutter at the junction of the roofs to all, front, side and rear of the building is blocked, has loose mortar and poorly aligned. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the gutter, and this can increase the amount of repair work. This should be repaired soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair flashing: The waterproofing at the junction of the roof covering and wall is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
     "Causing damp: This is causing damp penetration to the adjoining building elements, and you must arrange to repair this urgently. Further defects and damage may be revealed from an intrusive or closer inspection by a qualified person.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Not Inspected: The roof covering(s) could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
     "sample detail",
     "You should ask the management company whether any repairs to the roof covering have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the roof covering with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge.",
@@ -314,7 +330,9 @@
     "Corrosion: Sections of the rainwater goods exhibit light corrosion. Corroded sections should be repaired or replaced where necessary to maintain satisfactory performance. This should be repaired promptly if the damage is significant.",
     "Rainwater runoffs: Some rainwater pipes have not been connected to gullies or extended sufficiently away from the building and allowed to drain directly to the ground. Rainwater can penetrate nearby structures and potentially cause internal dampness, timber rot, or erosion around the building. The discharge arrangement should be reviewed and improved where appropriate.",
     "Damaged Sections: Sections of the gutters or downpipes are cracked, distorted, broken, split and missing. This should be repaired soon. Repairs or replacement should be undertaken to maintain the weather resistance of the building.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Defective Connections: One or more gutter or downpipe joints and connections are loose, missing, leaking, displaced and defective. This should be repaired soon. Repairs should be undertaken to maintain the effectiveness of the rainwater system.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Not Inspected: The rainwater goods could not be inspected due to access restrictions and the height and configuration of the building. Consequently, I am unable to comment on their composition or condition. As the roof is exposed to the weather, it should be inspected regularly and maintained as necessary to identify and address any defects at an early stage.",
     "sample detail",
     "You should ask the management company whether any repairs to the rainwater goods have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the rainwater goods with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge."
@@ -365,14 +383,18 @@
     "No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection, I cannot be categorical that none has occurred, as all buildings are subject to some degree of movement, such as normal settlement and seasonal thermal or moisture-related movement. It is also possible that evidence of movement, including cracks, may be concealed by floor coverings, decorations, fitted furniture, or other obstructions.",
     "Normal defects: I noted no evidence of any significant recent or progressive structural movement within the property. However, there are signs that the property has experienced some historic movement, as evidenced by cracking to external and internal wall surfaces, at junctions and around openings. As far as could be observed, these cracks appear longstanding in nature, and there is no evidence to suggest significant ongoing movement. No significant repairs are considered necessary at this time, although localised repairs and redecoration may be required as part of routine maintenance.",
     "Recent defects: The front, side and rear walls of the main building, back addition, extension, bay window and porch areas have been damaged by movement cracks potentially arising from settlement, subsidence, nearby vegetation, point loading and wall tie damage, and this is considered structurally significant. Movement within the property is considered serious and could worsen over time. Parts of the property could become unstable. You should instruct an appropriately qualified structural engineer to investigate the problem and recommend an appropriate scheme of repair. To carry out a proper investigation, it is likely that parts of the property will need to be opened or disturbed, and this should be discussed with the building owner. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
-    "Recurring defects: The outside wall(s) to the main building, back addition, extension, bay window and porch have been repaired, indicating that the building has been affected by previous movement. However, recent cracking suggests that movement may have recurred. This may indicate that the previous repairs have not been fully effective. You should ask your legal adviser to establish whether any guarantees, warranties or insurance-backed schemes are available in relation to these repairs. If satisfactory information cannot be obtained, you should instruct an appropriately qualified structural engineer to investigate the cause and extent of the movement and recommend an appropriate scheme of repair. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
+    "Recurring defects: The outside walls to the main building, back addition, extension, bay window and porch have been repaired, indicating that the building has been affected by previous movement. However, recent cracking suggests that movement may have recurred. This may indicate that the previous repairs have not been fully effective. You should ask your legal adviser to establish whether any guarantees, warranties or insurance-backed schemes are available in relation to these repairs. If satisfactory information cannot be obtained, you should instruct an appropriately qualified structural engineer to investigate the cause and extent of the movement and recommend an appropriate scheme of repair. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
     "Differential Thermal Movement: Some of the observed cracking is consistent with differential thermal settlement or movement between the replacement windows and doors and the surrounding wall construction. This occurs because the varied materials expand and contract at varying rates as temperatures change, resulting in minor cracking around openings. The cracking appears longstanding and is not considered indicative of significant structural movement.",
     "Restraint steel rods: Lateral restraint steel rods have been installed to address previous structural movement. Based on my visual inspection, the installation appears longstanding, and I noted no evidence of recent or progressive movement associated with the areas inspected. However, a visual inspection cannot confirm that all movement has permanently ceased. Where no recent cracks have been observed, this will indicate that the installation appears to be performing its intended function, although its adequacy cannot be confirmed without structural design information or intrusive investigation.",
     "Thin wall: The external wall to the front, rear and side walls of the main building and extension is not thick enough and vulnerable to damp problems and heat loss. This substandard construction should be improved soon. In some cases, rebuilding the wall to modern standards may be the only economic option.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Cavity Wall Insulation: There is evidence that cavity wall insulation has been installed. Your legal adviser should verify the type of insulation used, the date of installation, and whether any guarantees or warranties are available. If it is confirmed that foam cavity wall insulation has been installed, please note that this type of insulation has been associated with problems in some properties. These may include deterioration of the insulation over time, allowing moisture to bridge the cavity and resulting in internal dampness, or contributing to the accelerated corrosion of wall ties where conditions are conducive. The availability of any guarantees or warranties should also be confirmed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Trees: There are trees located close to the property. I noted no obvious signs to suggest that they have caused significant damage to the property. However, it would be prudent to implement a programme of management to control their future growth. Trees can affect building foundations and below-ground services, particularly where shrinkable subsoils are present.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Spalled Brickwork: A few bricks exhibit minor deterioration (this is called spalling). Damaged bricks should be replaced where deterioration is sufficient to affect the weather resistance of the wall.",
     "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair render: Parts of the render coating to the building are cracked, eroded, loose, missing and damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
     "Hazard: Rendering pieces are likely to fall and cause harm to people who may be nearby. This is a hazard, and this repair should be carried out urgently.",
     "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
@@ -381,16 +403,22 @@
     "Repair render: Parts of the render coating to the building are cracked, eroded, loose, missing, damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
     "Hazard: Rendering pieces are likely to fall and cause harm to people who may be nearby. This is a hazard, and this repair should be carried out urgently.",
     "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing and damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
     "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
     "Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing, damaged, other. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
     "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Wall Ties defects: Parts of the walls to the side of the property show evidence of previous cavity wall tie repairs. No further repairs appear necessary based on my visual inspection, and the property should be maintained in the normal way. You should ask your legal adviser to confirm whether any guarantees, warranties or completion certificates are available for these works. If satisfactory documentation is not available, you should instruct a suitably qualified specialist to inspect the walls and confirm that the repairs remain satisfactory.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Lintel defect: The lintel (the beam supporting the masonry above a window opening), including a brick arch where applicable, in the front, side and rear wall of the main building, back addition, extension and bay window is damaged, cracked, or distorted.",
     "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Lintel defect: The lintel (the beam supporting the masonry above a door opening), including a brick arch where applicable, in the front, side and rear wall of the main building, back addition, extension and bay window is damaged, cracked, or distorted.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Windowsill defect: The windowsill(s) to the front, side and rear wall of the main building, back addition, extension and bay window is damaged, rotten, cracked and distorted.",
     "Minor Defect: Localised defects were observed. Repairs should be carried out to prevent further deterioration and maintain effective weather protection.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "The external walls have been inspected visually and by touch from the outside and internally where exposed. No opening up or destructive investigation has been undertaken. The composition of the wall material cannot be fully confirmed without causing damage to the walls."
    ]
   },
@@ -419,7 +447,9 @@
     "Condensation: Some condensation was noted on the glazing at the time of inspection. Condensation is influenced by occupancy, heating and ventilation and does not necessarily indicate a defect with the windows.",
     "Sill defect: The windowsill projection beyond the face of the wall does not appear to be inadequate, poorly installed, poorly drained, cracked and defective. This is allowing water ingress to adjoining walls and may be causing dampness. You should promptly arrange for further investigation and repair by a qualified professional to prevent further damage.",
     "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged and present a safety or security risk. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately.",
-    "Fire Trap Risk: The design of the window(s) does not provide a suitable means of escape in the event of a fire. The affected window(s) in the lounge, dining room, bedroom and study have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Fire Trap Risk: The design of the windows does not provide a suitable means of escape in the event of a fire. The affected windows in the lounge, dining room, bedroom and study have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Not every part of the windows was inspected in detail. The inspection was limited to those parts that were readily accessible without causing damage or moving furnishings. Only a representative sample of accessible windows was opened and closed during the inspection. Windows obscured by curtains, blinds, shutters, furniture, stored items, or fitted security devices could not be fully inspected. Double-glazed units cannot be assessed for thermal performance during a visual inspection."
    ]
   },
@@ -443,7 +473,9 @@
     "Patio and French Doors: The property incorporates sliding patio doors, French doors and bi-fold doors. The running gear, hinges and locking mechanisms should be inspected and maintained periodically.",
     "General Maintenance: External doors should be inspected and maintained regularly. Moving parts, hinges, locks, handles, and seals should be cleaned, lubricated, and adjusted where necessary. Timber doors should be redecorated periodically to maintain protection against weathering. Flexible sealants should be inspected and renewed where deterioration becomes evident.",
     "Repair doors: The door(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the doors, repairs should be undertaken without delay. Severely damaged doors should be repaired or replaced immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Inadequate Lock: The locking arrangements to the main, rear, side, patio, sliding patio doors, French doors and bi-fold doors, do not meet current security standards and present a security risk. The locks should be upgraded at the earliest opportunity to improve the security of the property.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "sample detail"
    ]
   },
@@ -452,11 +484,11 @@
    "screen": "group_e7_conservatory_and_porches_26",
    "phrases": [
     "Condition rating is: 1.",
-    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Conservatory: The conservatories are located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available.",
     "Roof: The roof is formed in single glazed, double glazed, glass, polycarbonate sheets, solid insulated panels and roofing tiles materials.",
     "Doors and Windows: The conservatory comprises single-glazed, double-glazed and triple-glazed uPVC, timber, aluminium and steel-framed door(s), and window(s).",
-    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl covering(s).",
+    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl coverings.",
     "Condition: Where visible and operated during the inspection, the doors appear in good condition, consistent with their age and type. Conservatories require routine maintenance appropriate to their age and construction. Glazing, roof coverings, sealants, rainwater goods, and external decorations should be inspected periodically and repaired where necessary to maintain weather resistance and serviceability. Routine maintenance appropriate to the conservatory material should be expected.",
     "BS EN noted: Visible British Standard, BS EN, or other permanent safety markings were identified on the accessible glazing. The presence of visible markings indicates that safety glazing has been installed. Where confirmation is required, your legal adviser should verify any available certification relating to replacement windows.",
     "Building Joint Defects: Defects were noted to the junction between the conservatory and the main building. The defects may include cracked mortar pointing, sealants and weatherproof junction details or other defects. Repairs should be carried out to maintain a weathertight seal and reduce the risk of water penetration and further deterioration.",
@@ -469,7 +501,9 @@
     "Building Joint Defects: Defects were noted to the junction between the porch and the main building. The defects may include cracked mortar pointing, sealants and weatherproof junction details or other defects. Repairs should be carried out to maintain a weathertight seal and reduce the risk of water penetration and further deterioration.",
     "Porches that are in poor condition or in disrepair will require comprehensive repair. In some cases, it may be more economical to replace the doors entirely. This work should be done under an appropriate FENSA, CERTASS, or Building Regulation approval scheme where applicable. Applicable guarantees or warranties should be obtained.",
     "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted over and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comments are necessary.",
     "sample detail",
     "This section applies where the property incorporates a conservatory, porch, entrance lobby, sunroom, other similar structures. Where no conservatory or porch is present, this section is not applicable."
@@ -492,7 +526,8 @@
     "General Maintenance: External joinery should be inspected periodically as part of routine property maintenance. Timber components should be redecorated at appropriate intervals to maintain protection against weathering. Sealants, fixings, and joints should be inspected regularly and renewed where deterioration becomes evident. Prompt attention to isolated defects will help prevent more extensive repairs.",
     "As this is a leasehold property, your legal adviser should confirm, before the exchange of contracts, the provisions within the lease relating to the maintenance and external redecoration of the building, including when such works are due to be carried out and who is responsible for the cost. You should also ask the management company whether any repairs or external redecoration works have been undertaken previously, whether any are currently planned, and whether any associated costs are likely to be payable by leaseholders.",
     "Repair: The fascias, soffits, barge boards, verge clips and timber cladding to the main building, back addition, extension, bay window and garage are rotted, damaged, poorly secured, incomplete and missing. Repairs should be carried out as soon as practicable to restore their integrity and prevent further deterioration, moisture ingress, or the risk of sections becoming detached. Any decayed timber should be cut out and replaced, defective fixings renewed, and all exposed timber surfaces properly prepared, treated, and redecorated to provide long-term protection.",
-    "Hazards: The above defect is a safety hazard. This should be repaired now."
+    "Hazards: The above defect is a safety hazard. This should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -514,12 +549,19 @@
     "Condition: Where visible, these appear in good condition. Routine maintenance appropriate to the retaining wall material should be expected.",
     "Defects noted: Evidence of movement, bulging, instability and damage was noted to parts or all retaining walls. You should arrange for further investigation by an appropriately qualified person. Retaining walls are designed to support the considerable weight of the ground behind them. Where the retaining wall is in poor condition, it may no longer be performing its intended function effectively. Repairs or replacement can be costly, as any new retaining wall must be designed and constructed to adequately resist the retained ground. You should instruct an appropriately qualified structural specialist to inspect the wall without delay and provide recommendations for any necessary remedial works. Where the retaining wall is shared with, or forms a boundary with, a neighbouring property, responsibility for repair and maintenance may be shared or otherwise affected by legal rights and obligations. Before any work is undertaken, your legal adviser should investigate ownership, maintenance responsibilities and any associated rights or liabilities, and explain the implications to you.",
     "Walls: The balcony, carport, roof terrace and staircase wall(s) are cracked, are damaged, are unstable and have eroded render. Repairs should be carried out as soon as practicable to prevent further deterioration and maintain their structural integrity. Any movement-related cracking should be investigated if considered progressive.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Repairs Roof: The flashing, roof tile, sheet, or slate covering of the roof over the carport, balcony and canopy is missing, slipped, cracked, lifted, in disrepair, leaking, damaged, poorly secured and dilapidated. Repairs should be undertaken as soon as practicable by a competent roofing contractor to prevent water ingress, further deterioration, and the risk of loose materials becoming dislodged.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Floor: The floor surface, timbers, or decking of the balcony, carport, roof terrace and staircase floor is split and cracked. The defective areas should be repaired promptly to maintain a weatherproof surface, prevent water penetration into the structure below, and reduce the risk of trip hazards.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Drains: The balcony, carport, roof terrace and staircase drains are too small, blocked, poorly drained and damaged, resulting in rainwater ponding. Standing water can accelerate deterioration of the waterproof covering and increase the risk of water penetration into the building. The drainage outlets should be cleared, repaired, or upgraded as necessary to ensure efficient disposal of rainwater, and thereafter maintained regularly.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Metal Stairs: The surfaces of the steps or landing are split, cracked, partly rotted, rusted and defective. Repairs should be carried out as soon as practicable to remove the safety hazard, prevent further deterioration, and maintain safe access.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Decorations: The decorations to the stairway are peeling, flaking and damaged. The affected surfaces should be properly prepared and redecorated as soon as practicable. Where corrosion or timber decay is present, the underlying defects should be treated or repaired before redecoration.",
-    "Handrails: The handrail(s) of the balcony, Juliet balcony, terrace and stairs are inadequate, poorly secured, incomplete, loose, corroded, rotten and damaged and may not provide adequate protection against falls. This presents a safety risk. The defective handrail(s) should be repaired, replaced, or redecorated with a suitably designed and securely fixed handrail that complies with current safety standards.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Handrails: The handrails of the balcony, Juliet balcony, terrace and stairs are inadequate, poorly secured, incomplete, loose, corroded, rotten and damaged and may not provide adequate protection against falls. This presents a safety risk. The defective handrails should be repaired, replaced, or redecorated with a suitably designed and securely fixed handrail that complies with current safety standards.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "The inspection was limited to those parts that were safely accessible at the time of inspection. No opening up, testing or dismantling of concealed elements was undertaken. Comments relate only to the visible condition of the structures inspected. This section relates to external features not reported elsewhere within this report, including carports, porches, balconies, Juliet balconies, roof terraces, external staircases, retaining walls, communal areas, and other ancillary external structures. Only those elements that were readily visible and safely accessible at the time of inspection have been assessed.",
     "sample detail",
     "General Maintenance: External ancillary structures should be inspected periodically as part of routine property maintenance. Rainwater disposal, structural stability, guarding, fixings, waterproofing and external finishes should be maintained to reduce the risk of deterioration and ensure continued safe use.",
@@ -558,7 +600,8 @@
     "[[SUBHEADING]] Garage Defects",
     "Minor defects: Defects were noted in the garage, including a leaking roof, cracked walls, rotten window frame(s), cracked glazing, a cracked floor and damaged door(s). Repairs are recommended in the near future to prevent further deterioration.",
     "Significant defects: Serious defects were noted in the garage, including a badly leaking roof, badly cracked or unstable walls, beetle infestation, damaged glazing, a badly cracked floor and door(s) in disrepair. Prompt investigation and repair are required to address the defects and prevent further deterioration or safety risks.",
-    "Safety hazard: The current condition of some of the elements of the garage is a safety hazard. You should resolve observed issues now."
+    "Safety hazard: The current condition of some of the elements of the garage is a safety hazard. You should resolve observed issues now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -579,12 +622,14 @@
     "[[SUBHEADING]] Shed",
     "Sheds: There is timber, brick and aluminium shed(s) located within the grounds of the property. The roof(s) are pitched and flat, and covered with felt, tiles and metal sheets materials.",
     "Condition: Where visible, the shed(s) appear in good condition. Routine maintenance appropriate to the age and construction of the shed should be expected. However, where the shed is in poor condition, you should arrange to repair or replace the shed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Shared Access",
     "Shared Areas: The property benefits from a shared driveway, shared garden, communal parking, communal gardens and shared pathways access.",
     "Condition: Where visible, the shared areas appear in good condition. Routine maintenance appropriate to the age and construction should be expected. Your legal adviser should confirm your rights of use, maintenance responsibilities and any associated obligations or restrictions.",
     "Private road: The road serving the property appears to be private and may not be maintained at public expense. Your legal adviser should confirm its status, together with any rights of access, maintenance responsibilities, and associated liabilities.",
     "[[SUBHEADING]] Shrinkable Clay",
     "Subsoil: The exact nature of the subsoil has not been investigated as part of this survey. However, the subsoil in the area may include shrinkable clay. Where present, this type of subsoil can be susceptible to seasonal moisture changes, which may result in movement due to shrinking during dry periods and expansion during wetter conditions.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Large shed",
     "Outbuilding: The property incorporates a large shed permanent structure (s).",
     "Construction: The structure(s) is formed of bricks, blocks, timber, steel, prefabricated concrete, aluminium and composite boards materials.",
@@ -606,15 +651,20 @@
     "Outbuilding: The property incorporates a sample detail permanent structure (s).",
     "[[SUBHEADING]] Fence",
     "Repair fence: Parts of the boundary fencing are cracked, broken, unstable, leaning, loose in places, severely damaged, rotten and missing in places. You should arrange to repair or replace the affected fencing soon. However. if the damage is significant, repair should be carried out promptly and may be expensive.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Shed Repair",
     "The timber and brick shed is damaged, in disrepair and is unstable. This should be repaired or replaced soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Outbuilding",
     "Repair outbuilding: Parts of the shed, workshop, annex, summer house, office and studio permanent outbuilding are damaged, have broken parts, is unstable, is rotted in places and have missing sections. This should be repaired soon, and if the defects are significant or present a hazard, it should be promptly repaired.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Retaining Walls",
     "Retaining Wall: The retaining wall(s) is cracked, leaning, distorted, unstable, weak, damaged and in poor condition and may present a potential safety hazard. As retaining walls support significant ground loads, failure could result in substantial damage and costly repairs. An appropriately qualified specialist should inspect the wall without delay and recommend any necessary remedial works. If the retaining wall is shared with the neighbouring property owner, they may have some rights. Before any work is done, you should ask your legal adviser to investigate this matter and explain the implications.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "[[SUBHEADING]] Nearby Trees",
     "Defects noted: One or more trees are located close to the property. Tree roots can, in certain ground conditions, influence foundations, particularly where mature trees are close to buildings and during prolonged dry periods. With groups of trees, the risk is usually greatest during prolonged dry spells.",
-    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
+    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -669,13 +719,19 @@
     "Missing or Inadequate tank cover: The plastic, galvanised metal and asbestos cold water tank cover(s) are missing or inadequate. This should be replaced soon.",
     "Disused Water Tank: Plastic, galvanised steel and asbestos cement disused water storage tank(s) remain within the roof space. Removal may be considered during future maintenance where it is no longer required.",
     "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Timber Decay: Evidence of wet rot, dry rot and fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Chimney Breast Alterations: Evidence was observed that a chimney breast has been removed, partially removed, altered and rendered within the roof space.",
     "Adequate support: Part of the chimney breast within the roof space of this property has been removed, and the remaining structure appears to be properly supported. Your legal adviser should confirm that the necessary Building Regulations approval was obtained for this work. If approval cannot be confirmed, you should instruct a suitably qualified professional to inspect the structure and provide a report with any necessary recommendations as soon as possible.",
     "Minor Chimney Damp: Minor dampness from water penetration was noted to the rendered chimney breast within the roof space. This is not uncommon in a property of this age and construction, as a damp-proof course would not normally have been provided to the chimney. The moisture is likely to have been exacerbated by defects in the flashing where the roof abuts the chimney stack. This is not considered a significant concern at present, but the flashing should be inspected and repaired if necessary, during routine roof maintenance or when the roof covering is next renewed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Partially missing: The party wall within the roof space is incomplete, leaving gaps that could allow fire to spread between this and the neighbouring property. The wall should be extended to the underside of the roof covering and all gaps suitably fire-stopped as soon as possible. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Underlay present: The underside of the roof covering incorporates traditional bituminous felt, breathable membrane and timber boards, which should provide a secondary barrier to driving rain and snow where visible. Where visible, the underlay appears in good condition. Where no underlay is present, this is likely to reflect the age and type of construction and is not necessarily a defect. However, installing a suitable breathable underlay when the roof covering is next renewed would improve weather protection and thermal performance. Routine maintenance appropriate to the underlay material should be expected.",
     "Defects noted: The roof underlay is worn, torn, missing and damaged in places, reducing its effectiveness as a secondary barrier against wind-driven rain and dust. I recommend that a qualified roofing contractor inspect the roof covering to confirm its weathertightness and carry out any necessary repairs. Ongoing routine maintenance appropriate to the roof covering should be expected.",
     "Ventilation noted: The roof space appears to have adequate ventilation. Adequate roof space ventilation assists in reducing the risk of condensation and timber decay. Where ventilation is limited, improvements should be considered when future roofing works are undertaken.",
@@ -685,6 +741,7 @@
     "Roof Movement: Evidence of deflection, sagging and spread was observed. Observed roof movement is normal, minor, significant, severe and presents a hazard. Further investigation by an appropriately qualified roofing contractor is recommended where movement appears significant or presents a hazard.",
     "Structural Alterations: Evidence of structural alterations to the roof space was observed, including loft conversion, altered roof members, removed struts, trimmed rafters, replacement supports and additional timber supports alterations. The adequacy of structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate statutory approvals and completion certificates were obtained where applicable.",
     "Timber defects: Localised distortion, splitting, cracking and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Roof Not Fully Inspected: I could not fully inspect the roof timber because of limited roof height, the floor was not safe to walk on, floor was boarded, excessive storage, insulation and underlining at the time of my inspection. No comments can be made regarding unseen elements.",
     "Unsafe floor: I could not fully inspect the roof timbers because the floor was unsafe to walk on at the time of my inspection."
    ]
@@ -707,7 +764,9 @@
     "Minor unevenness: Minor bowing, undulations and unevenness were noted on the ceiling surfaces. These are not uncommon in properties of this age and do not necessarily indicate structural movement.",
     "Wet water staining: Localised water staining was noted to the ceiling in the lounge, dining room, bedroom, kitchen and bathroom. The moisture is suspected to originate from the loft space, roof, bathroom, floor above and another concealed source. The source of the leak should be identified and repaired before the affected ceilings are redecorated.",
     "The ceilings to the lounge, bedroom, kitchen and bathroom are badly cracked, very loose, stained heavily with damp and unstable and may fall (See Sections J1 and J3 - Risks). This should be repaired now.",
-    "Ornamental plaster repair: The ceiling incorporates ornamental plaster features, some of which were found to be loose, cracked, damaged, unstable and partially missing. These defects present a safety hazard, as sections may become detached and fall. A suitably qualified plastering contractor should inspect the affected areas and carry out appropriate repairs or replacement without delay. Localised repairs may be possible; however, where deterioration is extensive, complete replacement of the affected ornamental plasterwork may be necessary, resulting in more extensive and costly remedial works."
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Ornamental plaster repair: The ceiling incorporates ornamental plaster features, some of which were found to be loose, cracked, damaged, unstable and partially missing. These defects present a safety hazard, as sections may become detached and fall. A suitably qualified plastering contractor should inspect the affected areas and carry out appropriate repairs or replacement without delay. Localised repairs may be possible; however, where deterioration is extensive, complete replacement of the affected ornamental plasterwork may be necessary, resulting in more extensive and costly remedial works.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -723,6 +782,7 @@
     "Some internal walls have a textured decorative coating, which may contain small amounts of asbestos. If disturbed during repair, refurbishment or removal, asbestos fibres could be released and present a health risk. Before undertaking any work that may disturb the coating, you should consider having it assessed and, if asbestos is confirmed or suspected, ensure any work is carried out by a suitably competent contractor in accordance with current guidance.",
     "General Maintenance: Internal walls should be inspected periodically for signs of cracking, dampness, or movement. Minor cracking and decorative defects should be repaired during routine maintenance. Maintaining adequate heating and ventilation will assist in reducing the risk of condensation and mould growth.",
     "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge, bedrooms, bathrooms and kitchens. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.",
     "Penetrating damp noted: Elevated moisture readings were recorded to sections of the wall surfaces including the sample detail. Where there are built-in fitments such as kitchen fittings, dampness can be difficult to trace but costly and inconvenient to rectify.",
     "Damp source known: Dampness was noted and is likely to result from defective rainwater goods, blocked gullies, leaking pipework and bridged damp-proof course. Where remedial action(s) have not been included in this report, it is recommended that a suitably qualified damp specialist investigates the cause and carries out any necessary repairs. This may require opening concealed areas, with the owner's agreement. Associated remedial works may also be required, including replacing damaged plaster and repairing or renewing decayed timber.",
@@ -734,7 +794,8 @@
     "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered and new opening created. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
     "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided.",
     "Hollow Plaster: Localised areas of hollow-sounding plaster were noted. This usually indicates that the plaster has lost adhesion to the underlying surface. Although stable at the time of inspection, affected areas may become loose or detached over time. Localised repairs may be possible; however, where deterioration is more extensive, or the plaster becomes unstable, it may be more practical and cost-effective to remove and replace the affected section. Repairs can be undertaken as part of routine maintenance or redecoration, as necessary.",
-    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now."
+    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -754,10 +815,14 @@
     "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed in the property, lounge, bedrooms, bathrooms and kitchens areas. Further inspection of active activity by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding history, treatment work, and guarantee certificates.",
     "Dampness noted: Although I could not see the full extent of the dampness problem in the lounge, bedroom, kitchen, bathroom and utility room areas, I suspect the dampness is caused by faulty plumbing, bathtub spillage and leaking sealants. You should ask an appropriately qualified person to inspect the floor and identify the full extent of the problems.",
     "Underfloor Ventilation: Where applicable, the suspended timber floor is provided with adequate underfloor ventilation. Adequate ventilation is important in reducing the risk of condensation and timber decay. Where ventilation appears restricted or limited, improvements should be considered during future maintenance works.",
-    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom and hallway is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten and poorly ventilated, and the defect(s) is considered minor. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional.",
+    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom and hallway is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten and poorly ventilated, and the defects are considered minor. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Laminate/Wood floor defects: The laminate or wood flooring to the lounge, bedroom, kitchen, bathroom, utility room and hallway areas are worn, damaged, poorly fitted, incomplete, cracked and lifted. These should be repaired or replaced soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Floor Vibration: The floor was found to vibrate excessively underfoot in lounge, dining room, bedroom, kitchen and bathroom. Thus, suggesting inadequate support and/or deterioration of the timber structure, such as fungal decay or wood-boring insect attack.",
-    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room and hallway rooms are slightly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment."
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room and hallway rooms are slightly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -770,12 +835,17 @@
     "General Maintenance: Fireplaces, flues, and combustion appliances should be inspected and serviced regularly by appropriately qualified contractors. Unused flues should be adequately ventilated to reduce the risk of condensation and dampness. Where fireplaces are no longer required, appropriate capping and ventilation should be maintained.",
     "Description: The property incorporates open fireplaces, gas fires, electric fires, solid fuel stoves, wood-burning stoves, multi-fuel stoves and decorative fireplaces.",
     "Condition: Where visible, the fireplace(s) and chimney breast(s) appear in good condition, consistent with their age and construction. If the flues are to be used, they should be inspected and assessed by an appropriately qualified chimney specialist before use. Routine maintenance appropriate to the fireplaces, chimney breasts and flues material should be expected.",
-    "Vented blocked fireplace: The fireplace(s) in the lounge, dining room, bedroom, kitchen and hallway are vented.",
+    "Vented blocked fireplace: The fireplaces in the lounge, dining room, bedroom, kitchen and hallway are vented.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Removed Chimney Breasts: Evidence was observed that a chimney breast has been partially removed and removed. The adequacy of concealed structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate Building Regulation approval and completion certification were obtained where applicable. Where structural adequacy is uncertain, further investigation by an appropriately qualified structural engineer is recommended.",
     "Defects noted: The chimney breast has been removed from the lounge, bedroom, kitchen, bathroom, utility room and hallway. The adjacent construction is damaged, cracked and distorted. I saw evidence that indicates this has not been done properly. You should ask an appropriately qualified person to investigate this problem and recommend any repairs. This may involve removing parts of the floor and wall, and you should discuss this with the property owner.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Boiler Flues: Where a heating appliance discharges through an external wall or roof, the visible flue terminal should be secure, adequately positioned, and free from obvious obstruction. The installation has not been assessed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Fireplace defects: One or more of the following defects were observed: cracked fire surround, damaged hearth, loose fireplace components, cracked chimney breast, distorted fireplace opening, localised damp staining and surface deterioration. Repairs should be undertaken where deterioration affects safety or continued use. If you plan to use the fireplace again, you should ask an appropriately qualified person to inspect and repair the fireplace. Although I do not know the full extent of the work required, you should plan for complete replacement. You should not use the fireplace until this has been done.",
-    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken."
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -788,13 +858,16 @@
     "Worktop(s): The kitchen and utility room worktops comprise laminate particle board, solid timber, granite, quartz, stone, Corian, compressed composite, marble and steel material.",
     "Fittings: The kitchen and utility room units are formed in timber, vinyl-wrapped timber and laminated MDF materials.",
     "Condition: Where visible, they appear in good condition. Routine adjustment and maintenance should be expected with normal use. Routine maintenance appropriate to the built-in fittings should be expected.",
-    "Kitchen Sink: The kitchen and utility room sink(s) is formed in stainless steel, ceramic, composite and stone material. Where visible, it appears in good condition. The sink was inspected visually only and was not assessed for leakage or drainage performance.",
+    "Kitchen Sink: The kitchen and utility room sinks are formed in stainless steel, ceramic, composite and stone material. Where visible, they appear in good condition. The sinks were inspected visually only and were not assessed for leakage or drainage performance.",
     "Built-in Appliances: The property incorporates oven, hob, extractor hood, microwave, dishwasher, refrigerator, freezer, washing machine and tumble dryer built-in appliances. These appliances have not been assessed. Their condition, safety and serviceability are outside the scope of this inspection.",
     "Extractor Fan: The kitchen extractor fan was operating at the time of inspection. Its effectiveness cannot be confirmed without normal use. Regular cleaning of grease filters and vents should be undertaken to maintain efficient operation.",
     "General Maintenance: Built-in fittings should be maintained as part of normal property ownership. Sealants should be inspected periodically and renewed where deterioration becomes evident. Cupboard hinges, runners, and door furniture should be adjusted or replaced where necessary. Water leaks should be repaired promptly to prevent damage to adjoining units and finishes.",
     "Fittings defects: One or more cupboard doors or drawers require adjustment, repair, replacement due to wear or damage.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Sealant defects: The sealant around the sink or at the wall joints with the worktop is cracked, damaged, moulded, worn and missing. Defective sealant should be renewed to reduce the risk of water penetration into adjacent units.",
-    "Defects: One or more of the following defects were observed: damaged cupboard doors, loose hinges, damaged worktops, worn finishes, defective sealant, cracked wall tiles, damaged plinths, water-damaged units, misaligned drawers and loose handles. Repairs should be undertaken as part of normal maintenance."
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Defects: One or more of the following defects were observed: damaged cupboard doors, loose hinges, damaged worktops, worn finishes, defective sealant, cracked wall tiles, damaged plinths, water-damaged units, misaligned drawers and loose handles. Repairs should be undertaken as part of normal maintenance.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -811,8 +884,11 @@
     "Out of square door/frames: Some internal doors and frames are distorted, and the door(s) do not shut properly. This may have been affected by past settlement. As far as can be seen from this single inspection, the movement appears to be longstanding and is consistent with properties of this age and type of construction. I did not note any signs of current or ongoing movement that warrant any further investigation or structural repairs. The door(s) and their frames should be adjusted, repaired, refitted so that it closes properly.",
     "Rocking handrails: The staircase handrail, supported by timber balusters (spindles), was found to be loose and rocked when gently assessed. This is a safety hazard, as the handrail may fail if subjected to normal use or excessive force. Repairs should be carried out without delay by a suitably qualified contractor to securely fix the handrail and associated balustrade.",
     "Door operation: The internal doors selected for operation opened and closed freely.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Defect noted: One or more internal joinery elements, including doors, locks, door frames, skirting boards, architraves, the staircase, balustrades, handrails, window boards, timber cladding, cupboards and built-in joinery, were found to be worn, loose, poorly fitted, damaged, inadequately secured, missing and affected by decay. Where the defects are minor, repairs can be undertaken as part of routine maintenance. Otherwise, where the defects are significant or affect safety, security or normal operation, repairs or replacement should be carried out without delay by a suitably qualified contractor.",
-    "Wood-Boring Insects: I found minor and significant evidence of active and historic wood-boring insect activity in parts of the staircase, floorboards, skirting, under stairs and cupboards in the sample detail. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay."
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
+    "Wood-Boring Insects: I found minor and significant evidence of active and historic wood-boring insect activity in parts of the staircase, floorboards, skirting, under stairs and cupboards in the sample detail. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -829,7 +905,8 @@
     "General Maintenance: Bathroom fittings should be maintained as part of normal property ownership. Sealants should be inspected regularly and renewed where deterioration becomes evident. Adequate heating and ventilation should be maintained to reduce condensation and mould growth. Plumbing leaks should be repaired promptly to minimise water damage to adjoining finishes and concealed building elements.",
     "Working extractor fan: The extractor fan(s) installed in the family bathroom(s), shower room(s), ensuite shower room(s), ensuite bathroom(s), separate toilet(s) and utility room were working at the time of inspection. The effectiveness of the fan(s) cannot be confirmed without the bathroom being in normal use. Where condensation or mould growth is evident, the fan should be cleaned regularly and set to continue operating after use, where this function is available, and window(s) opened regularly if one is available, to improve air circulation and ventilation.",
     "Sealants: Sealant around the bath, shower tray, basin, and sanitary fittings appears in good condition. Defective or deteriorated sealant should be renewed to reduce the risk of water penetration into concealed areas.",
-    "Defects: One or more of the following defects were observed: defective sealant, cracked sanitary ware, damaged wall tiles, damaged cubicle/screen, loose floor tiles, poor ventilation, condensation, mould growth, water staining, damaged fittings, damaged bathtub panel and minor plumbing leaks. Repairs should be undertaken as part of normal property maintenance."
+    "Defects: One or more of the following defects were observed: defective sealant, cracked sanitary ware, damaged wall tiles, damaged cubicle/screen, loose floor tiles, poor ventilation, condensation, mould growth, water staining, damaged fittings, damaged bathtub panel and minor plumbing leaks. Repairs should be undertaken as part of normal property maintenance.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -867,7 +944,8 @@
     "Waterproofing failure: The extent of dampness suggests failure or absence of an effective waterproofing system. Remedial works are likely to be disruptive and potentially costly. You should ask a suitably qualified specialist to investigate and provide recommendations. Your legal adviser should also confirm whether any waterproofing guarantees or warranties remain in force.",
     "Timber decay: Decay was noted in exposed floor joists within the basement. This is a serious defect that may affect the structural integrity of the floor above. A suitably qualified timber and damp specialist should inspect the affected timbers and recommend appropriate repairs.",
     "General Maintenance: Ancillary internal areas should be inspected periodically as part of routine property maintenance. Adequate heating and ventilation should be maintained to minimise condensation. Minor decorative defects and isolated repairs should be addressed before deterioration becomes more extensive. Stored items should not obstruct inspection hatches, ventilation openings, or access to services.",
-    "Repair: The entry stairs, landing, balcony, hallway, shared lobby, fire lobby and common room areas are worn, damaged, creaking, badly cracked, sloping, missing in places and in disrepair. These should be repaired soon, and if the defect is considered significant, it should be promptly investigated by a qualified person and repaired."
+    "Repair: The entry stairs, landing, balcony, hallway, shared lobby, fire lobby and common room areas are worn, damaged, creaking, badly cracked, sloping, missing in places and in disrepair. These should be repaired soon, and if the defect is considered significant, it should be promptly investigated by a qualified person and repaired.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -888,7 +966,7 @@
     "sample detail",
     "Metre: There is a mains electricity supply connected to the property, and the meter unit is located under the stairs, in an outside box, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
     "Metre not found: I did not find the electric meter. Please ask the vendor about the location of the mains electricity meter, as you must know where it is located.",
-    "Consumer unit: There is a consumer unit(s) installed under the stairs, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
+    "Consumer unit: There are consumer units installed under the stairs, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
     "Not found: I did not find the consumer unit(s). Please ask the vendor about the location of the fuse box, as you must know where it is located.",
     "RCD Protection: The consumer unit incorporates RCD protection, RCBO protection, surge protection and no visible RCD protection. The operation of protective devices has not been assessed.",
     "Dated or Old: The installation appears to comprise dated or older electrical components and would require upgrading to current standards.",
@@ -897,6 +975,7 @@
     "Battery storage/Inverter: A solar battery and/or inverter is in the loft and under the stairs. These components were not assessed, and no comment can be made on their operation, performance, or remaining service life.",
     "[[SUBHEADING]] Electricity Repair",
     "Poor Standards: The electrical system is below current standards because there are exposed wires, damaged fittings, cracked fixtures and DIY work issues, and this is a safety hazard. You should ask an appropriately qualified person to inspect the electrical system and carry out required repairs or replacement(s). Although I do not know the extent of the repair and improvement works required, you should plan for partial or complete replacement.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Electrical installations should be inspected and assessed at intervals not exceeding ten years for owner-occupied properties, or on a change of ownership, in accordance with current guidance. If satisfactory evidence of a recent Electrical Installation Condition Report (EICR) is unavailable, you should instruct an appropriately qualified electrician, such as a NICEIC or NAPIT registered contractor, to inspect and test the installation, confirm its condition and safety, and provide a quotation for any necessary remedial works."
    ]
   },
@@ -929,6 +1008,7 @@
     "Damaged tank: The cold-water storage tank is damaged, not adequately supported, leaking and overflowing. Repairs or replacement should be carried out by a suitably qualified plumber without delay.",
     "Missing lid: The cold-water storage tank(s) has no lid, or the lid is not properly fitted, which may allow contamination of the stored water. A suitable close-fitting lid should be installed as soon as possible.",
     "Asbestos cement tank: The cold-water storage tank is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "The visible water supply pipework comprises plastic and/or copper. Much of the plumbing is concealed within the structure, and the routing, support, joints, and condition of hidden pipework could not be assessed during this visual inspection. If there are any concerns regarding the plumbing installation or its condition, you should obtain further advice from a suitably qualified plumber before legal purchase commitment."
    ]
   },
@@ -950,6 +1030,7 @@
     "Ground Source Heat Pump: The property is heated by a ground source heat pump with the internal unit located in the kitchen, utility room and garage. The associated ground collectors or boreholes are below ground and could not be inspected. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or controls was undertaken.",
     "[[SUBHEADING]] Heating Repair",
     "Repair: The radiator(s) and pipework in the lounge, bedroom and bathroom areas are leaking and damaged and may be causing damp to nearby elements. Although this is not yet serious, the problem can quickly get worse and damage other parts of the property. You should ask an appropriately qualified person to check this now and promptly resolve the situation. Where a significant leak has occurred causing damage to other parts of the property, this may indicate more widespread defects within the installation. A suitably qualified plumber/heating engineer should investigate the cause, carry out any necessary repairs, and inspect the remainder of the system without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Any inspection, servicing or repair of the heating installation should be carried out by a Gas Safe registered engineer (or an OFTEC registered engineer for oil-fired systems). Appropriate servicing or commissioning records should be provided for the boiler, heating system, and any fixed heating appliances. Your legal adviser should verify that these records, together with any available warranties or guarantees, are available before legal purchase commitment."
    ]
   },
@@ -991,6 +1072,7 @@
     "Tree Root Ingress: Tree roots were noted within the inspection chamber, indicating defects in the underground drainage system. If left untreated, root ingress is likely to worsen and cause recurring blockages. A suitably qualified drainage contractor should investigate and recommend repairs.",
     "Gullies: The above-ground rainwater and waste pipes discharge into gullies connected to the underground drainage system. The gullies are partly blocked, damaged, uncovered and completely blocked. They should be cleared and repaired, as necessary. Blocked gullies can result in overflowing water and dampness to adjacent walls.",
     "Asbestos Cement Soil Stack: The soil and vent pipe is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern.",
     "Inspection of the accessible inspection chamber(s) cannot confirm the condition of the concealed drainage system. Hidden defects may still be present and can only be identified by specialist testing, such as a CCTV drain survey."
    ]
   },
@@ -1321,7 +1403,7 @@
    "phrases": [
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental feature(s) that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
+    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
   },
   {
@@ -1381,7 +1463,8 @@
    "phrases": [
     "Minor defects: Defects were noted in the garage, including a leaking roof, cracked walls, rotten window frame(s), cracked glazing, a cracked floor and damaged door(s). Repairs are recommended in the near future to prevent further deterioration.",
     "Significant defects: Serious defects were noted in the garage, including a badly leaking roof, badly cracked or unstable walls, beetle infestation, damaged glazing, a badly cracked floor and door(s) in disrepair. Prompt investigation and repair are required to address the defects and prevent further deterioration or safety risks.",
-    "Safety hazard: The current condition of some of the elements of the garage is a safety hazard. You should resolve observed issues now."
+    "Safety hazard: The current condition of some of the elements of the garage is a safety hazard. You should resolve observed issues now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1395,14 +1478,16 @@
    "section": "H",
    "screen": "activity_grounds_other_repair_fence",
    "phrases": [
-    "Repair fence: Parts of the boundary fencing are cracked, broken, unstable, leaning, loose in places, severely damaged, rotten and missing in places. You should arrange to repair or replace the affected fencing soon. However. if the damage is significant, repair should be carried out promptly and may be expensive."
+    "Repair fence: Parts of the boundary fencing are cracked, broken, unstable, leaning, loose in places, severely damaged, rotten and missing in places. You should arrange to repair or replace the affected fencing soon. However. if the damage is significant, repair should be carried out promptly and may be expensive.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "H",
    "screen": "activity_grounds_other_repair_shed_repair",
    "phrases": [
-    "The timber and brick shed is damaged, in disrepair and is unstable. This should be repaired or replaced soon."
+    "The timber and brick shed is damaged, in disrepair and is unstable. This should be repaired or replaced soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1438,7 +1523,8 @@
    "screen": "activity_grounds_other_repair_shed",
    "phrases": [
     "Sheds: There is timber, brick and aluminium shed(s) located within the grounds of the property. The roof(s) are pitched and flat, and covered with felt, tiles and metal sheets materials.",
-    "Condition: Where visible, the shed(s) appear in good condition. Routine maintenance appropriate to the age and construction of the shed should be expected. However, where the shed is in poor condition, you should arrange to repair or replace the shed."
+    "Condition: Where visible, the shed(s) appear in good condition. Routine maintenance appropriate to the age and construction of the shed should be expected. However, where the shed is in poor condition, you should arrange to repair or replace the shed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1477,14 +1563,16 @@
    "section": "H",
    "screen": "activity_other_repair_outbuilding",
    "phrases": [
-    "Repair outbuilding: Parts of the shed, workshop, annex, summer house, office and studio permanent outbuilding are damaged, have broken parts, is unstable, is rotted in places and have missing sections. This should be repaired soon, and if the defects are significant or present a hazard, it should be promptly repaired."
+    "Repair outbuilding: Parts of the shed, workshop, annex, summer house, office and studio permanent outbuilding are damaged, have broken parts, is unstable, is rotted in places and have missing sections. This should be repaired soon, and if the defects are significant or present a hazard, it should be promptly repaired.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "H",
    "screen": "activity_other_repair_retaining_walls",
    "phrases": [
-    "Retaining Wall: The retaining wall(s) is cracked, leaning, distorted, unstable, weak, damaged and in poor condition and may present a potential safety hazard. As retaining walls support significant ground loads, failure could result in substantial damage and costly repairs. An appropriately qualified specialist should inspect the wall without delay and recommend any necessary remedial works. If the retaining wall is shared with the neighbouring property owner, they may have some rights. Before any work is done, you should ask your legal adviser to investigate this matter and explain the implications."
+    "Retaining Wall: The retaining wall(s) is cracked, leaning, distorted, unstable, weak, damaged and in poor condition and may present a potential safety hazard. As retaining walls support significant ground loads, failure could result in substantial damage and costly repairs. An appropriately qualified specialist should inspect the wall without delay and recommend any necessary remedial works. If the retaining wall is shared with the neighbouring property owner, they may have some rights. Before any work is done, you should ask your legal adviser to investigate this matter and explain the implications.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1507,7 +1595,8 @@
    "section": "H",
    "screen": "activity_other_repair_shrinkable_clay",
    "phrases": [
-    "Subsoil: The exact nature of the subsoil has not been investigated as part of this survey. However, the subsoil in the area may include shrinkable clay. Where present, this type of subsoil can be susceptible to seasonal moisture changes, which may result in movement due to shrinking during dry periods and expansion during wetter conditions."
+    "Subsoil: The exact nature of the subsoil has not been investigated as part of this survey. However, the subsoil in the area may include shrinkable clay. Where present, this type of subsoil can be susceptible to seasonal moisture changes, which may result in movement due to shrinking during dry periods and expansion during wetter conditions.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1515,7 +1604,8 @@
    "screen": "activity_other_repair_nearby_trees",
    "phrases": [
     "Defects noted: One or more trees are located close to the property. Tree roots can, in certain ground conditions, influence foundations, particularly where mature trees are close to buildings and during prolonged dry periods. With groups of trees, the risk is usually greatest during prolonged dry spells.",
-    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring."
+    "Detrimental effects on the property, fencing, finished grounds and outbuilding were noted, including significant cracks and subsidence movement. You should contact a qualified person for further investigation and advice. Also, the trees should be regularly pruned to restrict future growth and minimise the risk of further defects occurring.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1685,7 +1775,7 @@
    "phrases": [
     "Metre: There is a mains electricity supply connected to the property, and the meter unit is located under the stairs, in an outside box, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
     "Metre not found: I did not find the electric meter. Please ask the vendor about the location of the mains electricity meter, as you must know where it is located.",
-    "Consumer unit: There is a consumer unit(s) installed under the stairs, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
+    "Consumer unit: There are consumer units installed under the stairs, in the entrance hall, in the kitchen, in the garage and in a communal cupboard.",
     "Not found: I did not find the consumer unit(s). Please ask the vendor about the location of the fuse box, as you must know where it is located.",
     "RCD Protection: The consumer unit incorporates RCD protection, RCBO protection, surge protection and no visible RCD protection. The operation of protective devices has not been assessed.",
     "Dated or Old: The installation appears to comprise dated or older electrical components and would require upgrading to current standards.",
@@ -1712,7 +1802,8 @@
     "Soil and Vent Pipe Defects: The soil and vent pipe is cracked, damaged, corroded, leaking and inadequately supported. Repairs are recommended. Depending on its condition, replacement with a modern plastic system may be more economical.",
     "Tree Root Ingress: Tree roots were noted within the inspection chamber, indicating defects in the underground drainage system. If left untreated, root ingress is likely to worsen and cause recurring blockages. A suitably qualified drainage contractor should investigate and recommend repairs.",
     "Gullies: The above-ground rainwater and waste pipes discharge into gullies connected to the underground drainage system. The gullies are partly blocked, damaged, uncovered and completely blocked. They should be cleared and repaired, as necessary. Blocked gullies can result in overflowing water and dampness to adjacent walls.",
-    "Asbestos Cement Soil Stack: The soil and vent pipe is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist."
+    "Asbestos Cement Soil Stack: The soil and vent pipe is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1727,7 +1818,8 @@
    "section": "G",
    "screen": "activity_services_electricity_repair_electrical_hazard",
    "phrases": [
-    "Poor Standards: The electrical system is below current standards because there are exposed wires, damaged fittings, cracked fixtures and DIY work issues, and this is a safety hazard. You should ask an appropriately qualified person to inspect the electrical system and carry out required repairs or replacement(s). Although I do not know the extent of the repair and improvement works required, you should plan for partial or complete replacement."
+    "Poor Standards: The electrical system is below current standards because there are exposed wires, damaged fittings, cracked fixtures and DIY work issues, and this is a safety hazard. You should ask an appropriately qualified person to inspect the electrical system and carry out required repairs or replacement(s). Although I do not know the extent of the repair and improvement works required, you should plan for partial or complete replacement.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1753,7 +1845,8 @@
    "section": "G",
    "screen": "activity_services_heating_repair_main_screen",
    "phrases": [
-    "Repair: The radiator(s) and pipework in the lounge, bedroom and bathroom areas are leaking and damaged and may be causing damp to nearby elements. Although this is not yet serious, the problem can quickly get worse and damage other parts of the property. You should ask an appropriately qualified person to check this now and promptly resolve the situation. Where a significant leak has occurred causing damage to other parts of the property, this may indicate more widespread defects within the installation. A suitably qualified plumber/heating engineer should investigate the cause, carry out any necessary repairs, and inspect the remainder of the system without delay."
+    "Repair: The radiator(s) and pipework in the lounge, bedroom and bathroom areas are leaking and damaged and may be causing damp to nearby elements. Although this is not yet serious, the problem can quickly get worse and damage other parts of the property. You should ask an appropriately qualified person to check this now and promptly resolve the situation. Where a significant leak has occurred causing damage to other parts of the property, this may indicate more widespread defects within the installation. A suitably qualified plumber/heating engineer should investigate the cause, carry out any necessary repairs, and inspect the remainder of the system without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1833,7 +1926,8 @@
    "phrases": [
     "Damaged tank: The cold-water storage tank is damaged, not adequately supported, leaking and overflowing. Repairs or replacement should be carried out by a suitably qualified plumber without delay.",
     "Missing lid: The cold-water storage tank(s) has no lid, or the lid is not properly fitted, which may allow contamination of the stored water. A suitable close-fitting lid should be installed as soon as possible.",
-    "Asbestos cement tank: The cold-water storage tank is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist."
+    "Asbestos cement tank: The cold-water storage tank is constructed of asbestos cement. Provided it remains in good condition and is left undisturbed, it presents a low health risk. If alteration, removal, or replacement is proposed, advice should first be obtained from a suitably qualified asbestos specialist.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1856,7 +1950,7 @@
     "Worktop(s): The kitchen and utility room worktops comprise laminate particle board, solid timber, granite, quartz, stone, Corian, compressed composite, marble and steel material.",
     "Fittings: The kitchen and utility room units are formed in timber, vinyl-wrapped timber and laminated MDF materials.",
     "Condition: Where visible, they appear in good condition. Routine adjustment and maintenance should be expected with normal use. Routine maintenance appropriate to the built-in fittings should be expected.",
-    "Kitchen Sink: The kitchen and utility room sink(s) is formed in stainless steel, ceramic, composite and stone material. Where visible, it appears in good condition. The sink was inspected visually only and was not assessed for leakage or drainage performance.",
+    "Kitchen Sink: The kitchen and utility room sinks are formed in stainless steel, ceramic, composite and stone material. Where visible, they appear in good condition. The sinks were inspected visually only and were not assessed for leakage or drainage performance.",
     "Built-in Appliances: The property incorporates oven, hob, extractor hood, microwave, dishwasher, refrigerator, freezer, washing machine and tumble dryer built-in appliances. These appliances have not been assessed. Their condition, safety and serviceability are outside the scope of this inspection.",
     "Extractor Fan: The kitchen extractor fan was operating at the time of inspection. Its effectiveness cannot be confirmed without normal use. Regular cleaning of grease filters and vents should be undertaken to maintain efficient operation.",
     "General Maintenance: Built-in fittings should be maintained as part of normal property ownership. Sealants should be inspected periodically and renewed where deterioration becomes evident. Cupboard hinges, runners, and door furniture should be adjusted or replaced where necessary. Water leaks should be repaired promptly to prevent damage to adjoining units and finishes."
@@ -1897,14 +1991,16 @@
    "section": "F",
    "screen": "activity_in_side_property_floors_repair_floor_repair",
    "phrases": [
-    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom and hallway is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten and poorly ventilated, and the defect(s) is considered minor. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional."
+    "Repair timber floor: The timber floor to the lounge, bedroom, kitchen, bathroom and hallway is broken, poorly supported, uneven, springy, loose, sloping, incomplete, damp, insect infested, rotten and poorly ventilated, and the defects are considered minor. This is common with floors of this age and construction, and these should be repaired soon. However, where the defect is significant, repair must be carried out promptly by a qualified professional.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_built_in_fittings_repair_fittings",
    "phrases": [
-    "Fittings defects: One or more cupboard doors or drawers require adjustment, repair, replacement due to wear or damage."
+    "Fittings defects: One or more cupboard doors or drawers require adjustment, repair, replacement due to wear or damage.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -1919,7 +2015,8 @@
    "section": "F",
    "screen": "activity_in_side_property_wood_work_door_sampling",
    "phrases": [
-    "Door operation: The internal doors selected for operation opened and closed freely."
+    "Door operation: The internal doors selected for operation opened and closed freely.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2026,7 +2123,8 @@
    "section": "F",
    "screen": "activity_inside_property_repair_timber_structure",
    "phrases": [
-    "Timber defects: Localised distortion, splitting, cracking and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain."
+    "Timber defects: Localised distortion, splitting, cracking and alterations were observed. Repairs or further investigation should be undertaken where structural adequacy is uncertain.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2054,21 +2152,24 @@
    "section": "F",
    "screen": "activity_inside_property_ceilings_repairs_ceilings",
    "phrases": [
-    "The ceilings to the lounge, bedroom, kitchen and bathroom are badly cracked, very loose, stained heavily with damp and unstable and may fall (See Sections J1 and J3 - Risks). This should be repaired now."
+    "The ceilings to the lounge, bedroom, kitchen and bathroom are badly cracked, very loose, stained heavily with damp and unstable and may fall (See Sections J1 and J3 - Risks). This should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_inside_property_ceilings_repairs_ornamental_plaster",
    "phrases": [
-    "Ornamental plaster repair: The ceiling incorporates ornamental plaster features, some of which were found to be loose, cracked, damaged, unstable and partially missing. These defects present a safety hazard, as sections may become detached and fall. A suitably qualified plastering contractor should inspect the affected areas and carry out appropriate repairs or replacement without delay. Localised repairs may be possible; however, where deterioration is extensive, complete replacement of the affected ornamental plasterwork may be necessary, resulting in more extensive and costly remedial works."
+    "Ornamental plaster repair: The ceiling incorporates ornamental plaster features, some of which were found to be loose, cracked, damaged, unstable and partially missing. These defects present a safety hazard, as sections may become detached and fall. A suitably qualified plastering contractor should inspect the affected areas and carry out appropriate repairs or replacement without delay. Localised repairs may be possible; however, where deterioration is extensive, complete replacement of the affected ornamental plasterwork may be necessary, resulting in more extensive and costly remedial works.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_wap_repair_condensation",
    "phrases": [
-    "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge, bedrooms, bathrooms and kitchens. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+    "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge, bedrooms, bathrooms and kitchens. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2082,42 +2183,48 @@
    "section": "F",
    "screen": "activity_in_side_property_floors_repair_floor_laminate_wood_floor",
    "phrases": [
-    "Laminate/Wood floor defects: The laminate or wood flooring to the lounge, bedroom, kitchen, bathroom, utility room and hallway areas are worn, damaged, poorly fitted, incomplete, cracked and lifted. These should be repaired or replaced soon."
+    "Laminate/Wood floor defects: The laminate or wood flooring to the lounge, bedroom, kitchen, bathroom, utility room and hallway areas are worn, damaged, poorly fitted, incomplete, cracked and lifted. These should be repaired or replaced soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_fire_places_repair_blocked_fireplace",
    "phrases": [
-    "Vented blocked fireplace: The fireplace(s) in the lounge, dining room, bedroom, kitchen and hallway are vented."
+    "Vented blocked fireplace: The fireplaces in the lounge, dining room, bedroom, kitchen and hallway are vented.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_built_in_fittings_repair_defective_sealants",
    "phrases": [
-    "Sealant defects: The sealant around the sink or at the wall joints with the worktop is cracked, damaged, moulded, worn and missing. Defective sealant should be renewed to reduce the risk of water penetration into adjacent units."
+    "Sealant defects: The sealant around the sink or at the wall joints with the worktop is cracked, damaged, moulded, worn and missing. Defective sealant should be renewed to reduce the risk of water penetration into adjacent units.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_ww_wood_work_repair",
    "phrases": [
-    "Defect noted: One or more internal joinery elements, including doors, locks, door frames, skirting boards, architraves, the staircase, balustrades, handrails, window boards, timber cladding, cupboards and built-in joinery, were found to be worn, loose, poorly fitted, damaged, inadequately secured, missing and affected by decay. Where the defects are minor, repairs can be undertaken as part of routine maintenance. Otherwise, where the defects are significant or affect safety, security or normal operation, repairs or replacement should be carried out without delay by a suitably qualified contractor."
+    "Defect noted: One or more internal joinery elements, including doors, locks, door frames, skirting boards, architraves, the staircase, balustrades, handrails, window boards, timber cladding, cupboards and built-in joinery, were found to be worn, loose, poorly fitted, damaged, inadequately secured, missing and affected by decay. Where the defects are minor, repairs can be undertaken as part of routine maintenance. Otherwise, where the defects are significant or affect safety, security or normal operation, repairs or replacement should be carried out without delay by a suitably qualified contractor.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_bathroom_fittings_repair",
    "phrases": [
-    "Defects: One or more of the following defects were observed: defective sealant, cracked sanitary ware, damaged wall tiles, damaged cubicle/screen, loose floor tiles, poor ventilation, condensation, mould growth, water staining, damaged fittings, damaged bathtub panel and minor plumbing leaks. Repairs should be undertaken as part of normal property maintenance."
+    "Defects: One or more of the following defects were observed: defective sealant, cracked sanitary ware, damaged wall tiles, damaged cubicle/screen, loose floor tiles, poor ventilation, condensation, mould growth, water staining, damaged fittings, damaged bathtub panel and minor plumbing leaks. Repairs should be undertaken as part of normal property maintenance.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_other_repair",
    "phrases": [
-    "Repair: The entry stairs, landing, balcony, hallway, shared lobby, fire lobby and common room areas are worn, damaged, creaking, badly cracked, sloping, missing in places and in disrepair. These should be repaired soon, and if the defect is considered significant, it should be promptly investigated by a qualified person and repaired."
+    "Repair: The entry stairs, landing, balcony, hallway, shared lobby, fire lobby and common room areas are worn, damaged, creaking, badly cracked, sloping, missing in places and in disrepair. These should be repaired soon, and if the defect is considered significant, it should be promptly investigated by a qualified person and repaired.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2178,7 +2285,8 @@
    "section": "F",
    "screen": "activity_in_side_property_floors_repair_floor_vibration",
    "phrases": [
-    "Floor Vibration: The floor was found to vibrate excessively underfoot in lounge, dining room, bedroom, kitchen and bathroom. Thus, suggesting inadequate support and/or deterioration of the timber structure, such as fungal decay or wood-boring insect attack."
+    "Floor Vibration: The floor was found to vibrate excessively underfoot in lounge, dining room, bedroom, kitchen and bathroom. Thus, suggesting inadequate support and/or deterioration of the timber structure, such as fungal decay or wood-boring insect attack.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2186,14 +2294,16 @@
    "screen": "activity_in_side_property_fire_places_repair_removed_cb",
    "phrases": [
     "Removed Chimney Breasts: Evidence was observed that a chimney breast has been partially removed and removed. The adequacy of concealed structural support cannot be confirmed during a visual inspection. Your legal adviser should confirm that appropriate Building Regulation approval and completion certification were obtained where applicable. Where structural adequacy is uncertain, further investigation by an appropriately qualified structural engineer is recommended.",
-    "Defects noted: The chimney breast has been removed from the lounge, bedroom, kitchen, bathroom, utility room and hallway. The adjacent construction is damaged, cracked and distorted. I saw evidence that indicates this has not been done properly. You should ask an appropriately qualified person to investigate this problem and recommend any repairs. This may involve removing parts of the floor and wall, and you should discuss this with the property owner."
+    "Defects noted: The chimney breast has been removed from the lounge, bedroom, kitchen, bathroom, utility room and hallway. The adjacent construction is damaged, cracked and distorted. I saw evidence that indicates this has not been done properly. You should ask an appropriately qualified person to investigate this problem and recommend any repairs. This may involve removing parts of the floor and wall, and you should discuss this with the property owner.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_built_in_fittings_repair_moulding_noted",
    "phrases": [
-    "Defects: One or more of the following defects were observed: damaged cupboard doors, loose hinges, damaged worktops, worn finishes, defective sealant, cracked wall tiles, damaged plinths, water-damaged units, misaligned drawers and loose handles. Repairs should be undertaken as part of normal maintenance."
+    "Defects: One or more of the following defects were observed: damaged cupboard doors, loose hinges, damaged worktops, worn finishes, defective sealant, cracked wall tiles, damaged plinths, water-damaged units, misaligned drawers and loose handles. Repairs should be undertaken as part of normal maintenance.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2257,7 +2367,8 @@
    "section": "F",
    "screen": "activity_inside_property_wap_repairs_walls",
    "phrases": [
-    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now."
+    "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2271,35 +2382,40 @@
    "section": "F",
    "screen": "activity_in_side_property_floors_repair_sloping_floor",
    "phrases": [
-    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room and hallway rooms are slightly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment."
+    "Sloping floor: The floor to the lounge, bedroom, kitchen, bathroom, utility room and hallway rooms are slightly sloping. This is commonly associated with long-standing settlement, historic movement, or deflection of the floor structure. Where the slope is slight, and there is no evidence of ongoing movement or associated structural defects, it is unlikely to be of structural significance, and no repairs are considered necessary. Where the slope is significant, or accompanied by cracking or distortion, further investigation by a suitably qualified building contractor is recommended to determine the cause and specify any necessary remedial works before purchase commitment.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_fire_places_repair_boiler_flue",
    "phrases": [
-    "Boiler Flues: Where a heating appliance discharges through an external wall or roof, the visible flue terminal should be secure, adequately positioned, and free from obvious obstruction. The installation has not been assessed."
+    "Boiler Flues: Where a heating appliance discharges through an external wall or roof, the visible flue terminal should be secure, adequately positioned, and free from obvious obstruction. The installation has not been assessed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_fire_places_defects",
    "phrases": [
-    "Fireplace defects: One or more of the following defects were observed: cracked fire surround, damaged hearth, loose fireplace components, cracked chimney breast, distorted fireplace opening, localised damp staining and surface deterioration. Repairs should be undertaken where deterioration affects safety or continued use. If you plan to use the fireplace again, you should ask an appropriately qualified person to inspect and repair the fireplace. Although I do not know the full extent of the work required, you should plan for complete replacement. You should not use the fireplace until this has been done."
+    "Fireplace defects: One or more of the following defects were observed: cracked fire surround, damaged hearth, loose fireplace components, cracked chimney breast, distorted fireplace opening, localised damp staining and surface deterioration. Repairs should be undertaken where deterioration affects safety or continued use. If you plan to use the fireplace again, you should ask an appropriately qualified person to inspect and repair the fireplace. Although I do not know the full extent of the work required, you should plan for complete replacement. You should not use the fireplace until this has been done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_fire_places_dampness",
    "phrases": [
-    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken."
+    "Dampness: Localised damp staining was observed on the chimney breast. This may be associated with condensation, defective flashings, unused flues, or moisture penetration. The source should be identified and repaired before internal redecoration is undertaken.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_in_side_property_wood_work_repair_infestation",
    "phrases": [
-    "Wood-Boring Insects: I found minor and significant evidence of active and historic wood-boring insect activity in parts of the staircase, floorboards, skirting, under stairs and cupboards in the sample detail. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay."
+    "Wood-Boring Insects: I found minor and significant evidence of active and historic wood-boring insect activity in parts of the staircase, floorboards, skirting, under stairs and cupboards in the sample detail. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2327,7 +2443,8 @@
    "section": "F",
    "screen": "activity_inside_property_repair_insect_infestation",
    "phrases": [
-    "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates."
+    "Wood Boring Noted: Evidence of active and historic wood-boring insect activity was observed. Further inspection by an appropriately qualified timber specialist is recommended where activity appears active or widespread. Otherwise, for historic activity, further enquiries should be made to the vendor regarding its history, treatment work, and guarantee certificates.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2370,7 +2487,8 @@
    "section": "F",
    "screen": "activity_inside_property_repair_timber_rot",
    "phrases": [
-    "Timber Decay: Evidence of wet rot, dry rot and fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot."
+    "Timber Decay: Evidence of wet rot, dry rot and fungal decay timber decay was observed. The source of moisture should be identified and promptly rectified before repairs are undertaken. Ventilation to the roof space should be maintained to prevent conditions favourable to rot.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2400,7 +2518,8 @@
    "section": "F",
    "screen": "activity_inside_property_repair_under_size_timber",
    "phrases": [
-    "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme."
+    "Thin Timbers: Parts of the original timber structure are too small, and this could affect the stability of the roof structure. You should ask an appropriately qualified person to inspect the roof and recommend a repair scheme.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2435,7 +2554,8 @@
    "section": "F",
    "screen": "activity_inside_property_repair_heavy_roof",
    "phrases": [
-    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works."
+    "Too heavy: The roof covering is too heavy and has caused the roof structure to distort, sag, or cause nearby walls to crack. You should ask an appropriately qualified person or roofing specialist to inspect the roof to determine the extent of the problem and specify any necessary remedial works.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2458,14 +2578,16 @@
    "phrases": [
     "Chimney Breast Alterations: Evidence was observed that a chimney breast has been removed, partially removed, altered and rendered within the roof space.",
     "Adequate support: Part of the chimney breast within the roof space of this property has been removed, and the remaining structure appears to be properly supported. Your legal adviser should confirm that the necessary Building Regulations approval was obtained for this work. If approval cannot be confirmed, you should instruct a suitably qualified professional to inspect the structure and provide a report with any necessary recommendations as soon as possible.",
-    "Minor Chimney Damp: Minor dampness from water penetration was noted to the rendered chimney breast within the roof space. This is not uncommon in a property of this age and construction, as a damp-proof course would not normally have been provided to the chimney. The moisture is likely to have been exacerbated by defects in the flashing where the roof abuts the chimney stack. This is not considered a significant concern at present, but the flashing should be inspected and repaired if necessary, during routine roof maintenance or when the roof covering is next renewed."
+    "Minor Chimney Damp: Minor dampness from water penetration was noted to the rendered chimney breast within the roof space. This is not uncommon in a property of this age and construction, as a damp-proof course would not normally have been provided to the chimney. The moisture is likely to have been exacerbated by defects in the flashing where the roof abuts the chimney stack. This is not considered a significant concern at present, but the flashing should be inspected and repaired if necessary, during routine roof maintenance or when the roof covering is next renewed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "F",
    "screen": "activity_inside_property_repair_party_walls",
    "phrases": [
-    "Partially missing: The party wall within the roof space is incomplete, leaving gaps that could allow fire to spread between this and the neighbouring property. The wall should be extended to the underside of the roof covering and all gaps suitably fire-stopped as soon as possible. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property."
+    "Partially missing: The party wall within the roof space is incomplete, leaving gaps that could allow fire to spread between this and the neighbouring property. The wall should be extended to the underside of the roof covering and all gaps suitably fire-stopped as soon as possible. As the party wall may be subject to legal rights and obligations under the Party Wall etc. Act 1996, you should consult your legal adviser before arranging any works, particularly where the proposed work may affect the adjoining property.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2705,10 +2827,10 @@
    "section": "E",
    "screen": "activity_outside_property_stacks",
    "phrases": [
-    "Description: The chimney stack(s) are constructed of brick, stone and rendered masonry.",
-    "The chimney stack(s) appear original.",
-    "Pots: The chimney stack(s) are fitted with clay pots, terracotta pots, metal flues, cowls and caps.",
-    "Number: The property has one stacks(s)."
+    "Description: The chimney stack is constructed of brick, stone and rendered masonry.",
+    "The chimney stack appears original.",
+    "Pots: The chimney stack is fitted with clay pots, terracotta pots, metal flues, cowls and caps.",
+    "Number: The property has one stack."
    ]
   },
   {
@@ -2716,7 +2838,8 @@
    "screen": "activity_outside_property_repair_flashing",
    "phrases": [
     "Repair flashing: The waterproofing between the chimney stack and the roof covering is damaged or defective. This should be repaired soon, depending on the severity of the defect. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the extent of the work.",
-    "Causing damp: This is causing damp penetration to the adjoining building elements."
+    "Causing damp: This is causing damp penetration to the adjoining building elements.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2742,7 +2865,8 @@
    "screen": "activity_outside_property_roof_repair_tiles",
    "phrases": [
     "Repair soon: One or more tiles, slates, are loose, missing, lifted, slipped, cracked, broken and distorted. This should be repaired soon. You should contact a qualified roofing contractor to carry out further investigation and replace or repair damaged covering.",
-    "Leaking: The roof covering has extensive defects that are likely to allow water penetration into the building and may present a safety risk. Urgent repair is required. You should instruct a suitably qualified roofing contractor to carry out a detailed inspection, identify the full extent of the defects, and undertake the necessary remedial works without delay."
+    "Leaking: The roof covering has extensive defects that are likely to allow water penetration into the building and may present a safety risk. Urgent repair is required. You should instruct a suitably qualified roofing contractor to carry out a detailed inspection, identify the full extent of the defects, and undertake the necessary remedial works without delay.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2757,7 +2881,8 @@
    "screen": "activity_outside_property_main_wall_repairs_spalling",
    "phrases": [
     "Spalled Brickwork: A few bricks exhibit minor deterioration (this is called spalling). Damaged bricks should be replaced where deterioration is sufficient to affect the weather resistance of the wall.",
-    "Causing damp: This is allowing damp to get into the building. These should be repaired now."
+    "Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2777,14 +2902,15 @@
    "section": "E",
    "screen": "activity_outside_property_windows_repairs_repair_window",
    "phrases": [
-    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged and present a safety or security risk. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately."
+    "Repair windows: The window(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged and present a safety or security risk. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the windows, repairs should be undertaken without delay. Severely damaged windows should be repaired or replaced immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_location_construction",
    "phrases": [
-    "Conservatory: The conservatory(s) is located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
+    "Conservatory: The conservatories are located to the front, side and rear of the building. The walls comprise single-glazed, double-glazed and triple-glazed uPVC framed, timber framed, aluminium framed and steel framed wall sections.",
     "Building Regulations: The conservatory appears to be a later addition to the property. Your legal adviser should confirm whether any necessary Building Regulation approval or exemption applies, together with any guarantees or warranties available."
    ]
   },
@@ -2801,7 +2927,8 @@
    "screen": "activity_outside_property_repair_chimney_dish_aerial",
    "phrases": [
     "Repair soon: This should be repaired soon.",
-    "Repair aerial: The aerial attached to the property is loose, rusted, damaged and dangling."
+    "Repair aerial: The aerial attached to the property is loose, rusted, damaged and dangling.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2829,7 +2956,8 @@
    "screen": "activity_outside_property_main_wall_repairs_lintel",
    "phrases": [
     "Lintel defect: The lintel (the beam supporting the masonry above a window opening), including a brick arch where applicable, in the front, side and rear wall of the main building, back addition, extension and bay window is damaged, cracked, or distorted.",
-    "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration."
+    "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2892,21 +3020,24 @@
    "section": "E",
    "screen": "activity_outside_property_out_side_doors_repairs_repair_out_side_doors",
    "phrases": [
-    "Repair doors: The door(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the doors, repairs should be undertaken without delay. Severely damaged doors should be repaired or replaced immediately."
+    "Repair doors: The door(s) in the lounge, dining room, bedroom and kitchen have damaged lock(s), have missing lock(s), are difficult to open, are badly worn, are rotten, have broken glass, have failed glazing, are in disrepair, are severely damaged, present a safety or security risk and have other defects. Where the defects are minor and do not present a safety or security risk, repairs should be carried out soon to prevent further deterioration. Where the defects affect the weather-tightness, security, or safe operation of the doors, repairs should be undertaken without delay. Severely damaged doors should be repaired or replaced immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_repairs",
    "phrases": [
-    "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+    "Repair conservatory: The conservatory door(s), window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_repairs__porch",
    "phrases": [
-    "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted over and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately."
+    "Repair porch: The porch door, window(s), glazing, roof, floor, wall(s) and rainwater goods are cracked, damaged, rotten, leaking, damp, have failed, are misted over and present a safety hazard. These defects should be repaired in the near future. However, where the defects are severe or extensive, repairs should be carried out immediately.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2927,7 +3058,8 @@
    "section": "E",
    "screen": "activity_outside_property_roof_spreading_repair",
    "phrases": [
-    "Roof Spreading: The roof slopes to all, front, side and rear of the building appear uneven or undulating, and the adjoining wall appears distorted, cracked, bowing or leaning outwards. These are visual indicators that may be consistent with roof spread and suggest that the roof timber structure may require strengthening. I recommend that you instruct a suitably qualified structural engineer or roofing specialist to carry out further investigation and advise on any necessary remedial work without undue delay (see section J1 - Risk to Building)."
+    "Roof Spreading: The roof slopes to all, front, side and rear of the building appear uneven or undulating, and the adjoining wall appears distorted, cracked, bowing or leaning outwards. These are visual indicators that may be consistent with roof spread and suggest that the roof timber structure may require strengthening. I recommend that you instruct a suitably qualified structural engineer or roofing specialist to carry out further investigation and advise on any necessary remedial work without undue delay (see section J1 - Risk to Building).",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -2982,14 +3114,15 @@
    "section": "E",
    "screen": "activity_outside_property_other_repairs_wall",
    "phrases": [
-    "Walls: The balcony, carport, roof terrace and staircase wall(s) are cracked, are damaged, are unstable and have eroded render. Repairs should be carried out as soon as practicable to prevent further deterioration and maintain their structural integrity. Any movement-related cracking should be investigated if considered progressive."
+    "Walls: The balcony, carport, roof terrace and staircase wall(s) are cracked, are damaged, are unstable and have eroded render. Repairs should be carried out as soon as practicable to prevent further deterioration and maintain their structural integrity. Any movement-related cracking should be investigated if considered progressive.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_location",
    "phrases": [
-    "Location: The chimney stack(s) are located to the front, rear, side and centre."
+    "Location: The chimney stacks are located to the front, rear, side and centre."
    ]
   },
   {
@@ -2997,7 +3130,8 @@
    "screen": "activity_outside_property_chimney_repair_flaunching",
    "phrases": [
     "Repair flaunching: The cement bedding around the base of the chimney pot (called flaunching) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
-    "Causing damp: This is causing damp penetration to the adjoining building elements."
+    "Causing damp: This is causing damp penetration to the adjoining building elements.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3005,7 +3139,8 @@
    "screen": "activity_outside_property_repair_chimney_dish_aerial__satellite",
    "phrases": [
     "Repair soon: This should be repaired soon.",
-    "Repair satellite dish: The satellite dish attached to the property is loose, rusted, damaged and dangling."
+    "Repair satellite dish: The satellite dish attached to the property is loose, rusted, damaged and dangling.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3023,14 +3158,16 @@
    "section": "E",
    "screen": "activity_outside_property_roof_repair_flat_roof",
    "phrases": [
-    "Repair Flat roof: The flat roof covering is weathered, blistered, split, torn, worn, ponding and damaged. Repairs or replacement should be undertaken before further deterioration results in water penetration. To replace the covering, the work will have to meet the requirements of the building regulations. This may increase the amount of repair work."
+    "Repair Flat roof: The flat roof covering is weathered, blistered, split, torn, worn, ponding and damaged. Repairs or replacement should be undertaken before further deterioration results in water penetration. To replace the covering, the work will have to meet the requirements of the building regulations. This may increase the amount of repair work.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_rwg__repair_pipes_gutters",
    "phrases": [
-    "Damaged Sections: Sections of the gutters or downpipes are cracked, distorted, broken, split and missing. This should be repaired soon. Repairs or replacement should be undertaken to maintain the weather resistance of the building."
+    "Damaged Sections: Sections of the gutters or downpipes are cracked, distorted, broken, split and missing. This should be repaired soon. Repairs or replacement should be undertaken to maintain the weather resistance of the building.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3051,7 +3188,8 @@
    "section": "E",
    "screen": "activity_outside_property_rwg_defective_connections",
    "phrases": [
-    "Defective Connections: One or more gutter or downpipe joints and connections are loose, missing, leaking, displaced and defective. This should be repaired soon. Repairs should be undertaken to maintain the effectiveness of the rainwater system."
+    "Defective Connections: One or more gutter or downpipe joints and connections are loose, missing, leaking, displaced and defective. This should be repaired soon. Repairs should be undertaken to maintain the effectiveness of the rainwater system.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3076,7 +3214,8 @@
    "screen": "activity_outside_property_main_wall_repairs_lintel__door",
    "phrases": [
     "Lintel defect: The lintel (the beam supporting the masonry above a door opening), including a brick arch where applicable, in the front, side and rear wall of the main building, back addition, extension and bay window is damaged, cracked, or distorted.",
-    "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration."
+    "Minor defects: The defects observed are limited and do not require significant repair. Where appropriate, cracks should be filled, defective pointing repaired, and any localised defects made good to help restore the integrity of the lintel or brick arch. Repairs should be carried out in the near future to prevent further deterioration.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3084,7 +3223,8 @@
    "screen": "activity_outside_property_other_joinery_and_finishes_repairs",
    "phrases": [
     "Repair: The fascias, soffits, barge boards, verge clips and timber cladding to the main building, back addition, extension, bay window and garage are rotted, damaged, poorly secured, incomplete and missing. Repairs should be carried out as soon as practicable to restore their integrity and prevent further deterioration, moisture ingress, or the risk of sections becoming detached. Any decayed timber should be cut out and replaced, defective fixings renewed, and all exposed timber surfaces properly prepared, treated, and redecorated to provide long-term protection.",
-    "Hazards: The above defect is a safety hazard. This should be repaired now."
+    "Hazards: The above defect is a safety hazard. This should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3113,7 +3253,8 @@
    "screen": "activity_outside_property_roof_repair_parapet_wall",
    "phrases": [
     "Repair parapet: The rendering, copping and flashing of the parapet(s) of the roof are damaged, loose, partly missing, cracked and poorly secured. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the verge tiles, and this can increase the amount of repair work.",
-    "Safety hazard: This is a safety hazard, and parts of the parapet wall may fall to the ground and cause injury to people or property damage (see section J3 - Risk to People)."
+    "Safety hazard: This is a safety hazard, and parts of the parapet wall may fall to the ground and cause injury to people or property damage (see section J3 - Risk to People).",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3135,7 +3276,8 @@
    "phrases": [
     "Repair render: Parts of the render coating to the building are cracked, eroded, loose, missing and damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
     "Hazard: Rendering pieces are likely to fall and cause harm to people who may be nearby. This is a hazard, and this repair should be carried out urgently.",
-    "Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing, damaged, other. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair render: Parts of the render coating to the building are cracked, eroded, loose, missing, damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Hazard: Rendering pieces are likely to fall and cause harm to people who may be nearby. This is a hazard, and this repair should be carried out urgently. Causing damp: This is allowing damp to get into the building. These should be repaired now."
+    "Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing, damaged, other. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair render: Parts of the render coating to the building are cracked, eroded, loose, missing, damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Hazard: Rendering pieces are likely to fall and cause harm to people who may be nearby. This is a hazard, and this repair should be carried out urgently. Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3201,7 +3343,8 @@
    "section": "E",
    "screen": "activity_outside_property_windows_repairs_no_fire_escape_risk",
    "phrases": [
-    "Fire Trap Risk: The design of the window(s) does not provide a suitable means of escape in the event of a fire. The affected window(s) in the lounge, dining room, bedroom and study have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures."
+    "Fire Trap Risk: The design of the windows does not provide a suitable means of escape in the event of a fire. The affected windows in the lounge, dining room, bedroom and study have no opening and a small opening, creating a potential safety hazard. To reduce this hazard, you should seek advice from an appropriately qualified person regarding suitable remedial measures.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3236,7 +3379,8 @@
    "section": "E",
    "screen": "activity_outside_property_repair_chimney_pots",
    "phrases": [
-    "Repair pot: One or several pots fitted to the main building chimney stack are broken and partly missing. To replace the pot, you will have to renew the cement bedding around the base, called the flaunching, which holds the pot in place. The chimney pot may also be connected to a chimney flue that serves a heating appliance below, and a suitable replacement must be used."
+    "Repair pot: One or several pots fitted to the main building chimney stack are broken and partly missing. To replace the pot, you will have to renew the cement bedding around the base, called the flaunching, which holds the pot in place. The chimney pot may also be connected to a chimney flue that serves a heating appliance below, and a suitable replacement must be used.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3253,7 +3397,8 @@
    "section": "E",
    "screen": "activity_outside_property_roof_repair_verge",
    "phrases": [
-    "Repair verge: The mortar, tiles, slates, clips and caps items along the edge of the roof, called the verge, are damaged, cracked and loose. This should be repaired soon and, if significant, repaired promptly. Adjacent parts of the roof covering may have to be disturbed to repair the verge, and this can increase the amount of repair work. This should be repaired soon."
+    "Repair verge: The mortar, tiles, slates, clips and caps items along the edge of the roof, called the verge, are damaged, cracked and loose. This should be repaired soon and, if significant, repaired promptly. Adjacent parts of the roof covering may have to be disturbed to repair the verge, and this can increase the amount of repair work. This should be repaired soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3270,7 +3415,8 @@
    "section": "E",
    "screen": "activity_outside_property_other_repairs_roof",
    "phrases": [
-    "Repairs Roof: The flashing, roof tile, sheet, or slate covering of the roof over the carport, balcony and canopy is missing, slipped, cracked, lifted, in disrepair, leaking, damaged, poorly secured and dilapidated. Repairs should be undertaken as soon as practicable by a competent roofing contractor to prevent water ingress, further deterioration, and the risk of loose materials becoming dislodged."
+    "Repairs Roof: The flashing, roof tile, sheet, or slate covering of the roof over the carport, balcony and canopy is missing, slipped, cracked, lifted, in disrepair, leaking, damaged, poorly secured and dilapidated. Repairs should be undertaken as soon as practicable by a competent roofing contractor to prevent water ingress, further deterioration, and the risk of loose materials becoming dislodged.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3285,7 +3431,8 @@
    "section": "E",
    "screen": "activity_outside_property_roof_repair_valley_gutters",
    "phrases": [
-    "Repair valley gutters: The valley gutter at the junction of the roofs to all, front, side and rear of the building is blocked, has loose mortar and poorly aligned. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the gutter, and this can increase the amount of repair work. This should be repaired soon."
+    "Repair valley gutters: The valley gutter at the junction of the roofs to all, front, side and rear of the building is blocked, has loose mortar and poorly aligned. This should be repaired soon. Adjacent parts of the roof covering may have to be disturbed to repair the gutter, and this can increase the amount of repair work. This should be repaired soon.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3293,21 +3440,24 @@
    "screen": "activity_outside_property_roof_repair_flashing",
    "phrases": [
     "Repair flashing: The waterproofing at the junction of the roof covering and wall is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
-    "Causing damp: This is causing damp penetration to the adjoining building elements, and you must arrange to repair this urgently. Further defects and damage may be revealed from an intrusive or closer inspection by a qualified person."
+    "Causing damp: This is causing damp penetration to the adjoining building elements, and you must arrange to repair this urgently. Further defects and damage may be revealed from an intrusive or closer inspection by a qualified person.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_roof_repair_ridge_tiles",
    "phrases": [
-    "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done."
+    "Repair ridge tiles: The covering along the top of the roof structure called, the ridge tiles, is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_roof_repair_hip_tiles",
    "phrases": [
-    "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done."
+    "Repair hip tile: The covering along the slope of the roof structure (called the hip tiles) is damaged or defective. This should be repaired soon. The roof covering may have to be disturbed to repair the flashing, and this can increase the amount of the work. The owner of the neighbouring property may have some legal rights over the shared chimney. You should check with your legal adviser before any work is done.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3338,7 +3488,8 @@
    "screen": "activity_outside_property_main_wall_repairs_pointing",
    "phrases": [
     "Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing and damaged. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration.",
-    "Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing, damaged, other. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Causing damp: This is allowing damp to get into the building. These should be repaired now."
+    "Causing damp: This is allowing damp to get into the building. These should be repaired now. Repair pointing: The mortar between the bricks (known as the pointing) to parts of the building is eroded, cracked, loose, missing, damaged, other. The defective pointing should be renewed using a mortar appropriate to the age, type, and construction of the building. This may comprise lime-based mortar or Portland cement mortar, as appropriate. Weathered or defective pointing should be renewed as part of routine maintenance to help reduce water penetration and minimise further deterioration. Causing damp: This is allowing damp to get into the building. These should be repaired now.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3392,7 +3543,8 @@
    "section": "E",
    "screen": "activity_outside_property_repair_chimney_repointing",
    "phrases": [
-    "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work."
+    "Repointing: Some of the mortar between the bricks or stonework (called pointing) is damaged or defective. This should be repaired soon. The roof covering and chimney stack may have to be disturbed to repair the flashing, and this can increase the amount of the work.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3448,28 +3600,30 @@
    "section": "E",
    "screen": "activity_outside_property_main_wall_repairs_wall_the_repair",
    "phrases": [
-    "Wall Ties defects: Parts of the walls to the side of the property show evidence of previous cavity wall tie repairs. No further repairs appear necessary based on my visual inspection, and the property should be maintained in the normal way. You should ask your legal adviser to confirm whether any guarantees, warranties or completion certificates are available for these works. If satisfactory documentation is not available, you should instruct a suitably qualified specialist to inspect the walls and confirm that the repairs remain satisfactory."
+    "Wall Ties defects: Parts of the walls to the side of the property show evidence of previous cavity wall tie repairs. No further repairs appear necessary based on my visual inspection, and the property should be maintained in the normal way. You should ask your legal adviser to confirm whether any guarantees, warranties or completion certificates are available for these works. If satisfactory documentation is not available, you should instruct a suitably qualified specialist to inspect the walls and confirm that the repairs remain satisfactory.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_floor",
    "phrases": [
-    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl covering(s)."
+    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl coverings."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_conservatory_porch_floor__floor",
    "phrases": [
-    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl covering(s)."
+    "Floor: The floor is of solid concrete and suspended timber construction, and the floor is covered with timber, carpet, tiles, laminated flooring and vinyl coverings."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_other_repairs_floor",
    "phrases": [
-    "Floor: The floor surface, timbers, or decking of the balcony, carport, roof terrace and staircase floor is split and cracked. The defective areas should be repaired promptly to maintain a weatherproof surface, prevent water penetration into the structure below, and reduce the risk of trip hazards."
+    "Floor: The floor surface, timbers, or decking of the balcony, carport, roof terrace and staircase floor is split and cracked. The defective areas should be repaired promptly to maintain a weatherproof surface, prevent water penetration into the structure below, and reduce the risk of trip hazards.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3484,7 +3638,8 @@
    "section": "E",
    "screen": "activity_outside_property_repair_chimney_disrepair",
    "phrases": [
-    "Poor chimney condition: The chimney stack(s) on the front, rear, side and centre of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it."
+    "Poor chimney condition: The chimney stacks on the front, rear, side and centre of the building are in poor condition. This is a safety hazard. Although this can be repaired, it may be economical to rebuild the whole stack. This should be done now. If the chimney is no longer used by heating appliances below, it may be economical to reduce the chimney height to below roof level and extend the roof covering over it.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3527,7 +3682,7 @@
     "No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection, I cannot be categorical that none has occurred, as all buildings are subject to some degree of movement, such as normal settlement and seasonal thermal or moisture-related movement. It is also possible that evidence of movement, including cracks, may be concealed by floor coverings, decorations, fitted furniture, or other obstructions.",
     "Normal defects: I noted no evidence of any significant recent or progressive structural movement within the property. However, there are signs that the property has experienced some historic movement, as evidenced by cracking to external and internal wall surfaces, at junctions and around openings. As far as could be observed, these cracks appear longstanding in nature, and there is no evidence to suggest significant ongoing movement. No significant repairs are considered necessary at this time, although localised repairs and redecoration may be required as part of routine maintenance.",
     "Recent defects: The front, side and rear walls of the main building, back addition, extension, bay window and porch areas have been damaged by movement cracks potentially arising from settlement, subsidence, nearby vegetation, point loading and wall tie damage, and this is considered structurally significant. Movement within the property is considered serious and could worsen over time. Parts of the property could become unstable. You should instruct an appropriately qualified structural engineer to investigate the problem and recommend an appropriate scheme of repair. To carry out a proper investigation, it is likely that parts of the property will need to be opened or disturbed, and this should be discussed with the building owner. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
-    "Recurring defects: The outside wall(s) to the main building, back addition, extension, bay window and porch have been repaired, indicating that the building has been affected by previous movement. However, recent cracking suggests that movement may have recurred. This may indicate that the previous repairs have not been fully effective. You should ask your legal adviser to establish whether any guarantees, warranties or insurance-backed schemes are available in relation to these repairs. If satisfactory information cannot be obtained, you should instruct an appropriately qualified structural engineer to investigate the cause and extent of the movement and recommend an appropriate scheme of repair. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
+    "Recurring defects: The outside walls to the main building, back addition, extension, bay window and porch have been repaired, indicating that the building has been affected by previous movement. However, recent cracking suggests that movement may have recurred. This may indicate that the previous repairs have not been fully effective. You should ask your legal adviser to establish whether any guarantees, warranties or insurance-backed schemes are available in relation to these repairs. If satisfactory information cannot be obtained, you should instruct an appropriately qualified structural engineer to investigate the cause and extent of the movement and recommend an appropriate scheme of repair. Evidence of previous structural movement, even where satisfactorily resolved, may affect the property's future mortgageability and saleability.",
     "Differential Thermal Movement: Some of the observed cracking is consistent with differential thermal settlement or movement between the replacement windows and doors and the surrounding wall construction. This occurs because the varied materials expand and contract at varying rates as temperatures change, resulting in minor cracking around openings. The cracking appears longstanding and is not considered indicative of significant structural movement.",
     "Restraint steel rods: Lateral restraint steel rods have been installed to address previous structural movement. Based on my visual inspection, the installation appears longstanding, and I noted no evidence of recent or progressive movement associated with the areas inspected. However, a visual inspection cannot confirm that all movement has permanently ceased. Where no recent cracks have been observed, this will indicate that the installation appears to be performing its intended function, although its adequacy cannot be confirmed without structural design information or intrusive investigation."
    ]
@@ -3573,7 +3728,8 @@
    "section": "E",
    "screen": "activity_outside_property_other_repairs_drains",
    "phrases": [
-    "Drains: The balcony, carport, roof terrace and staircase drains are too small, blocked, poorly drained and damaged, resulting in rainwater ponding. Standing water can accelerate deterioration of the waterproof covering and increase the risk of water penetration into the building. The drainage outlets should be cleared, repaired, or upgraded as necessary to ensure efficient disposal of rainwater, and thereafter maintained regularly."
+    "Drains: The balcony, carport, roof terrace and staircase drains are too small, blocked, poorly drained and damaged, resulting in rainwater ponding. Standing water can accelerate deterioration of the waterproof covering and increase the risk of water penetration into the building. The drainage outlets should be cleared, repaired, or upgraded as necessary to ensure efficient disposal of rainwater, and thereafter maintained regularly.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3587,7 +3743,8 @@
    "section": "E",
    "screen": "activity_outside_property_main_wall_repairs_thin_slim_wall",
    "phrases": [
-    "Thin wall: The external wall to the front, rear and side walls of the main building and extension is not thick enough and vulnerable to damp problems and heat loss. This substandard construction should be improved soon. In some cases, rebuilding the wall to modern standards may be the only economic option."
+    "Thin wall: The external wall to the front, rear and side walls of the main building and extension is not thick enough and vulnerable to damp problems and heat loss. This substandard construction should be improved soon. In some cases, rebuilding the wall to modern standards may be the only economic option.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3595,7 +3752,8 @@
    "screen": "activity_outside_property_main_wall_repairs_window_sills",
    "phrases": [
     "Windowsill defect: The windowsill(s) to the front, side and rear wall of the main building, back addition, extension and bay window is damaged, rotten, cracked and distorted.",
-    "Minor Defect: Localised defects were observed. Repairs should be carried out to prevent further deterioration and maintain effective weather protection."
+    "Minor Defect: Localised defects were observed. Repairs should be carried out to prevent further deterioration and maintain effective weather protection.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3641,7 +3799,8 @@
    "section": "E",
    "screen": "activity_outside_property_main_wall_repairs_cavity_wall_insulation",
    "phrases": [
-    "Cavity Wall Insulation: There is evidence that cavity wall insulation has been installed. Your legal adviser should verify the type of insulation used, the date of installation, and whether any guarantees or warranties are available. If it is confirmed that foam cavity wall insulation has been installed, please note that this type of insulation has been associated with problems in some properties. These may include deterioration of the insulation over time, allowing moisture to bridge the cavity and resulting in internal dampness, or contributing to the accelerated corrosion of wall ties where conditions are conducive. The availability of any guarantees or warranties should also be confirmed."
+    "Cavity Wall Insulation: There is evidence that cavity wall insulation has been installed. Your legal adviser should verify the type of insulation used, the date of installation, and whether any guarantees or warranties are available. If it is confirmed that foam cavity wall insulation has been installed, please note that this type of insulation has been associated with problems in some properties. These may include deterioration of the insulation over time, allowing moisture to bridge the cavity and resulting in internal dampness, or contributing to the accelerated corrosion of wall ties where conditions are conducive. The availability of any guarantees or warranties should also be confirmed.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3662,7 +3821,8 @@
    "section": "E",
    "screen": "activity_outside_property_other_repairs_steps_landing",
    "phrases": [
-    "Metal Stairs: The surfaces of the steps or landing are split, cracked, partly rotted, rusted and defective. Repairs should be carried out as soon as practicable to remove the safety hazard, prevent further deterioration, and maintain safe access."
+    "Metal Stairs: The surfaces of the steps or landing are split, cracked, partly rotted, rusted and defective. Repairs should be carried out as soon as practicable to remove the safety hazard, prevent further deterioration, and maintain safe access.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3683,14 +3843,16 @@
    "section": "E",
    "screen": "activity_outside_property_main_wall_repairs_near_by_tress",
    "phrases": [
-    "Trees: There are trees located close to the property. I noted no obvious signs to suggest that they have caused significant damage to the property. However, it would be prudent to implement a programme of management to control their future growth. Trees can affect building foundations and below-ground services, particularly where shrinkable subsoils are present."
+    "Trees: There are trees located close to the property. I noted no obvious signs to suggest that they have caused significant damage to the property. However, it would be prudent to implement a programme of management to control their future growth. Trees can affect building foundations and below-ground services, particularly where shrinkable subsoils are present.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
    "section": "E",
    "screen": "activity_outside_property_other_repairs_decorations",
    "phrases": [
-    "Decorations: The decorations to the stairway are peeling, flaking and damaged. The affected surfaces should be properly prepared and redecorated as soon as practicable. Where corrosion or timber decay is present, the underlying defects should be treated or repaired before redecoration."
+    "Decorations: The decorations to the stairway are peeling, flaking and damaged. The affected surfaces should be properly prepared and redecorated as soon as practicable. Where corrosion or timber decay is present, the underlying defects should be treated or repaired before redecoration.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3725,7 +3887,7 @@
    "section": "E",
    "screen": "activity_outside_property_chimney_removed_pots",
    "phrases": [
-    "Removed chimney or pots: The chimney stack(s) or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stack(s) received appropriate statutory approvals where required from the local council and advise on the implications."
+    "Removed chimney or pots: The chimney stacks or pots to the front, rear, side and centre have been removed, altered and covered over with roofing. You should ask your legal adviser to confirm whether the removed chimney stacks received appropriate statutory approvals where required from the local council and advise on the implications."
    ]
   },
   {
@@ -3746,7 +3908,7 @@
    "section": "E",
    "screen": "outside_property_roof_covering_roof_structure_layout",
    "phrases": [
-    "Repair defect: The surface of the front, rear and side roof slope(s) of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building)."
+    "Repair defect: The surface of the front, rear and side roof slopes of the building is significantly distorted, uneven or undulating. You should contact a qualified roofing contractor to replace damaged timber or strengthen any weakened or undersized timber so that the roof structure can adequately bear the weight of the roof covering (see section J1 - Risk to Building)."
    ]
   },
   {
@@ -3762,7 +3924,8 @@
    "section": "E",
    "screen": "activity_outside_property_other_repairs_hand_rails",
    "phrases": [
-    "Handrails: The handrail(s) of the balcony, Juliet balcony, terrace and stairs are inadequate, poorly secured, incomplete, loose, corroded, rotten and damaged and may not provide adequate protection against falls. This presents a safety risk. The defective handrail(s) should be repaired, replaced, or redecorated with a suitably designed and securely fixed handrail that complies with current safety standards."
+    "Handrails: The handrails of the balcony, Juliet balcony, terrace and stairs are inadequate, poorly secured, incomplete, loose, corroded, rotten and damaged and may not provide adequate protection against falls. This presents a safety risk. The defective handrails should be repaired, replaced, or redecorated with a suitably designed and securely fixed handrail that complies with current safety standards.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
@@ -3891,7 +4054,8 @@
    "section": "E",
    "screen": "activity_outside_property_out_side_doors_repairs_inadequate_lock_location",
    "phrases": [
-    "Inadequate Lock: The locking arrangements to the main, rear, side, patio, sliding patio doors, French doors and bi-fold doors, do not meet current security standards and present a security risk. The locks should be upgraded at the earliest opportunity to improve the security of the property."
+    "Inadequate Lock: The locking arrangements to the main, rear, side, patio, sliding patio doors, French doors and bi-fold doors, do not meet current security standards and present a security risk. The locks should be upgraded at the earliest opportunity to improve the security of the property.",
+    "Immediate: Action required immediately to address an immediate danger or serious safety concern."
    ]
   },
   {
