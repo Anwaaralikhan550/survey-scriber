@@ -15769,14 +15769,6 @@
               ]
             },
             {
-              "id": "cb_is_causing_dump",
-              "label": "Is causing damp",
-              "type": "checkbox",
-              "conditionalOn": "android_material_design_spinner4",
-              "conditionalValue": "Repaired now",
-              "conditionalMode": "show"
-            },
-            {
               "id": "actv_recommended_priority",
               "label": "Recommended Action / Priority",
               "type": "dropdown",
@@ -15788,6 +15780,14 @@
                 "Monitor",
                 "Investigate"
               ]
+            },
+            {
+              "id": "cb_is_causing_dump",
+              "label": "Is causing damp",
+              "type": "checkbox",
+              "conditionalOn": "android_material_design_spinner4",
+              "conditionalValue": "Repaired now",
+              "conditionalMode": "show"
             }
           ]
         },
@@ -15864,6 +15864,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "rc_rt_leaking",
               "label": "Leaking",
               "type": "checkbox"
@@ -15937,19 +15950,6 @@
               "type": "text",
               "conditionalOn": "actv_condition=Repair soon&rc_rt_other|actv_condition=Repair now&rc_rt_other",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -16552,6 +16552,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "label_cs_aerial_defects",
               "label": "Defect",
               "type": "label"
@@ -16596,19 +16609,6 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repair now",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -18764,14 +18764,6 @@
               ]
             },
             {
-              "id": "cb_is_causing_dump",
-              "label": "Is causing damp",
-              "type": "checkbox",
-              "conditionalOn": "actv_condition",
-              "conditionalValue": "Repaired now",
-              "conditionalMode": "show"
-            },
-            {
               "id": "actv_recommended_priority",
               "label": "Recommended Action / Priority",
               "type": "dropdown",
@@ -18783,6 +18775,14 @@
                 "Monitor",
                 "Investigate"
               ]
+            },
+            {
+              "id": "cb_is_causing_dump",
+              "label": "Is causing damp",
+              "type": "checkbox",
+              "conditionalOn": "actv_condition",
+              "conditionalValue": "Repaired now",
+              "conditionalMode": "show"
             }
           ]
         },
@@ -18805,6 +18805,19 @@
               "options": [
                 "Repair soon",
                 "Repair now"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             },
             {
@@ -18852,19 +18865,6 @@
               "conditionalOn": "actv_condition",
               "conditionalValue": "Repair now",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -18976,6 +18976,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "label_rc_flat_roof_repair_covered",
               "label": "Defects",
               "type": "label"
@@ -19027,19 +19040,6 @@
               "conditionalOn": "rc_fr_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -19064,6 +19064,19 @@
               "options": [
                 "Repair soon",
                 "Repair now"
+              ]
+            },
+            {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
               ]
             },
             {
@@ -19108,19 +19121,6 @@
               "conditionalOn": "rwg_dm_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -19169,6 +19169,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "label_rwg_connection_defect",
               "label": "Defects",
               "type": "label"
@@ -19210,19 +19223,6 @@
               "conditionalOn": "rwg_cn_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -19782,6 +19782,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "label_rc_parapet_wall_repair_subject",
               "label": "Parapet parts",
               "type": "label"
@@ -19861,19 +19874,6 @@
               "id": "cb_safety_hazard",
               "label": "Safety hazard",
               "type": "checkbox"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -20848,14 +20848,6 @@
               ]
             },
             {
-              "id": "cb_is_safety_hazard",
-              "label": "Is safety hazard",
-              "type": "checkbox",
-              "conditionalOn": "actv_condition",
-              "conditionalValue": "Repair now",
-              "conditionalMode": "show"
-            },
-            {
               "id": "actv_recommended_priority",
               "label": "Recommended Action / Priority",
               "type": "dropdown",
@@ -20867,6 +20859,14 @@
                 "Monitor",
                 "Investigate"
               ]
+            },
+            {
+              "id": "cb_is_safety_hazard",
+              "label": "Is safety hazard",
+              "type": "checkbox",
+              "conditionalOn": "actv_condition",
+              "conditionalValue": "Repair now",
+              "conditionalMode": "show"
             }
           ]
         },
@@ -21367,6 +21367,19 @@
               ]
             },
             {
+              "id": "actv_recommended_priority",
+              "label": "Recommended Action / Priority",
+              "type": "dropdown",
+              "options": [
+                "Immediate",
+                "Urgent",
+                "Short-term",
+                "Planned",
+                "Monitor",
+                "Investigate"
+              ]
+            },
+            {
               "id": "label_rc_valley_gutters_repair_location",
               "label": "Location",
               "type": "label"
@@ -21410,19 +21423,6 @@
               "id": "rc_vgi_misaligned",
               "label": "poorly aligned",
               "type": "checkbox"
-            },
-            {
-              "id": "actv_recommended_priority",
-              "label": "Recommended Action / Priority",
-              "type": "dropdown",
-              "options": [
-                "Immediate",
-                "Urgent",
-                "Short-term",
-                "Planned",
-                "Monitor",
-                "Investigate"
-              ]
             }
           ]
         },
@@ -21443,11 +21443,6 @@
               ]
             },
             {
-              "id": "cb_causing_damp",
-              "label": "Causing damp",
-              "type": "checkbox"
-            },
-            {
               "id": "actv_recommended_priority",
               "label": "Recommended Action / Priority",
               "type": "dropdown",
@@ -21459,6 +21454,11 @@
                 "Monitor",
                 "Investigate"
               ]
+            },
+            {
+              "id": "cb_causing_damp",
+              "label": "Causing damp",
+              "type": "checkbox"
             }
           ]
         },
