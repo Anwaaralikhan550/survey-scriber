@@ -778,25 +778,6 @@
     "Reasonable with repair"
    ]
   },
-  "outside_property_roof_covering": {
-   "actv_condition_flashings": [
-    "Good",
-    "Reasonable",
-    "Fair",
-    "Very poor"
-   ],
-   "actv_roof_type": [
-    "Mansard",
-    "Pitched"
-   ],
-   "actv_condition": [
-    "Fair",
-    "Good",
-    "Poor",
-    "Reasonable",
-    "Very poor"
-   ]
-  },
   "val_decorations_ext": {
    "actv_condition_dec_ext": [
     "Good",
@@ -823,6 +804,19 @@
    "actv_ews1": [
     "EWS1 form not required",
     "EWS1 form required"
+   ]
+  },
+  "outside_property_roof_covering": {
+   "actv_roof_type": [
+    "Mansard",
+    "Pitched"
+   ],
+   "actv_condition": [
+    "Fair",
+    "Good",
+    "Poor",
+    "Reasonable",
+    "Very poor"
    ]
   },
   "activity_inside_property_about_roof_structure": {
