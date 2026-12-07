@@ -60,6 +60,8 @@ const _picksAWrittenSentence = {
   'activity_outside_property_conservatory_porch_repairs/actv_cp/Conservatory',
   'activity_outside_property_conservatory_porch_repairs/actv_cp/Porch',
   'val_sub_floor_vents/actv_sub_floor_vents/Adequate',
+  // 7 Dec 2026 (client: "no sentence for not found"): the Inspection sentence "Not found: There is an independent mains water supply ..."
+  'activity_services_water_main_water/actv_g3_stopcock/Not found',
   'val_gas/actv_gas_supply/Mains',
   'val_water/actv_water_supply/Mains',
   'val_water/actv_water_supply/Private',

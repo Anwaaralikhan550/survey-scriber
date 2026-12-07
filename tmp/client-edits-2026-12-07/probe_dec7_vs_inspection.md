@@ -1,0 +1,588 @@
+## activity_outside_property_stacks  "Chimney Stacks"  (18 fields)
+
+- **label_stack_description** (label) "Description"
+- **st_brick** (checkbox) "brick" -> Description: The chimney stack(s) are constructed of brick.
+- **st_stone** (checkbox) "stone" -> Description: The chimney stack(s) are constructed of stone.
+- **st_rendered_masonry** (checkbox) "rendered masonry" -> Description: The chimney stack(s) are constructed of rendered masonry.
+- **st_other** (checkbox) "Other" -> (nothing)
+- **et_stack_other** (text) "Other" | if st_other=true -> (nothing)
+- **actv_stack_appearance** (dropdown) "Appearance"
+    - [original] -> Some or all the stacks are original.
+    - [replaced] -> Some or all the stacks are replaced.
+    - [rebuilt] -> Some or all the stacks are rebuilt.
+    - [dummy] -> Some or all the stacks are dummy.
+- **label_stack_pots** (label) "Pots"
+- **pot_clay** (checkbox) "clay pots" -> Pots: The chimney stack(s) are fitted with clay pots.
+- **pot_terracotta** (checkbox) "terracotta pots" -> Pots: The chimney stack(s) are fitted with terracotta pots.
+- **pot_metal_flues** (checkbox) "metal flues" -> Pots: The chimney stack(s) are fitted with metal flues.
+- **pot_cowls** (checkbox) "cowls" -> Pots: The chimney stack(s) are fitted with cowls.
+- **pot_caps** (checkbox) "caps" -> Pots: The chimney stack(s) are fitted with caps.
+- **pot_other** (checkbox) "Other" -> (nothing)
+- **et_pot_other** (text) "Other" | if pot_other=true -> (nothing)
+- **actv_stack_number** (dropdown) "Number of stacks"
+    - [One] -> Number: The property has one stack.
+    - [Two] -> Number: The property has two stacks.
+    - [Three] -> Number: The property has three stacks.
+    - [Multiple] -> Number: The property has multiple stacks.
+- **android_material_design_spinner3** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the chimney stack(s) appear in good condition, consistent with their age and construction.
+    - [Reasonable] -> Condition: Where visible, the chimney stack(s) appear in reasonable condition, consistent with their age and constructio...
+    - [Fair] -> Condition: Where visible, the chimney stack(s) appear in fair condition, consistent with their age and construction.
+    - [Poor] -> Condition: Where visible, the chimney stack(s) appear in poor condition, consistent with their age and construction.
+    - [Very poor] -> Condition: Where visible, the chimney stack(s) appear in very poor condition, consistent with their age and construction...
+- **cb_e1l_norepair** (checkbox) "No repair needed" -> (nothing)
+
+## outside_property_roof_covering  "Roof Covering"  (36 fields)
+
+- **actv_roof_type** (dropdown) "Roof type"
+    - [Pitched] -> (nothing)
+    - [Mansard] -> (nothing)
+    - [Other] -> (nothing)
+- **actv_roof_type_other_text** (text) "Other" | if actv_roof_type=Other= -> (nothing)
+- **label_rc_location** (label) "Location"
+- **cb_main_building** (checkbox) "main building" -> (nothing)
+- **cb_extension** (checkbox) "extension" -> (nothing)
+- **rc_loc_porch** (checkbox) "porch" -> (nothing)
+- **cb_bay_window** (checkbox) "bay window" -> (nothing)
+- **cb_other_22** (checkbox) "Other" -> (nothing)
+- **etRoofLocationOther** (text) "Other" | if cb_other_22=true -> (nothing)
+- **label_rc_material** (label) "Material"
+- **actv_roof_age** (dropdown) "Original or replacement"
+    - [Original] -> (nothing)
+    - [Replacement] -> (nothing)
+- **rc_mat_clay** (checkbox) "clay tiles" -> (nothing)
+- **cb_concrete** (checkbox) "concrete tiles" -> (nothing)
+- **cb_natural** (checkbox) "natural slate" -> (nothing)
+- **rc_mat_artificial_slate** (checkbox) "artificial slate" -> (nothing)
+- **rc_mat_fibre_cement** (checkbox) "fibre cement slates" -> (nothing)
+- **rc_mat_aluminium** (checkbox) "aluminium sheets" -> (nothing)
+- **cb_composite** (checkbox) "composite slate" -> (nothing)
+- **rc_mat_asbestos_sheet** (checkbox) "asbestos sheet" -> (nothing)
+- **cb_other_78** (checkbox) "Other" -> (nothing)
+- **etRoofMaterialOther** (text) "Other" | if cb_other_78=true -> (nothing)
+- **actv_condition** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the roof covering appears in good condition, consistent with its age and construction.
+    - [Reasonable] -> Condition: Where visible, the roof covering appears in reasonable condition, consistent with its age and construction.
+    - [Fair] -> Condition: Where visible, the roof covering appears in fair condition, consistent with its age and construction.
+    - [Poor] -> Condition: Where visible, the roof covering appears in poor condition, consistent with its age and construction.
+    - [Very poor] -> Condition: Where visible, the roof covering appears in very poor condition, consistent with its age and construction.
+- **cb_old_roof_covering** (checkbox) "Old roof covering" -> Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful...
+- **label_rc_material_flat** (label) "Flat Roof"
+- **cb_mineral_felt** (checkbox) "mineral felt" -> Flat roof coverings: The flat roof covering over the building is formed in mineral felt.
+- **rc_flat_hp_felt** (checkbox) "high-performance felt" -> Flat roof coverings: The flat roof covering over the building is formed in high-performance felt.
+- **cb_rubber** (checkbox) "rubber membrane" -> Flat roof coverings: The flat roof covering over the building is formed in rubber membrane.
+- **cb_single_ply_membrane** (checkbox) "single-ply membrane" -> Flat roof coverings: The flat roof covering over the building is formed in single-ply membrane.
+- **rc_flat_grp** (checkbox) "GRP fibreglass" -> Flat roof coverings: The flat roof covering over the building is formed in GRP fibreglass.
+- **rc_flat_asphalt** (checkbox) "asphalt" -> Flat roof coverings: The flat roof covering over the building is formed in asphalt.
+- **cb_fiberglass** (checkbox) "fibreglass" -> Flat roof coverings: The flat roof covering over the building is formed in fibreglass.
+- **rc_flat_lead** (checkbox) "lead" -> Flat roof coverings: The flat roof covering over the building is formed in lead.
+- **cb_other_78_flat** (checkbox) "Other" -> (nothing)
+- **etRoofMaterialOther_flat** (text) "Other" | if cb_other_78_flat=true -> (nothing)
+- **actv_condition_flat** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the roof appears in good condition, consistent with its age and construction.
+    - [Reasonable] -> Condition: Where visible, the roof appears in reasonable condition, consistent with its age and construction.
+    - [Fair] -> Condition: Where visible, the roof appears in fair condition, consistent with its age and construction.
+    - [Poor] -> Condition: Where visible, the roof appears in poor condition, consistent with its age and construction.
+    - [Very poor] -> Condition: Where visible, the roof appears in very poor condition, consistent with its age and construction.
+- **cb_old_roof_covering_flat** (checkbox) "Old roof covering" -> Old roof covering: The roof covering over the building is old and may have reached, or be nearing, the end of its useful...
+
+## activity_outside_property_main_walls  "Main Walls"  (115 fields)
+
+- **actv_wall_type** (dropdown) "Construction type"
+    - [Solid brick] -> Description: The external walls of the building are constructed of solid brick walls.
+    - [Solid masonry] -> Description: The external walls of the building are constructed of solid masonry walls.
+    - [Cavity brick] -> Description: The external walls of the building are constructed of cavity brick walls.
+    - [Cavity] -> Description: The external walls of the building are constructed of cavity walls.
+    - [Timber frame] -> Description: The external walls of the building are constructed of timber frame walls.
+    - [Steel frame] -> Description: The external walls of the building are constructed of steel frame walls.
+    - [Concrete] -> Description: The external walls of the building are constructed of concrete walls.
+    - [Precast concrete panels] -> Description: The external walls of the building are constructed of precast concrete panels.
+    - [Other] -> (nothing)
+    - [Cavity blockwork] -> Description: The external walls of the building are constructed of cavity blockwork walls.
+- **actv_wall_type_other_text** (text) "Other" | if actv_wall_type=Other= -> (nothing)
+- **label_wall_location** (label) "Wall"
+- **e4w_loc_main_building** (checkbox) "main building" -> (nothing)
+- **e4w_loc_extension_s** (checkbox) "extension(s)" -> (nothing)
+- **cb_other_832** (checkbox) "Other" -> (nothing)
+- **et_other_133** (text) "Other" | if cb_other_832=true -> (nothing)
+- **et_thickness** (text) "Thickness (mm)" -> (nothing)
+- **label_wall_finished** (label) "Wall finished"
+- **wf_rendered** (checkbox) "rendered" -> Wall Finished: The outer face of the external walls is rendered.
+- **wf_rendered_painted** (checkbox) "rendered with painted" -> Wall Finished: The outer face of the external walls is rendered with painted.
+- **wf_pebble_dash** (checkbox) "coated with pebble dash" -> Wall Finished: The outer face of the external walls is coated with pebble dash.
+- **wf_mock_tudor** (checkbox) "installed with mock tudor" -> Wall Finished: The outer face of the external walls is installed with mock tudor.
+- **wf_other** (checkbox) "Other" -> (nothing)
+- **wf_other_text** (text) "Other" | if wf_other=true -> (nothing)
+- **actv_condition** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the walls appear in good condition, consistent with their age and construction.
+    - [Reasonable] -> Condition: Where visible, the walls appear in reasonable condition, consistent with their age and construction.
+    - [Fair] -> Condition: Where visible, the walls appear in fair condition, consistent with their age and construction.
+    - [Poor] -> Condition: Where visible, the walls appear in poor condition, consistent with their age and construction.
+    - [Very poor] -> Condition: Where visible, the walls appear in very poor condition, consistent with their age and construction.
+- **cb_painted** (checkbox) "Painted walls" -> (nothing)
+- **label_wall_cladding** (label) "Cladding"
+- **e4c_facing_brickwork** (checkbox) "facing brickwork" -> Cladding: The external wall finish or cladding comprises facing brickwork.
+- **e4c_natural_or_reconstituted_stone** (checkbox) "natural or reconstituted stone" -> Cladding: The external wall finish or cladding comprises natural or reconstituted stone.
+- **e4c_timber_cladding** (checkbox) "timber cladding" -> Cladding: The external wall finish or cladding comprises timber cladding.
+- **e4c_plastic_panelling_boards** (checkbox) "plastic panelling boards" -> Cladding: The external wall finish or cladding comprises plastic panelling boards.
+- **e4c_weatherboarding** (checkbox) "weatherboarding" -> Cladding: The external wall finish or cladding comprises weatherboarding.
+- **e4c_fibre_cement_boards** (checkbox) "fibre cement boards" -> Cladding: The external wall finish or cladding comprises fibre cement boards.
+- **e4c_upvc_cladding** (checkbox) "uPVC cladding" -> Cladding: The external wall finish or cladding comprises uPVC cladding.
+- **e4c_fibre_cement_panels** (checkbox) "fibre cement panels" -> Cladding: The external wall finish or cladding comprises fibre cement panels.
+- **e4c_composite_cladding_panels** (checkbox) "composite cladding panels" -> Cladding: The external wall finish or cladding comprises composite cladding panels.
+- **e4c_glass_curtain_walling** (checkbox) "glass curtain walling" -> Cladding: The external wall finish or cladding comprises glass curtain walling.
+- **e4c_hanging_tiles_including_shingle_or_plain_tiles** (checkbox) "hanging tiles (including shingle or plain tiles)" -> Cladding: The external wall finish or cladding comprises hanging tiles (including shingle or plain tiles).
+- **e4c_aluminium_cladding_panels** (checkbox) "aluminium cladding panels" -> Cladding: The external wall finish or cladding comprises aluminium cladding panels.
+- **e4c_terracotta_cladding_tiles** (checkbox) "terracotta cladding tiles" -> Cladding: The external wall finish or cladding comprises terracotta cladding tiles.
+- **e4c_other** (checkbox) "Other" -> (nothing)
+- **e4c_other_text** (text) "Other" | if e4c_other=true -> (nothing)
+- **label_walls_ews1** (label) "EWS1"
+- **actv_ews1_extent** (dropdown) "Extent"
+    - [Partially] -> (nothing)
+    - [Predominantly] -> (nothing)
+- **label_ews1_types** (label) "Cladded with"
+- **e4e_brick_slip** (checkbox) "brick-slip" -> (nothing)
+- **e4e_brick_effect_outer_face** (checkbox) "brick-effect outer face" -> (nothing)
+- **e4e_rainscreen_boards** (checkbox) "rainscreen boards" -> (nothing)
+- **e4e_terracotta_tiles** (checkbox) "terracotta tiles" -> (nothing)
+- **e4e_compressed_composite_boards** (checkbox) "compressed composite boards" -> (nothing)
+- **e4e_aluminium_panels** (checkbox) "aluminium panels" -> (nothing)
+- **e4e_glass_reinforced_concrete_grc_panels** (checkbox) "glass reinforced concrete (GRC) panels" -> (nothing)
+- **e4e_glass_curtain_walling** (checkbox) "glass curtain walling" -> (nothing)
+- **e4e_hanging_tiles_including_shingle_or_plain_tiles** (checkbox) "hanging tiles (including shingle or plain tiles)" -> (nothing)
+- **e4e_aluminium_cladding_panels** (checkbox) "aluminium cladding panels" -> (nothing)
+- **actv_ews1** (dropdown) "EWS1"
+    - [EWS1 form not required] -> (nothing)
+    - [EWS1 form required] -> EWS1 form required: The external wall construction observed during my inspection indicates that a detailed assessment of...
+- **label_walls_damp** (label) "Damp"
+- **actv_status** (dropdown) "Status"
+    - [No damp found] -> Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a hand-held elec...
+    - [Damp found] -> Moisture meter readings: Random moisture readings were taken to accessible internal wall surfaces using a hand-held elec...
+- **et_location_677** (text) "Location of elevated readings (e.g. lower walls in the lounge)" | if actv_status=Damp found= -> (nothing)
+- **label_damp_causes** (label) "Penetrating damp probably caused by"
+- **e4d_cause_overflowing_gutter** (checkbox) "overflowing gutter" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_roof_leak** (checkbox) "roof leak" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_leaking_downpipe** (checkbox) "leaking downpipe" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_bridged_dpc** (checkbox) "bridged DPC" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_blocked_gully** (checkbox) "blocked gully" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_other** (checkbox) "Other" | if actv_status=Damp found= -> (nothing)
+- **e4d_cause_other_text** (text) "Other" | if actv_status=Damp found&e4d_cause_other= -> (nothing)
+- **label_damp_repairs** (label) "Repairs may involve"
+- **e4d_rep_gutters** (checkbox) "gutters" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_roof_covering** (checkbox) "roof covering" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_downpipes** (checkbox) "downpipes" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_damp_proof_course** (checkbox) "damp-proof course" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_blocked_gullies** (checkbox) "blocked gullies" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_damaged_drainage** (checkbox) "damaged drainage" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_other** (checkbox) "Other" | if actv_status=Damp found= -> (nothing)
+- **e4d_rep_other_text** (text) "Other" | if actv_status=Damp found&e4d_rep_other= -> (nothing)
+- **cb_unknown_cause** (checkbox) "Investigate cause" | if actv_status=Damp found= -> (nothing)
+- **cb_rising_damp** (checkbox) "Rising damp" | if actv_status=Damp found= -> (nothing)
+- **cb_install_french_gutters** (checkbox) "Install drain guttering" | if actv_status=Damp found= -> (nothing)
+- **label_movement_status** (label) "Movements"
+- **mv_minor_subsidence** (checkbox) "Minor subsidence" -> Minor subsidence: Diagonally stepped and other similar cracks were noted to the external elevations of the property. Evi...
+- **mv_significant_subsidence** (checkbox) "Significant subsidence" -> Significant subsidence: Significant diagonally stepped and other similar cracks associated with structural movement were...
+- **mv_no_structural_movement** (checkbox) "No structural movement" -> No Structural Movement: Although I did not observe any evidence of significant structural movement during my inspection,...
+- **mv_normal_defects** (checkbox) "Normal defects" -> Normal defects: I noted no evidence of any significant recent or progressive structural movement within the property. Ho...
+- **mv_recent_defects** (checkbox) "Recent defects" -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **mv_recurring_defects** (checkbox) "Recurring defects" -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **mv_differential_thermal_movement** (checkbox) "Differential thermal movement" -> Differential Thermal Movement: Some of the observed cracking is consistent with differential thermal settlement or movem...
+- **mv_restraint_steel_rods** (checkbox) "Restraint steel rods" -> Restraint steel rods: Lateral restraint steel rods have been installed to address previous structural movement. Based on...
+- **label_move_walls** (label) "Walls"
+- **e4m_w_front** (checkbox) "front" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_w_side** (checkbox) "side" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_w_rear** (checkbox) "rear" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **label_move_locations** (label) "Location"
+- **e4m_l_main_building** (checkbox) "main building" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_back_addition** (checkbox) "back addition" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_extension** (checkbox) "extension" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_bay_window** (checkbox) "bay window" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_porch** (checkbox) "porch" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_other** (checkbox) "Other" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_l_other_text** (text) "Other" | if mv_recent_defects&e4m_l_other= -> (nothing)
+- **label_move_causes** (label) "Cracks potentially arising from"
+- **e4m_c_settlement** (checkbox) "settlement" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_subsidence** (checkbox) "subsidence" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_nearby_vegetation** (checkbox) "nearby vegetation" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_point_loading** (checkbox) "point loading" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_wall_tie_damage** (checkbox) "wall tie damage" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_other** (checkbox) "Other" | if mv_recent_defects= -> Recent defects: Movement and settlement cracks were noted to some of the walls of the building potentially arising from ...
+- **e4m_c_other_text** (text) "Other" | if mv_recent_defects&e4m_c_other= -> (nothing)
+- **label_move_locations_recurring** (label) "Walls repaired"
+- **e4m_r_main_building** (checkbox) "main building" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_back_addition** (checkbox) "back addition" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_extension** (checkbox) "extension" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_bay_window** (checkbox) "bay window" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_porch** (checkbox) "porch" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_other** (checkbox) "Other" | if mv_recurring_defects= -> Recurring defects: Some of the outside wall(s) of the building have been repaired, indicating that the building has been...
+- **e4m_r_other_text** (text) "Other" | if mv_recurring_defects&e4m_r_other= -> (nothing)
+- **label_walls_trees** (label) "Nearby Tree"
+- **actv_trees** (dropdown) "Trees"
+    - [Trees] -> (nothing)
+    - [Tree defects noted] -> (nothing)
+- **label_tree_defects** (label) "Defects"
+- **e4td_cracking** (checkbox) "cracking" | if actv_trees=Tree defects noted= -> (nothing)
+- **e4td_distortion** (checkbox) "distortion" | if actv_trees=Tree defects noted= -> (nothing)
+- **e4td_heave** (checkbox) "heave" | if actv_trees=Tree defects noted= -> (nothing)
+- **e4td_other** (checkbox) "Other" | if actv_trees=Tree defects noted= -> (nothing)
+- **e4td_other_text** (text) "Other" | if actv_trees=Tree defects noted&e4td_other= -> (nothing)
+
+## activity_outside_property_windows_aboutwindow  "Windows"  (23 fields)
+
+- **label_win_types** (label) "Windows formed of"
+- **e5t_replacement** (checkbox) "replacement" -> Description: The windows are formed of replacement framed units.
+- **e5t_original** (checkbox) "original" -> Description: The windows are formed of original framed units.
+- **e5t_old** (checkbox) "old" -> Description: The windows are formed of old framed units.
+- **e5t_pvcu** (checkbox) "PVCu" -> Description: The windows are formed of PVCu framed units.
+- **e5t_timber** (checkbox) "timber" -> Description: The windows are formed of timber framed units.
+- **e5t_old_style_timber_sash** (checkbox) "old style timber sash" -> Description: The windows are formed of old style timber sash framed units.
+- **e5t_modern_pvc_sash** (checkbox) "modern PVC sash" -> Description: The windows are formed of modern uPVC sash framed units.
+- **e5t_modern_timber_sash** (checkbox) "modern timber sash" -> Description: The windows are formed of modern timber sash framed units.
+- **e5t_aluminium** (checkbox) "aluminium" -> Description: The windows are formed of aluminium framed units.
+- **e5t_composite** (checkbox) "composite" -> Description: The windows are formed of composite framed units.
+- **cb_other_895** (checkbox) "Other" -> (nothing)
+- **et_other_220** (text) "Other" | if cb_other_895=true -> (nothing)
+- **label_win_glazing** (label) "Glazing"
+- **e5g_single_glazing** (checkbox) "single glazing" -> Glazing: The glazing comprises single glazing.
+- **e5g_double_glazing** (checkbox) "double glazing" -> Glazing: The glazing comprises double glazing.
+- **e5g_triple_glazing** (checkbox) "triple glazing" -> Glazing: The glazing comprises triple glazing.
+- **e5g_secondary_glazing** (checkbox) "secondary glazing" -> Glazing: The glazing comprises secondary glazing.
+- **e5g_decorative_glazing** (checkbox) "decorative glazing" -> Glazing: The glazing comprises decorative glazing.
+- **e5g_other** (checkbox) "Other" -> (nothing)
+- **e5g_other_text** (text) "Other" | if e5g_other=true -> (nothing)
+- **actv_status** (dropdown) "Safety glass markings"
+    - [No BS EN] -> (nothing)   <<INSPECTION PRINTS: No BS EN: No visible British Standard, BS EN, or other permanent safety markings were identified on the accessible glazing. The absence of visible markings does...>>
+    - [BS EN noted] -> (nothing)   <<INSPECTION PRINTS: BS EN noted: Visible British Standard, BS EN, or other permanent safety markings were identified on the accessible glazing. The presence of visible markings ind...>>
+- **actv_condition** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the windows appear in good condition, consistent with their age and construction.
+    - [Reasonable] -> Condition: Where visible, the windows appear in reasonable condition, consistent with their age and construction.
+    - [Fair] -> Condition: Where visible, the windows appear in fair condition, consistent with their age and construction.
+    - [Poor] -> Condition: Where visible, the windows appear in poor condition, consistent with their age and construction.
+    - [Very poor] -> Condition: Where visible, the windows appear in very poor condition, consistent with their age and construction.
+
+## val_floor_ext  "Floor"  (22 fields)
+
+- **label_ground_floor** (label) "Floor"
+- **cb_f_concrete** (checkbox) "solid concrete" -> Floors are of solid concrete.
+- **cb_f_timber** (checkbox) "suspended timber" -> Floors are of suspended timber.
+- **cb_f_beam** (checkbox) "beam and block" -> Floors are of beam and block.
+- **cb_f_other** (checkbox) "other construction" -> (nothing)
+- **et_f_other_text** (text) "Other construction" | if cb_f_other=true -> (nothing)
+- **actv_condition_floor_ext** (dropdown) "Condition"
+    - [Good] -> The floors are considered good, commensurate with the age and type of construction. No immediate repair work is consider...
+    - [Reasonable] -> The floors are considered reasonable for a property of this age and type of construction. No immediate repair work is co...
+    - [Fair] -> The floors have been assessed as fair.
+    - [Poor] -> The floors are considered unsatisfactory and remedial work is necessary. It is recommended that a suitably qualified spe...
+    - [Very poor] -> The floors have been assessed as very poor.
+- **et_notes_floor_ext** (text) "Notes" | if actv_condition_floor_ext=Fair|actv_condition_floor_ext=Poor|actv_condition_floor_ext=Very poor= -> (nothing)
+- **et_general_remarks_floor_ext** (text) "General Remarks" -> Sample
+- **label_dpc** (label) "Damp Proof Course"
+- **cb_eng_brick** (checkbox) "Engineering Brick" -> The damp proof course is of engineering brick type.
+- **cb_felt_dpc** (checkbox) "Felt" -> The damp proof course is of felt type.
+- **cb_plastic_dpc** (checkbox) "Plastic" -> The damp proof course is of plastic type.
+- **cb_slate_dpc** (checkbox) "Slate" -> The damp proof course is of slate type.
+- **cb_injected_dpc** (checkbox) "Injected" -> The damp proof course is of injected type.
+- **cb_electro_osmotic** (checkbox) "Electro Osmotic" -> The damp proof course is of electro-osmotic type.
+- **cb_other_457** (checkbox) "Other" -> (nothing)
+- **et_other_115** (text) "Other (describe)" | if cb_other_457= -> (nothing)
+- **et_general_remarks_dpc** (text) "General Remarks" -> Sample
+- **label_sub_floor_vents** (label) "Sub Floor Vents"
+- **actv_sub_floor_vents** (dropdown) "Sub Floor Vents"
+    - [Adequate] -> Sub-floor ventilation is provided by airbricks at appropriate intervals and appears adequate for the size and configurat...
+    - [Inadequate Number] -> Sub-floor ventilation has been assessed as inadequate number.
+    - [None] -> Sub-floor ventilation has been assessed as none.
+- **et_general_remarks_sub_floor** (text) "General Remarks" -> Sample
+
+## activity_inside_property_limitation  "Limitations"  (25 fields)
+
+- **cb_f0_concealed** (checkbox) "Concealed or inaccessible parts" -> It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without cau...
+- **cb_f0_roofspace** (checkbox) "Roof space inaccessible" -> Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions...
+- **cb_f0_visual** (checkbox) "Visual and non-invasive inspection" -> The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, ...
+- **cb_f0_limited** (checkbox) "Internal accommodation limited by" -> (nothing)
+- **label_f0_limits** (label) "Limited by"
+- **f0l_fitted_floor_coverings** (checkbox) "fitted floor coverings" -> The inspection of the internal accommodation was limited by fitted floor coverings.
+- **f0l_furniture** (checkbox) "furniture" -> The inspection of the internal accommodation was limited by furniture.
+- **f0l_stored_items** (checkbox) "stored items" -> The inspection of the internal accommodation was limited by stored items.
+- **f0l_fixed_fittings** (checkbox) "fixed fittings" -> The inspection of the internal accommodation was limited by fixed fittings.
+- **f0l_restricted_access** (checkbox) "restricted access" -> The inspection of the internal accommodation was limited by restricted access.
+- **f0l_locked_rooms** (checkbox) "locked rooms" -> The inspection of the internal accommodation was limited by locked rooms.
+- **f0l_limited_roof_access** (checkbox) "limited roof access" -> The inspection of the internal accommodation was limited by limited roof access.
+- **f0l_limited_lighting** (checkbox) "limited lighting" -> The inspection of the internal accommodation was limited by limited lighting.
+- **f0l_health_and_safety_considerations** (checkbox) "health, and safety considerations" -> The inspection of the internal accommodation was limited by health, and safety considerations.
+- **cb_f0_roofavail** (checkbox) "Roof space access available" -> Where roof space access was available, only those areas that could be inspected safely from the access hatch and boarded...
+- **cb_f0_rnfi** (checkbox) "Roof not fully inspected" -> (nothing)
+- **label_f0_rnfi_reasons** (label) "Because of"
+- **f0r_limited_roof_height_the_floor_was_not_safe_to_walk_on** (checkbox) "limited roof height; the floor was not safe to walk on" -> Roof Not Fully Inspected: I could not fully inspect the roof timber because of limited roof height; the floor was not sa...
+- **f0r_floor_was_boarded** (checkbox) "floor was boarded" -> Roof Not Fully Inspected: I could not fully inspect the roof timber because of floor was boarded at the time of my inspe...
+- **f0r_excessive_storage** (checkbox) "excessive storage" -> Roof Not Fully Inspected: I could not fully inspect the roof timber because of excessive storage at the time of my inspe...
+- **f0r_insulation** (checkbox) "insulation" -> Roof Not Fully Inspected: I could not fully inspect the roof timber because of insulation at the time of my inspection. ...
+- **f0r_underlining** (checkbox) "underlining" -> Roof Not Fully Inspected: I could not fully inspect the roof timber because of underlining at the time of my inspection....
+- **f0r_other** (checkbox) "Other" -> (nothing)
+- **f0r_other_text** (text) "Other" | if f0r_other=true -> (nothing)
+- **cb_f0_unsafe** (checkbox) "Unsafe floor" -> Unsafe floor: I could not fully inspect the roof timbers because the floor was unsafe to walk on at the time of my inspe...
+
+## activity_inside_property_wap_walls  "Walls and Partitions"  (46 fields)
+
+- **label_wall_construction** (label) "Walls formed in"
+- **f3m_solid_masonry** (checkbox) "solid masonry" -> Description: The walls are formed of solid masonry construction.
+- **f3m_timber_stud_partitions** (checkbox) "timber stud partitions" -> Description: The walls are formed of timber stud partitions construction.
+- **f3m_plasterboard_partitions** (checkbox) "plasterboard partitions" -> Description: The walls are formed of plasterboard partitions construction.
+- **f3m_lath_and_plaster** (checkbox) "lath and plaster" -> Description: The walls are formed of lath and plaster construction.
+- **cb_other_590** (checkbox) "Other" -> (nothing)
+- **et_other_428** (text) "Other" | if cb_other_590=true -> (nothing)
+- **label_wall_finish** (label) "Wall finish comprises"
+- **f3f_paint** (checkbox) "paint" -> (nothing)
+- **f3f_plaster** (checkbox) "plaster" -> (nothing)
+- **f3f_wallpaper** (checkbox) "wallpaper" -> (nothing)
+- **f3f_tiling** (checkbox) "tiling" -> (nothing)
+- **f3f_timber_panelling** (checkbox) "timber panelling" -> (nothing)
+- **f3f_textured_coating** (checkbox) "textured coating" -> (nothing)   <<INSPECTION PRINTS: Some internal walls have a textured decorative coating, which may contain small amounts of asbestos. If disturbed during repair, refurbishment or removal, asbes...>>
+- **f3f_decorative_panelling** (checkbox) "decorative panelling" -> (nothing)
+- **cb_other_606** (checkbox) "Other" -> (nothing)
+- **et_other_427** (text) "Other" | if cb_other_606=true -> (nothing)
+- **actv_condition** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the walls and partitions appear in good condition, consistent with their age and construction.
+    - [Reasonable] -> Condition: Where visible, the walls and partitions appear in reasonable condition, consistent with their age and constru...
+    - [Fair] -> Condition: Where visible, the walls and partitions appear in fair condition, consistent with their age and construction.
+    - [Poor] -> Condition: Where visible, the walls and partitions appear in poor condition, consistent with their age and construction.
+    - [Very poor] -> Condition: Where visible, the walls and partitions appear in very poor condition, consistent with their age and construc...
+- **cb_general_maintenance** (checkbox) "General maintenance" -> (nothing)   <<INSPECTION PRINTS: General Maintenance: Internal walls should be inspected periodically for signs of cracking, dampness, or movement. Minor cracking and decorative defects should ...>>
+- **label_decorations_int** (label) "Internal Decorations"
+- **cb_artex** (checkbox) "Artex" -> The internal decorations comprise artex textured finishes throughout.
+- **cb_paint_di** (checkbox) "Paint" -> The internal decorations comprise painted finishes throughout.
+- **cb_wallpaper** (checkbox) "Wallpaper" -> The internal decorations comprise wallpapered finishes throughout.
+- **cb_other_504** (checkbox) "Other" -> (nothing)
+- **et_other_278** (text) "Other (describe)" | if cb_other_504= -> (nothing)
+- **actv_condition_dec_int** (dropdown) "Condition"
+    - [Good] -> The internal decorations are considered good, commensurate with the age and type of construction. No immediate repair wo...
+    - [Reasonable] -> The internal decorations are considered reasonable for a property of this age and type of construction. No immediate rep...
+    - [Fair] -> The internal decorations have been assessed as fair.
+    - [Poor] -> The internal decorations are considered unsatisfactory and remedial work is necessary. It is recommended that a suitably...
+    - [Very poor] -> The internal decorations have been assessed as very poor.
+- **et_notes_dec_int** (text) "Notes" | if actv_condition_dec_int=Fair|actv_condition_dec_int=Poor|actv_condition_dec_int=Very poor= -> (nothing)
+- **et_general_remarks_dec_int** (text) "General Remarks" -> Sample.
+- **label_damp_meter** (label) "Damp"
+- **actv_damp_meter** (dropdown) "Damp Meter"
+    - [Damp Found] -> Moisture readings were taken with a calibrated electronic moisture meter at representative points to the internal faces ...
+    - [Damp Not Found] -> No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No...
+    - [Inspection Limitations] -> Damp meter readings indicated: inspection limitations.
+- **label_damp_where** (label) "Elevated readings in"
+- **cb_dw_lounge** (checkbox) "lounge" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_dw_dining** (checkbox) "dining room" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_dw_bedroom** (checkbox) "bedroom" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_dw_kitchen** (checkbox) "kitchen" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_dw_bathroom** (checkbox) "bathroom" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_dw_other** (checkbox) "other" | if actv_damp_meter=Damp Found= -> (nothing)
+- **et_dw_other_text** (text) "Other (describe)" | if cb_dw_other=true -> (nothing)
+- **label_damp_source** (label) "Dampness suspected to be caused by"
+- **cb_ds_rainwater** (checkbox) "defective rainwater goods" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_ds_gullies** (checkbox) "blocked gullies" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_ds_pipework** (checkbox) "leaking pipework" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_ds_dpc** (checkbox) "bridged damp-proof course" | if actv_damp_meter=Damp Found= -> (nothing)
+- **cb_ds_other** (checkbox) "other" | if actv_damp_meter=Damp Found= -> (nothing)
+- **et_ds_other_text** (text) "Other (describe)" | if cb_ds_other=true -> (nothing)
+- **et_general_remarks_damp** (text) "General Remarks" -> Sample
+
+## activity_in_side_property_floors_about_floor  "Floor Covering"  (13 fields)
+
+- **label_floor_finishes** (label) "Floor finishes comprise"
+- **f4f_floorboards** (checkbox) "floorboards" -> Description: The floor finishes comprise floorboards finishes.
+- **f4f_carpet** (checkbox) "carpet" -> Description: The floor finishes comprise carpet finishes.
+- **f4f_tiles** (checkbox) "tiles" -> Description: The floor finishes comprise tiles finishes.
+- **f4f_ceramic_tiles** (checkbox) "ceramic tiles" -> Description: The floor finishes comprise ceramic tiles finishes.
+- **f4f_laminate_flooring** (checkbox) "laminate flooring" -> Description: The floor finishes comprise laminate flooring finishes.
+- **f4f_wood_flooring** (checkbox) "wood flooring" -> Description: The floor finishes comprise wood flooring finishes.
+- **f4f_vinyl** (checkbox) "vinyl" -> Description: The floor finishes comprise vinyl finishes.
+- **f4f_stone_tiles** (checkbox) "stone tiles" -> Description: The floor finishes comprise stone tiles finishes.
+- **cb_other_837** (checkbox) "Other" -> (nothing)
+- **et_other_882** (text) "Other" | if cb_other_837=true -> (nothing)
+- **actv_condition** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, the floors appear in good condition, consistent with their age and construction.
+    - [Reasonable] -> Condition: Where visible, the floors appear in reasonable condition, consistent with their age and construction.
+    - [Fair] -> Condition: Where visible, the floors appear in fair condition, consistent with their age and construction.
+    - [Poor] -> Condition: Where visible, the floors appear in poor condition, consistent with their age and construction.
+    - [Very poor] -> Condition: Where visible, the floors appear in very poor condition, consistent with their age and construction.
+- **cb_general_maintenance** (checkbox) "General maintenance" -> (nothing)   <<INSPECTION PRINTS: General Maintenance: Because floor coverings were not lifted, concealed defects may exist that could not be identified during a visual inspection. No comment ca...>>
+
+## activity_in_side_property_built_in_fittings  "Built In Fittings"  (29 fields)
+
+- **label_wt_rooms** (label) "Worktops in"
+- **f6wr_kitchen** (checkbox) "kitchen" -> (nothing)
+- **f6wr_utility_room** (checkbox) "utility room" -> (nothing)
+- **cb_other_1008** (checkbox) "Other" -> (nothing)
+- **et_other_764** (text) "Other" | if cb_other_1008=true -> (nothing)
+- **label_worktop_materials** (label) "Worktops comprise"
+- **f6wt_laminate_particle_board** (checkbox) "laminate particle board" -> (nothing)
+- **f6wt_solid_timber** (checkbox) "solid timber" -> (nothing)
+- **f6wt_granite** (checkbox) "granite" -> (nothing)
+- **f6wt_quartz** (checkbox) "quartz" -> (nothing)
+- **f6wt_stone** (checkbox) "stone" -> (nothing)
+- **f6wt_corian** (checkbox) "Corian" -> (nothing)
+- **f6wt_compressed_composite** (checkbox) "compressed composite" -> (nothing)
+- **f6wt_marble** (checkbox) "marble" -> (nothing)
+- **f6wt_steel** (checkbox) "steel" -> (nothing)
+- **cb_other_672** (checkbox) "Other" -> (nothing)
+- **et_other_614** (text) "Other" | if cb_other_672=true -> (nothing)
+- **label_ft_rooms** (label) "Units in"
+- **f6fr_kitchen** (checkbox) "kitchen" -> (nothing)
+- **f6fr_utility_room** (checkbox) "utility room" -> (nothing)
+- **f6fr_other** (checkbox) "Other" -> (nothing)
+- **f6fr_other_text** (text) "Other" | if f6fr_other=true -> (nothing)
+- **label_fitting_materials** (label) "Units formed in"
+- **f6fm_timber** (checkbox) "timber" -> (nothing)
+- **f6fm_vinyl_wrapped_timber** (checkbox) "vinyl-wrapped timber" -> (nothing)
+- **f6fm_laminated_mdf** (checkbox) "laminated MDF" -> (nothing)
+- **cb_other_343** (checkbox) "Other" -> (nothing)
+- **et_other_745** (text) "Other" | if cb_other_343=true -> (nothing)
+- **android_material_design_spinner3** (dropdown) "Condition"
+    - [Good] -> Condition: Where visible, they appear in good condition.
+    - [Reasonable] -> Condition: Where visible, they appear in reasonable condition.
+    - [Fair] -> Condition: Where visible, they appear in fair condition.
+    - [Poor] -> Condition: Where visible, they appear in poor condition.
+    - [Very poor] -> Condition: Where visible, they appear in very poor condition.
+
+## activity_service_about_electricity  "Electricity"  (21 fields)
+
+- **label_ele_meter_location** (label) "Meter located"
+- **g1m_under_the_stairs** (checkbox) "under the stairs" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located under the stairs.
+- **g1m_in_an_outside_box** (checkbox) "in an outside box" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located in an outside box.
+- **g1m_in_the_entrance_hall** (checkbox) "in the entrance hall" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located in the entrance hall...
+- **g1m_in_the_kitchen** (checkbox) "in the kitchen" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located in the kitchen.
+- **g1m_in_the_garage** (checkbox) "in the garage" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located in the garage.
+- **g1m_in_a_communal_cupboard** (checkbox) "in a communal cupboard" -> Meter: There is a mains electricity supply connected to the property, and the meter unit is located in a communal cupboa...
+- **cb_other_387** (checkbox) "Other" -> (nothing)
+- **et_other_564** (text) "Other" | if cb_other_387=true -> (nothing)
+- **cb_electricity_not_inspected** (checkbox) "Meter not found" -> Meter not found: I did not find the electric meter. Please ask the vendor about the location of the mains electricity me...
+- **label_ele_cu_location** (label) "Consumer unit installed"
+- **g1c_under_the_stairs** (checkbox) "under the stairs" -> Consumer unit: There is a consumer unit installed under the stairs.
+- **g1c_in_the_entrance_hall** (checkbox) "in the entrance hall" -> Consumer unit: There is a consumer unit installed in the entrance hall.
+- **g1c_in_the_kitchen** (checkbox) "in the kitchen" -> Consumer unit: There is a consumer unit installed in the kitchen.
+- **g1c_in_the_garage** (checkbox) "in the garage" -> Consumer unit: There is a consumer unit installed in the garage.
+- **g1c_in_a_communal_cupboard** (checkbox) "in a communal cupboard" -> Consumer unit: There is a consumer unit installed in a communal cupboard.
+- **cb_other_717** (checkbox) "Other" -> (nothing)
+- **et_other_618** (text) "Other" | if cb_other_717=true -> (nothing)
+- **cb_fuse_not_inspected** (checkbox) "Consumer unit not found" -> Not found: I did not find the consumer unit(s). Please ask the vendor about the location of the fuse box, as you must kn...
+- **cb_dated_electrical_system** (checkbox) "Dated or old installation" -> Dated or Old: The installation appears to comprise dated or older electrical components and would require upgrading to c...
+- **cb_general_maintenance** (checkbox) "General maintenance" -> (nothing)   <<INSPECTION PRINTS: General Maintenance: Where the installation appears dated, altered, or poorly maintained, an Electrical Installation Condition Report (EICR) should be obtained ...>>
+
+## activity_services_main_gas  "Gas"  (12 fields)
+
+- **cb_gas_smell_noted** (checkbox) "Gas smell noted" -> Gas smell noted: Gas smell was noted during my inspection. This is a serious problem and should be resolved now.
+- **cb_gas_supply_is_capped_off** (checkbox) "Capped gas" -> Capped gas: The gas supply is capped off. You should ask an appropriately qualified person to inspect the gas installati...
+- **actv_condition** (dropdown) "Gas meter"
+    - [Metre] -> (nothing)   <<INSPECTION PRINTS: Metre: There is a mains gas connection to the property.>>
+    - [Metre not found] -> Meter not found: I did not find the gas meter. Please ask the vendor about the location of the gas meter, as you must kn...
+- **label_gas_meter_location** (label) "Meter located"
+- **g2m_under_the_stairs** (checkbox) "under the stairs" | if actv_condition=Metre= -> (nothing)
+- **g2m_in_an_outside_box** (checkbox) "in an outside box" | if actv_condition=Metre= -> (nothing)
+- **g2m_in_the_kitchen** (checkbox) "in the kitchen" | if actv_condition=Metre= -> (nothing)
+- **g2m_in_the_garage** (checkbox) "in the garage" | if actv_condition=Metre= -> (nothing)
+- **g2m_in_a_communal_cupboard** (checkbox) "in a communal cupboard" | if actv_condition=Metre= -> (nothing)
+- **g2m_other** (checkbox) "Other" | if actv_condition=Metre= -> (nothing)
+- **g2m_other_text** (text) "Other" | if actv_condition=Metre&g2m_other= -> (nothing)
+- **cb_dated_gas** (checkbox) "Dated or old" -> Dated or Old: The installation appears dated or older and may require upgrading to current standards.
+
+## activity_services_water_main_water  "Water"  (10 fields)
+
+- **actv_g3_stopcock** (dropdown) "Stopcock"
+    - [Stopcock found] -> (nothing)
+    - [Not found] -> Not found: There is an independent mains water supply to the property. I did not find the water stopcock within the prop...
+- **label_water_stopcock_location** (label) "Stopcock located"
+- **g3s_under_the_stairs** (checkbox) "under the stairs" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_under_the_kitchen_sink** (checkbox) "under the kitchen sink" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_in_the_bathroom** (checkbox) "in the bathroom" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_in_the_hall** (checkbox) "in the hall" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_in_the_garage** (checkbox) "in the garage" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_other** (checkbox) "Other" | if actv_g3_stopcock=Stopcock found= -> (nothing)
+- **g3s_other_text** (text) "Other" | if actv_g3_stopcock=Stopcock found&g3s_other= -> (nothing)
+- **cb_lead_rising** (checkbox) "Lead rising" -> Lead rising: The visible incoming water supply pipe is lead. Lead pipework was commonly used before 1970 and may allow s...
+
+## activity_services_heating_about_heating  "Heating"  (29 fields)
+
+- **cb_no_heating** (checkbox) "No heating" -> No heating: The property does not have a fixed heating system. Although no repair is currently required, the absence of ...
+- **cb_heating_not_found** (checkbox) "Heating not found" -> Heating not found: I was unable to locate the boiler or heating system. Please ask the vendor about the location of the ...
+- **cb_communal_heating** (checkbox) "Communal heating" -> Communal heating: The property is heated centrally by a communal heating system. I could not inspect the system due to a...
+- **cb_boiler_present** (checkbox) "Boiler" -> (nothing)
+- **label_heat_boiler_type** (label) "Boiler type"
+- **g4b_combination_boiler** (checkbox) "combination boiler" -> Boiler: The property is heated by a combination boiler.
+- **g4b_conventional_boiler** (checkbox) "conventional boiler" -> Boiler: The property is heated by a conventional boiler.
+- **g4b_oil_fired_boiler** (checkbox) "oil-fired boiler" -> Boiler: The property is heated by an oil-fired boiler.
+- **g4b_other** (checkbox) "Other" -> (nothing)
+- **g4b_other_text** (text) "Other" | if g4b_other=true -> (nothing)
+- **cb_connected_to_radiator** (checkbox) "Heat emitters" -> (nothing)
+- **label_heat_emitters** (label) "Boiler connected to"
+- **g4e_radiators** (checkbox) "radiators" -> (nothing)   <<INSPECTION PRINTS: Heat emitters: The boiler is connected to radiators as heat emitters; their capacity, efficiency, and lifespan are not readily ascertained. I recommend these ar...>>
+- **g4e_underfloor_heating_pipes** (checkbox) "underfloor heating pipes" -> (nothing)   <<INSPECTION PRINTS: Heat emitters: The boiler is connected to underfloor heating pipes as heat emitters; their capacity, efficiency, and lifespan are not readily ascertained. I rec...>>
+- **g4e_ceiling_vents** (checkbox) "ceiling vents" -> (nothing)   <<INSPECTION PRINTS: Heat emitters: The boiler is connected to ceiling vents as heat emitters; their capacity, efficiency, and lifespan are not readily ascertained. I recommend thes...>>
+- **g4e_wall_vents** (checkbox) "wall vents" -> (nothing)   <<INSPECTION PRINTS: Heat emitters: The boiler is connected to wall vents as heat emitters; their capacity, efficiency, and lifespan are not readily ascertained. I recommend these a...>>
+- **g4e_other** (checkbox) "Other" -> (nothing)
+- **g4e_other_text** (text) "Other" | if g4e_other=true -> (nothing)
+- **cb_room_heaters** (checkbox) "Room heaters" -> (nothing)
+- **label_heat_room_heaters** (label) "Room heaters"
+- **g4r_oil_filled** (checkbox) "oil-filled" -> Room heaters: The property is heated by oil-filled heaters. These appear in reasonable condition. However, I cannot comm...
+- **g4r_electric_storage** (checkbox) "electric storage" -> Room heaters: The property is heated by electric storage heaters. These appear in reasonable condition. However, I canno...
+- **g4r_individual_room_electric** (checkbox) "individual room electric" -> Room heaters: The property is heated by individual room electric heaters. These appear in reasonable condition. However,...
+- **g4r_other** (checkbox) "Other" -> (nothing)
+- **g4r_other_text** (text) "Other" | if g4r_other=true -> (nothing)
+- **cb_old_boiler** (checkbox) "Old boiler" -> Old boiler: Although no significant defects were apparent from the limited visual inspection, the boiler is older. Older...
+- **cb_forced_air** (checkbox) "Forced air heating" -> Boiler: The property is heated by a Forced Air Heating.
+- **cb_air_source_heat_pump** (checkbox) "Air source heat pump" -> Boiler: The property is heated by an Air Source Heat Pump.
+- **cb_ground_source_heat_pump** (checkbox) "Ground source heat pump" -> Boiler: The property is heated by a Ground Source Heat Pump.
+
+## activity_services_water_heating_gas_heating  "Water Heating"  (32 fields)
+
+- **cb_wh_not_found** (checkbox) "Water heating not found" -> Not found. I was unable to locate the water heating system. Please ask the vendor about the location of the water heatin...
+- **cb_wh_communal** (checkbox) "Communal water heating" -> Communal water heating: The property has hot water centrally by a communal water heating system, gas-powered. It is like...
+- **cb_wh_boiler** (checkbox) "Water heating (boiler)" -> (nothing)
+- **label_heat_water_boiler_type** (label) "Hot water provided by"
+- **g5b_combination_boiler** (checkbox) "combination boiler" -> (nothing)
+- **g5b_conventional_boiler** (checkbox) "conventional boiler" -> (nothing)
+- **g5b_sealed_boiler_system** (checkbox) "sealed boiler system" -> (nothing)
+- **g5b_electrical_boiler** (checkbox) "electrical boiler" -> (nothing)
+- **g5b_oil_fired_boiler** (checkbox) "oil-fired boiler" -> (nothing)
+- **g5b_other** (checkbox) "Other" -> (nothing)
+- **g5b_other_text** (text) "Other" | if g5b_other=true -> (nothing)
+- **label_heat_water_boiler_location** (label) "Installed in the"
+- **g5bl_airing_cupboard** (checkbox) "airing cupboard" -> (nothing)
+- **g5bl_kitchen** (checkbox) "kitchen" -> (nothing)
+- **g5bl_utility_room** (checkbox) "utility room" -> (nothing)
+- **g5bl_bedroom** (checkbox) "bedroom" -> (nothing)
+- **g5bl_garage** (checkbox) "garage" -> (nothing)
+- **g5bl_loft** (checkbox) "loft" -> (nothing)
+- **g5bl_other** (checkbox) "Other" -> (nothing)
+- **g5bl_other_text** (text) "Other" | if g5bl_other=true -> (nothing)
+- **cb_wh_immersion** (checkbox) "Electric immersion" -> (nothing)
+- **label_heat_cylinder_location** (label) "Cylinder located in the"
+- **g5c_airing_cupboard** (checkbox) "airing cupboard" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard. The installation ...
+- **g5c_kitchen** (checkbox) "kitchen" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the kitchen. The installation was insp...
+- **g5c_utility_room** (checkbox) "utility room" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the utility room. The installation was...
+- **g5c_bedroom** (checkbox) "bedroom" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the bedroom. The installation was insp...
+- **g5c_garage** (checkbox) "garage" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the garage. The installation was inspe...
+- **g5c_loft** (checkbox) "loft" -> Electric Immersion: The hot water is provided by an insulated cylinder located in the loft. The installation was inspect...
+- **g5c_other** (checkbox) "Other" -> (nothing)
+- **g5c_other_text** (text) "Other" | if g5c_other=true -> (nothing)
+- **cb_poor_cylinder_condition** (checkbox) "Poor cylinder insulation" -> Poor cylinder insulation: The hot water cylinder is not properly insulated. Hot water tanks store water for long periods...
+- **cb_wh_point_of_use** (checkbox) "Point-of-use" -> (nothing)   <<INSPECTION PRINTS: Point-of-use: Hot water is provided by individual electric point-of-use water heaters serving individual outlets or appliances. The installation was inspected v...>>
+
+## activity_services_drainage  "Drainage"  (11 fields)
+
+- **cb_septic_tank** (checkbox) "Septic tank" -> Septic Tank: The property is connected to a septic tank.
+- **cb_cess_pit** (checkbox) "Cesspit (cesspool)" -> Septic Tank: The property is connected to a cesspit.
+- **cb_public_system** (checkbox) "Public sewer" -> Septic Tank: The property is connected to a public sewer.
+- **cb_dr_no_defects** (checkbox) "No defects noted" -> (nothing)   <<INSPECTION PRINTS: No defects noted: No significant defects requiring immediate attention were identified unless otherwise stated below. Routine maintenance appropriate to the fra...>>
+- **cb_dr_chamber** (checkbox) "Inspection chamber is inspected" -> (nothing)
+- **label_drain_chamber_finding** (label) "Chamber finding"
+- **g6cf_blockage** (checkbox) "No blockage" -> Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. No blockage was noted. The ...
+- **g6cf_recent_blockage** (checkbox) "recent blockage" -> Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. Recent blockage was noted. ...
+- **g6cf_significant_defect** (checkbox) "significant defect" -> Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. Significant defect was note...
+- **g6cf_other** (checkbox) "Other" -> (nothing)
+- **g6cf_other_text** (text) "Other" | if g6cf_other=true -> (nothing)
+
+## CASES on activity_inside_property_wap_walls
+- decor 3 ticks -> The internal decorations comprise a mixed selection including artex textured, painted and wallpapered finishes throughout.
+- decor paint + other -> The internal decorations comprise a mixed selection including painted and stripes finishes throughout.
+- decor paint + condition Good -> The internal decorations comprise painted finishes throughout. // The internal decorations are considered good, commensurate with the age and type of construction. No immediate repair work is considered necessary at this stage. Ongoing routine maintenance should be undertaken to preserve the current condition and prevent deterioration.
+- decor condition Fair + notes -> The internal decorations have been assessed as fair. // Peeling in places.
+- decor remarks -> The internal decorations comprise painted finishes throughout. // Some staining.
+- damp not found -> No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.
+- damp found + lounge -> Elevated moisture readings were recorded to sections of the wall surfaces in lounge.
