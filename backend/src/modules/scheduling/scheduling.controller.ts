@@ -564,6 +564,33 @@ export class SchedulingController {
     return this.schedulingService.ensureBookingSurvey(id, user);
   }
 
+  @Post('bookings/:id/archive')
+  @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SURVEYOR)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Remove a completed or cancelled booking from the Live Bookings list (the booking is kept)',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'Booking ID',
+    example: '550e8400-e29b-41d4-a716-446655440000',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Booking removed from the list',
+    type: BookingResponseDto,
+  })
+  @ApiResponse({ status: 400, description: 'The booking is not completed or cancelled' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  @ApiResponse({ status: 403, description: 'Forbidden - not owner or admin' })
+  @ApiResponse({ status: 404, description: 'Booking not found' })
+  async archiveBooking(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<BookingResponseDto> {
+    return this.schedulingService.archiveBooking(id, user);
+  }
+
   @Delete('bookings/:id')
   @Roles(UserRole.ADMIN, UserRole.MANAGER)
   @ApiOperation({ summary: 'Cancel a booking (sets status to CANCELLED)' })

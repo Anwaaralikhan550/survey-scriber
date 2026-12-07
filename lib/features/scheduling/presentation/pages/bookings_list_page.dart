@@ -8,6 +8,7 @@ import '../../domain/entities/booking.dart';
 import '../../domain/entities/booking_status.dart';
 import '../providers/scheduling_providers.dart';
 import '../widgets/booking_card.dart';
+import '../widgets/remove_booking.dart';
 
 class BookingsListPage extends ConsumerStatefulWidget {
   const BookingsListPage({super.key, this.showNewBookingButton = true});
@@ -280,6 +281,9 @@ class _BookingsListPageState extends ConsumerState<BookingsListPage> {
           return BookingCard(
             booking: booking,
             onTap: () => context.push(Routes.bookingDetailPath(booking.id)),
+            onRemove: canRemoveFromList(booking)
+                ? () => confirmAndRemoveBooking(context, ref, booking)
+                : null,
           );
         },
       ),

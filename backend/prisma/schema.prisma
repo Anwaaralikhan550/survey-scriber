@@ -575,6 +575,9 @@ model Booking {
   updatedAt       DateTime      @updatedAt @map("updated_at")
   // The inspection this booking created
   surveyId        String?       @unique @map("survey_id") @db.Uuid
+  // Set when a finished (completed or cancelled) booking is removed from the Live Bookings list.
+  // The booking itself, its inspection and its reports stay; nothing else reads this column.
+  archivedAt      DateTime?     @map("archived_at")
 
   survey         Survey?                @relation(fields: [surveyId], references: [id], onDelete: SetNull)
   surveyor       User                   @relation("BookingSurveyor", fields: [surveyorId], references: [id], onDelete: Cascade)

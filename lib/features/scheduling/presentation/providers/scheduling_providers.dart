@@ -320,6 +320,8 @@ class BookingsNotifier extends StateNotifier<BookingsState>
         status: status,
         startDate: startDate,
         endDate: endDate,
+        // This is the Live Bookings list: the ones removed from it stay out.
+        excludeArchived: true,
       );
       state = state.copyWith(bookings: bookings, isLoading: false);
     } catch (e) {
@@ -479,6 +481,13 @@ class BookingsNotifier extends StateNotifier<BookingsState>
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
     }
+  }
+
+  /// Takes a completed or cancelled booking off the Live Bookings list. The booking, its inspection and its
+  /// reports stay on the server. The caller shows the server's reason when it fails.
+  Future<void> archiveBooking(String id) async {
+    await _repository.archiveBooking(id);
+    removeStaleBooking(id);
   }
 
   /// Removes a stale booking from the local state.

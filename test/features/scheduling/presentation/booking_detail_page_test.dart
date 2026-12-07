@@ -8,6 +8,7 @@ import 'package:survey_scriber/features/scheduling/presentation/providers/schedu
 
 void main() {
   Booking booking({
+    BookingStatus status = BookingStatus.confirmed,
     BookingSurveyType surveyType = BookingSurveyType.valuation,
     BookingAccessType? accessType,
     String? estateAgentName,
@@ -25,7 +26,7 @@ void main() {
         date: DateTime(2026, 3, 4),
         startTime: '09:00',
         endTime: '10:00',
-        status: BookingStatus.confirmed,
+        status: status,
         surveyType: surveyType,
         jobRef: 'JOB-42',
         clientName: 'Jane Doe',
@@ -143,5 +144,17 @@ void main() {
 
       expect(find.text('Booking Not Found'), findsOneWidget);
     });
+  });
+
+  group('BookingDetailPage - remove from list', () {
+    for (final status in BookingStatus.values) {
+      final finished = status == BookingStatus.completed || status == BookingStatus.cancelled;
+      testWidgets('${status.name}: ${finished ? 'can be removed from the list' : 'cannot be removed (cancel it first)'}', (tester) async {
+        bigScreen(tester);
+        await tester.pumpWidget(host(booking(status: status)));
+        await tester.pumpAndSettle();
+        expect(find.text('Remove from list'), finished ? findsOneWidget : findsNothing);
+      });
+    }
   });
 }

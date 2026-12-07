@@ -157,6 +157,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
     DateTime? endDate,
     int page = 1,
     int limit = 20,
+    bool excludeArchived = false,
   }) async {
     final response = await _remoteDataSource.getMyBookings(
       status: status,
@@ -164,6 +165,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
       endDate: endDate,
       page: page,
       limit: limit,
+      excludeArchived: excludeArchived,
     );
     return response.data.map((m) => m.toEntity()).toList();
   }
@@ -297,6 +299,12 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
   @override
   Future<Booking> cancelBooking(String id) async {
     final model = await _remoteDataSource.cancelBooking(id);
+    return model.toEntity();
+  }
+
+  @override
+  Future<Booking> archiveBooking(String id) async {
+    final model = await _remoteDataSource.archiveBooking(id);
     return model.toEntity();
   }
 }

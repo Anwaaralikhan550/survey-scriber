@@ -11,6 +11,7 @@ import '../../domain/entities/booking.dart';
 import '../../domain/entities/booking_status.dart';
 import '../providers/scheduling_providers.dart';
 import 'create_booking_page.dart';
+import '../widgets/remove_booking.dart';
 import '../widgets/status_chip.dart';
 import '../../../../shared/presentation/widgets/safe_page_padding.dart';
 
@@ -565,9 +566,29 @@ class _BookingDetailContent extends ConsumerWidget {
               ),
             ],
           ),
+        ] else ...[
+          // Completed or cancelled: the booking cannot change any more, it can only leave the Live Bookings list.
+          SizedBox(
+            height: 48,
+            child: OutlinedButton.icon(
+              onPressed: () => _removeFromList(context, ref),
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('Remove from list'),
+              style: OutlinedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
         ],
       ],
     );
+  }
+
+  Future<void> _removeFromList(BuildContext context, WidgetRef ref) async {
+    final removed = await confirmAndRemoveBooking(context, ref, booking);
+    if (removed && context.mounted) context.pop();
   }
 
   /// The inspection is on the phone once it has synced. If it was deleted, the

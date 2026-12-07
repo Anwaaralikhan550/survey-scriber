@@ -60,6 +60,8 @@ abstract class SchedulingRepository {
     DateTime? endDate,
     int page = 1,
     int limit = 20,
+    // The Live Bookings list leaves out the bookings that were removed from it; counts still see them.
+    bool excludeArchived = false,
   });
   Future<Booking> getBooking(String id);
   Future<Booking> createBooking({
@@ -117,4 +119,7 @@ abstract class SchedulingRepository {
 
   Future<Booking> updateBookingStatus(String id, BookingStatus status);
   Future<Booking> cancelBooking(String id);
+
+  /// Takes a completed or cancelled booking off the Live Bookings list; the booking itself stays.
+  Future<Booking> archiveBooking(String id);
 }

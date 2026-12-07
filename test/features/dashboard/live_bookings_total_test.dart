@@ -54,6 +54,7 @@ class _Repo implements SchedulingRepository {
     DateTime? endDate,
     int page = 1,
     int limit = 20,
+    bool excludeArchived = false,
   }) async {
     calls.add('${status?.name}:$page:$limit');
     final all = byStatus[status] ?? const <Booking>[];

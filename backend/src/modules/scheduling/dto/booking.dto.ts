@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { BookingStatus } from '@prisma/client';
 import {
+  IsBoolean,
   IsDateString,
   IsEmail,
   IsEnum,
@@ -14,7 +15,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 
 /**
  * Create booking DTO
@@ -423,6 +424,17 @@ export class ListBookingsDto {
   @Min(1)
   @Max(100)
   limit?: number = 20;
+
+  @ApiPropertyOptional({
+    example: true,
+    description:
+      'Leave out the bookings that were removed from the Live Bookings list (the list page asks for this; counts and other readers do not)',
+    default: false,
+  })
+  @IsOptional()
+  @Transform(({ obj }) => (obj.excludeArchived === 'true' ? true : obj.excludeArchived === 'false' ? false : obj.excludeArchived))
+  @IsBoolean()
+  excludeArchived?: boolean;
 }
 
 /**

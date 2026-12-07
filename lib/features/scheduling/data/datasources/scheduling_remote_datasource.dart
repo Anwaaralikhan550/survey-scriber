@@ -214,11 +214,13 @@ class SchedulingRemoteDataSource {
     DateTime? endDate,
     int page = 1,
     int limit = 20,
+    bool excludeArchived = false,
   }) async {
     final queryParams = <String, dynamic>{
       'page': page,
       'limit': limit,
     };
+    if (excludeArchived) queryParams['excludeArchived'] = true;
     if (status != null) queryParams['status'] = status.toBackendString();
     if (startDate != null) {
       queryParams['startDate'] = _dateFormat.format(startDate);
@@ -374,6 +376,14 @@ class SchedulingRemoteDataSource {
   Future<BookingModel> cancelBooking(String id) async {
     final response = await _apiClient.delete<Map<String, dynamic>>(
       '$_basePath/bookings/$id',
+    );
+    return BookingModel.fromJson(response.data!);
+  }
+
+  /// Takes a completed or cancelled booking off the Live Bookings list; the booking itself stays.
+  Future<BookingModel> archiveBooking(String id) async {
+    final response = await _apiClient.post<Map<String, dynamic>>(
+      '$_basePath/bookings/$id/archive',
     );
     return BookingModel.fromJson(response.data!);
   }

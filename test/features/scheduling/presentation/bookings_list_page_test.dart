@@ -17,20 +17,28 @@ class _NoSurveys implements SurveyRepository {
 }
 
 class _FakeBookings extends StateNotifier<BookingsState> implements BookingsNotifier {
-  _FakeBookings(List<Booking> list) : super(BookingsState(bookings: list));
+  _FakeBookings(List<Booking> list, {this.archiveFails = false}) : super(BookingsState(bookings: list));
+  final bool archiveFails;
+  final archived = <String>[];
   @override
   Future<void> loadMyBookings({BookingStatus? status, DateTime? startDate, DateTime? endDate}) async {}
+  @override
+  Future<void> archiveBooking(String id) async {
+    if (archiveFails) throw Exception('refused');
+    archived.add(id);
+    state = state.copyWith(bookings: state.bookings.where((b) => b.id != id).toList());
+  }
   @override
   dynamic noSuchMethod(Invocation i) => null;
 }
 
-Booking _b(String id, BookingSurveyType type, String jobRef, {String? line, String? city}) => Booking(
+Booking _b(String id, BookingSurveyType type, String jobRef, {String? line, String? city, BookingStatus status = BookingStatus.confirmed}) => Booking(
       id: id,
       surveyorId: 's1',
       date: DateTime(2026, 7, 25),
       startTime: '09:00',
       endTime: '10:00',
-      status: BookingStatus.confirmed,
+      status: status,
       surveyType: type,
       jobRef: jobRef,
       clientName: 'Client $id',
@@ -99,6 +107,94 @@ void main() {
       await tester.pumpWidget(host());
       await tester.pumpAndSettle();
       expect(find.text('New Booking'), findsOneWidget);
+    });
+  });
+
+  group('BookingsListPage - remove a finished booking from the list', () {
+    Widget hostWith(_FakeBookings fake) => ProviderScope(
+          overrides: [
+            localSurveyRepositoryProvider.overrideWithValue(_NoSurveys()),
+            bookingsNotifierProvider.overrideWith((ref) => fake),
+          ],
+          child: const MaterialApp(home: BookingsListPage()),
+        );
+
+    _FakeBookings withBookings({bool archiveFails = false}) => _FakeBookings([
+          _b('done', BookingSurveyType.homeSurvey, 'HS-DONE', status: BookingStatus.completed),
+          _b('off', BookingSurveyType.homeSurvey, 'HS-OFF', status: BookingStatus.cancelled),
+          _b('live', BookingSurveyType.homeSurvey, 'HS-LIVE'),
+          _b('new', BookingSurveyType.homeSurvey, 'HS-NEW', status: BookingStatus.pending),
+        ], archiveFails: archiveFails);
+
+    testWidgets('only completed and cancelled bookings have the menu', (tester) async {
+      await tester.pumpWidget(hostWith(withBookings()));
+      await tester.pumpAndSettle();
+
+      expect(find.byTooltip('More'), findsNWidgets(2));
+      for (final ref in ['HS-DONE', 'HS-OFF']) {
+        final card = find.ancestor(of: find.text(ref), matching: find.byType(Card));
+        expect(find.descendant(of: card, matching: find.byTooltip('More')), findsOneWidget, reason: ref);
+      }
+      for (final ref in ['HS-LIVE', 'HS-NEW']) {
+        final card = find.ancestor(of: find.text(ref), matching: find.byType(Card));
+        expect(find.descendant(of: card, matching: find.byTooltip('More')), findsNothing, reason: ref);
+      }
+    });
+
+    testWidgets('Remove takes the booking off the list and tells the server', (tester) async {
+      final fake = withBookings();
+      await tester.pumpWidget(hostWith(fake));
+      await tester.pumpAndSettle();
+
+      final card = find.ancestor(of: find.text('HS-DONE'), matching: find.byType(Card));
+      await tester.tap(find.descendant(of: card, matching: find.byTooltip('More')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove from list'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Remove from list?'), findsOneWidget);
+      expect(find.textContaining('are kept'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+      await tester.pumpAndSettle();
+
+      expect(fake.archived, ['done']);
+      expect(find.text('HS-DONE'), findsNothing);
+      expect(find.text('HS-OFF'), findsOneWidget);
+      expect(find.text('Removed from the list'), findsOneWidget);
+    });
+
+    testWidgets('Keep leaves the booking and asks nothing of the server', (tester) async {
+      final fake = withBookings();
+      await tester.pumpWidget(hostWith(fake));
+      await tester.pumpAndSettle();
+
+      final card = find.ancestor(of: find.text('HS-OFF'), matching: find.byType(Card));
+      await tester.tap(find.descendant(of: card, matching: find.byTooltip('More')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove from list'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Keep'));
+      await tester.pumpAndSettle();
+
+      expect(fake.archived, isEmpty);
+      expect(find.text('HS-OFF'), findsOneWidget);
+    });
+
+    testWidgets('when it fails the booking stays and the reason is shown', (tester) async {
+      final fake = withBookings(archiveFails: true);
+      await tester.pumpWidget(hostWith(fake));
+      await tester.pumpAndSettle();
+
+      final card = find.ancestor(of: find.text('HS-DONE'), matching: find.byType(Card));
+      await tester.tap(find.descendant(of: card, matching: find.byTooltip('More')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remove from list'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('HS-DONE'), findsOneWidget);
+      expect(find.text('The booking could not be removed. Please check your connection.'), findsOneWidget);
     });
   });
 }

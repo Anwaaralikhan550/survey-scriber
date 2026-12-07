@@ -18,11 +18,15 @@ class BookingCard extends StatelessWidget {
     super.key,
     required this.booking,
     this.onTap,
+    this.onRemove,
     this.showSurveyor = false,
   });
 
   final Booking booking;
   final VoidCallback? onTap;
+
+  /// When set, the card has a menu with "Remove from list" (finished bookings in the Live Bookings list).
+  final VoidCallback? onRemove;
   final bool showSurveyor;
 
   @override
@@ -61,6 +65,27 @@ class BookingCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   StatusChip(status: booking.status, compact: true),
+                  if (onRemove != null)
+                    PopupMenuButton<String>(
+                      tooltip: 'More',
+                      padding: EdgeInsets.zero,
+                      iconSize: 20,
+                      icon: Icon(Icons.more_vert, color: colorScheme.onSurfaceVariant),
+                      itemBuilder: (_) => const [
+                        PopupMenuItem<String>(
+                          value: 'remove',
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.delete_outline, size: 20),
+                              SizedBox(width: 12),
+                              Flexible(child: Text('Remove from list', overflow: TextOverflow.ellipsis)),
+                            ],
+                          ),
+                        ),
+                      ],
+                      onSelected: (_) => onRemove!(),
+                    ),
                 ],
               ),
               const SizedBox(height: 12),

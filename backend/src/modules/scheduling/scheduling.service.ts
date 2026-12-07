@@ -489,6 +489,11 @@ export class SchedulingService {
       where.status = query.status;
     }
 
+    // Only the Live Bookings list asks for this; counts and every other reader still see the removed bookings.
+    if (query.excludeArchived) {
+      where.archivedAt = null;
+    }
+
     if (query.startDate || query.endDate) {
       where.date = {};
       if (query.startDate) {
@@ -1109,6 +1114,55 @@ export class SchedulingService {
         ),
       );
     }
+
+    return this.mapBookingToResponse(updated);
+  }
+
+  /**
+   * Remove a finished booking from the Live Bookings list (the row, its inspection and its reports stay).
+   * Only COMPLETED and CANCELLED bookings: a live one is cancelled first, which keeps the state machine as it is.
+   * Admins and managers can do it for any booking, a surveyor for their own.
+   */
+  async archiveBooking(
+    id: string,
+    currentUser: AuthenticatedUser,
+  ): Promise<BookingResponseDto> {
+    const booking = await this.prisma.booking.findUnique({ where: { id } });
+
+    if (!booking) {
+      throw new NotFoundException('Booking not found');
+    }
+
+    if (currentUser.role === UserRole.SURVEYOR) {
+      if (booking.surveyorId !== currentUser.id) {
+        throw new ForbiddenException(
+          'Surveyors can only remove bookings assigned to them',
+        );
+      }
+    } else if (currentUser.role === UserRole.VIEWER) {
+      throw new ForbiddenException('Viewers cannot remove bookings');
+    }
+
+    if (
+      booking.status !== BookingStatus.COMPLETED &&
+      booking.status !== BookingStatus.CANCELLED
+    ) {
+      throw new BadRequestException(
+        'Only completed or cancelled bookings can be removed from the list. Cancel the booking first.',
+      );
+    }
+
+    // Asking twice keeps the first time.
+    const updated = await this.prisma.booking.update({
+      where: { id },
+      data: { archivedAt: booking.archivedAt ?? new Date() },
+      include: {
+        surveyor: {
+          select: { id: true, firstName: true, lastName: true, email: true },
+        },
+        client: true,
+      },
+    });
 
     return this.mapBookingToResponse(updated);
   }
