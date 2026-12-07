@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -622,13 +624,20 @@ class _BookingDetailContent extends ConsumerWidget {
       if (surveyId == null) return;
 
       var survey = await onThisPhone(surveyId);
-      for (var attempt = 0; survey == null && attempt < 10; attempt++) {
-        await sync.pullNow();
-        survey = await onThisPhone(surveyId);
-        if (survey == null) {
-          await Future<void>.delayed(const Duration(milliseconds: 500));
-          survey = await onThisPhone(surveyId);
-        }
+      if (survey == null) {
+        // The booking made the inspection on the server and this phone downloads it. That can take a while (the newest
+        // surveys come last), so wait for the download, with a message, instead of giving up after a few seconds.
+        final id = surveyId;
+        survey = await _whileDownloading(context, () async {
+          await sync.pullNow();
+          var found = await onThisPhone(id);
+          if (found == null) {
+            // The phone may think it already has everything: ask for everything once more.
+            await sync.pullEverything();
+            found = await onThisPhone(id);
+          }
+          return found;
+        });
       }
       if (survey == null) {
         say('The inspection could not be downloaded. Please check your connection.');
@@ -638,6 +647,39 @@ class _BookingDetailContent extends ConsumerWidget {
     } catch (e) {
       say(serverMessageOf(e) ??
           'The inspection could not be opened. Please check your connection.');
+    }
+  }
+
+  /// Runs [download] behind a "Downloading" message. Null when it takes longer than [limit] or fails.
+  Future<Survey?> _whileDownloading(
+    BuildContext context,
+    Future<Survey?> Function() download, {
+    Duration limit = const Duration(seconds: 150),
+  }) async {
+    final navigator = Navigator.of(context, rootNavigator: true);
+    unawaited(showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      useRootNavigator: true,
+      builder: (_) => const PopScope(
+        canPop: false,
+        child: AlertDialog(
+          content: Row(
+            children: [
+              SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3)),
+              SizedBox(width: 20),
+              Expanded(child: Text('Downloading the inspection…')),
+            ],
+          ),
+        ),
+      ),
+    ));
+    try {
+      return await download().timeout(limit);
+    } catch (_) {
+      return null;
+    } finally {
+      if (navigator.mounted) navigator.pop();
     }
   }
 

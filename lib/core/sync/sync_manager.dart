@@ -390,7 +390,19 @@ class SyncStateNotifier extends StateNotifier<SyncState> {
   /// Runs asynchronously - does not block push operations.
   /// After a successful pull with changes, invalidates survey list providers
   /// so the UI reflects server-side data.
-  Future<void> _pullFromServer() async {
+  Future<void> _pullFromServer() {
+    // A caller that needs the data waits for the pull that is already running instead of skipping it.
+    final running = _pulling;
+    if (running != null) return running;
+    final pull = _runPull().whenComplete(() => _pulling = null);
+    _pulling = pull;
+    return pull;
+  }
+
+  /// The pull that is running now.
+  Future<void>? _pulling;
+
+  Future<void> _runPull() async {
     // Don't pull if user is not authenticated — prevents 401 loops after logout
     final authState = _ref.read(authNotifierProvider);
     if (authState.status == AuthStatus.unauthenticated) return;
@@ -436,8 +448,17 @@ class SyncStateNotifier extends StateNotifier<SyncState> {
     }
   }
 
-  /// Manually trigger a pull from server
+  /// Manually trigger a pull from server. When a pull is already running this waits for it to finish.
   Future<void> pullNow() => _pullFromServer();
+
+  /// Forgets how far this phone has pulled and downloads everything again. The phone's own unsent changes are not
+  /// touched (a pull skips what has changes waiting to be sent).
+  Future<void> pullEverything() async {
+    final running = _pulling;
+    if (running != null) await running;
+    await StorageService.setLastPullTimestamp(null);
+    await _pullFromServer();
+  }
 
   /// Retry failed items (1 attempt per manual tap)
   Future<void> retryFailed() async {
