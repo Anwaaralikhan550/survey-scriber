@@ -46,3 +46,4 @@ Defaults taken (listed for the client in the reply doc): Old boiler gets its Ins
 |---|---|
 | S0 | DONE (probe, this plan) |
 | S1 | DONE: `SyncStateNotifier.pullNow` waits for the running pull (one shared future; `pullEverything` resets the cursor), the booking page shows "Downloading the inspection…" (limit 150 s) and asks once for everything before giving up; tests: test/core/sync/pull_waits_test.dart (real notifier, mocked manager), test/features/scheduling/presentation/open_inspection_test.dart (6) |
+| S2 | DONE: pound icon on the Valuation tile (valuation_section_page.dart); booking form: Other property type has a text box, the typed words are saved (50 characters), a saved typed type reopens as Other + words; 4 tests in create_booking_page_test.dart (icon is seen in the S5 browser run) |

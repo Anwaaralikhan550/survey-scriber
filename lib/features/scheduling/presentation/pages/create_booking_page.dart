@@ -108,6 +108,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
   final _agentNotesController = TextEditingController();
 
   static const _propertyTypes = ['House', 'Flat', 'Bungalow', 'Other'];
+  final _propertyTypeOtherController = TextEditingController();
 
   late BookingSurveyType _surveyType;
   String? _propertyType;
@@ -137,7 +138,14 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
     _selectedDate = booking.date;
     _startTime = booking.startTime;
     _endTime = booking.endTime;
-    _propertyType = booking.propertyType;
+    final type = booking.propertyType;
+    if (type != null && !_propertyTypes.contains(type)) {
+      // A type typed under "Other" is stored as the typed words.
+      _propertyType = 'Other';
+      _propertyTypeOtherController.text = type;
+    } else {
+      _propertyType = type;
+    }
     _accessType = booking.accessType ?? BookingAccessType.directAccess;
     _jobRefController.text = booking.jobRef ?? '';
     _clientNameController.text = booking.clientName ?? '';
@@ -170,6 +178,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
       _clientPhoneController,
       _clientEmailController,
       _yearBuiltController,
+      _propertyTypeOtherController,
       _addressLineController,
       _cityController,
       _townController,
@@ -187,6 +196,14 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  /// What is stored as the property type: under "Other" the words typed there (the word "Other" when nothing is typed).
+  String? _propertyTypeToSave() {
+    if (_propertyType != 'Other') return _propertyType;
+    final typed = _propertyTypeOtherController.text.trim();
+    if (typed.isEmpty) return 'Other';
+    return typed.length > 50 ? typed.substring(0, 50) : typed;
   }
 
   Future<void> _pickDate() async {
@@ -285,7 +302,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
           clientName: _trim(_clientNameController),
           clientPhone: _trim(_clientPhoneController),
           clientEmail: _trim(_clientEmailController),
-          propertyType: _propertyType,
+          propertyType: _propertyTypeToSave(),
           yearBuilt: _trim(_yearBuiltController),
           propertyAddress: address,
           addressLine: _trim(_addressLineController),
@@ -324,7 +341,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
         clientName: _trim(_clientNameController),
         clientPhone: _trim(_clientPhoneController),
         clientEmail: _trim(_clientEmailController),
-        propertyType: _propertyType,
+        propertyType: _propertyTypeToSave(),
         yearBuilt: _trim(_yearBuiltController),
         propertyAddress: address,
         addressLine: _trim(_addressLineController),
@@ -512,6 +529,11 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
                   .toList(),
               onChanged: (v) => setState(() => _propertyType = v),
             ),
+            if (_propertyType == 'Other') ...[
+              const SizedBox(height: 16),
+              _field(_propertyTypeOtherController, 'Other property type', Icons.edit_outlined,
+                  caps: TextCapitalization.sentences),
+            ],
             const SizedBox(height: 16),
             _field(_yearBuiltController, 'Year Built', Icons.event,
                 keyboard: TextInputType.number),

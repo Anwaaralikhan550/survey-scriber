@@ -128,7 +128,7 @@ IconData _valuationIconForTitle(String title, [String screenId = '']) {
   if (t.contains('road')) return Icons.alt_route_outlined;
   if (t.contains('overall condition')) return Icons.assessment_outlined;
   if (t.contains('other matters')) return Icons.more_horiz_outlined;
-  if (t.contains('valuation') && !t.contains('details')) return Icons.attach_money_outlined;
+  if (t.contains('valuation') && !t.contains('details')) return Icons.currency_pound_outlined;
   if (t.contains('general remarks')) return Icons.notes_outlined;
   if (t.contains('scan') || t.contains('floor plan')) return Icons.draw_outlined;
 

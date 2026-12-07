@@ -7,6 +7,7 @@ import 'package:survey_scriber/features/auth/domain/entities/user.dart';
 import 'package:survey_scriber/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:survey_scriber/features/auth/presentation/providers/auth_state.dart';
 import 'package:survey_scriber/features/scheduling/domain/entities/booking.dart';
+import 'package:survey_scriber/features/scheduling/domain/entities/booking_status.dart';
 import 'package:survey_scriber/features/scheduling/presentation/providers/scheduling_providers.dart';
 import 'package:survey_scriber/features/scheduling/presentation/pages/create_booking_page.dart';
 
@@ -55,6 +56,7 @@ class _CapturingBookings extends StateNotifier<BookingsState>
   }) async {
     captured = {
       'surveyType': surveyType,
+      'propertyType': propertyType,
       'accessType': accessType,
       'estateAgentName': estateAgentName,
       'estateAgentAddress': estateAgentAddress,
@@ -259,6 +261,86 @@ void main() {
       await tester.pumpAndSettle();
       expect(fake.captured['accessType'], BookingAccessType.directAccess);
       expect(fake.captured['estateAgentAddress'], isNull);
+    });
+  });
+
+  group('CreateBookingPage - property type Other (client 7 Dec 2026)', () {
+    Future<_CapturingBookings> open(WidgetTester tester, {Booking? booking}) async {
+      bigScreen(tester);
+      final fake = _CapturingBookings();
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          authNotifierProvider.overrideWith((ref) => _FakeAuth()),
+          bookingsNotifierProvider.overrideWith((ref) => fake),
+        ],
+        child: MaterialApp(home: CreateBookingPage(booking: booking)),
+      ));
+      await tester.pumpAndSettle();
+      return fake;
+    }
+
+    Future<void> chooseType(WidgetTester tester, String type) async {
+      await tester.tap(find.widgetWithText(DropdownButtonFormField<String>, 'Property Type'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(type).last);
+      await tester.pumpAndSettle();
+    }
+
+    final other = find.widgetWithText(TextFormField, 'Other property type');
+
+    testWidgets('only Other has the text box', (tester) async {
+      await open(tester);
+      expect(other, findsNothing);
+      for (final type in ['House', 'Flat', 'Bungalow']) {
+        await chooseType(tester, type);
+        expect(other, findsNothing, reason: type);
+      }
+      await chooseType(tester, 'Other');
+      expect(other, findsOneWidget);
+    });
+
+    testWidgets('the typed words are saved as the property type', (tester) async {
+      final fake = await open(tester);
+      await chooseType(tester, 'Other');
+      await tester.enterText(other, 'Maisonette');
+      await tester.pump();
+      await tester.tap(find.byWidgetPredicate((w) => w is FilledButton));
+      await tester.pumpAndSettle();
+      expect(fake.captured['propertyType'], 'Maisonette');
+    });
+
+    testWidgets('Other with nothing typed is saved as Other', (tester) async {
+      final fake = await open(tester);
+      await chooseType(tester, 'Other');
+      await tester.tap(find.byWidgetPredicate((w) => w is FilledButton));
+      await tester.pumpAndSettle();
+      expect(fake.captured['propertyType'], 'Other');
+    });
+
+    testWidgets('the other choices are saved as they are', (tester) async {
+      final fake = await open(tester);
+      await chooseType(tester, 'Flat');
+      await tester.tap(find.byWidgetPredicate((w) => w is FilledButton));
+      await tester.pumpAndSettle();
+      expect(fake.captured['propertyType'], 'Flat');
+    });
+
+    testWidgets('a booking saved with typed words opens as Other with those words', (tester) async {
+      final booking = Booking(
+        id: 'b1',
+        surveyorId: 'u1',
+        date: DateTime(2026, 12, 20),
+        startTime: '09:00',
+        endTime: '10:00',
+        status: BookingStatus.pending,
+        propertyType: 'Maisonette',
+        createdById: 'u1',
+        createdAt: DateTime(2026, 12, 1),
+        updatedAt: DateTime(2026, 12, 1),
+      );
+      await open(tester, booking: booking);
+      expect(other, findsOneWidget);
+      expect(tester.widget<TextFormField>(other).controller!.text, 'Maisonette');
     });
   });
 
