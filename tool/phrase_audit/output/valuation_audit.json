@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 371,
+   "distinctEmitted": 424,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 367,
+   "approvedCurrentBankOnly": 419,
    "unapproved": 0
   }
  },
@@ -180,9 +180,9 @@
    "permutationCount": 38,
    "severities": [],
    "phraseStats": {
-    "total": 16,
+    "total": 26,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 16,
+    "approvedCurrentBankOnly": 26,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -196,12 +196,12 @@
    "screenId": "outside_property_roof_covering",
    "title": "Roof Covering",
    "dataFieldCount": 33,
-   "permutationCount": 55,
+   "permutationCount": 57,
    "severities": [],
    "phraseStats": {
-    "total": 23,
+    "total": 24,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 23,
+    "approvedCurrentBankOnly": 24,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -237,9 +237,9 @@
    "permutationCount": 136,
    "severities": [],
    "phraseStats": {
-    "total": 42,
+    "total": 56,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 42,
+    "approvedCurrentBankOnly": 56,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -252,8 +252,8 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_windows_aboutwindow",
    "title": "Windows",
-   "dataFieldCount": 22,
-   "permutationCount": 42,
+   "dataFieldCount": 21,
+   "permutationCount": 33,
    "severities": [],
    "phraseStats": {
     "total": 22,
@@ -271,13 +271,13 @@
    "sectionKey": "property_inspection",
    "screenId": "val_floor_ext",
    "title": "Floor",
-   "dataFieldCount": 23,
-   "permutationCount": 53,
+   "dataFieldCount": 19,
+   "permutationCount": 33,
    "severities": [],
    "phraseStats": {
-    "total": 30,
+    "total": 20,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 29,
+    "approvedCurrentBankOnly": 19,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -313,15 +313,15 @@
    "permutationCount": 25,
    "severities": [],
    "phraseStats": {
-    "total": 10,
+    "total": 21,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 10,
+    "approvedCurrentBankOnly": 21,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "The inspection of the internal accommodation was limited by fitted floor coverings.",
-    "The inspection of the internal accommodation was limited by furniture.",
-    "The inspection of the internal accommodation was limited by stored items."
+    "It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without causing damage or disturbance, such as lifting carpets or removing fixed fittings. Consequently, no assurance can be given regarding the condition of these concealed areas. This report relates only to those parts of the property that were reasonably accessible at the time of the inspection.",
+    "Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions, I am unable to assess the type, presence, adequacy or condition of the insulation or concealed roof timbers. Where available, the Energy Performance Certificate (EPC) may provide additional information regarding the insulation within the roof space.",
+    "The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, and no opening up or destructive investigation was undertaken. Comments relate only to the condition observed at the time of the inspection."
    ]
   },
   {
@@ -383,13 +383,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_wap_walls",
    "title": "Walls and Partitions",
-   "dataFieldCount": 42,
-   "permutationCount": 72,
+   "dataFieldCount": 40,
+   "permutationCount": 62,
    "severities": [],
    "phraseStats": {
-    "total": 30,
+    "total": 26,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 29,
+    "approvedCurrentBankOnly": 24,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -401,28 +401,28 @@
   {
    "sectionKey": "property_inspection",
    "screenId": "activity_in_side_property_floors_about_floor",
-   "title": "Floors",
-   "dataFieldCount": 17,
-   "permutationCount": 27,
+   "title": "Floor Covering",
+   "dataFieldCount": 12,
+   "permutationCount": 22,
    "severities": [],
    "phraseStats": {
-    "total": 9,
+    "total": 14,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 9,
+    "approvedCurrentBankOnly": 14,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Description: The floors are formed in solid concrete construction.",
-    "Description: The floors are formed in suspended timber construction.",
-    "Description: The floors are formed in beam and block construction."
+    "Description: The floor finishes comprise floorboards finishes.",
+    "Description: The floor finishes comprise carpet finishes.",
+    "Description: The floor finishes comprise tiles finishes."
    ]
   },
   {
    "sectionKey": "property_inspection",
    "screenId": "activity_in_side_property_built_in_fittings",
    "title": "Built In Fittings",
-   "dataFieldCount": 49,
-   "permutationCount": 69,
+   "dataFieldCount": 25,
+   "permutationCount": 35,
    "severities": [],
    "phraseStats": {
     "total": 7,
@@ -440,13 +440,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_service_about_electricity",
    "title": "Electricity",
-   "dataFieldCount": 23,
-   "permutationCount": 25,
+   "dataFieldCount": 19,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 14,
+    "total": 16,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 14,
+    "approvedCurrentBankOnly": 16,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -463,13 +463,15 @@
    "permutationCount": 15,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 5,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 5,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Gas meter: There is a mains gas connection to the property, and the meter unit is located under the stairs, in an outside box, in the kitchen, in the garage, in a communal cupboard and sample detail."
+    "Gas smell noted: Gas smell was noted during my inspection. This is a serious problem and should be resolved now.",
+    "Capped gas: The gas supply is capped off. You should ask an appropriately qualified person to inspect the gas installation system.",
+    "Meter not found: I did not find the gas meter. Please ask the vendor about the location of the gas meter, as you must know where it is located."
    ]
   },
   {
@@ -497,12 +499,14 @@
    "permutationCount": 13,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 3,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 3,
     "unapproved": 0
    },
    "editedBankSamples": [
+    "Not found: There is an independent mains water supply to the property. I did not find the water stopcock within the property. Please ask the vendor about the location of the water stopcock, as you must know where it is located. The property must be maintained in the normal way.",
+    "Lead rising: The visible incoming water supply pipe is lead. Lead pipework was commonly used before 1970 and may allow small amounts of lead to enter the drinking water, particularly in soft water areas, presenting a potential health risk (see Section J3 – Risks). You should obtain advice from your water supplier and consider replacing the lead pipework to eliminate this risk. Further information is available from the Drinking Water Inspectorate. You should obtain advice from your water supplier and arrange for replacement of the lead pipework where appropriate. Further guidance is available from the Drinking Water Inspectorate.",
     "Stopcock found: There is an independent mains water supply to the property. The stopcock within the property is located under the stairs, under the kitchen sink, in the bathroom, in the hall, in the garage and sample detail."
    ]
   },
@@ -510,17 +514,19 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_heating_about_heating",
    "title": "Heating",
-   "dataFieldCount": 35,
-   "permutationCount": 37,
+   "dataFieldCount": 26,
+   "permutationCount": 28,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 1,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Boiler: The property is heated by a combination boiler, conventional boiler, oil-fired boiler, Air Source Heat Pump, Forced Air Heating, Ground Source Heat Pump and sample detail that is installed in the kitchen, the bedroom, the garage, the garden, the utility room, under the stairs, the airing cupboard and sample detail."
+    "No heating: The property does not have a fixed heating system. Although no repair is currently required, the absence of fixed heating may result in cold rooms, condensation, and mould growth. It is also likely to adversely affect the property's Energy Performance Certificate (EPC) rating and may impact its marketability. You should consider installing a suitable fixed heating system.",
+    "Heating not found: I was unable to locate the boiler or heating system. Please ask the vendor about the location of the boiler or heating system, as you must know where it is located.",
+    "Communal heating: The property is heated centrally by a communal heating system. I could not inspect the system due to access restrictions and cannot comment on the type and condition."
    ]
   },
   {
@@ -531,28 +537,28 @@
    "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 8,
+    "total": 11,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
+    "approvedCurrentBankOnly": 11,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
-    "Electric Immersion: The hot water is provided by an insulated cylinder located in the kitchen. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
-    "Electric Immersion: The hot water is provided by an insulated cylinder located in the utility room. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken."
+    "Not found. I was unable to locate the water heating system. Please ask the vendor about the location of the water heating system, as it is important that you know where it is located.",
+    "Communal water heating: The property has hot water centrally by a communal water heating system, gas-powered. It is likely to be metered or supplied as part of combined services. I could not inspect the system due to access restrictions and cannot comment on the type and condition.",
+    "Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken."
    ]
   },
   {
    "sectionKey": "property_inspection",
    "screenId": "activity_services_drainage",
    "title": "Drainage",
-   "dataFieldCount": 27,
-   "permutationCount": 29,
+   "dataFieldCount": 10,
+   "permutationCount": 12,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 7,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 3,
+    "approvedCurrentBankOnly": 7,
     "unapproved": 0
    },
    "editedBankSamples": [

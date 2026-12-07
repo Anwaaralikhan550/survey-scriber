@@ -556,8 +556,9 @@ List<ScreenFinding> auditTree({
           // grammar checking so the harness doesn't flag its own test
           // fixture as an app defect (matches the bank-matcher's
           // ApprovedBank._skipExact treatment of the same values).
-          final isHarnessEcho = normalizeForMatch(trimmed) == sampleText ||
-              normalizeForMatch(trimmed) == sampleNumber;
+          // (an internal decoration note gets its full stop, client 7 Dec 2026: "sample detail." is the same echo)
+          final echoed = normalizeForMatch(trimmed).replaceFirst(RegExp(r'\.$'), '');
+          final isHarnessEcho = echoed == sampleText || echoed == sampleNumber;
           if (!isHarnessEcho) {
             final issues = grammarIssues(trimmed);
             if (issues.isNotEmpty) {
@@ -712,7 +713,14 @@ bool Function(String) composedValuationMatcher(ValuationPhraseCatalog catalog) {
     // The client's wall list reads "... concrete walls / precast concrete panels": the panels are not "walls" (1 Dec 2026).
     // The engine drops the word for that one type, so that exact sentence is approved with the template it comes from.
     if (t.text.contains('{WALL_TYPE} walls.')) {
-      fixed.add(normalizeForMatch(t.text.replaceFirst('{WALL_TYPE} walls.', 'precast concrete panels.')));
+      final panels = normalizeForMatch(t.text.replaceFirst('{WALL_TYPE} walls.', 'precast concrete panels.'));
+      // the description holds the typed thickness as a blank of its own (client, 7 Dec 2026)
+      final r = templateToRegex(panels);
+      if (r != null) {
+        regexes.add(RegExp(r.pattern.replaceAll(r'(.*?)', r'((?:(?![.!?]\s).)*?)')));
+      } else {
+        fixed.add(panels);
+      }
     }
     // a sentence whose "(s)" the answers resolve is the same sentence, for one or for several (client, 4 Dec 2026)
     final agreement = kNumberAgreement[t.id.split('.').last.toLowerCase()];
