@@ -137,12 +137,15 @@ class ValuationPhraseEngine {
     // Screens that are Inspection screens in the Valuation form: the Inspection rules (same ticks, same gates), the
     // client's own Valuation sentence for each, one bank key per rule.
     if (kValuationInspectionScreens.contains(screenId)) {
+      final inputs = _ruleInputs(screenId, answers);
       final phrases = InspectionPhraseEngine(const {}, optionLabels: optionLabels).verbatimPhrasesWithTexts(
         screenId,
-        {...answers, ...?kValuationAlwaysTicked[screenId], ..._wallTypeAnswers(screenId, answers)},
+        {...answers, ...?kValuationAlwaysTicked[screenId], ..._wallTypeAnswers(screenId, answers), ...inputs.answers},
         (rule) => kValuationRetiredRules.contains(rule.id) ? null : _catalog.textOf(valuationRuleKey(screenId, rule.id)),
         // the chimney sentence is joined to the next one by its wording ("... brick and some or all the stacks are ...")
         keepWording: _keepStackWording,
+        labelOverrides: inputs.labels,
+        optionalTokens: inputs.optional,
       );
       if (screenId == _stacksScreen) return _joinStackSentences(phrases);
       // The client's list reads "... concrete walls / precast concrete panels / other walls": the panels are not "walls".
@@ -158,6 +161,76 @@ class ValuationPhraseEngine {
       ..._clientLead(screenId, answers),
       ..._buildPhrasesLegacy(screenId, answers),
     ];
+  }
+
+  /// Roof sentence (client 7 Dec 2026): "Original" / "Replacement" is a choice of its own that completes the cover types, "original
+  /// natural slate", "replacement concrete tiles". The two clay ticks of the earlier form ("original clay tiles", "replacement
+  /// clay tiles") keep their words for the surveys saved with them.
+  static const _roofLayoutScreens = {
+    'outside_property_about_roof_layout',
+    'outside_property_about_roof_layout__mansard',
+    _roofOtherScreen,
+  };
+
+  /// Main Walls description (client 7 Dec 2026): the thickness the surveyor typed is part of the sentence ("... constructed of
+  /// 280 mm solid brick walls"), and the sentence still prints when none is typed.
+  static const _wallDescriptionScreens = {
+    'activity_outside_property_main_walls_about_wall',
+    'activity_outside_property_main_walls_about_wall__cavity_brick_wall',
+    'activity_outside_property_main_walls_about_wall__cavity_block_wall',
+    'activity_outside_property_main_walls_about_wall__cavity_stud_wall',
+    _wallsOtherScreen,
+  };
+
+  static const _clayTicks = {'rc_mat_original_clay', 'rc_mat_replacement_clay'};
+
+  /// What the Inspection rules of a screen are given besides the answers: ticks that stand in for the screen's own, the words
+  /// printed for a tick, and the blanks that may stay empty.
+  ({Map<String, String> answers, Map<String, String> labels, Set<String> optional}) _ruleInputs(
+    String screenId,
+    Map<String, String> a,
+  ) {
+    const none = (answers: <String, String>{}, labels: <String, String>{}, optional: <String>{});
+    if (_roofLayoutScreens.contains(screenId)) {
+      final age = _say(a, 'actv_roof_age').trim().toLowerCase();
+      final answers = <String, String>{};
+      final labels = <String, String>{};
+      bool ticked(String id) => (a[id] ?? '').trim().toLowerCase() == 'true';
+      final clay = ticked('rc_mat_clay');
+      if (clay) {
+        // "clay tiles" is the rule's own tick of the original clay tiles, worded without the word original
+        answers['rc_mat_original_clay'] = 'true';
+        labels['rc_mat_original_clay'] = 'clay tiles';
+      }
+      if (age.isNotEmpty) {
+        // "original" or "replacement" leads the list of cover types: "original natural slate and concrete tiles"
+        final material = kVerbatimRules.firstWhere((r) => r.id == 'e2_desc_pitched').tokens.firstWhere((t) => t.token == '{RC_MATERIAL}');
+        String? first;
+        for (final id in material.options.keys) {
+          if (_clayTicks.contains(id) ? (id == 'rc_mat_original_clay' && clay) : ticked(id)) {
+            first = id;
+            break;
+          }
+        }
+        final typed = (a['etRoofMaterialOther'] ?? '').trim();
+        if (first != null) {
+          labels[first] = '$age ${labels[first] ?? material.options[first]}';
+        } else if (typed.isNotEmpty) {
+          answers['etRoofMaterialOther'] = '$age $typed';
+        }
+      }
+      return (answers: answers, labels: labels, optional: const <String>{});
+    }
+    if (_wallDescriptionScreens.contains(screenId)) {
+      final typed = (a['et_thickness'] ?? '').trim();
+      return (
+        // digits are millimetres; words the surveyor typed with their own unit stay as typed
+        answers: typed.isEmpty ? const <String, String>{} : {'et_thickness': RegExp(r'[A-Za-z]').hasMatch(typed) ? typed : '$typed mm'},
+        labels: const <String, String>{},
+        optional: const {'{WALL_THICKNESS}'},
+      );
+    }
+    return none;
   }
 
   static const _stacksScreen = 'activity_outside_property_stacks';
@@ -180,8 +253,8 @@ class ValuationPhraseEngine {
     return {'other': type.toLowerCase()};
   }
 
-  /// Client sentence "Boiler: The property is heated by a combination boiler/.../other that is installed in the
-  /// kitchen/bedroom/garage/garden/other." One sentence for the boiler types and the heat pumps / forced air ticks;
+  /// Client sentence "Boiler: The property is heated by a combination boiler/.../other." One sentence for the boiler types and
+  /// the heat pumps / forced air ticks;
   /// the earlier tick ids stay in so a survey saved with them keeps its words.
   static const _heatingTypes = {
     'g4b_combination_boiler': 'combination boiler',
@@ -193,27 +266,18 @@ class ValuationPhraseEngine {
     'g4b_sealed_boiler_system': 'sealed boiler system',
     'g4b_electrical_boiler': 'electrical boiler',
   };
-  static const _heatingLocations = {
-    'g4l_kitchen': 'the kitchen',
-    'g4l_bedroom': 'the bedroom',
-    'g4l_garage': 'the garage',
-    'g4l_garden': 'the garden',
-    'g4l_utility_room': 'the utility room',
-    'g4l_under_the_stairs': 'under the stairs',
-    'g4l_airing_cupboard': 'the airing cupboard',
-  };
-
   List<String>? _heatingSentence(Map<String, String> answers) {
     final types = _checkedLabels(answers, _heatingTypes.keys.toList(), _heatingTypes);
     _addOther(types, answers, 'g4b_other', 'g4b_other_text');
-    final places = _checkedLabels(answers, _heatingLocations.keys.toList(), _heatingLocations);
-    _addOther(places, answers, 'g4l_other', 'g4l_other_text');
-    if (types.isEmpty || places.isEmpty) return null;
+    // A boiler type has to be chosen (the heat pump and forced air ticks alone are not a boiler); the place is not asked any more.
+    final boilers = _checkedLabels(answers, [for (final k in _heatingTypes.keys) if (k.startsWith('g4b_')) k], _heatingTypes);
+    _addOther(boilers, answers, 'g4b_other', 'g4b_other_text');
+    if (types.isEmpty || boilers.isEmpty) return null;
     final list = _toWords(types);
     final article = RegExp(r'^[aeiouAEIOU]').hasMatch(list) ? 'an' : 'a';
+    // Client 7 Dec 2026: one sentence for all the boiler types and no place ("remove all location").
     final text = _k('VB.activity_services_heating_about_heating.BOILER_CLIENT', {
       '{TYPE}': '$article $list',
-      '{LOCATION}': _toWords(places),
     });
     return text == null ? null : [text];
   }
@@ -604,6 +668,9 @@ class ValuationPhraseEngine {
           if (block.isNotEmpty) phrases.add(block);
           final source = _clientList(a, _dampSource, otherCb: 'cb_ds_other', otherText: 'et_ds_other_text');
           if (source.isNotEmpty) phrases.addAll(one(_k('VB.val_damp_meter.SUSPECTED_CAUSE', {'{LIST}': source})));
+        } else if (meter == 'Damp Not Found') {
+          // Client 7 Dec 2026: "incorrect sentence for damp not found, see phrase from inspection"
+          phrases.addAll(one(_k('VB.val_damp_meter.NO_DAMP_FOUND')));
         } else if (meter.toLowerCase() == 'no damp') {
           final s = joinSentences([_k('VB.val_damp_meter.NO_DAMP_READINGS'), _k('VB.val_damp_meter.NO_DAMP_ACCEPTABLE')]);
           if (s.isNotEmpty) phrases.add(s);
@@ -936,6 +1003,7 @@ class ValuationPhraseEngine {
           conditionKey: 'actv_condition_dec_int',
           notesKey: 'et_notes_dec_int',
           remarksKey: 'et_general_remarks_dec_int',
+          fullStop: true, // client 7 Dec 2026: no punctuation in the internal decoration sentence
         );
       case 'val_damp_meter':
         return _dampMeter(answers);
@@ -1141,6 +1209,7 @@ class ValuationPhraseEngine {
     String conditionKey,
     String notesKey, {
     String component = '',
+    bool fullStop = false,
   }) {
     final condition = _val(answers, conditionKey);
     if (condition.isNotEmpty) {
@@ -1156,20 +1225,28 @@ class ValuationPhraseEngine {
         lc == '3') {
       final notes = _val(answers, notesKey);
       if (notes.isNotEmpty) {
-        phrases.add(_capitalizeFirst(notes));
+        phrases.add(fullStop ? _endWithStop(_capitalizeFirst(notes)) : _capitalizeFirst(notes));
       }
     }
+  }
+
+  /// The surveyor's own words with a full stop at the end when they end with none (client 7 Dec 2026: "no punctuation in
+  /// internal decoration sentence").
+  static String _endWithStop(String text) {
+    final t = text.trimRight();
+    return RegExp(r'[.!?:;]$').hasMatch(t) ? t : '$t.';
   }
 
   /// Append user-typed remarks directly (already surveyor-written prose).
   static void _addRemarks(
     List<String> phrases,
     Map<String, String> answers,
-    String remarksKey,
-  ) {
+    String remarksKey, {
+    bool fullStop = false,
+  }) {
     final remarks = _val(answers, remarksKey);
     if (remarks.isNotEmpty) {
-      phrases.add(_capitalizeFirst(remarks));
+      phrases.add(fullStop ? _endWithStop(_capitalizeFirst(remarks)) : _capitalizeFirst(remarks));
     }
   }
 
@@ -1228,6 +1305,7 @@ class ValuationPhraseEngine {
     required String conditionKey,
     required String notesKey,
     required String remarksKey,
+    bool fullStop = false,
   }) {
     final phrases = <String>[];
     final items = _checkedLabels(answers, cbIds, cbLabels);
@@ -1243,8 +1321,8 @@ class ValuationPhraseEngine {
       if (text != null) phrases.add(text);
     }
     _addConditionNotes(phrases, answers, conditionKey, notesKey,
-        component: componentName);
-    _addRemarks(phrases, answers, remarksKey);
+        component: componentName, fullStop: fullStop);
+    _addRemarks(phrases, answers, remarksKey, fullStop: fullStop);
     return phrases;
   }
 

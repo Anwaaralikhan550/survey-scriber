@@ -102,7 +102,7 @@ void main() {
       expect(out.length, greaterThanOrEqualTo(3));
       expect(out.first, startsWith('Description: The walls are formed of solid masonry'));
       expect(out[out.length - 2].toLowerCase(), contains('internal decorations'));
-      expect(out.last, 'Damp meter readings indicated: damp not found.');
+      expect(out.last, 'No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.');
     });
   });
 

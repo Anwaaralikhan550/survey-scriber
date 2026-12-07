@@ -14540,6 +14540,8 @@ extension _VerbatimSpec on InspectionPhraseEngine {
     required bool first,
     String? Function(VerbatimRule rule)? textFor,
     Set<String> keepWording = const {},
+    Map<String, String> labelOverrides = const {},
+    Set<String> optionalTokens = const {},
   }) {
     final out = <String>[];
     String? lastRuleId;
@@ -14577,8 +14579,8 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       for (final token in rule.tokens) {
         // A bank text that does not use a blank (the Valuation wording is shorter) does not ask for it.
         if (textFor != null && !text.contains(token.token)) continue;
-        final items = _verbatimTokenItems(screenId, token, answers);
-        if (items.isEmpty && token.optional) {
+        final items = _verbatimTokenItems(screenId, token, answers, labelOverrides);
+        if (items.isEmpty && (token.optional || optionalTokens.contains(token.token))) {
           text = text.replaceAll(token.token, '');
           continue;
         }
@@ -14681,8 +14683,9 @@ extension _VerbatimSpec on InspectionPhraseEngine {
   List<String> _verbatimTokenItems(
     String screenId,
     VerbatimToken token,
-    Map<String, String> answers,
-  ) {
+    Map<String, String> answers, [
+    Map<String, String> labelOverrides = const {},
+  ]) {
     if (token.constant != null) return [token.constant!];
     if (token.dropdown != null) {
       final stored = (answers[token.dropdown] ?? '').trim();
@@ -14699,6 +14702,9 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       return [token.article ? '${'aeiouAEIOU'.contains(w[0]) ? 'an' : 'a'} $w' : w];
     }
     final labels = <String, String>{...token.legacy, ...token.options};
+    labelOverrides.forEach((id, words) {
+      if (labels.containsKey(id)) labels[id] = words;
+    });
     final items = InspectionPhraseEngine._labelsFor(
       labels.keys.toList(),
       answers,

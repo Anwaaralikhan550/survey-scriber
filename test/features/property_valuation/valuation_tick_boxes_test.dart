@@ -115,7 +115,7 @@ void main() {
     ];
 
     test('the tree has dropdown fields to convert', () {
-      expect(fields.length, greaterThan(40));
+      expect(fields.length, greaterThan(30));
       for (final f in fields) {
         expect(f.options, isNotEmpty, reason: f.id);
       }

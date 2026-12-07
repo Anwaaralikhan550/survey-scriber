@@ -24,5 +24,5 @@ class ValuationRepository extends BaseSurveyRepository {
       mergeValuationAnswers(screenId, own, absorbed);
 
   /// Bump this when the bundled JSON changes (see InspectionRepository).
-  static const int bundledVersion = 12;
+  static const int bundledVersion = 13;
 }

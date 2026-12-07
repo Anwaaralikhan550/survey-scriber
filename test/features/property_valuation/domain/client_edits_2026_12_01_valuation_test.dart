@@ -126,9 +126,10 @@ void main() {
         desc('solid brick'),
         'Condition: Where visible, the walls appear in good condition, consistent with their age and construction.',
       ]);
-      expect(phrases('activity_outside_property_main_walls_about_wall__cavity_brick_wall', {'et_thickness': '270'}), [desc('cavity brick')]);
-      expect(phrases('activity_outside_property_main_walls_about_wall__cavity_stud_wall', {'et_thickness': '120'}), [desc('timber frame')]);
-      expect(phrases(solid, {'et_thickness': '230'}), [desc('solid brick')]);
+      // 7 Dec 2026 (client): the typed thickness is part of the sentence
+      expect(phrases('activity_outside_property_main_walls_about_wall__cavity_brick_wall', {'et_thickness': '270'}), [desc('270 mm cavity brick')]);
+      expect(phrases('activity_outside_property_main_walls_about_wall__cavity_stud_wall', {'et_thickness': '120'}), [desc('120 mm timber frame')]);
+      expect(phrases(solid, {'et_thickness': '230'}), [desc('230 mm solid brick')]);
     });
     test('Main Walls (3 Dec 2026: one screen) has the Construction type list with the client types and Other', () {
       expect(nodes.containsKey(solid), isFalse);
@@ -161,61 +162,45 @@ void main() {
 
   group('S4 Heating: one Boiler sentence with the client list', () {
     const heating = 'activity_services_heating_about_heating';
-    String boiler(String type, String place) => 'Boiler: The property is heated by $type that is installed in $place.';
-    test('form: garden added; the separate heat pump and forced air location groups are gone', () {
+    // 7 Dec 2026 (client: "boiler should be one sentence for all boiler types, remove all location"): no place any more.
+    String boiler(String type) => 'Boiler: The property is heated by $type.';
+    test('form: no boiler location (7 Dec 2026); the separate heat pump and forced air location groups are gone', () {
       final ids = fieldIds(heating);
-      expect(ids, contains('g4l_garden'));
-      for (final gone in const ['g4f_loft', 'g4ai_kitchen', 'g4ae_front', 'g4gi_garage', 'label_heat_ashp_internal_loc']) {
+      for (final gone in const ['g4l_garden', 'g4l_kitchen', 'g4l_other_text', 'label_heat_boiler_location', 'g4f_loft', 'g4ai_kitchen', 'g4ae_front', 'g4gi_garage', 'label_heat_ashp_internal_loc']) {
         expect(ids, isNot(contains(gone)), reason: gone);
       }
-      for (final kept in const ['cb_air_source_heat_pump', 'cb_forced_air', 'cb_ground_source_heat_pump', 'g4b_other_text', 'g4l_other_text']) {
+      for (final kept in const ['cb_air_source_heat_pump', 'cb_forced_air', 'cb_ground_source_heat_pump', 'g4b_other_text']) {
         expect(ids, contains(kept), reason: kept);
       }
     });
-    test('each type with each location', () {
+    test('each boiler type', () {
       const types = {
         'g4b_combination_boiler': 'a combination boiler',
         'g4b_conventional_boiler': 'a conventional boiler',
         'g4b_oil_fired_boiler': 'an oil-fired boiler',
-        'cb_air_source_heat_pump': 'an Air Source Heat Pump',
-        'cb_forced_air': 'a Forced Air Heating',
-        'cb_ground_source_heat_pump': 'a Ground Source Heat Pump',
-      };
-      const places = {
-        'g4l_kitchen': 'the kitchen',
-        'g4l_bedroom': 'the bedroom',
-        'g4l_garage': 'the garage',
-        'g4l_garden': 'the garden',
       };
       for (final t in types.entries) {
-        for (final p in places.entries) {
-          expect(phrases(heating, {t.key: 'true', p.key: 'true'}), [boiler(t.value, p.value)], reason: '${t.key} ${p.key}');
-        }
+        expect(phrases(heating, {t.key: 'true'}), [boiler(t.value)], reason: t.key);
       }
     });
-    test('several types and places are joined, Other typed words come last', () {
+    test('several types are joined in one sentence, Other typed words come last; a heat pump joins when a boiler is chosen', () {
       expect(
         phrases(heating, {
           'g4b_combination_boiler': 'true',
           'cb_air_source_heat_pump': 'true',
           'g4b_other': 'true',
           'g4b_other_text': 'Wood Burner',
-          'g4l_kitchen': 'true',
-          'g4l_other': 'true',
-          'g4l_other_text': 'Annex',
         }),
-        [boiler('a combination boiler, Air Source Heat Pump and wood burner', 'the kitchen and annex')],
+        [boiler('a combination boiler, Air Source Heat Pump and wood burner')],
       );
     });
-    test('a type with no place, or a place with no type, prints no Boiler sentence', () {
-      expect(phrases(heating, {'g4b_combination_boiler': 'true'}), isEmpty);
+    test('no boiler type chosen: no Boiler sentence (a place alone, or only a heat pump)', () {
       expect(phrases(heating, {'g4l_kitchen': 'true'}), isEmpty);
+      expect(phrases(heating, {'cb_air_source_heat_pump': 'true'}), isEmpty);
     });
-    test('the earlier boiler and place ticks keep their words', () {
-      expect(phrases(heating, {'g4b_sealed_boiler_system': 'true', 'g4l_airing_cupboard': 'true'}),
-          [boiler('a sealed boiler system', 'the airing cupboard')]);
-      expect(phrases(heating, {'g4b_electrical_boiler': 'true', 'g4l_under_the_stairs': 'true', 'g4l_utility_room': 'true'}),
-          [boiler('an electrical boiler', 'the utility room and under the stairs')]);
+    test('the earlier boiler ticks keep their words, a place saved with them is not printed', () {
+      expect(phrases(heating, {'g4b_sealed_boiler_system': 'true', 'g4l_airing_cupboard': 'true'}), [boiler('a sealed boiler system')]);
+      expect(phrases(heating, {'g4b_electrical_boiler': 'true', 'g4l_under_the_stairs': 'true', 'g4l_utility_room': 'true'}), [boiler('an electrical boiler')]);
     });
     test('the old separate heat pump and forced air sentences are retired: kept for older phones, never printed here', () {
       for (final k in const ['G4_ASHP', 'G4_GSHP', 'G4_FORCED_AIR', 'G4_BOILER']) {
@@ -224,8 +209,8 @@ void main() {
       }
       expect(phrases(heating, {'cb_air_source_heat_pump': 'true', 'g4ai_kitchen': 'true'}), isEmpty);
       expect(
-        phrases(heating, {'cb_air_source_heat_pump': 'true', 'g4ai_kitchen': 'true', 'g4ae_front': 'true', 'cb_forced_air': 'true', 'g4f_loft': 'true', 'g4l_kitchen': 'true'}),
-        [boiler('an Air Source Heat Pump and Forced Air Heating', 'the kitchen')],
+        phrases(heating, {'g4b_combination_boiler': 'true', 'cb_air_source_heat_pump': 'true', 'g4ai_kitchen': 'true', 'g4ae_front': 'true', 'cb_forced_air': 'true', 'g4f_loft': 'true'}),
+        [boiler('a combination boiler, Air Source Heat Pump and Forced Air Heating')],
       );
     });
     test('the sentence is bank wording: clearing it in the portal removes it', () {
@@ -234,7 +219,7 @@ void main() {
       const key = 'VB.$heating.BOILER_CLIENT';
       t[key] = {...(t[key] as Map<String, dynamic>), 'text': ''};
       final off = ValuationPhraseEngine.catalog(ValuationPhraseCatalog.fromJson(raw));
-      expect(off.buildPhrases(heating, {'g4b_combination_boiler': 'true', 'g4l_kitchen': 'true'}), isEmpty);
+      expect(off.buildPhrases(heating, {'g4b_combination_boiler': 'true'}), isEmpty);
     });
   });
 

@@ -141,7 +141,9 @@ void main() {
     test('saved surveys and the rules still work on the stored value', () {
       expect(phrases(gas, {'actv_condition': 'Metre', 'g2m_under_the_stairs': 'true'}).single,
           'Gas meter: There is a mains gas connection to the property, and the meter unit is located under the stairs.');
-      expect(phrases(gas, {'actv_condition': 'Metre not found'}), isEmpty);
+      // 7 Dec 2026 (client: "no sentence for meter not found"): the Inspection sentence, in her spelling
+      expect(phrases(gas, {'actv_condition': 'Metre not found'}).single,
+          'Meter not found: I did not find the gas meter. Please ask the vendor about the location of the gas meter, as you must know where it is located.');
     });
     test('no "Metre" left in the Gas sentence the client reads', () {
       final out = phrases(gas, {'actv_condition': 'Metre', 'g2m_under_the_stairs': 'true', 'g2m_in_an_outside_box': 'true'}).join(' ');

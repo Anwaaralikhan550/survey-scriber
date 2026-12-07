@@ -267,8 +267,8 @@ void main() {
     // carries the Inspection list under the id actv_condition_flat).
     bool ownList(String id) => id.startsWith('actv_condition_') && id != 'actv_condition_flat';
     String screenOf(String field) => screens.entries.firstWhere((e) => e.value.containsKey(field)).key;
-    test('all 17 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls, Pitched and Mansard one roof; 5 Dec: Flashings left the form)', () {
-      expect(condIds, hasLength(17));
+    test('all 14 Condition dropdowns carry exactly the client list (Floor one block in V11, Kitchen in V13; 3 Dec: six screens left the form, four wall screens are one Main Walls, Pitched and Mansard one roof; 5 Dec: Flashings left the form; 7 Dec: the conditions of the damp proof course, the sub floor vents and the dampness left)', () {
+      expect(condIds, hasLength(14));
       for (final id in condIds) {
         expect(screens[screenOf(id)]![id]!['options'], five, reason: id);
       }
@@ -520,7 +520,8 @@ void main() {
           allOf(contains('Elevated moisture levels were detected.'), contains('Dampness is suspected to be caused by defective rainwater goods and bridged damp-proof course.')));
       expect(say('val_damp_meter', {'actv_damp_meter': 'Damp Found', 'cb_ds_other': 'true', 'et_ds_other_text': 'condensation', 'cb_dw_kitchen': 'true'}),
           'Elevated moisture readings were recorded to sections of the wall surfaces in kitchen. Dampness is suspected to be caused by condensation.');
-      expect(say('val_damp_meter', {'actv_damp_meter': 'Damp Not Found'}), 'Damp meter readings indicated: damp not found.');
+      // 7 Dec 2026 (client: "incorrect sentence for damp not found, see phrase from inspection")
+      expect(say('val_damp_meter', {'actv_damp_meter': 'Damp Not Found'}), 'No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.');
       expect(say('val_damp_meter', {'actv_damp_meter': 'Damp Found', 'et_damp_found': 'bathroom'}), contains('Elevated readings were noted at bathroom.'));
     });
   });

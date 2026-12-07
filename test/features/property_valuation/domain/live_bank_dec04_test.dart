@@ -1,4 +1,4 @@
-// The valuation bank the live server serves after the 5 Dec 2026 publish (v33, tmp/client-edits-2026-12-05/live_bank_v33.json)
+// The valuation bank the live server serves after the 7 Dec 2026 publish (v34, tmp/client-edits-2026-12-07/live_bank_v34.json: saved when it is published)
 // drives the engine for the merged screens exactly as the bundled bank does, and a portal edit of one of its sentences
 // reaches the merged screen. Skipped when the dump is not there.
 import 'dart:convert';
@@ -10,7 +10,7 @@ import 'package:survey_scriber/features/property_valuation/domain/valuation_phra
 import 'package:survey_scriber/features/property_valuation/domain/valuation_phrase_engine.dart';
 
 void main() {
-  final live = File('tmp/client-edits-2026-12-05/live_bank_v33.json');
+  final live = File('tmp/client-edits-2026-12-07/live_bank_v34.json');
   if (!live.existsSync()) {
     test('live bank dump missing', () {}, skip: 'no dump');
     return;
@@ -73,7 +73,7 @@ void main() {
       }
     }
     // ignore: avoid_print
-    print('live bank v33: $checked cases print the same as the bundled bank');
+    print('live bank v34: $checked cases print the same as the bundled bank');
   });
 
   test('the live bank has the Other roof sentences and keeps the screens the form dropped, retired', () {

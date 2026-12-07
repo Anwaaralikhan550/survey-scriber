@@ -19,6 +19,8 @@ S = {
                    'vantage points from which I was able to view the property.'),
     'e1_stack_construction': 'Description: The chimney stack(s) are constructed of {CS_STACK_CONSTRUCTION}.',
     'e1_stack_appearance': 'Some or all the stacks are {CS_STACK_APPEARANCE}.',
+    # Client 7 Dec 2026: the Inspection sentence for the pots (its master is the chimney, so it is written here)
+    'e1_stack_pots': 'Pots: The chimney stack(s) are fitted with {CS_STACK_POT_TYPES}.',
     'e1l_condition': ('Condition: Where visible, the chimney stack(s) appear in {CS_STACK_CONDITION} condition, consistent with '
                       'their age and construction.'),
     'e2_desc_pitched': 'Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.',
@@ -41,11 +43,11 @@ S = {
     'e3_desc': 'Description: The rainwater goods comprise {RWG_TYPE} gutters, downpipes, and associated fittings.',
     'e3_cond': ('Condition: Where visible, the rainwater goods appear in {RWG_CONDITION} condition, consistent with their age '
                 'and construction.'),
-    'e4_desc_solid': 'Description: The external walls of the building are constructed of {WALL_TYPE} walls.',
-    'e4_desc_cbrick': 'Description: The external walls of the building are constructed of {WALL_TYPE} walls.',
-    'e4_desc_cblock': 'Description: The external walls of the building are constructed of {WALL_TYPE} walls.',
-    'e4_desc_stud': 'Description: The external walls of the building are constructed of {WALL_TYPE} walls.',
-    'e4_desc_other': 'Description: The external walls of the building are constructed of {WALL_TYPE} walls.',
+    'e4_desc_solid': 'Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.',
+    'e4_desc_cbrick': 'Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.',
+    'e4_desc_cblock': 'Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.',
+    'e4_desc_stud': 'Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.',
+    'e4_desc_other': 'Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.',
     'e4_cond_solid': ('Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age '
                       'and construction.'),
     'e4_cond_cbrick': ('Condition: Where visible, the walls appear in {WALL_CONDITION_VALUE} condition, consistent with their age '
@@ -126,13 +128,19 @@ S = {
     'f3_desc': 'Description: The walls are formed of {WALL_CONSTRUCTION} construction.',
     'f3_cond': ('Condition: Where visible, the walls and partitions appear in {WALL_CONDITION} condition, consistent with their '
                 'age and construction.'),
-    'f4_desc': 'Description: The floors are formed in {FLOOR_CONSTRUCTION} construction.',
+    # Client 7 Dec 2026: Floor Covering covers the finishes only (the Inspection wording after "formed in ... construction.")
+    'f4_desc': 'Description: The floor finishes comprise {FLOOR_FINISHES} finishes.',
     'f4_cond': ('Condition: Where visible, the floors appear in {FLOOR_CONDITION} condition, consistent with their age and '
                 'construction.'),
     'f6_worktops': 'Worktop(s): The {WT_ROOMS} worktops are built from {WORKTOP_MATERIALS} material.',
     'f6_fittings': 'Fittings: The {FT_ROOMS} wall and base units are built from {FITTING_MATERIALS} material.',
     'f6_cond': 'Condition: Where visible, they appear in {FITTING_CONDITION} condition.',
     # Services
+    # Client 7 Dec 2026: the Inspection sentences "Metre not found", in the client's spelling of the Valuation form (Meter)
+    'g1_meter_nf': ('Meter not found: I did not find the electric meter. Please ask the vendor about the location of the mains '
+                    'electricity meter, as you must know where it is located.'),
+    'g2_meter_nf': ('Meter not found: I did not find the gas meter. Please ask the vendor about the location of the gas meter, '
+                    'as you must know where it is located.'),
     'g1_meter': ('Meter: There is a mains electricity supply connected to the property, and the meter unit is located '
                  '{ELE_METER_LOCATION}.'),
     'g1_cu': 'Consumer unit: There is a consumer unit(s) installed {ELE_CU_LOCATION}.',
@@ -186,7 +194,11 @@ GENERAL_DETAILS = {
                                               'limited than for traditionally constructed properties. Further enquiries to your '
                                               'lender or broker are recommended.'),
     # Heating: the client's Boiler sentence has one list (boiler types, heat pumps, forced air) and one location list
-    'VB.activity_services_heating_about_heating.BOILER_CLIENT': 'Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.',
+    # Client 7 Dec 2026: one sentence for all the boiler types, no place ("remove all location")
+    'VB.activity_services_heating_about_heating.BOILER_CLIENT': 'Boiler: The property is heated by {TYPE}.',
+    # Client 7 Dec 2026: "incorrect sentence for damp not found, see phrase from inspection" (Inspection: Walls and Partitions, No Damp)
+    'VB.val_damp_meter.NO_DAMP_FOUND': ('No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic '
+                                        'moisture meter. No elevated moisture readings were recorded at the time of inspection.'),
     # Valuation and Completions: labels and order as in the client's samples (1 Dec 2026)
     # client answer 6 (5 Dec 2026): her sentence, no "Valuation:" label
     'VB.valuation.PURCHASE_PRICE': ("The valuation of {AMOUNT} represents my professional opinion of the property's Market Value as "
@@ -214,7 +226,19 @@ GENERAL_DETAILS = {
     'VB.valuation.SUITABLE_SECURITY': '',
 }
 
-COPY_INSPECTION = {'g5_immersion'}
+COPY_INSPECTION = {
+    'g5_immersion',
+    # Client 7 Dec 2026 ("no sentence for ..., see phrase from inspection"): the sentence of the Inspection form, as it is.
+    'e1l_number',
+    'e4_finish_solid', 'e4_finish_cbrick', 'e4_finish_cblock', 'e4_finish_stud', 'e4_finish_other',
+    'f0_concealed', 'f0_roofspace', 'f0_visual', 'f0_roofavail', 'f0_rnfi', 'f0_unsafe',
+    'g1_cu_nf',
+    'g2_smell', 'g2_capped', 'g2_dated',
+    'g3_not_found', 'g3_lead',
+    'g4_no_heating', 'g4_not_found', 'g4_communal', 'g4_room_heaters', 'g4_old_boiler',
+    'g5_not_found', 'g5_communal', 'g5_poor_ins',
+    'g6_chamber',
+}
 
 # Rules the Valuation report no longer asks for (the client's Boiler sentence replaced them). Their bank keys stay, retired,
 # with the old text, so phones that still run the earlier engine keep printing them; this engine ignores them.

@@ -36,15 +36,21 @@ class InspectionPhraseEngine {
   ///
   /// [keepWording] names rules whose sentence stays exactly as the bank has it, "(s)" included, even where the answers say how
   /// many there are (the Valuation chimney sentence is joined to the next one by its wording).
+  /// [labelOverrides] gives the words printed for a tick instead of its own label (the Valuation roof prints "original natural
+  /// slate"); [optionalTokens] names blanks that are removed, not the whole sentence, when nothing fills them.
   List<String> verbatimPhrasesWithTexts(
     String screenId,
     Map<String, String> answers,
     String? Function(VerbatimRule rule) textFor, {
     Set<String> keepWording = const {},
+    Map<String, String> labelOverrides = const {},
+    Set<String> optionalTokens = const {},
   }) =>
       [
-        ..._verbatimPhrases(screenId, answers, first: true, textFor: textFor, keepWording: keepWording),
-        ..._verbatimPhrases(screenId, answers, first: false, textFor: textFor, keepWording: keepWording),
+        ..._verbatimPhrases(screenId, answers,
+            first: true, textFor: textFor, keepWording: keepWording, labelOverrides: labelOverrides, optionalTokens: optionalTokens),
+        ..._verbatimPhrases(screenId, answers,
+            first: false, textFor: textFor, keepWording: keepWording, labelOverrides: labelOverrides, optionalTokens: optionalTokens),
       ];
 
   /// True when the screen is driven by verbatim PDF rules (see inspection_verbatim_spec.dart).

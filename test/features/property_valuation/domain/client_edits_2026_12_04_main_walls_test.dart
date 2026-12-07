@@ -190,7 +190,7 @@ void main() {
       });
       expect((await repo.getAllAnswersForSurvey(survey))[walls], shown);
       final out = engine.buildPhrases(walls, shown);
-      expect(out.first, 'Description: The external walls of the building are constructed of cavity brick walls.');
+      expect(out.first, 'Description: The external walls of the building are constructed of 270 mm cavity brick walls.');
     });
 
     test('saving Main Walls keeps the wall type that was read; the surveyor can change it', () async {
