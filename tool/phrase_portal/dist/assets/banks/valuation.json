@@ -6511,7 +6511,7 @@
     },
     "VB.activity_outside_property_stacks.E1_STACK_POTS": {
       "screenId": "activity_outside_property_stacks",
-      "text": "",
+      "text": "Pots: The chimney stack(s) are fitted with {CS_STACK_POT_TYPES}.",
       "allowedTokens": [
         "{CS_STACK_POT_TYPES}"
       ]
@@ -6628,7 +6628,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall.E4_DESC_SOLID": {
       "screenId": "activity_outside_property_main_walls_about_wall",
-      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "text": "Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.",
       "allowedTokens": [
         "{WALL_LOCATION}",
         "{WALL_THICKNESS}",
@@ -6637,7 +6637,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall.E4_FINISH_SOLID": {
       "screenId": "activity_outside_property_main_walls_about_wall",
-      "text": "",
+      "text": "Wall Finished: The outer face of the external walls is {WALL_FINISHED}.",
       "allowedTokens": [
         "{WALL_FINISHED}"
       ]
@@ -6656,7 +6656,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_DESC_CBRICK": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
-      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "text": "Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.",
       "allowedTokens": [
         "{WALL_LOCATION}",
         "{WALL_THICKNESS}",
@@ -6665,7 +6665,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_brick_wall.E4_FINISH_CBRICK": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_brick_wall",
-      "text": "",
+      "text": "Wall Finished: The outer face of the external walls is {WALL_FINISHED}.",
       "allowedTokens": [
         "{WALL_FINISHED}"
       ]
@@ -6684,7 +6684,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_DESC_CBLOCK": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
-      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "text": "Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.",
       "allowedTokens": [
         "{WALL_LOCATION}",
         "{WALL_THICKNESS}",
@@ -6693,7 +6693,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_block_wall.E4_FINISH_CBLOCK": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_block_wall",
-      "text": "",
+      "text": "Wall Finished: The outer face of the external walls is {WALL_FINISHED}.",
       "allowedTokens": [
         "{WALL_FINISHED}"
       ]
@@ -6712,7 +6712,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_DESC_STUD": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
-      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "text": "Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.",
       "allowedTokens": [
         "{WALL_LOCATION}",
         "{WALL_THICKNESS}",
@@ -6721,7 +6721,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__cavity_stud_wall.E4_FINISH_STUD": {
       "screenId": "activity_outside_property_main_walls_about_wall__cavity_stud_wall",
-      "text": "",
+      "text": "Wall Finished: The outer face of the external walls is {WALL_FINISHED}.",
       "allowedTokens": [
         "{WALL_FINISHED}"
       ]
@@ -6740,7 +6740,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__other.E4_DESC_OTHER": {
       "screenId": "activity_outside_property_main_walls_about_wall__other",
-      "text": "Description: The external walls of the building are constructed of {WALL_TYPE} walls.",
+      "text": "Description: The external walls of the building are constructed of {WALL_THICKNESS} {WALL_TYPE} walls.",
       "allowedTokens": [
         "{WALL_LOCATION}",
         "{WALL_THICKNESS}",
@@ -6749,7 +6749,7 @@
     },
     "VB.activity_outside_property_main_walls_about_wall__other.E4_FINISH_OTHER": {
       "screenId": "activity_outside_property_main_walls_about_wall__other",
-      "text": "",
+      "text": "Wall Finished: The outer face of the external walls is {WALL_FINISHED}.",
       "allowedTokens": [
         "{WALL_FINISHED}"
       ]
@@ -7068,7 +7068,7 @@
     },
     "VB.activity_in_side_property_floors_about_floor.F4_DESC": {
       "screenId": "activity_in_side_property_floors_about_floor",
-      "text": "Description: The floors are formed in {FLOOR_CONSTRUCTION} construction.",
+      "text": "Description: The floor finishes comprise {FLOOR_FINISHES} finishes.",
       "allowedTokens": [
         "{FLOOR_CONSTRUCTION}",
         "{FLOOR_FINISHES}"
@@ -7146,7 +7146,7 @@
     },
     "VB.activity_service_about_electricity.G1_METER_NF": {
       "screenId": "activity_service_about_electricity",
-      "text": "",
+      "text": "Meter not found: I did not find the electric meter. Please ask the vendor about the location of the mains electricity meter, as you must know where it is located.",
       "allowedTokens": []
     },
     "VB.activity_service_about_electricity.G1_CU": {
@@ -7158,7 +7158,7 @@
     },
     "VB.activity_service_about_electricity.G1_CU_NF": {
       "screenId": "activity_service_about_electricity",
-      "text": "",
+      "text": "Not found: I did not find the consumer unit(s). Please ask the vendor about the location of the fuse box, as you must know where it is located.",
       "allowedTokens": []
     },
     "VB.activity_service_about_electricity.G1_RCD": {
@@ -7180,12 +7180,12 @@
     },
     "VB.activity_services_main_gas.G2_SMELL": {
       "screenId": "activity_services_main_gas",
-      "text": "",
+      "text": "Gas smell noted: Gas smell was noted during my inspection. This is a serious problem and should be resolved now.",
       "allowedTokens": []
     },
     "VB.activity_services_main_gas.G2_CAPPED": {
       "screenId": "activity_services_main_gas",
-      "text": "",
+      "text": "Capped gas: The gas supply is capped off. You should ask an appropriately qualified person to inspect the gas installation system.",
       "allowedTokens": []
     },
     "VB.activity_services_main_gas.G2_METER": {
@@ -7197,12 +7197,12 @@
     },
     "VB.activity_services_main_gas.G2_METER_NF": {
       "screenId": "activity_services_main_gas",
-      "text": "",
+      "text": "Meter not found: I did not find the gas meter. Please ask the vendor about the location of the gas meter, as you must know where it is located.",
       "allowedTokens": []
     },
     "VB.activity_services_main_gas.G2_DATED": {
       "screenId": "activity_services_main_gas",
-      "text": "",
+      "text": "Dated or Old: The installation appears dated or older and may require upgrading to current standards.",
       "allowedTokens": []
     },
     "VB.activity_services_oil.G2_OIL": {
@@ -7227,27 +7227,27 @@
     },
     "VB.activity_services_water_main_water.G3_NOT_FOUND": {
       "screenId": "activity_services_water_main_water",
-      "text": "",
+      "text": "Not found: There is an independent mains water supply to the property. I did not find the water stopcock within the property. Please ask the vendor about the location of the water stopcock, as you must know where it is located. The property must be maintained in the normal way.",
       "allowedTokens": []
     },
     "VB.activity_services_water_main_water.G3_LEAD": {
       "screenId": "activity_services_water_main_water",
-      "text": "",
+      "text": "Lead rising: The visible incoming water supply pipe is lead. Lead pipework was commonly used before 1970 and may allow small amounts of lead to enter the drinking water, particularly in soft water areas, presenting a potential health risk (see Section J3 – Risks). You should obtain advice from your water supplier and consider replacing the lead pipework to eliminate this risk. Further information is available from the Drinking Water Inspectorate. You should obtain advice from your water supplier and arrange for replacement of the lead pipework where appropriate. Further guidance is available from the Drinking Water Inspectorate.",
       "allowedTokens": []
     },
     "VB.activity_services_heating_about_heating.G4_NO_HEATING": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "No heating: The property does not have a fixed heating system. Although no repair is currently required, the absence of fixed heating may result in cold rooms, condensation, and mould growth. It is also likely to adversely affect the property's Energy Performance Certificate (EPC) rating and may impact its marketability. You should consider installing a suitable fixed heating system.",
       "allowedTokens": []
     },
     "VB.activity_services_heating_about_heating.G4_NOT_FOUND": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Heating not found: I was unable to locate the boiler or heating system. Please ask the vendor about the location of the boiler or heating system, as you must know where it is located.",
       "allowedTokens": []
     },
     "VB.activity_services_heating_about_heating.G4_COMMUNAL": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Communal heating: The property is heated centrally by a communal heating system. I could not inspect the system due to access restrictions and cannot comment on the type and condition.",
       "allowedTokens": []
     },
     "VB.activity_services_heating_about_heating.G4_BOILER": {
@@ -7268,14 +7268,14 @@
     },
     "VB.activity_services_heating_about_heating.G4_ROOM_HEATERS": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Room heaters: The property is heated by {HEAT_ROOM_HEATERS} heaters. These appear in reasonable condition. However, I cannot comment on their serviceability as the system was not operating at the time of my inspection and I have no evidence of any service history. The property must be maintained in the normal way.",
       "allowedTokens": [
         "{HEAT_ROOM_HEATERS}"
       ]
     },
     "VB.activity_services_heating_about_heating.G4_OLD_BOILER": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "",
+      "text": "Old boiler: Although no significant defects were apparent from the limited visual inspection, the boiler is older. Older boilers are less efficient and may become increasingly unreliable and costly to maintain. You should anticipate replacement as the boiler approaches the end of its serviceable life.",
       "allowedTokens": []
     },
     "VB.activity_services_heating_about_heating.G4_FORCED_AIR": {
@@ -7305,12 +7305,12 @@
     },
     "VB.activity_services_water_heating_gas_heating.G5_NOT_FOUND": {
       "screenId": "activity_services_water_heating_gas_heating",
-      "text": "",
+      "text": "Not found. I was unable to locate the water heating system. Please ask the vendor about the location of the water heating system, as it is important that you know where it is located.",
       "allowedTokens": []
     },
     "VB.activity_services_water_heating_gas_heating.G5_COMMUNAL": {
       "screenId": "activity_services_water_heating_gas_heating",
-      "text": "",
+      "text": "Communal water heating: The property has hot water centrally by a communal water heating system, gas-powered. It is likely to be metered or supplied as part of combined services. I could not inspect the system due to access restrictions and cannot comment on the type and condition.",
       "allowedTokens": []
     },
     "VB.activity_services_water_heating_gas_heating.G5_BOILER": {
@@ -7330,7 +7330,7 @@
     },
     "VB.activity_services_water_heating_gas_heating.G5_POOR_INS": {
       "screenId": "activity_services_water_heating_gas_heating",
-      "text": "",
+      "text": "Poor cylinder insulation: The hot water cylinder is not properly insulated. Hot water tanks store water for long periods, and there will be a waste of energy if these tanks and the adjacent pipes are not properly insulated. This should be insulated soon.",
       "allowedTokens": []
     },
     "VB.activity_services_water_heating_gas_heating.G5_POINT_OF_USE": {
@@ -7360,7 +7360,7 @@
     },
     "VB.activity_services_drainage.G6_CHAMBER": {
       "screenId": "activity_services_drainage",
-      "text": "",
+      "text": "Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. {DRAIN_CHAMBER_FINDING} was noted. The chambers should be inspected periodically to ensure they remain free flowing.",
       "allowedTokens": [
         "{DRAIN_CHAMBER_FINDING}"
       ]
@@ -7392,7 +7392,7 @@
     },
     "VB.activity_outside_property_stacks.E1L_NUMBER": {
       "screenId": "activity_outside_property_stacks",
-      "text": "",
+      "text": "Number: The property has {CS_NUMBER} stacks(s).",
       "allowedTokens": [
         "{CS_NUMBER}"
       ]
@@ -7438,12 +7438,12 @@
     },
     "VB.activity_inside_property_limitation.F0_CONCEALED": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "It was not practical to inspect parts of the property that were covered, concealed or otherwise inaccessible without causing damage or disturbance, such as lifting carpets or removing fixed fittings. Consequently, no assurance can be given regarding the condition of these concealed areas. This report relates only to those parts of the property that were reasonably accessible at the time of the inspection.",
       "allowedTokens": []
     },
     "VB.activity_inside_property_limitation.F0_ROOFSPACE": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "Where the roof space is inaccessible due to the absence of a suitable access hatch or the presence of other obstructions, I am unable to assess the type, presence, adequacy or condition of the insulation or concealed roof timbers. Where available, the Energy Performance Certificate (EPC) may provide additional information regarding the insulation within the roof space.",
       "allowedTokens": []
     },
     "VB.activity_inside_property_limitation.F0_MOISTURE": {
@@ -7453,7 +7453,7 @@
     },
     "VB.activity_inside_property_limitation.F0_VISUAL": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "The inspection was visual and non-invasive. Floor coverings were not lifted, furniture and stored items were not moved, and no opening up or destructive investigation was undertaken. Comments relate only to the condition observed at the time of the inspection.",
       "allowedTokens": []
     },
     "VB.activity_inside_property_limitation.F0_LIMITED": {
@@ -7465,19 +7465,19 @@
     },
     "VB.activity_inside_property_limitation.F0_ROOFAVAIL": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "Where roof space access was available, only those areas that could be inspected safely from the access hatch and boarded areas were examined. Insulation, stored items, roof timbers, and restricted headroom may have limited the inspection. Inaccessible areas have not been inspected.",
       "allowedTokens": []
     },
     "VB.activity_inside_property_limitation.F0_RNFI": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "Roof Not Fully Inspected: I could not fully inspect the roof timber because of {F0_RNFI_REASONS} at the time of my inspection. No comments can be made regarding unseen elements.",
       "allowedTokens": [
         "{F0_RNFI_REASONS}"
       ]
     },
     "VB.activity_inside_property_limitation.F0_UNSAFE": {
       "screenId": "activity_inside_property_limitation",
-      "text": "",
+      "text": "Unsafe floor: I could not fully inspect the roof timbers because the floor was unsafe to walk on at the time of my inspection.",
       "allowedTokens": []
     },
     "VB.general_details.STATUS": {
@@ -7547,7 +7547,7 @@
     },
     "VB.activity_services_heating_about_heating.BOILER_CLIENT": {
       "screenId": "activity_services_heating_about_heating",
-      "text": "Boiler: The property is heated by {TYPE} that is installed in {LOCATION}.",
+      "text": "Boiler: The property is heated by {TYPE}.",
       "allowedTokens": [
         "{LOCATION}",
         "{TYPE}"
@@ -7584,6 +7584,11 @@
     "VB.outside_property_about_roof_layout__other.E2_ASBESTOS_OTHER": {
       "screenId": "outside_property_about_roof_layout__other",
       "text": "",
+      "allowedTokens": []
+    },
+    "VB.val_damp_meter.NO_DAMP_FOUND": {
+      "screenId": "val_damp_meter",
+      "text": "No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.",
       "allowedTokens": []
     }
   }
