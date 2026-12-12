@@ -60,6 +60,9 @@ void main() {
       'activity_parking__parking': {'a4_pp_k_private': 'true', 'cb_a4_pp_paid': 'true'},
       'activity_other_service': {'a3_os_none': 'true'},
       'activity_property_local_environment': {'a4_lenv_0_none': 'true'},
+      'activity_property_facelities': {'cb_a4_facilities': 'true', 'a4_facilities_0_schools': 'true', 'a4_facilities_0_shops': 'true'},
+      'activity_property_private_road': {'cb_a4_road': 'true', 'a4_road_0_adopted_public_road': 'true'},
+      'activity_property_is_noisy_area': {'cb_a4_noise': 'true', 'a4_noise_0_major_roads': 'true'},
       'activity_outside_property_stacks': {'st_brick': 'true', 'pot_clay': 'true', 'actv_stack_number': 'One'},
       'activity_in_side_property_wap_removed_wall': {
         'f3ia_removed': 'true',

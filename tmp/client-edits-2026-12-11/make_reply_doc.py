@@ -177,7 +177,7 @@ r = t.add_run('SurveyScriber: answer to your file "Surveyscriber Edit 11 Dec"')
 r.bold = True
 r.font.size = Pt(20)
 r.font.color.rgb = NAVY
-para('Date: 12 December 2026. Your file has 20 points. For each one this report says whether the problem really existed, what the cause was, what we changed, '
+para('Date: 12 December 2026. Your file has 22 points (the second copy of the file, sent later on 12 December, added points 21 and 22). For each one this report says whether the problem really existed, what the cause was, what we changed, '
      'a picture of the result, and how it was checked. Every picture is the real app (run in a browser against a test server) or a page of the real PDF or Word report the app produces.')
 para('Status: everything below is finished and tested on our side. Nothing has been changed on your live server yet. It reaches your phones as version 27, together with an update of the phrase bank; '
      'we tell you the moment it is live. Your own edits in the phrase portal are never overwritten (see point 20).', keep=False)
@@ -205,13 +205,15 @@ table([
     ['18', 'Editor asks for a new link after a couple of hours', 'Yes', 'Done: the session now moves forward while you work'],
     ['19', 'After several edits the Word file stops syncing, the PDF still does', 'Probable', 'Cause found and fixed: both files are now uploaded'],
     ['20', 'Phrase portal: some edits record but the report prints old text; wrong spaces and words', 'Yes', 'Done: unused sentences are marked in the portal, 3 edits carried to the sentence the app prints, typos fixed (Appendix A)'],
+    ['21', 'Facilities and Local Environment to the bottom of About Property', 'Yes', 'Done: form list and report end with Road, Noisy Area, Facilities, Local Environment'],
+    ['22', 'Local Environment: remove what Noisy Area already has', 'Yes', 'Done: the six ticks are removed (question 7 about Public house)'],
 ], [0.9, 5.8, 2.7, 7.6], size=9.5)
 
 heading('What we need from you', size=12, before=6)
 bullets([
     'Mail from the server (point 3): a real sender address (for example noreply@francisblackstonesurveyors.com) and the login of a mail account or mail service that may send for it. '
     'Without it the app now says "the e-mail could not be sent" instead of "sent". Details in point 3.',
-    'Your answers to the six questions in section 5. Where you say nothing we keep what we did.',
+    'Your answers to the seven questions in section 5. Where you say nothing we keep what we did.',
     'After we tell you it is live: install version 27 on every phone.',
 ])
 
@@ -262,26 +264,38 @@ para('Construction is one continuous paragraph (no more Type:, Roof type:, Roof 
      '"The external walls are constructed of cavity brick walls, and the internal walls are constructed of solid masonry and timber stud partitions."', keep=True)
 para('Grounds is one block with the fence joined to its garden: "Front garden: ... comprising paving. The property boundaries are formed by timber fencing sections." '
      'We also found and fixed a wrong word: the Front garden sentence said "The rear garden is landscaped".', keep=True)
-figures([(report_crop(rp('p03.png')), 'Real PDF, About Property: Flat information, Construction, Grounds, Energy, Local Environment')], width=15.6)
+figures([(report_crop(rp('p03.png'), 0.0, 0.925), 'Real PDF, About Property: Flat information, Construction, Grounds, Energy, Road, Noisy Area, Facilities')], width=13.5)
+
+# ------------------------------------------------------------------ points 21, 22
+heading('Points 21 and 22: Facilities, Local Environment, Noisy Area', size=12, before=8)
+para('Point 21: Facilities and Local Environment now come last on About Property, after Road and Noisy Area, in the list of screens on the phone and in the report: Property Location, Road, Noisy Area, Facilities, Local Environment.', keep=True)
+para('Point 22: Local Environment no longer has Railway line, Busy road, Commercial premises, Industrial premises, Public house and School, because Noisy Area has them. '
+     'What is left: No adverse features found, Susceptible to flooding, Electricity substation, Overhead power lines, Pylons, Airport flight path and Other. '
+     'A survey that was saved with one of the removed ticks still prints its sentence, so no old report changes. '
+     'Noisy Area has no Public house (it has train lines or a station, major roads, commercial premises, industrial premises, public open space and schools): see question 7.', keep=True)
+figures([(pr('N01_about_property_list_bottom.png'), 'About Property: the last screens are Road, Noisy Area, Facilities, Local Environment'),
+         (pr('N02_local_environment_without_the_six.png'), 'Local Environment without the six ticks'),
+         (pr('N03_noisy_area.png'), 'Noisy Area, unchanged')], width=5.4)
+figures([(report_crop(rp('p03.png'), 0.55, 0.925), 'Real PDF, About Property: Energy, Road, Noisy Area, Facilities ...'), (report_crop(rp('p04.png'), 0.0, 0.3), '... and Local Environment last (next page)')], width=7.8)
 
 heading('Point 11: Chimney order', size=12, before=8)
 para('The description now says how many stacks and where, then what they are built of and fitted with, in one sentence, then the rest: '
      '"The property has one stack. The chimney stack is constructed of brick and is fitted with clay pots."', keep=True)
-figures([(report_crop(rp('p04.png')), 'Real PDF, Chimney Stacks')], width=15.6)
+figures([(report_crop(rp('p05.png')), 'Real PDF, Chimney Stacks')], width=15.6)
 
 heading('Points 5, 13 and 14: Walls and Partitions, Inside Property / Other', size=12, before=8)
 para('Walls and Partitions, Removed Wall: new ticks for "Alteration location" and "Defect location" (lounge, kitchen, bedroom ...). They print "The altered wall is in the lounge and dining room." and "The defect location is in the lounge." '
      'Before, the "Defects noted" sentence was not printed at all without the typed location, and a typed "the lounge" gave "in the the lounge".', keep=True)
 para('Inside Property / Other: the tick "Property is a flat" now exists on this screen too and prints the management-company paragraph.', keep=True)
 figures([(pr('E05_removed_wall_locations.png'), 'Removed wall: location ticks'), (pr('E06_inside_other_property_is_a_flat.png'), 'Inside / Other: Property is a flat')], width=5.6)
-figures([(report_crop(rp('p06.png')), 'Real PDF, Inside Property: altered wall, defect location, flat paragraph')], width=15.6)
+figures([(report_crop(rp('p07.png')), 'Real PDF, Inside Property: altered wall, defect location, flat paragraph')], width=15.6)
 para('Point 14 (Condition on Inside Property / Other): we did not change it. The screen has Notes, a Condition Rating (1, 2, 3) and General maintenance, and your example sentence is the bathroom one. We need your wording: question 3.', keep=True)
 
 heading('Points 12 and 15: Water Heating', size=12, before=8)
 para('New: "Hot water" availability (available / not available) with the reason ("Not available because ..."), and the tick "Service reports not inspected". '
      'The general comment of the Water Heating group is printed (it was asked for under a name the phrase bank never had, so it printed nothing).', keep=True)
 figures([(pr('E07_water_heating_availability.png'), 'Water Heating: not available because the boiler was switched off; service reports not inspected')], width=5.6)
-figures([(report_crop(rp('p08.png'), 0.0, 0.62), 'Real PDF, G5 Water Heating')], width=15.6)
+figures([(report_crop(rp('p09.png'), 0.0, 0.62), 'Real PDF, G5 Water Heating')], width=15.6)
 
 # ------------------------------------------------------------------ risks
 heading('Points 16 and 17: Risks, in your wording and in the right order', size=12, before=8)
@@ -293,8 +307,8 @@ para('Wording: your revised Risks paragraphs are now the sentences of the app (t
      '"Influencing trees" moved from J2 to J1, as in your text.', keep=True)
 figures([(pr('E08_risks_j1_movement_dampness.png'), 'J1: No Movement, Dampness (repair and monitor)'), (pr('E08b_risks_j1_decay_trees.png'), 'J1: Trees, Timber decay (investigate)')], width=5.6)
 figures([(pr('E09_risks_j2_grounds.png'), 'J2: Contamination, Flooding'), (pr('E10_risks_j3_cladding.png'), 'J3: Confirm External Wall Cladding'), (pr('E11_risks_j4_noisy.png'), 'J4: Noisy Location')], width=5.4)
-figures([(report_crop(rp('p09.png')), 'Real PDF, page 1 of Risks: introduction, J1, J2')], width=15.6)
-figures([(report_crop(rp('p10.png')), 'Real PDF, page 2 of Risks: J2, J3, J4')], width=15.6)
+figures([(report_crop(rp('p10.png')), 'Real PDF, page 1 of Risks: introduction, J1, J2')], width=15.6)
+figures([(report_crop(rp('p11.png')), 'Real PDF, page 2 of Risks: J2, J3, J4')], width=15.6)
 
 # ------------------------------------------------------------------ web admin
 heading('4. Point 20: the phrase portal')
@@ -321,6 +335,7 @@ table([
     ['4', '17', 'Risks: Subsidence and Dampness each have a "repair and monitor" and an "investigate" version in your text. We made each version its own tick, so the surveyor picks one. Is that what you want?'],
     ['5', '10', 'The Front garden sentence said "The rear garden is landscaped"; we changed it to "front". Right?'],
     ['6', '3', 'Which sender address should the report mails come from, and which mail account or service sends them? We need its login to make the server mail work.'],
+    ['7', '22', 'Public house: Noisy Area has no "Public house" tick, and you asked us to remove it from Local Environment. Do you want a "public house" tick added to Noisy Area, so that the option is not lost?'],
 ], [1, 1.6, 14.4])
 
 # ------------------------------------------------------------------ evidence
@@ -333,7 +348,7 @@ table([
     ['Every sentence in every combination of ticks (permutation audit) and the phrase-portal checks', gate['audit']],
     ['All other checks of the app (screens, saving, sync, booking, e-mail sheet)', gate['other']],
     ['Server tests (mail, Word upload, editor session)', '634 pass'],
-    ['The real app in a browser, every new screen of this report on the final build', '19 checks pass; pictures above'],
+    ['The real app in a browser, every new screen of this report on the final build', '19 + 18 checks pass; pictures above'],
     ['The real PDF and Word reports from one survey with every changed screen filled in', 'Pages looked at one by one; the Word file reads the same as the PDF'],
     ['Sending the report from the real server code: PDF, Word, both, wrong file, no mail server', '12 checks pass'],
     ['The live form and phrase bank', 'Dumped and compared: your 88 label edits of the form are inside the new version; the update adds 26 sentences, changes 13 that you had not edited, '

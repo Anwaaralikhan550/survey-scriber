@@ -70,6 +70,16 @@ void main() {
     return label;
   }
 
+  // Local Environment: the ticks that Noisy Area already has (client file of 12 Dec 2026, "Surveyscriber Edit 11 Dec (1)").
+  const removedFromForm = {
+    'a4_lenv_0_railway_line',
+    'a4_lenv_0_busy_road',
+    'a4_lenv_0_commercial_premises',
+    'a4_lenv_0_industrial_premises',
+    'a4_lenv_0_public_house',
+    'a4_lenv_0_school',
+  };
+
   String collapse(String t) => t.replaceAll(RegExp(r'\s+'), ' ').trim();
 
   /// Mirrors what the engine does to bank text before it reaches the report.
@@ -126,6 +136,11 @@ void main() {
           } else {
             expect(t.options.values.toList(), t.pdfOptions, reason: t.token);
             t.options.forEach((id, label) {
+              // Taken off the form on the client's request (12 Dec 2026), kept in the rule so a saved survey still prints them.
+              if (removedFromForm.contains(id)) {
+                expect(fields!.containsKey(id), isFalse, reason: id);
+                return;
+              }
               final f = fields![id];
               expect(f, isNotNull, reason: id);
               expect(f!['type'], 'checkbox', reason: id);

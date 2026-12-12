@@ -1,7 +1,7 @@
 {
- "inspection": "4,420 pass (3 older checks about Nearby Trees wording of 12 November were already failing before this work; nothing here touches them)",
+ "inspection": "4,423 pass (3 older checks about Nearby Trees wording of 12 November were already failing before this work; nothing here touches them)",
  "valuation": "549 pass",
- "report_export": "228 pass",
+ "report_export": "229 pass",
  "audit": "12 pass (7 audit tests, 5 phrase-portal and phrase-bank tests)",
  "other": "1,208 pass"
 }

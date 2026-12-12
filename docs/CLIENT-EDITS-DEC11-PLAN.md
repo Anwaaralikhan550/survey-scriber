@@ -86,3 +86,12 @@ Evidence: `tmp/client-edits-2026-12-11/` (probe_insp.md, probe_report.txt, probe
 | S15 | DONE locally: browser proof 19 PASS (tmp/client-edits-2026-12-11/proof), real PDF + Word pages looked at (report/), API mail proof 12 PASS, backend jest 634 pass; Word cover logo enlarged to the PDF size (04da722) |
 | S16 | client reply doc: to do |
 | S17 | release: NOT started, waits for the owner's yes (push, backend migration + deploy, live form re-dump + bake, live bank merge, Valuation +3 keys, portal, APK v27, mail sender/SMTP decision) |
+
+## Second copy of the file (12 Dec 2026, "Surveyscriber Edit 11 Dec (1).docx"): two more points
+| # | Her point | Done |
+|---|---|---|
+| 21 | Facilities and Local Environment move to the bottom of About Property | DONE: `tool/inspection_tree/dec12_edits.py` moves Road, Noisy Area before Facilities, Local Environment (list position and `order`), report ranks in `report_builder.dart` (Road 100, Noisy Area 110, Facilities 120, Local Environment 130); browser proof N01 + real PDF page |
+| 22 | Remove from Local Environment what Noisy Area already has (Railway line, Busy road, Commercial premises, Industrial premises, Public house, School) | DONE: six ticks off the form only; rule `a4_lenv` keeps the ids so saved surveys still print; T3 test allows them (`removedFromForm`); browser proof N02/N03 |
+
+Question 7 for the client: Noisy Area has no "Public house" tick; add one there? (default: not added.)
+Tests: `client_edits_2026_12_11_test.dart` (3 tree/engine tests), `client_edits_2026_12_11_report_test.dart` (report order). Gate after the change: valuation 549, inspection 4,423 (+ the 3 known Nearby Trees failures), report_export 229, phrase_audit 7, tool 5, app/core/shared 353, other features 855, portal node tests 43. `bundledVersion` stays 17 (not released yet).

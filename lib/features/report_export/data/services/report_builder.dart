@@ -1617,10 +1617,11 @@ class ReportBuilder {
     if (_isListedBuildingScreenId(id)) return 70;
     if (id == 'section_d_energy_merged') return 80;
     if (id == 'activity_property_location') return 90;
-    if (id == 'activity_property_facelities') return 100;
-    if (id == 'activity_property_local_environment') return 110;
-    if (id == 'activity_property_private_road') return 120;
-    if (id == 'activity_property_is_noisy_area') return 130;
+    // Facilities and Local Environment close About Property, after Road and Noisy Area (client edit, 12 Dec 2026).
+    if (id == 'activity_property_private_road') return 100;
+    if (id == 'activity_property_is_noisy_area') return 110;
+    if (id == 'activity_property_facelities') return 120;
+    if (id == 'activity_property_local_environment') return 130;
     return 1000;
   }
 

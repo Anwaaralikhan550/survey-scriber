@@ -87,6 +87,7 @@ async function shotWith(page, name, word) {
     }
     if (stage === 'dec5') await require('./proof_dec5.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked, inspHash });
     if (stage === 'dec5b') await require('./proof_dec5b.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked, inspHash });
+    if (stage === 'dec12') await require('./proof_dec12.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked, inspHash });
     if (stage === 'dec11') await require('./proof_dec11.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked, inspHash });
     if (stage === 'dec7') await require('./proof_dec7.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked, inspHash });
     if (stage === 'extra') await require('./proof_extra.js').run({ page, V, I, L, F, go, labels, preview, bring, tapLabel, leafTexts, shot, fill, shotWith, top, typeInto, SEC, screenHash, isTicked });

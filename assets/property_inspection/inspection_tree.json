@@ -1587,11 +1587,125 @@
           ]
         },
         {
+          "id": "activity_property_private_road",
+          "title": "Road",
+          "type": "screen",
+          "parentId": null,
+          "order": 24,
+          "fields": [
+            {
+              "id": "cb_a4_road",
+              "label": "Road",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_a4_road_kind",
+              "label": "Located on a",
+              "type": "label"
+            },
+            {
+              "id": "a4_road_0_adopted_public_road",
+              "label": "adopted public road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_private_road",
+              "label": "private road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_cul_de_sac",
+              "label": "cul-de-sac",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_unmade_road",
+              "label": "unmade road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "a4_road_0_other",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            }
+          ]
+        },
+        {
+          "id": "activity_property_is_noisy_area",
+          "title": "Noisy Area",
+          "type": "screen",
+          "parentId": null,
+          "order": 26,
+          "fields": [
+            {
+              "id": "cb_a4_noise",
+              "label": "Noise",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_a4_noise_sources",
+              "label": "Close to",
+              "type": "label"
+            },
+            {
+              "id": "a4_noise_0_train_lines_or_a_station",
+              "label": "train lines or a station",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_major_roads",
+              "label": "major roads",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_commercial_premises",
+              "label": "commercial premises",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_industrial_premises",
+              "label": "industrial premises",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_public_open_space",
+              "label": "public open space",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_schools",
+              "label": "schools",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "a4_noise_0_other",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            }
+          ]
+        },
+        {
           "id": "activity_property_facelities",
           "title": "Facilities",
           "type": "screen",
           "parentId": null,
-          "order": 24,
+          "order": 28,
           "fields": [
             {
               "id": "cb_a4_facilities",
@@ -1658,7 +1772,7 @@
           "title": "Local Environment",
           "type": "screen",
           "parentId": null,
-          "order": 26,
+          "order": 30,
           "fields": [
             {
               "id": "cb_a4_lenv",
@@ -1678,36 +1792,6 @@
             {
               "id": "a4_lenv_0_susceptible_to_flooding",
               "label": "Susceptible to flooding",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_railway_line",
-              "label": "Railway line",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_busy_road",
-              "label": "Busy road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_commercial_premises",
-              "label": "Commercial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_industrial_premises",
-              "label": "Industrial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_public_house",
-              "label": "Public house",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_school",
-              "label": "School",
               "type": "checkbox"
             },
             {
@@ -1740,120 +1824,6 @@
               "label": "Other",
               "type": "text",
               "conditionalOn": "a4_lenv_0_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_private_road",
-          "title": "Road",
-          "type": "screen",
-          "parentId": null,
-          "order": 28,
-          "fields": [
-            {
-              "id": "cb_a4_road",
-              "label": "Road",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a4_road_kind",
-              "label": "Located on a",
-              "type": "label"
-            },
-            {
-              "id": "a4_road_0_adopted_public_road",
-              "label": "adopted public road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_private_road",
-              "label": "private road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_cul_de_sac",
-              "label": "cul-de-sac",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_unmade_road",
-              "label": "unmade road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a4_road_0_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_is_noisy_area",
-          "title": "Noisy Area",
-          "type": "screen",
-          "parentId": null,
-          "order": 30,
-          "fields": [
-            {
-              "id": "cb_a4_noise",
-              "label": "Noise",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a4_noise_sources",
-              "label": "Close to",
-              "type": "label"
-            },
-            {
-              "id": "a4_noise_0_train_lines_or_a_station",
-              "label": "train lines or a station",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_major_roads",
-              "label": "major roads",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_commercial_premises",
-              "label": "commercial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_industrial_premises",
-              "label": "industrial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_public_open_space",
-              "label": "public open space",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_schools",
-              "label": "schools",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a4_noise_0_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
             }

@@ -165,4 +165,22 @@ void main() {
     expect(j1, contains('Influencing trees: There are large trees within influencing distance of the property.'));
     expect(_section(doc, 'J').screens.map((s) => s.screenId), isNot(contains('derived_j2_risk_to_grounds')));
   });
+
+  test('About Property ends with Facilities and Local Environment, after Road and Noisy Area (client file of 12 Dec 2026)', () {
+    final doc = _report({
+      'activity_property_local_environment': {'cb_a4_lenv': 'true', 'a4_lenv_0_none': 'true'},
+      'activity_property_facelities': {'cb_a4_facilities': 'true', 'a4_facilities_0_schools': 'true'},
+      'activity_property_is_noisy_area': {'cb_a4_noise': 'true', 'a4_noise_0_major_roads': 'true'},
+      'activity_property_private_road': {'cb_a4_road': 'true', 'a4_road_0_adopted_public_road': 'true'},
+      'activity_property_location': {'cb_a4_location': 'true', 'a4_location_0_rural_location': 'true'},
+    });
+    final ids = _section(doc, 'D').screens.map((s) => s.screenId).where((i) => i.startsWith('activity_property_')).toList();
+    expect(ids, [
+      'activity_property_location',
+      'activity_property_private_road',
+      'activity_property_is_noisy_area',
+      'activity_property_facelities',
+      'activity_property_local_environment',
+    ]);
+  });
 }

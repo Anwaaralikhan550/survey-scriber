@@ -223,4 +223,47 @@ void main() {
       expect(engine.buildPhrases('activity_risks_repair_or_improve', {'cb_repair_or_improve': 'true'}), wording.sublist(39, 41));
     });
   });
+
+  group('About Property, second file of 12 Dec 2026 ("Surveyscriber Edit 11 Dec (1).docx")', () {
+    final tree = jsonDecode(File('assets/property_inspection/inspection_tree.json').readAsStringSync()) as Map<String, dynamic>;
+    final about = ((tree['sections'] as List).firstWhere((s) => (s as Map)['title'] == 'About Property') as Map)['nodes'] as List;
+    List<String> fieldIds(String screen) =>
+        [for (final f in ((about.firstWhere((n) => (n as Map)['id'] == screen) as Map)['fields'] as List)) (f as Map)['id'] as String];
+
+    test('Facilities and Local Environment close About Property, after Road and Noisy Area, in the list and by order number', () {
+      final last = about.sublist(about.length - 4).cast<Map>();
+      expect(last.map((n) => n['id']), [
+        'activity_property_private_road',
+        'activity_property_is_noisy_area',
+        'activity_property_facelities',
+        'activity_property_local_environment',
+      ]);
+      final orders = last.map((n) => n['order'] as int).toList();
+      expect(orders, [...orders]..sort());
+      expect(orders.toSet().length, 4);
+      expect(orders.first, greaterThan((about[about.length - 5] as Map)['order'] as int));
+    });
+
+    test('Local Environment no longer offers what Noisy Area has; the rest stays', () {
+      final env = fieldIds('activity_property_local_environment');
+      for (final gone in [
+        'a4_lenv_0_railway_line',
+        'a4_lenv_0_busy_road',
+        'a4_lenv_0_commercial_premises',
+        'a4_lenv_0_industrial_premises',
+        'a4_lenv_0_public_house',
+        'a4_lenv_0_school',
+      ]) {
+        expect(env, isNot(contains(gone)));
+      }
+      expect(env, containsAll(['a4_lenv_0_none', 'a4_lenv_0_susceptible_to_flooding', 'a4_lenv_0_electricity_substation', 'a4_lenv_0_overhead_power_lines', 'a4_lenv_0_pylons', 'a4_lenv_0_airport_flight_path', 'a4_lenv_0_other']));
+      final noisy = fieldIds('activity_property_is_noisy_area');
+      expect(noisy, containsAll(['a4_noise_0_train_lines_or_a_station', 'a4_noise_0_major_roads', 'a4_noise_0_commercial_premises', 'a4_noise_0_industrial_premises', 'a4_noise_0_schools']));
+    });
+
+    test('a survey saved with a removed tick still prints its sentence', () {
+      final out = engine.buildPhrases('activity_property_local_environment', {'cb_a4_lenv': 'true', 'a4_lenv_0_railway_line': 'true', 'a4_lenv_0_public_house': 'true'}).join(' ').toLowerCase();
+      expect(out, allOf(contains('railway line'), contains('public house')));
+    });
+  });
 }
