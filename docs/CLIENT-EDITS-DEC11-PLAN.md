@@ -79,8 +79,10 @@ Evidence: `tmp/client-edits-2026-12-11/` (probe_insp.md, probe_report.txt, probe
 | S8 | DONE: her 88 live label edits baked (client_label_edits_2026-12-11.json), `InspectionRepository.bundledVersion` 17; MUST be repeated from a fresh dump of the live form right before release |
 | S9 | DONE (code + tests): No adverse features, No connected services, Alteration and Defect location, Hot water availability, Service reports not inspected, Property is a flat (F9 Other), Water Heating general comment printed (the group asked for a key the bank never had) |
 | S10 | DONE (code + tests): Risks in her revised wording (dec11_risks.py): 13 J1 ticks, native J2 screen, cladding, noisy location other; Influencing trees moved to J1; her wording replaces the older sentences |
-| S11 | PARTLY: carry-over of her edits to the used key (dec11_merge_live.py); portal flag "Not used by the app" coded; the sidecar unused_keys.json + its test still to do |
+| S11 | DONE (code + tests): carry-over of her edits to the used key (dec11_merge_live.py, dry run on live v646: added 26, updated 13, overridden 4, patched 4, carried 3); portal flag "Not used by the app" + unused_keys.json (361 keys) + test/tool/unused_bank_keys_test.dart |
 | S12 | DONE (code + tests): Open in Google Maps on the booking |
-| S13 | backend DONE (tests): Word upload, send PDF/Word/both, honest answer without SMTP, local mail server without login; app side still to do |
+| S13 | DONE (tests): backend Word upload, send PDF/Word/both, honest answer without SMTP, local mail server without login; app uploads PDF and Word on export, e-mail sheet sends the format on screen (API mail proof 12 PASS) |
 | S14 | DONE (backend unit tests): sliding editor session |
-| S15-S17 | to do |
+| S15 | DONE locally: browser proof 19 PASS (tmp/client-edits-2026-12-11/proof), real PDF + Word pages looked at (report/), API mail proof 12 PASS, backend jest 634 pass; Word cover logo enlarged to the PDF size (04da722) |
+| S16 | client reply doc: to do |
+| S17 | release: NOT started, waits for the owner's yes (push, backend migration + deploy, live form re-dump + bake, live bank merge, Valuation +3 keys, portal, APK v27, mail sender/SMTP decision) |

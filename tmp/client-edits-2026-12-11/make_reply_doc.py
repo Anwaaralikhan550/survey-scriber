@@ -1,0 +1,361 @@
+"""Client reply to the file "Surveyscriber Edit 11 Dec": every point, what we found, what we changed, pictures, evidence, questions.
+python tmp/client-edits-2026-12-11/make_reply_doc.py      Output: docs/Client-Reply-Edit-11-Dec-2026-12-12.docx
+"""
+import json
+import os
+import re
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
+from PIL import Image, ImageChops, ImageOps
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = 'docs/Client-Reply-Edit-11-Dec-2026-12-12.docx'
+IMG = os.path.join(HERE, 'img')
+os.makedirs(IMG, exist_ok=True)
+NAVY = RGBColor(0x24, 0x56, 0x6A)
+GREY = RGBColor(0x55, 0x55, 0x55)
+
+pr = lambda n: os.path.join(HERE, 'proof', n)
+rp = lambda n: os.path.join(HERE, 'report', n)
+
+doc = Document()
+sec = doc.sections[0]
+sec.page_width, sec.page_height = Cm(21), Cm(29.7)
+sec.left_margin = sec.right_margin = Cm(2)
+sec.top_margin = sec.bottom_margin = Cm(2)
+st = doc.styles['Normal']
+st.font.name = 'Calibri'
+st.font.size = Pt(10.5)
+
+
+def shade(cell, fill):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement('w:shd')
+    shd.set(qn('w:val'), 'clear')
+    shd.set(qn('w:color'), 'auto')
+    shd.set(qn('w:fill'), fill)
+    tcPr.append(shd)
+
+
+def heading(text, size=14, before=14, keep=True):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(before)
+    p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.keep_with_next = keep
+    r = p.add_run(text)
+    r.bold = True
+    r.font.size = Pt(size)
+    r.font.color.rgb = NAVY
+    return p
+
+
+def para(text, italic=False, size=None, keep=False):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.keep_with_next = keep
+    r = p.add_run(text)
+    r.italic = italic
+    if size:
+        r.font.size = Pt(size)
+    return p
+
+
+def bullets(items):
+    for text in items:
+        p = doc.add_paragraph(style='List Bullet')
+        p.paragraph_format.space_after = Pt(2)
+        p.add_run(text)
+
+
+def no_split(t):
+    for row in t.rows:
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement('w:cantSplit'))
+
+
+def table(rows, widths, header=True, size=10):
+    t = doc.add_table(rows=len(rows), cols=len(rows[0]))
+    t.style = 'Table Grid'
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for i, row in enumerate(rows):
+        for j, text in enumerate(row):
+            c = t.cell(i, j)
+            c.width = Cm(widths[j])
+            c.text = ''
+            p = c.paragraphs[0]
+            p.paragraph_format.space_after = Pt(2)
+            run = p.add_run(text)
+            run.font.size = Pt(size)
+            if header and i == 0:
+                run.bold = True
+                run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                shade(c, '24566A')
+    no_split(t)
+    if header:
+        trPr = t.rows[0]._tr.get_or_add_trPr()
+        trPr.append(OxmlElement('w:tblHeader'))
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
+
+def bordered(path):
+    out = os.path.join(IMG, 'b_' + os.path.basename(path))
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path):
+        ImageOps.expand(Image.open(path).convert('RGB'), border=2, fill=(190, 190, 190)).save(out)
+    return out
+
+
+def report_crop(path, top=0.0, bottom=0.92):
+    """A real report page without its blank lower part: the content between the header and the footer, so it can be shown wide enough to read."""
+    out = os.path.join(IMG, f'crop_{top}_{bottom}_' + os.path.basename(path))
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(path):
+        im = Image.open(path).convert('RGB')
+        body = im.crop((0, int(im.height * top), im.width, int(im.height * bottom)))
+        l, t, r, b = ImageChops.difference(body, Image.new('RGB', body.size, 'white')).getbbox()
+        ImageOps.expand(body.crop((max(l - 8, 0), max(t - 8, 0), min(r + 8, body.width), min(b + 8, body.height))), border=2, fill=(190, 190, 190)).save(out)
+    return out
+
+
+def figures(items, width=None):
+    """A row of pictures with a caption under each. items = [(png path, caption)], at most 4 per row. Paths from report_crop are used as they are."""
+    missing = [f for f, _ in items if not os.path.exists(f)]
+    if missing:
+        raise SystemExit(f'missing pictures: {missing}')
+    n = len(items)
+    w = width or {1: 7.0, 2: 7.6, 3: 5.4, 4: 4.1}[n]
+    t = doc.add_table(rows=2, cols=n)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    no_split(t)
+    for j, (f, cap) in enumerate(items):
+        c = t.cell(0, j)
+        c.width = Cm(16.8 / n)
+        p = c.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.keep_with_next = True
+        p.add_run().add_picture(f if os.path.basename(f).startswith('crop_') else bordered(f), width=Cm(w))
+        c2 = t.cell(1, j)
+        c2.width = Cm(16.8 / n)
+        p2 = c2.paragraphs[0]
+        p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p2.add_run(cap)
+        r.font.size = Pt(8.5)
+        r.font.color.rgb = GREY
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+
+
+def footer():
+    p = sec.footer.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run('SurveyScriber: answer to the file "Surveyscriber Edit 11 Dec" (12 December 2026)   |   page ')
+    r.font.size = Pt(8.5)
+    r.font.color.rgb = GREY
+    run = p.add_run()
+    run.font.size = Pt(8.5)
+    run.font.color.rgb = GREY
+    for kind, text in (('begin', None), (None, 'PAGE'), ('end', None)):
+        if kind:
+            el = OxmlElement('w:fldChar')
+            el.set(qn('w:fldCharType'), kind)
+        else:
+            el = OxmlElement('w:instrText')
+            el.set(qn('xml:space'), 'preserve')
+            el.text = text
+        run._r.append(el)
+
+
+footer()
+gate = json.load(open(os.path.join(HERE, 'gate_numbers.json'), encoding='utf-8'))
+
+# ------------------------------------------------------------------ title
+t = doc.add_paragraph()
+r = t.add_run('SurveyScriber: answer to your file "Surveyscriber Edit 11 Dec"')
+r.bold = True
+r.font.size = Pt(20)
+r.font.color.rgb = NAVY
+para('Date: 12 December 2026. Your file has 20 points. For each one this report says whether the problem really existed, what the cause was, what we changed, '
+     'a picture of the result, and how it was checked. Every picture is the real app (run in a browser against a test server) or a page of the real PDF or Word report the app produces.')
+para('Status: everything below is finished and tested on our side. Nothing has been changed on your live server yet. It reaches your phones as version 27, together with an update of the phrase bank; '
+     'we tell you the moment it is live. Your own edits in the phrase portal are never overwritten (see point 20).', keep=False)
+
+heading('1. At a glance')
+table([
+    ['#', 'Your point', 'Did it exist?', 'Result'],
+    ['1', 'Remove the blue banner on the report cover', 'Yes', 'Done, PDF and Word'],
+    ['2', 'No Google Map link in the booking', 'Yes', 'Done: "Open in Google Maps" button'],
+    ['3', 'Send report by e-mail: no Word file, the PDF does not arrive', 'Yes, two causes', 'Word is now stored and can be sent; the app no longer says "sent" when it was not. The mail itself needs a sender and a login from you (see "What we need from you")'],
+    ['4', 'Environment: "No adverse features found"', 'Yes', 'Done: new tick, your sentence'],
+    ['5', 'Walls and Partitions: Alteration location / Defect location', 'Yes', 'Done: location ticks, both sentences'],
+    ['6', 'Construction as one continuous paragraph', 'Yes', 'Done'],
+    ['7', 'Other services: "No connected services"', 'Yes', 'Done: new tick, your sentence'],
+    ['8', 'Parking incomplete, no sentence', 'Yes', 'Done: "Parking: ..."; the kind alone is enough'],
+    ['9', 'Flat / Maisonette sentence not generated', 'Yes', 'Done: any answer given prints its part'],
+    ['10', 'Grounds as one block; fence with its garden', 'Yes', 'Done (question 1)'],
+    ['11', 'Chimney description order', 'Yes', 'Done: number and place first'],
+    ['12', 'Water heating: general comment and service reports', 'Yes', 'Done'],
+    ['13', 'Inside Property / Other: "Property is a flat"', 'Yes', 'Done: new tick, your sentence'],
+    ['14', 'Inside Property / Other: Condition', 'Yes, wording unclear', 'Not changed: we need your wording (question 3)'],
+    ['15', 'G5 Water Heating: hot water availability', 'Yes', 'Done: dropdowns and sentence'],
+    ['16', 'Risks: J3 came before J2', 'Yes', 'Done: J1, J2, J3, J4'],
+    ['17', 'Risks: your revised wording', 'Yes', 'Done: your wording, 13 J1 ticks, new J2 screen, cladding, noisy location'],
+    ['18', 'Editor asks for a new link after a couple of hours', 'Yes', 'Done: the session now moves forward while you work'],
+    ['19', 'After several edits the Word file stops syncing, the PDF still does', 'Probable', 'Cause found and fixed: both files are now uploaded'],
+    ['20', 'Phrase portal: some edits record but the report prints old text; wrong spaces and words', 'Yes', 'Done: unused sentences are marked in the portal, 3 edits carried to the sentence the app prints, typos fixed (Appendix A)'],
+], [0.9, 5.8, 2.7, 7.6], size=9.5)
+
+heading('What we need from you', size=12, before=6)
+bullets([
+    'Mail from the server (point 3): a real sender address (for example noreply@francisblackstonesurveyors.com) and the login of a mail account or mail service that may send for it. '
+    'Without it the app now says "the e-mail could not be sent" instead of "sent". Details in point 3.',
+    'Your answers to the six questions in section 5. Where you say nothing we keep what we did.',
+    'After we tell you it is live: install version 27 on every phone.',
+])
+
+# ------------------------------------------------------------------ cover, maps, mail
+heading('2. The app and the report')
+
+heading('Point 1: the blue banner on the cover', size=12, before=8)
+para('"Remove the blue banner." The cover title block no longer has the blue box; the text is dark on the white page, in the PDF and in the Word report. The logo is kept and is a little larger.', keep=True)
+figures([(report_crop(rp('p01.png'), 0.0, 0.5), 'Real PDF: cover'), (rp('w01.png'), 'Real Word report: cover')], width=7.6)
+
+heading('Point 2: Google Maps in the booking', size=12, before=8)
+para('The booking showed the address and the postcode and nothing could be tapped. Booking Details now has an "Open in Google Maps" button; it opens the address (with the postcode) in the Maps app or in the browser.', keep=True)
+figures([(pr('M01_booking_open_in_google_maps.png'), 'Booking Details: Open in Google Maps')], width=5.0)
+
+heading('Points 3 and 19: sending the report, and the Word file', size=12, before=8)
+para('What we found, three separate causes:', keep=True)
+bullets([
+    'The server had no mail login. Its mail setting points to the server itself with no user name and password, so every mail (4 report mails and 21 booking mails so far) was written to a log and never left the server, '
+    'while the app still said "sent". That is why the PDF never arrives. We cannot fix this part alone: it needs the sender address and login named under "What we need from you".',
+    'Only the PDF was ever stored as the survey\'s report. The Word file was never uploaded, so the server could not mail it, and after several edits the phone and the cloud disagreed about which Word version was current (your point 19).',
+    'The e-mail screen was written for the PDF only.',
+])
+para('What we changed: the app uploads the PDF and the Word report each time you export. The e-mail screen has a format choice (PDF, Word or both) and the server mails exactly what was asked. '
+     'When the mail cannot be sent, or the Word report was never stored, the answer says so in words instead of "sent".', keep=True)
+para('Checked with the real server code and a stand-in mail server that keeps what it receives: PDF only, Word only and both each arrive with the right attachments; a wrong file is refused; no mail server gives an error, not "sent"; Word asked for but never stored gives a clear message (12 checks).')
+
+heading('Point 18: the editor asking for a new link', size=12, before=8)
+para('The editor used to end exactly 2 hours after the link was opened, however busy you were. Now the 2 hours count from your last action: every read and every save moves the end forward, so a reviewer who keeps working is never thrown out. '
+     'A session nobody uses still ends after 2 hours, and no session lasts longer than 12 hours in all. The link itself (72 hours) is checked as before. '
+     'Checked with server tests (a busy session is carried past the first 2 hours, an unused one ends, a few seconds of activity do not move the end, the 12-hour limit holds).')
+
+# ------------------------------------------------------------------ about property
+heading('3. The Home Survey form and report')
+para('The sentences are the words from your file or the existing approved sentences; where you gave no wording we took the smallest change and ask in section 5.')
+
+heading('Points 4 and 7: No adverse features found, No connected services', size=12, before=8)
+para('Two new ticks, each with your sentence. Environment: "There are no known or apparent adverse features of the location, and I am not aware of any adverse features that will materially affect the subject property." '
+     'Other services: "There are no other services or energy sources connected to the property at the time of my inspection."', keep=True)
+figures([(pr('E01_environment_no_adverse_features.png'), 'Environment: the tick and its sentence'), (pr('E02_other_services_none.png'), 'Other services: the tick and its sentence')], width=5.6)
+
+heading('Points 8 and 9: Parking, Flat information', size=12, before=8)
+para('Parking: before, a kind ticked without "Available", or "Available" without a kind, printed nothing. Now a kind alone is enough: "Parking: The property comes with private parking." The line begins "Parking:" as in your sample (it used to begin "Type:").', keep=True)
+para('Flat information: before, the sentence needed the "Flat information" tick and all four dropdowns. Now each answer you give prints its part (for example floor and storeys: "The property is located on the first floor of a three storey building."), with no tick needed.', keep=True)
+figures([(pr('E03_parking_kind_only.png'), 'Parking: only "private" ticked'), (pr('E04_flat_two_answers_no_tick.png'), 'Flat: two answers, no tick')], width=5.6)
+
+heading('Points 6 and 10: Construction and Grounds', size=12, before=8)
+para('Construction is one continuous paragraph (no more Type:, Roof type:, Roof cover:, External walls: lines); the external and internal walls are one sentence, as in your sample: '
+     '"The external walls are constructed of cavity brick walls, and the internal walls are constructed of solid masonry and timber stud partitions."', keep=True)
+para('Grounds is one block with the fence joined to its garden: "Front garden: ... comprising paving. The property boundaries are formed by timber fencing sections." '
+     'We also found and fixed a wrong word: the Front garden sentence said "The rear garden is landscaped".', keep=True)
+figures([(report_crop(rp('p03.png')), 'Real PDF, About Property: Flat information, Construction, Grounds, Energy, Local Environment')], width=15.6)
+
+heading('Point 11: Chimney order', size=12, before=8)
+para('The description now says how many stacks and where, then what they are built of and fitted with, in one sentence, then the rest: '
+     '"The property has one stack. The chimney stack is constructed of brick and is fitted with clay pots."', keep=True)
+figures([(report_crop(rp('p04.png')), 'Real PDF, Chimney Stacks')], width=15.6)
+
+heading('Points 5, 13 and 14: Walls and Partitions, Inside Property / Other', size=12, before=8)
+para('Walls and Partitions, Removed Wall: new ticks for "Alteration location" and "Defect location" (lounge, kitchen, bedroom ...). They print "The altered wall is in the lounge and dining room." and "The defect location is in the lounge." '
+     'Before, the "Defects noted" sentence was not printed at all without the typed location, and a typed "the lounge" gave "in the the lounge".', keep=True)
+para('Inside Property / Other: the tick "Property is a flat" now exists on this screen too and prints the management-company paragraph.', keep=True)
+figures([(pr('E05_removed_wall_locations.png'), 'Removed wall: location ticks'), (pr('E06_inside_other_property_is_a_flat.png'), 'Inside / Other: Property is a flat')], width=5.6)
+figures([(report_crop(rp('p06.png')), 'Real PDF, Inside Property: altered wall, defect location, flat paragraph')], width=15.6)
+para('Point 14 (Condition on Inside Property / Other): we did not change it. The screen has Notes, a Condition Rating (1, 2, 3) and General maintenance, and your example sentence is the bathroom one. We need your wording: question 3.', keep=True)
+
+heading('Points 12 and 15: Water Heating', size=12, before=8)
+para('New: "Hot water" availability (available / not available) with the reason ("Not available because ..."), and the tick "Service reports not inspected". '
+     'The general comment of the Water Heating group is printed (it was asked for under a name the phrase bank never had, so it printed nothing).', keep=True)
+figures([(pr('E07_water_heating_availability.png'), 'Water Heating: not available because the boiler was switched off; service reports not inspected')], width=5.6)
+figures([(report_crop(rp('p08.png'), 0.0, 0.62), 'Real PDF, G5 Water Heating')], width=15.6)
+
+# ------------------------------------------------------------------ risks
+heading('Points 16 and 17: Risks, in your wording and in the right order', size=12, before=8)
+para('Order: the report printed J1, J3, J2, J4 because the J2 text was added after J3. It is now J1 Risk To Building, J2 Risk To Grounds, J3 Risk To People, J4 Other.', keep=True)
+para('Wording: your revised Risks paragraphs are now the sentences of the app (the introduction and J1 to J4); where your new wording and an older edit of yours disagreed, your 11 December wording wins. '
+     'Your J1 statements that had no tick are new ticks, one per statement: No movement, Acceptable movement, Significant movement (investigate), No subsidence noted, Subsidence (repair and monitor), Subsidence (investigate), '
+     'No dampness found, Dampness (repair and monitor), Dampness (investigate), No timber decay observed, Timber decay (investigate) and Infestation (woodworm) (each with its list of places) and Trees close to the building. '
+     'J2 is now a screen of its own: Contamination (radon), Contamination (landfill) and Flooding, with Sloping Ground as before; J3 has Confirm external wall cladding; J4 has Noisy Location with the kind (train station, train line, motorway or other, typed). '
+     '"Influencing trees" moved from J2 to J1, as in your text.', keep=True)
+figures([(pr('E08_risks_j1_movement_dampness.png'), 'J1: No Movement, Dampness (repair and monitor)'), (pr('E08b_risks_j1_decay_trees.png'), 'J1: Trees, Timber decay (investigate)')], width=5.6)
+figures([(pr('E09_risks_j2_grounds.png'), 'J2: Contamination, Flooding'), (pr('E10_risks_j3_cladding.png'), 'J3: Confirm External Wall Cladding'), (pr('E11_risks_j4_noisy.png'), 'J4: Noisy Location')], width=5.4)
+figures([(report_crop(rp('p09.png')), 'Real PDF, page 1 of Risks: introduction, J1, J2')], width=15.6)
+figures([(report_crop(rp('p10.png')), 'Real PDF, page 2 of Risks: J2, J3, J4')], width=15.6)
+
+# ------------------------------------------------------------------ web admin
+heading('4. Point 20: the phrase portal')
+para('You wrote that some updates appear to record and the report still prints the old text, and that some sentences came out wrong or with a missing space.', italic=True)
+para('What we found. The portal shows every sentence of the phrase bank, but the app only prints some of them. Of your 437 edited Home Survey sentences, 97 are sentences the app never prints '
+     '(for example the old one-line sentences for Construction and Grounds, replaced earlier by sentences built from the form), so editing them can never change a report. 7 more had a twin sentence that the app does print and that still held the old text. '
+     'Wrong output also came from the sentences themselves, for example "concrete sections sections", "other garden garden", "shared shared", "a adopted", "a undercroft", "an pylons", ".." and double spaces.')
+para('What we changed:', keep=True)
+bullets([
+    'The portal now marks every sentence the app does not print with "Not used by the app" (361 sentences in all). Edit the others.',
+    'Three of your edits that sat on an unused twin were carried to the sentence the app prints. Your edits are never overwritten: a sentence is updated only if you had not changed it.',
+    'The app corrects doubled words, "a" before a vowel (and "an" before a consonant), double full stops and double spaces when it builds a sentence, so a small slip in the portal does not reach the report. '
+    'Four wrong sentences on the live server (the Front garden saying "rear" three times, one double space) are corrected in the same update.',
+])
+para('Appendix A lists the 97 edited sentences that the app never prints, with your text, so you can see which edits had no effect.')
+
+# ------------------------------------------------------------------ questions
+heading('5. Questions (what we did unless you tell us otherwise)')
+table([
+    ['#', 'Point', 'Question'],
+    ['1', '10', 'Grounds: we kept the lines of your sample (Topology, Front garden, Rear garden, Parking) inside one Grounds block. Do you want one single paragraph instead?'],
+    ['2', '6', 'Construction: we joined the external and internal walls in one sentence, as in your sample. Is that what you want everywhere?'],
+    ['3', '14', 'Inside Property / Other: which wording do you want for "Condition"? Your example is the bathroom sentence. Until you tell us we left the screen as it was.'],
+    ['4', '17', 'Risks: Subsidence and Dampness each have a "repair and monitor" and an "investigate" version in your text. We made each version its own tick, so the surveyor picks one. Is that what you want?'],
+    ['5', '10', 'The Front garden sentence said "The rear garden is landscaped"; we changed it to "front". Right?'],
+    ['6', '3', 'Which sender address should the report mails come from, and which mail account or service sends them? We need its login to make the server mail work.'],
+], [1, 1.6, 14.4])
+
+# ------------------------------------------------------------------ evidence
+heading('6. How it was checked')
+table([
+    ['Check', 'Result'],
+    ['Automated checks of the Inspection form and sentences', gate['inspection']],
+    ['Automated checks of the Valuation form and sentences', gate['valuation']],
+    ['Automated checks of the PDF and Word reports', gate['report_export']],
+    ['Every sentence in every combination of ticks (permutation audit) and the phrase-portal checks', gate['audit']],
+    ['All other checks of the app (screens, saving, sync, booking, e-mail sheet)', gate['other']],
+    ['Server tests (mail, Word upload, editor session)', '634 pass'],
+    ['The real app in a browser, every new screen of this report on the final build', '19 checks pass; pictures above'],
+    ['The real PDF and Word reports from one survey with every changed screen filled in', 'Pages looked at one by one; the Word file reads the same as the PDF'],
+    ['Sending the report from the real server code: PDF, Word, both, wrong file, no mail server', '12 checks pass'],
+    ['The live form and phrase bank', 'Dumped and compared: your 88 label edits of the form are inside the new version; the update adds 26 sentences, changes 13 that you had not edited, '
+     'keeps every sentence you edited (4 are replaced by your 11 December wording), corrects 4 typos and carries 3 edits'],
+], [8.5, 8.5])
+heading('What we could not check', size=12, before=6)
+bullets([
+    'The app on a real phone: we have no phone here. The pictures are the real app in a browser. Please try version 27 on a phone and tell us what you see.',
+    'A real e-mail delivery: until the server has a sender and login (see "What we need from you") a real mail cannot leave it. We proved the part we control with a stand-in mail server.',
+    'Point 19 on a phone: we could not make the Word sync fail in our tests. The fix comes from the cause found in the program (the Word file was never stored as the report); if it still goes wrong, tell us the job reference and the time.',
+])
+
+# ------------------------------------------------------------------ appendix
+heading('Appendix A: your edited sentences that the app never prints (97)')
+para('Key = the sentence in the phrase portal. "Your text" = what the portal held on 11 December. Editing these never changes a report; the portal marks them "Not used by the app".', size=9.5)
+dead = json.load(open(os.path.join(HERE, 'edited_dead.json'), encoding='utf-8'))['edited_dead_unused']
+bank = json.load(open(os.path.join(HERE, 'live_insp_bank_now.json'), encoding='utf-8'))
+rows = [['#', 'Key', 'Your text']]
+for i, k in enumerate(dead, 1):
+    txt = ' '.join(re.sub(r'<[^>]+>', ' ', str(bank.get(k, ''))).split())
+    rows.append([str(i), k.replace('}::{', '  /  ').strip('{}'), txt if len(txt) <= 120 else txt[:117] + '...'])
+table(rows, [0.9, 6.2, 9.9], size=8)
+
+doc.save(OUT)
+print('saved', OUT)
