@@ -108,4 +108,33 @@ describe('NotificationEmailService', () => {
       ).rejects.toThrow('DB write failed');
     });
   });
+
+  describe('a server that cannot send mail (client 11 Dec 2026: the report never arrived)', () => {
+    const build = async (env: Record<string, string>) => {
+      const config = { get: jest.fn((key: string) => ({ NOTIFICATION_EMAIL_ENABLED: 'true', SMTP_FROM: 'x@example.com', ...env } as Record<string, string>)[key]) };
+      const module: TestingModule = await Test.createTestingModule({
+        providers: [
+          NotificationEmailService,
+          { provide: PrismaService, useValue: mockPrisma },
+          { provide: ConfigService, useValue: config },
+          { provide: EmailTemplatesService, useValue: { render: async () => ({ subject: 'Inspection Report - x', html: '<p>x</p>', text: 'x' }), sender: async () => ({ from: 'x@example.com' }) } },
+        ],
+      }).compile();
+      return module.get<NotificationEmailService>(NotificationEmailService);
+    };
+
+    it('on a live server without SMTP the report e-mail is NOT claimed as sent', async () => {
+      const live = await build({ NODE_ENV: 'production' });
+      expect(live.canSend).toBe(false);
+      const sent = await live.sendSurveyReportEmail('c@example.com', 'Oak Road', { pdf: Buffer.from('p') }, 'Sam');
+      expect(sent).toBe(false);
+      expect(mockPrisma.notificationEmailLog.create.mock.calls[0][0].data.status).toBe('NOT_SENT');
+    });
+
+    it('a local mail server needs no login; any other host does', async () => {
+      expect((await build({ SMTP_HOST: 'localhost', SMTP_PORT: '25' })).canSend).toBe(true);
+      expect((await build({ SMTP_HOST: 'smtp.example.com' })).canSend).toBe(false);
+      expect((await build({ SMTP_HOST: 'smtp.example.com', SMTP_USER: 'u', SMTP_PASS: 'p' })).canSend).toBe(true);
+    });
+  });
 });

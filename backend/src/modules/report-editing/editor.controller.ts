@@ -40,7 +40,7 @@ export class EditorController {
       secure: this.config.get('NODE_ENV') === 'production',
       sameSite: 'strict',
       path: '/api/v1/editor',
-      expires: s.sessionExpiresAt,
+      expires: s.cookieExpiresAt,
     });
     return { reportId: s.reportId, csrfToken: s.csrfToken, sessionExpiresAt: s.sessionExpiresAt, linkExpiresAt: s.linkExpiresAt };
   }

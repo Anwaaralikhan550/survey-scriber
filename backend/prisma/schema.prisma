@@ -154,6 +154,7 @@ model Survey {
   deletedAt       DateTime?    @map("deleted_at")
   // Report PDF storage path (set when staff exports PDF)
   reportPdfPath   String?      @map("report_pdf_path") @db.VarChar(500)
+  reportDocxPath  String?      @map("report_docx_path") @db.VarChar(500)
   // Date of the visit, from the booking. Null for surveys made without a booking.
   inspectionDate  DateTime?    @map("inspection_date") @db.Date
 

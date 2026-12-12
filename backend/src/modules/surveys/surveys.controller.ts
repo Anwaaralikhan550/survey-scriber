@@ -339,11 +339,44 @@ export class SurveysController {
     return this.surveysService.uploadReportPdf(id, file.buffer, user);
   }
 
+  @Post(':id/report-docx')
+  @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SURVEYOR)
+  @Throttle({ default: { limit: 10, ttl: 60000 } }) // SEC-L8: 10 uploads per minute
+  @UseInterceptors(FileInterceptor('file'))
+  @ApiConsumes('multipart/form-data')
+  @ApiOperation({ summary: 'Upload the Word version of the report for a survey (after staff export)' })
+  @ApiParam({ name: 'id', description: 'Survey UUID' })
+  @ApiResponse({ status: 201, description: 'Report Word file uploaded successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid file or missing Word file' })
+  async uploadReportDocx(
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFile() file: Express.Multer.File,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<{ success: boolean; storagePath: string }> {
+    if (!file) {
+      throw new BadRequestException('Word file is required');
+    }
+    // A .docx is a zip: it starts with "PK\x03\x04" and holds word/document.xml
+    const zipMagic = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
+    if (
+      file.buffer.length < 4 ||
+      !file.buffer.subarray(0, 4).equals(zipMagic) ||
+      !file.buffer.includes(Buffer.from('word/document.xml'))
+    ) {
+      throw new BadRequestException('Invalid Word file: file is not a .docx document');
+    }
+    const maxSize = 50 * 1024 * 1024;
+    if (file.size > maxSize) {
+      throw new BadRequestException('Word file too large. Maximum size: 50MB');
+    }
+    return this.surveysService.uploadReportDocx(id, file.buffer, user);
+  }
+
   @Post(':id/send-report')
   @Roles(UserRole.ADMIN, UserRole.MANAGER, UserRole.SURVEYOR)
   @Throttle({ default: { limit: 5, ttl: 60000 } }) // SEC-L8: 5 emails per minute — prevent email flooding
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Send survey report PDF via email' })
+  @ApiOperation({ summary: 'Send the survey report (PDF, Word or both) via email' })
   @ApiParam({
     name: 'id',
     description: 'Survey UUID',
@@ -368,6 +401,7 @@ export class SurveysController {
       dto.email,
       user,
       this.notificationEmailService,
+      dto.format ?? 'pdf',
     );
   }
 }

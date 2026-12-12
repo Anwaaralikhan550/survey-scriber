@@ -10,6 +10,7 @@ import { ContentValidationError, ReportContent, applyChanges } from './report-co
 import { Errors } from './editing.errors';
 import { newToken, safeEqualHex, sha256 } from './token.util';
 import { invalidateApprovalsAfterChange } from './review-effects';
+import { DEFAULT_IDLE_MINUTES, DEFAULT_MAX_MINUTES, pastHardLimit, slidEnd, startTimes } from './editor-session-timing';
 
 const LOCKED: ReportStatus[] = [ReportStatus.FINALISING, ReportStatus.FINALISED];
 
@@ -35,8 +36,14 @@ export class EditorSessionService {
     private readonly fieldAudit: ReportAuditService,
   ) {}
 
+  /** Minutes without a request after which a session ends (every read and save counts as a request). */
   private get sessionMinutes(): number {
-    return Number(this.config.get('EDITOR_SESSION_MINUTES', 120));
+    return Number(this.config.get('EDITOR_SESSION_MINUTES', DEFAULT_IDLE_MINUTES));
+  }
+
+  /** The most a session may last in all, however busy (the link's own 72 hours are checked as before). */
+  private get sessionMaxMinutes(): number {
+    return Number(this.config.get('EDITOR_SESSION_MAX_MINUTES', DEFAULT_MAX_MINUTES));
   }
 
   private log(action: string, reportId: string, req: Request | undefined, metadata: Record<string, unknown>) {
@@ -69,7 +76,7 @@ export class EditorSessionService {
 
     const cookie = newToken();
     const csrf = newToken();
-    const expiresAt = new Date(Math.min(Date.now() + this.sessionMinutes * 60000, link.expiresAt.getTime()));
+    const { expiresAt, cookieExpiresAt } = startTimes(new Date(), link.expiresAt, this.sessionMinutes, this.sessionMaxMinutes);
     const session = await this.prisma.editorSession.create({
       data: { reportId: link.reportId, linkId: link.id, sessionHash: cookie.hash, csrfHash: csrf.hash, expiresAt },
     });
@@ -78,6 +85,7 @@ export class EditorSessionService {
       cookieValue: cookie.raw,
       csrfToken: csrf.raw,
       sessionExpiresAt: session.expiresAt,
+      cookieExpiresAt,
       linkExpiresAt: link.expiresAt,
       reportId: link.reportId,
     };
@@ -98,7 +106,8 @@ export class EditorSessionService {
       // Finalising ends every link on purpose: say that, not that the link was cancelled.
       throw LOCKED.includes(session.report.status) ? Errors.finalised() : Errors.linkRevoked();
     }
-    if (session.revokedAt || session.expiresAt <= new Date()) throw Errors.linkInvalid();
+    const now = new Date();
+    if (session.revokedAt || session.expiresAt <= now || pastHardLimit(now, session.createdAt, this.sessionMaxMinutes)) throw Errors.linkInvalid();
     const { link, report } = session;
     if (link.status !== EditLinkStatus.ACTIVE && link.status !== EditLinkStatus.EXPIRED) throw Errors.linkRevoked();
 
@@ -108,8 +117,10 @@ export class EditorSessionService {
     if (readOnlyReason === 'LINK_EXPIRED' && link.status === EditLinkStatus.ACTIVE) {
       await this.prisma.editLink.update({ where: { id: link.id }, data: { status: EditLinkStatus.EXPIRED, endedAt: new Date() } });
     }
-    await this.prisma.editorSession.update({ where: { id: session.id }, data: { lastSeenAt: new Date() } });
-    return { session, link, report, readOnly: readOnlyReason !== undefined, readOnlyReason };
+    // Working keeps the session alive: its end moves forward with every request (client, 11 Dec 2026: "asks for another link").
+    const end = slidEnd(now, session.createdAt, session.expiresAt, this.sessionMinutes, this.sessionMaxMinutes);
+    await this.prisma.editorSession.update({ where: { id: session.id }, data: { lastSeenAt: now, ...(end ? { expiresAt: end } : {}) } });
+    return { session: end ? { ...session, expiresAt: end } : session, link, report, readOnly: readOnlyReason !== undefined, readOnlyReason };
   }
 
   /**

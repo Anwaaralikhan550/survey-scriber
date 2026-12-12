@@ -15,6 +15,12 @@ interface EmailRecipient {
   recipientId?: string;
 }
 
+/** The report files that go with a report e-mail: the PDF, the Word file, or both. */
+export interface SurveyReportFiles {
+  pdf?: Buffer;
+  docx?: Buffer;
+}
+
 @Injectable()
 export class NotificationEmailService {
   private readonly logger = new Logger(NotificationEmailService.name);
@@ -48,12 +54,14 @@ export class NotificationEmailService {
       this.configService.get<string>('FRONTEND_URL') || 'http://localhost:3000';
 
     // Create transporter only if SMTP is configured
-    if (host && user && pass && this.emailEnabled) {
+    // A login is needed for a mail provider; the mail server on this machine (localhost) takes mail from the backend without one.
+    const loopback = host !== undefined && ['localhost', '127.0.0.1', '::1'].includes(host.trim().toLowerCase());
+    if (host && this.emailEnabled && ((user && pass) || loopback)) {
       this.transporter = nodemailer.createTransport({
         host,
         port,
         secure,
-        auth: { user, pass },
+        ...(user && pass ? { auth: { user, pass } } : { tls: { rejectUnauthorized: false } }),
       });
       this.logger.log('Notification email service initialized');
     } else {
@@ -468,10 +476,15 @@ export class NotificationEmailService {
    * @param senderName - Name of the staff member sending the report
    * @returns true if email was sent (or logged in dev mode)
    */
+  /** True when this server can really send mail (SMTP is set up). Without it the e-mails are only logged. */
+  get canSend(): boolean {
+    return this.transporter !== null;
+  }
+
   async sendSurveyReportEmail(
     recipientEmail: string,
     surveyTitle: string,
-    pdfBuffer: Buffer,
+    report: Buffer | SurveyReportFiles,
     senderName: string,
     details: { jobRef?: string | null; surveyType?: string | null } = {},
   ): Promise<boolean> {
@@ -490,25 +503,34 @@ export class NotificationEmailService {
       .replace(/[^a-zA-Z0-9_\- ]/g, '')
       .replace(/\s+/g, '_')
       .substring(0, 80);
-    const filename = `${reportName.replace(/ /g, '_')}_${sanitizedTitle}.pdf`;
+    const baseName = `${reportName.replace(/ /g, '_')}_${sanitizedTitle}`;
+    const files: SurveyReportFiles = Buffer.isBuffer(report) ? { pdf: report } : report;
+    const attachments = [
+      ...(files.pdf ? [{ filename: `${baseName}.pdf`, content: files.pdf, contentType: 'application/pdf' }] : []),
+      ...(files.docx ? [{ filename: `${baseName}.docx`, content: files.docx, contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }] : []),
+    ];
+    const filename = attachments.map((a) => a.filename).join(', ');
 
     if (!this.transporter) {
       this.logger.log(
         `[DEV] Survey report email would be sent to: ${recipientEmail}`,
       );
       this.logger.log(`[DEV] Subject: ${subject}`);
-      this.logger.log(`[DEV] Attachment: ${filename} (${pdfBuffer.length} bytes)`);
+      this.logger.log(`[DEV] Attachment: ${filename}`);
 
+      const production = this.configService.get<string>('NODE_ENV') === 'production';
       await this.prisma.notificationEmailLog.create({
         data: {
           notificationType: 'REPORT_SENT' as NotificationType,
           recipientEmail,
           recipientType: RecipientType.CLIENT,
           subject,
-          status: 'DEV_SKIPPED',
+          status: production ? 'NOT_SENT' : 'DEV_SKIPPED',
+          ...(production ? { errorMessage: 'SMTP is not set up on this server' } : {}),
         },
       });
-      return true;
+      // On a live server nothing was sent: do not tell the phone it was (client, 11 Dec 2026: the report never arrived).
+      return !production;
     }
 
     try {
@@ -518,13 +540,7 @@ export class NotificationEmailService {
         subject,
         html,
         text,
-        attachments: [
-          {
-            filename,
-            content: pdfBuffer,
-            contentType: 'application/pdf',
-          },
-        ],
+        attachments,
       });
 
       this.logger.log(`Survey report email sent to ${recipientEmail} (messageId: ${info.messageId})`);

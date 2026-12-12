@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   ForbiddenException,
+  ServiceUnavailableException,
   BadRequestException,
   ConflictException,
   Inject,
@@ -820,6 +821,24 @@ private mapToResponse(survey: {
     pdfBuffer: Buffer,
     user: AuthenticatedUser,
   ): Promise<{ success: boolean; storagePath: string }> {
+    return this.storeReportFile(surveyId, pdfBuffer, user, 'pdf');
+  }
+
+  /** The Word version of the report, kept next to the PDF so the server can e-mail either (client, 11 Dec 2026). */
+  async uploadReportDocx(
+    surveyId: string,
+    docxBuffer: Buffer,
+    user: AuthenticatedUser,
+  ): Promise<{ success: boolean; storagePath: string }> {
+    return this.storeReportFile(surveyId, docxBuffer, user, 'docx');
+  }
+
+  private async storeReportFile(
+    surveyId: string,
+    buffer: Buffer,
+    user: AuthenticatedUser,
+    kind: 'pdf' | 'docx',
+  ): Promise<{ success: boolean; storagePath: string }> {
     // Verify survey exists and user has access
     const survey = await this.prisma.survey.findUnique({
       where: { id: surveyId },
@@ -839,15 +858,15 @@ private mapToResponse(survey: {
     const isSoftDeleted = survey.deletedAt !== null;
     if (isSoftDeleted) {
       this.logger.warn(
-        `Uploading report PDF for soft-deleted survey ${surveyId} by user ${user.id}`,
+        `Uploading report ${kind.toUpperCase()} for soft-deleted survey ${surveyId} by user ${user.id}`,
       );
     }
 
     // Validate survey status - only allow PDF upload for completed/reviewed/approved surveys
     if (!this.ALLOWED_PDF_UPLOAD_STATES.includes(survey.status)) {
       throw new BadRequestException(
-        `Cannot upload PDF report for survey in ${survey.status} status. ` +
-        `PDF upload is only allowed for surveys in: ${this.ALLOWED_PDF_UPLOAD_STATES.join(', ')}`,
+        `Cannot upload ${kind.toUpperCase()} report for survey in ${survey.status} status. ` +
+        `${kind.toUpperCase()} upload is only allowed for surveys in: ${this.ALLOWED_PDF_UPLOAD_STATES.join(', ')}`,
       );
     }
 
@@ -859,17 +878,17 @@ private mapToResponse(survey: {
     const storagePath = await this.storageService.store(
       `reports/${surveyId}`,
       fileId,
-      pdfBuffer,
-      'pdf',
+      buffer,
+      kind,
     );
 
     // Update survey with the PDF path
     await this.prisma.survey.update({
       where: { id: surveyId },
-      data: { reportPdfPath: storagePath },
+      data: kind === 'pdf' ? { reportPdfPath: storagePath } : { reportDocxPath: storagePath },
     });
 
-    this.logger.log(`Report PDF uploaded for survey ${surveyId}: ${storagePath}`);
+    this.logger.log(`Report ${kind.toUpperCase()} uploaded for survey ${surveyId}: ${storagePath}`);
 
     // Audit log
     await this.auditService.log({
@@ -878,7 +897,7 @@ private mapToResponse(survey: {
       action: AuditActions.REPORT_PDF_UPLOADED,
       entityType: AuditEntityType.REPORT_PDF,
       entityId: surveyId,
-      metadata: { storagePath },
+      metadata: { storagePath, format: kind },
     });
 
     return { success: true, storagePath };
@@ -915,12 +934,15 @@ private mapToResponse(survey: {
       sendSurveyReportEmail: (
         email: string,
         title: string,
-        pdf: Buffer,
+        files: { pdf?: Buffer; docx?: Buffer },
         sender: string,
         details?: { jobRef?: string | null; surveyType?: string | null },
       ) => Promise<boolean>;
+      /** false when the server has no way to send mail (SMTP not set up). */
+      canSend?: boolean;
     },
-  ): Promise<{ success: boolean; message: string; recipientEmail: string }> {
+    format: 'pdf' | 'docx' | 'both' = 'pdf',
+  ): Promise<{ success: boolean; message: string; recipientEmail: string; sent: string[] }> {
     // Verify survey exists and user has access
     const survey = await this.prisma.survey.findUnique({
       where: { id: surveyId },
@@ -931,6 +953,7 @@ private mapToResponse(survey: {
         jobRef: true,
         type: true,
         reportPdfPath: true,
+        reportDocxPath: true,
         deletedAt: true,
         status: true,
       },
@@ -944,19 +967,33 @@ private mapToResponse(survey: {
       throw new ForbiddenException('Access denied to this survey');
     }
 
-    if (!survey.reportPdfPath) {
+    const wantPdf = format !== 'docx';
+    const wantDocx = format !== 'pdf';
+    if (wantDocx && !survey.reportDocxPath) {
+      throw new BadRequestException(
+        'No Word report is stored for this survey. Please export the report as Word on the phone first.',
+      );
+    }
+    if (emailService.canSend === false) {
+      throw new ServiceUnavailableException(
+        'This server cannot send e-mail yet (no mail server is set up), so the report was not sent. Please tell your administrator.',
+      );
+    }
+
+    if (wantPdf && !survey.reportPdfPath) {
       throw new BadRequestException(
         'No PDF report available for this survey. Please generate and upload the report first.',
       );
     }
 
-    // Retrieve the PDF from storage
-    let pdfBuffer: Buffer;
+    // Retrieve the chosen files from storage
+    const files: { pdf?: Buffer; docx?: Buffer } = {};
     try {
-      pdfBuffer = await this.storageService.retrieve(survey.reportPdfPath);
+      if (wantPdf) files.pdf = await this.storageService.retrieve(survey.reportPdfPath as string);
+      if (wantDocx) files.docx = await this.storageService.retrieve(survey.reportDocxPath as string);
     } catch {
       throw new BadRequestException(
-        'PDF report file could not be retrieved. Please regenerate and upload the report.',
+        'The report file could not be retrieved. Please export the report again.',
       );
     }
 
@@ -969,7 +1006,7 @@ private mapToResponse(survey: {
     const sent = await emailService.sendSurveyReportEmail(
       recipientEmail,
       survey.title,
-      pdfBuffer,
+      files,
       senderName,
       { jobRef: survey.jobRef, surveyType: survey.type },
     );
@@ -987,7 +1024,7 @@ private mapToResponse(survey: {
       action: AuditActions.REPORT_EMAIL_SENT,
       entityType: AuditEntityType.REPORT_PDF,
       entityId: surveyId,
-      metadata: { recipientEmail, surveyTitle: survey.title },
+      metadata: { recipientEmail, surveyTitle: survey.title, format },
     });
 
     this.logger.log(
@@ -998,6 +1035,7 @@ private mapToResponse(survey: {
       success: true,
       message: `Report sent to ${recipientEmail}`,
       recipientEmail,
+      sent: [...(files.pdf ? ['pdf'] : []), ...(files.docx ? ['docx'] : [])],
     };
   }
 }

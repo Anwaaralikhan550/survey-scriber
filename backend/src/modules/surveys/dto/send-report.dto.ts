@@ -1,4 +1,4 @@
-import { IsEmail, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEmail, IsIn, IsOptional, MaxLength } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SendReportDto {
@@ -11,13 +11,14 @@ export class SendReportDto {
   email: string;
 
   @ApiPropertyOptional({
-    description: 'Report format (currently only pdf supported)',
-    example: 'pdf',
+    description: 'What to send: the PDF, the Word file, or both',
+    example: 'both',
+    enum: ['pdf', 'docx', 'both'],
     default: 'pdf',
   })
   @IsOptional()
-  @IsString()
-  format?: string;
+  @IsIn(['pdf', 'docx', 'both'])
+  format?: 'pdf' | 'docx' | 'both';
 }
 
 export class SendReportResponseDto {
@@ -29,4 +30,7 @@ export class SendReportResponseDto {
 
   @ApiProperty({ example: 'client@example.com' })
   recipientEmail: string;
+
+  @ApiProperty({ example: ['pdf', 'docx'], description: 'The files that were sent' })
+  sent: string[];
 }

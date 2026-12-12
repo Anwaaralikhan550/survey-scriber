@@ -225,7 +225,7 @@ export class ReportRetentionService {
   private async processItem(item: { id: string; reportId: string; attempts: number }, now: Date, policy: RetentionPolicy, summary: RunSummary): Promise<void> {
     const report = await this.prisma.report.findUnique({
       where: { id: item.reportId },
-      select: { id: true, surveyId: true, status: true, updatedAt: true, finalisedAt: true, restoredAt: true, survey: { select: { title: true, reportPdfPath: true } }, retention: { select: { graceUntil: true } } },
+      select: { id: true, surveyId: true, status: true, updatedAt: true, finalisedAt: true, restoredAt: true, survey: { select: { title: true, reportPdfPath: true, reportDocxPath: true } }, retention: { select: { graceUntil: true } } },
     });
     if (!report) {
       await this.prisma.reportDeletion.update({ where: { id: item.id }, data: { status: 'DONE', purgedAt: now } });
@@ -241,7 +241,7 @@ export class ReportRetentionService {
       return;
     }
     try {
-      const files = await this.deleteFiles(report.surveyId, report.survey.reportPdfPath);
+      const files = await this.deleteFiles(report.surveyId, report.survey.reportPdfPath, report.survey.reportDocxPath);
       const owner = (await this.prisma.report.findUniqueOrThrow({ where: { id: report.id }, select: { ownerUserId: true } })).ownerUserId;
       await this.prisma.$transaction([
         this.prisma.survey.delete({ where: { id: report.surveyId } }), // the report and everything under it go with it
@@ -270,11 +270,11 @@ export class ReportRetentionService {
   }
 
   /** Files first (spec 15.3 and the job order): each tracked file, then the report's directories, so nothing stray stays behind. */
-  private async deleteFiles(surveyId: string, reportPdfPath: string | null): Promise<number> {
+  private async deleteFiles(surveyId: string, reportPdfPath: string | null, reportDocxPath: string | null = null): Promise<number> {
     const media = await this.prisma.media.findMany({ where: { surveyId }, select: { storagePath: true } });
     const documents = await this.prisma.reportFile.findMany({ where: { reportId: surveyId }, select: { storagePath: true } });
     let deleted = 0;
-    for (const p of [...media.map((m) => m.storagePath), ...documents.map((d) => d.storagePath), ...(reportPdfPath ? [reportPdfPath] : [])]) {
+    for (const p of [...media.map((m) => m.storagePath), ...documents.map((d) => d.storagePath), ...(reportPdfPath ? [reportPdfPath] : []), ...(reportDocxPath ? [reportDocxPath] : [])]) {
       if (await this.storage.delete(p)) deleted++;
     }
     deleted += await this.storage.deleteDirectory(surveyId);
