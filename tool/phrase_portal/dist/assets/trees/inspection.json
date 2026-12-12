@@ -28,17 +28,17 @@
             },
             {
               "id": "a2t_semi_detached",
-              "label": "semi-detached",
+              "label": "semi-detached house",
               "type": "checkbox"
             },
             {
               "id": "a2t_end_of_terrace",
-              "label": "end-of-terrace",
+              "label": "end-of-terrace house",
               "type": "checkbox"
             },
             {
               "id": "a2t_mid_terrace",
-              "label": "mid-terrace",
+              "label": "mid-terrace house",
               "type": "checkbox"
             },
             {
@@ -704,7 +704,7 @@
             },
             {
               "id": "a3_int_walls_0_timber_stud_partitions",
-              "label": "timber stud partitions",
+              "label": "stud partition",
               "type": "checkbox"
             },
             {
@@ -1301,12 +1301,12 @@
             },
             {
               "id": "a3_windows_1_single",
-              "label": "single",
+              "label": "single glazing",
               "type": "checkbox"
             },
             {
               "id": "a3_windows_1_double",
-              "label": "double",
+              "label": "double glazing",
               "type": "checkbox"
             },
             {
@@ -1478,6 +1478,11 @@
               "type": "checkbox"
             },
             {
+              "id": "a3_os_none",
+              "label": "No connected services",
+              "type": "checkbox"
+            },
+            {
               "id": "label_a3_services",
               "label": "Renewable energy installations",
               "type": "label"
@@ -1519,7 +1524,7 @@
         },
 {
           "id": "activity_property_location",
-          "title": "Property Location density",
+          "title": "Property Location",
           "type": "screen",
           "parentId": null,
           "order": 22,
@@ -1582,11 +1587,125 @@
           ]
         },
         {
+          "id": "activity_property_private_road",
+          "title": "Road",
+          "type": "screen",
+          "parentId": null,
+          "order": 24,
+          "fields": [
+            {
+              "id": "cb_a4_road",
+              "label": "Road",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_a4_road_kind",
+              "label": "Located on a",
+              "type": "label"
+            },
+            {
+              "id": "a4_road_0_adopted_public_road",
+              "label": "adopted public road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_private_road",
+              "label": "private road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_cul_de_sac",
+              "label": "cul-de-sac",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_unmade_road",
+              "label": "unmade road",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_road_0_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "a4_road_0_other",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            }
+          ]
+        },
+        {
+          "id": "activity_property_is_noisy_area",
+          "title": "Noisy Area",
+          "type": "screen",
+          "parentId": null,
+          "order": 26,
+          "fields": [
+            {
+              "id": "cb_a4_noise",
+              "label": "Noise",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_a4_noise_sources",
+              "label": "Close to",
+              "type": "label"
+            },
+            {
+              "id": "a4_noise_0_train_lines_or_a_station",
+              "label": "train lines or a station",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_major_roads",
+              "label": "major roads",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_commercial_premises",
+              "label": "commercial premises",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_industrial_premises",
+              "label": "industrial premises",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_public_open_space",
+              "label": "public open space",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_schools",
+              "label": "schools",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "a4_noise_0_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "a4_noise_0_other",
+              "conditionalValue": "true",
+              "conditionalMode": "show"
+            }
+          ]
+        },
+        {
           "id": "activity_property_facelities",
           "title": "Facilities",
           "type": "screen",
           "parentId": null,
-          "order": 24,
+          "order": 28,
           "fields": [
             {
               "id": "cb_a4_facilities",
@@ -1653,7 +1772,7 @@
           "title": "Local Environment",
           "type": "screen",
           "parentId": null,
-          "order": 26,
+          "order": 30,
           "fields": [
             {
               "id": "cb_a4_lenv",
@@ -1666,38 +1785,13 @@
               "type": "label"
             },
             {
+              "id": "a4_lenv_0_none",
+              "label": "No adverse features found",
+              "type": "checkbox"
+            },
+            {
               "id": "a4_lenv_0_susceptible_to_flooding",
               "label": "Susceptible to flooding",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_railway_line",
-              "label": "Railway line",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_busy_road",
-              "label": "Busy road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_commercial_premises",
-              "label": "Commercial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_industrial_premises",
-              "label": "Industrial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_public_house",
-              "label": "Public house",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_lenv_0_school",
-              "label": "School",
               "type": "checkbox"
             },
             {
@@ -1730,120 +1824,6 @@
               "label": "Other",
               "type": "text",
               "conditionalOn": "a4_lenv_0_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_private_road",
-          "title": "Road",
-          "type": "screen",
-          "parentId": null,
-          "order": 28,
-          "fields": [
-            {
-              "id": "cb_a4_road",
-              "label": "Road",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a4_road_kind",
-              "label": "Located on a",
-              "type": "label"
-            },
-            {
-              "id": "a4_road_0_adopted_public_road",
-              "label": "adopted public road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_private_road",
-              "label": "private road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_cul_de_sac",
-              "label": "cul-de-sac",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_unmade_road",
-              "label": "unmade road",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_road_0_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a4_road_0_other",
-              "conditionalValue": "true",
-              "conditionalMode": "show"
-            }
-          ]
-        },
-        {
-          "id": "activity_property_is_noisy_area",
-          "title": "Noisy Area",
-          "type": "screen",
-          "parentId": null,
-          "order": 30,
-          "fields": [
-            {
-              "id": "cb_a4_noise",
-              "label": "Noise",
-              "type": "checkbox"
-            },
-            {
-              "id": "label_a4_noise_sources",
-              "label": "Close to",
-              "type": "label"
-            },
-            {
-              "id": "a4_noise_0_train_lines_or_a_station",
-              "label": "train lines or a station",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_major_roads",
-              "label": "major roads",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_commercial_premises",
-              "label": "commercial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_industrial_premises",
-              "label": "industrial premises",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_public_open_space",
-              "label": "public open space",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_schools",
-              "label": "schools",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_other",
-              "label": "Other",
-              "type": "checkbox"
-            },
-            {
-              "id": "a4_noise_0_other_text",
-              "label": "Other",
-              "type": "text",
-              "conditionalOn": "a4_noise_0_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
             }
@@ -1939,27 +1919,27 @@
             },
             {
               "id": "h1d_an_attached",
-              "label": "an attached",
+              "label": "a semi-detached garage",
               "type": "checkbox"
             },
             {
               "id": "h1d_a_detached",
-              "label": "a detached",
+              "label": "a detached garage",
               "type": "checkbox"
             },
             {
               "id": "h1d_an_integral",
-              "label": "an integral",
+              "label": "an integral garage",
               "type": "checkbox"
             },
             {
               "id": "h1d_garage",
-              "label": "garage",
+              "label": "a garage",
               "type": "checkbox"
             },
             {
               "id": "h1d_undercroft",
-              "label": "undercroft",
+              "label": "an undercroft",
               "type": "checkbox"
             },
             {
@@ -1987,32 +1967,32 @@
             },
             {
               "id": "h1w_single_skin_brick",
-              "label": "single skin brick",
+              "label": "single skin brick walls",
               "type": "checkbox"
             },
             {
               "id": "h1w_cavity_brick",
-              "label": "cavity brick",
+              "label": "cavity brick walls",
               "type": "checkbox"
             },
             {
               "id": "h1w_block",
-              "label": "block",
+              "label": "block walls",
               "type": "checkbox"
             },
             {
               "id": "h1w_prefabricated_concrete",
-              "label": "prefabricated concrete",
+              "label": "prefabricated concrete walls",
               "type": "checkbox"
             },
             {
               "id": "h1w_timber_frame",
-              "label": "timber frame",
+              "label": "timber frame walls",
               "type": "checkbox"
             },
             {
               "id": "h1w_steel_frame",
-              "label": "steel frame",
+              "label": "steel frame walls",
               "type": "checkbox"
             },
             {
@@ -2088,7 +2068,7 @@
             },
             {
               "id": "h1rc_felt_sheets",
-              "label": "felt sheets",
+              "label": "felt sheet",
               "type": "checkbox"
             },
             {
@@ -2156,7 +2136,7 @@
             },
             {
               "id": "h1f_stone",
-              "label": "stone",
+              "label": "paving stones",
               "type": "checkbox"
             },
             {
@@ -2184,27 +2164,27 @@
             },
             {
               "id": "h1do_manually",
-              "label": "manually",
+              "label": "a manually operated door",
               "type": "checkbox"
             },
             {
               "id": "h1do_electrically_operated_up_and_over",
-              "label": "electrically operated up-and-over",
+              "label": "an electrically operated up-and-over door",
               "type": "checkbox"
             },
             {
               "id": "h1do_roller_shutter",
-              "label": "roller shutter",
+              "label": "a roller shutter door",
               "type": "checkbox"
             },
             {
               "id": "h1do_side_hinged_door",
-              "label": "side-hinged door",
+              "label": "a side-hinged door",
               "type": "checkbox"
             },
             {
               "id": "h1do_rear_or_side_door",
-              "label": "rear or side door",
+              "label": "a rear or side door",
               "type": "checkbox"
             },
             {
@@ -2377,7 +2357,7 @@
             },
             {
               "id": "h1mi_cracked_walls",
-              "label": "cracked walls",
+              "label": "cracked wall(s)",
               "type": "checkbox"
             },
             {
@@ -2392,12 +2372,12 @@
             },
             {
               "id": "h1mi_a_cracked_floor",
-              "label": "a cracked floor",
+              "label": "cracked floor",
               "type": "checkbox"
             },
             {
               "id": "h1mi_damaged_door_s",
-              "label": "damaged door",
+              "label": "a damaged door(s)",
               "type": "checkbox"
             },
             {
@@ -2425,17 +2405,17 @@
             },
             {
               "id": "h1si_a_badly_leaking_roof",
-              "label": "a badly leaking roof",
+              "label": "leaking roof",
               "type": "checkbox"
             },
             {
               "id": "h1si_badly_cracked_or_unstable_walls",
-              "label": "badly cracked or unstable walls",
+              "label": "cracked or unstable walls",
               "type": "checkbox"
             },
             {
               "id": "h1si_beetle_infestation",
-              "label": "beetle infestation",
+              "label": "beetle infested element",
               "type": "checkbox"
             },
             {
@@ -2445,12 +2425,12 @@
             },
             {
               "id": "h1si_a_badly_cracked_floor",
-              "label": "a badly cracked floor",
+              "label": "cracked floor",
               "type": "checkbox"
             },
             {
               "id": "h1si_door_s_in_disrepair",
-              "label": "door in disrepair",
+              "label": "damaged door(s)",
               "type": "checkbox"
             },
             {
@@ -3208,27 +3188,27 @@
             },
             {
               "id": "h2_shared_areas_0_shared_driveway",
-              "label": "shared driveway",
+              "label": "driveway",
               "type": "checkbox"
             },
             {
               "id": "h2_shared_areas_0_shared_garden",
-              "label": "shared garden",
+              "label": "garden",
               "type": "checkbox"
             },
             {
               "id": "h2_shared_areas_0_communal_parking",
-              "label": "communal parking",
+              "label": "parking",
               "type": "checkbox"
             },
             {
               "id": "h2_shared_areas_0_communal_gardens",
-              "label": "communal gardens",
+              "label": "bicycle rack or storage",
               "type": "checkbox"
             },
             {
               "id": "h2_shared_areas_0_shared_pathways",
-              "label": "shared pathways",
+              "label": "pathways",
               "type": "checkbox"
             },
             {
@@ -3811,12 +3791,12 @@
             },
             {
               "id": "h3f_river",
-              "label": "river",
+              "label": "a river",
               "type": "checkbox"
             },
             {
               "id": "h3f_canal",
-              "label": "canal",
+              "label": "a canal",
               "type": "checkbox"
             },
             {
@@ -3831,7 +3811,7 @@
             },
             {
               "id": "h3f_reservoir",
-              "label": "reservoir",
+              "label": "a reservoir",
               "type": "checkbox"
             }
           ]
@@ -6193,12 +6173,12 @@
             },
             {
               "id": "cb_dr_chamber",
-              "label": "Inspection chamber is inspected",
+              "label": "Chamber inspection",
               "type": "checkbox"
             },
             {
               "id": "label_drain_chamber_finding",
-              "label": "Chamber finding",
+              "label": "Chamber condition",
               "type": "label"
             },
             {
@@ -6208,7 +6188,7 @@
             },
             {
               "id": "g6cf_recent_blockage",
-              "label": "recent blockage",
+              "label": "a recent blockage",
               "type": "checkbox"
             },
             {
@@ -6279,7 +6259,7 @@
             },
             {
               "id": "label_drain_svp_material",
-              "label": "Constructed of",
+              "label": "Soil and vent type",
               "type": "label"
             },
             {
@@ -6317,7 +6297,7 @@
             },
             {
               "id": "label_drain_svp_visible_in",
-              "label": "Sections visible in the",
+              "label": "Visible internally",
               "type": "label"
             },
             {
@@ -6411,7 +6391,7 @@
             },
             {
               "id": "g7s_parking_areas",
-              "label": "parking areas",
+              "label": "parking",
               "type": "checkbox"
             },
             {
@@ -7521,6 +7501,47 @@
               "id": "cb_wh_point_of_use",
               "label": "Point-of-use",
               "type": "checkbox"
+            },
+            {
+              "id": "label_g5_availability",
+              "label": "Hot water availability",
+              "type": "label"
+            },
+            {
+              "id": "actv_g5_availability",
+              "label": "Hot water",
+              "type": "dropdown",
+              "options": [
+                "Available",
+                "Not available"
+              ]
+            },
+            {
+              "id": "actv_g5_unavailable_reason",
+              "label": "Not available because",
+              "type": "dropdown",
+              "options": [
+                "the boiler was not on",
+                "the boiler was switched off",
+                "the electric immersion was switched off",
+                "the system was switched off",
+                "the system or boiler was faulty",
+                "Other"
+              ],
+              "conditionalOn": "actv_g5_availability=Not available",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "actv_g5_unavailable_reason_other_text",
+              "label": "Other reason",
+              "type": "text",
+              "conditionalOn": "actv_g5_unavailable_reason=Other",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "cb_wh_service_reports",
+              "label": "Service reports not inspected",
+              "type": "checkbox"
             }
           ]
         },
@@ -8079,32 +8100,32 @@
             },
             {
               "id": "label_f0_rnfi_reasons",
-              "label": "Because of",
+              "label": "Because",
               "type": "label"
             },
             {
               "id": "f0r_limited_roof_height_the_floor_was_not_safe_to_walk_on",
-              "label": "limited roof height; the floor was not safe to walk on",
+              "label": "of limited roof height",
               "type": "checkbox"
             },
             {
               "id": "f0r_floor_was_boarded",
-              "label": "floor was boarded",
+              "label": "the floor was boarded",
               "type": "checkbox"
             },
             {
               "id": "f0r_excessive_storage",
-              "label": "excessive storage",
+              "label": "of excessive storage",
               "type": "checkbox"
             },
             {
               "id": "f0r_insulation",
-              "label": "insulation",
+              "label": "the floor was not safe to walk on",
               "type": "checkbox"
             },
             {
               "id": "f0r_underlining",
-              "label": "underlining",
+              "label": "of concealed timbers",
               "type": "checkbox"
             },
             {
@@ -8214,7 +8235,7 @@
             },
             {
               "id": "f6wt_laminate_particle_board",
-              "label": "laminate particle board",
+              "label": "laminated timber",
               "type": "checkbox"
             },
             {
@@ -8244,7 +8265,7 @@
             },
             {
               "id": "f6wt_compressed_composite",
-              "label": "compressed composite",
+              "label": "composite",
               "type": "checkbox"
             },
             {
@@ -8535,17 +8556,17 @@
             },
             {
               "id": "f2m_plaster",
-              "label": "plaster",
-              "type": "checkbox"
-            },
-            {
-              "id": "f2m_plasterboard",
               "label": "plasterboard",
               "type": "checkbox"
             },
             {
-              "id": "f2m_lath_and_plaster",
+              "id": "f2m_plasterboard",
               "label": "lath and plaster",
+              "type": "checkbox"
+            },
+            {
+              "id": "f2m_lath_and_plaster",
+              "label": "concrete",
               "type": "checkbox"
             },
             {
@@ -8652,7 +8673,7 @@
             },
             {
               "id": "f3m_timber_stud_partitions",
-              "label": "timber stud partitions",
+              "label": "stud partition",
               "type": "checkbox"
             },
             {
@@ -8685,32 +8706,32 @@
             },
             {
               "id": "f3f_paint",
-              "label": "paint",
+              "label": "painted",
               "type": "checkbox"
             },
             {
               "id": "f3f_plaster",
-              "label": "plaster",
+              "label": "rendered",
               "type": "checkbox"
             },
             {
               "id": "f3f_wallpaper",
-              "label": "wallpaper",
+              "label": "wallpapered",
               "type": "checkbox"
             },
             {
               "id": "f3f_tiling",
-              "label": "tiling",
+              "label": "tiled",
               "type": "checkbox"
             },
             {
               "id": "f3f_timber_panelling",
-              "label": "timber panelling",
+              "label": "timber panelled",
               "type": "checkbox"
             },
             {
               "id": "f3f_textured_coating",
-              "label": "textured coating",
+              "label": "texture/artex coated",
               "type": "checkbox"
             },
             {
@@ -9468,7 +9489,7 @@
             },
             {
               "id": "f9c_staircases",
-              "label": "staircases",
+              "label": "staircase",
               "type": "checkbox"
             },
             {
@@ -12108,7 +12129,7 @@
             },
             {
               "id": "f1n_limited_roof_height",
-              "label": "limited roof height",
+              "label": "of limited roof height",
               "type": "checkbox"
             },
             {
@@ -12118,22 +12139,22 @@
             },
             {
               "id": "f1n_floor_was_boarded",
-              "label": "floor was boarded",
+              "label": "the floor was boarded",
               "type": "checkbox"
             },
             {
               "id": "f1n_excessive_storage",
-              "label": "excessive storage",
+              "label": "of excessive storage",
               "type": "checkbox"
             },
             {
               "id": "f1n_insulation",
-              "label": "insulation",
+              "label": "the floor was not safe to walk on",
               "type": "checkbox"
             },
             {
               "id": "f1n_underlining",
-              "label": "underlining",
+              "label": "of concealed timbers",
               "type": "checkbox"
             },
             {
@@ -12215,7 +12236,7 @@
             },
             {
               "id": "cb_tank_leaking",
-              "label": "Leaking",
+              "label": "is Leaking",
               "type": "checkbox"
             },
             {
@@ -12240,7 +12261,7 @@
             },
             {
               "id": "f1c_galvanised_metal",
-              "label": "galvanised metal",
+              "label": "galvanised steel",
               "type": "checkbox"
             },
             {
@@ -13172,6 +13193,43 @@
               "type": "checkbox"
             },
             {
+              "id": "label_ia_alteration_location",
+              "label": "Alteration location",
+              "type": "label"
+            },
+            {
+              "id": "f3ia_loc_lounge",
+              "label": "lounge",
+              "type": "checkbox"
+            },
+            {
+              "id": "f3ia_loc_dining_room",
+              "label": "dining room",
+              "type": "checkbox"
+            },
+            {
+              "id": "f3ia_loc_bedroom",
+              "label": "bedroom",
+              "type": "checkbox"
+            },
+            {
+              "id": "f3ia_loc_kitchen",
+              "label": "kitchen",
+              "type": "checkbox"
+            },
+            {
+              "id": "f3ia_loc_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "f3ia_loc_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "f3ia_loc_other",
+              "conditionalMode": "show"
+            },
+            {
               "id": "actv_ia_outcome",
               "label": "Condition",
               "type": "dropdown",
@@ -13185,6 +13243,55 @@
               "label": "Opening location",
               "type": "text",
               "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "label_iad_location",
+              "label": "Defect location",
+              "type": "label",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_lounge",
+              "label": "lounge",
+              "type": "checkbox",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_dining_room",
+              "label": "dining room",
+              "type": "checkbox",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_bedroom",
+              "label": "bedroom",
+              "type": "checkbox",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_kitchen",
+              "label": "kitchen",
+              "type": "checkbox",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_other",
+              "label": "Other",
+              "type": "checkbox",
+              "conditionalOn": "actv_ia_outcome=Defects noted",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "f3iad_loc_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "actv_ia_outcome=Defects noted&f3iad_loc_other",
               "conditionalMode": "show"
             },
             {
@@ -13252,27 +13359,27 @@
             },
             {
               "id": "f4dc_floor_timbers",
-              "label": "floor timbers",
+              "label": "to floor timbers",
               "type": "checkbox"
             },
             {
               "id": "f4dc_staircase_timbers",
-              "label": "staircase timbers",
+              "label": "to staircase timbers",
               "type": "checkbox"
             },
             {
               "id": "f4dc_bathroom_floor",
-              "label": "bathroom floor",
+              "label": "in the bathroom floor",
               "type": "checkbox"
             },
             {
               "id": "f4dc_kitchen_floor",
-              "label": "kitchen floor",
+              "label": "in the kitchen floor",
               "type": "checkbox"
             },
             {
               "id": "f4dc_basement_floor_joists",
-              "label": "basement floor joists",
+              "label": "in exposed joists in the basement",
               "type": "checkbox"
             },
             {
@@ -14533,6 +14640,11 @@
               "id": "cb_general_maintenance",
               "label": "General maintenance",
               "type": "checkbox"
+            },
+            {
+              "id": "cb_property_is_flat",
+              "label": "Property is a flat",
+              "type": "checkbox"
             }
           ],
           "inlinePosition": "header"
@@ -15415,6 +15527,173 @@
               "id": "cb_j1_trees",
               "label": "Tree defects",
               "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_no_movement",
+              "label": "No movement",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_acceptable_movement",
+              "label": "Acceptable movement",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_significant_movement",
+              "label": "Significant movement (investigate)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_no_subsidence",
+              "label": "No subsidence noted",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_subsidence_repair",
+              "label": "Subsidence (repair and monitor)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_subsidence_investigate",
+              "label": "Subsidence (investigate)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_no_dampness",
+              "label": "No dampness found",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_damp_repair",
+              "label": "Dampness (repair and monitor)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_damp_investigate",
+              "label": "Dampness (investigate)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_no_timber_decay",
+              "label": "No timber decay observed",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_trees_close",
+              "label": "Trees close to the building",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j1_decay_investigate",
+              "label": "Timber decay (investigate)",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_j1_decay_places",
+              "label": "Decay to",
+              "type": "label"
+            },
+            {
+              "id": "j1_decay_staircase",
+              "label": "staircase timber",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_decay_roof",
+              "label": "roof timber",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_decay_garage",
+              "label": "garage",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_decay_basement",
+              "label": "floor joists in the basement",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_decay_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_decay_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "j1_decay_other",
+              "conditionalMode": "show"
+            },
+            {
+              "id": "cb_j1_infestation",
+              "label": "Infestation (woodworm)",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_j1_woodworm_places",
+              "label": "Woodworm to",
+              "type": "label"
+            },
+            {
+              "id": "j1_woodworm_staircase",
+              "label": "staircase timber",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_roof",
+              "label": "roof timber",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_flooring",
+              "label": "flooring",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_garage",
+              "label": "garage",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_basement",
+              "label": "floor joists in the basement",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_other",
+              "label": "Other",
+              "type": "checkbox"
+            },
+            {
+              "id": "j1_woodworm_other_text",
+              "label": "Other",
+              "type": "text",
+              "conditionalOn": "j1_woodworm_other",
+              "conditionalMode": "show"
+            }
+          ]
+        },
+        {
+          "id": "activity_risks_risk_to_grounds_",
+          "type": "screen",
+          "order": 3,
+          "title": "J2 Risk To Grounds",
+          "fields": [
+            {
+              "id": "cb_j2_contamination_radon",
+              "label": "Contamination (radon)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j2_contamination_landfill",
+              "label": "Contamination (landfill)",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j2_flooding",
+              "label": "Flooding",
+              "type": "checkbox"
             }
           ]
         },
@@ -15423,7 +15702,7 @@
           "title": "J3 Risk To People",
           "type": "screen",
           "parentId": null,
-          "order": 3,
+          "order": 4,
           "fields": [
             {
               "id": "cb_j3_trip",
@@ -15507,6 +15786,11 @@
               "id": "cb_j3_general",
               "label": "General advice",
               "type": "checkbox"
+            },
+            {
+              "id": "cb_j3_cladding",
+              "label": "Confirm external wall cladding",
+              "type": "checkbox"
             }
           ]
         },
@@ -15515,7 +15799,7 @@
           "title": "J4 Other",
           "type": "screen",
           "parentId": null,
-          "order": 4,
+          "order": 5,
           "fields": [
             {
               "id": "cb_airport",
@@ -15536,6 +15820,18 @@
               "id": "cb_motorway",
               "label": "Motorway",
               "type": "checkbox"
+            },
+            {
+              "id": "cb_j4_noisy_other",
+              "label": "Noisy location: other",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_j4_noisy_other_text",
+              "label": "Other noisy location",
+              "type": "text",
+              "conditionalOn": "cb_j4_noisy_other",
+              "conditionalMode": "show"
             },
             {
               "id": "cb_x_j4_none",
@@ -16781,7 +17077,7 @@
             },
             {
               "id": "label_wall_finished",
-              "label": "Wall finished",
+              "label": "Wall finishing",
               "type": "label"
             },
             {
@@ -16791,7 +17087,7 @@
             },
             {
               "id": "wf_rendered_painted",
-              "label": "rendered with painted",
+              "label": "painted",
               "type": "checkbox"
             },
             {
@@ -16801,7 +17097,7 @@
             },
             {
               "id": "wf_mock_tudor",
-              "label": "installed with mock tudor",
+              "label": "installed with mock Tudor effect cladding",
               "type": "checkbox"
             },
             {
@@ -16831,7 +17127,7 @@
             },
             {
               "id": "cb_painted",
-              "label": "Painted walls",
+              "label": "Painted walls Caution",
               "type": "checkbox"
             }
           ]
@@ -17262,7 +17558,7 @@
             },
             {
               "id": "e6do_be_distorted",
-              "label": "be distorted",
+              "label": "are distorted",
               "type": "checkbox"
             },
             {
@@ -18513,7 +18809,7 @@
             },
             {
               "id": "e9ca_parking_areas",
-              "label": "parking areas",
+              "label": "parking",
               "type": "checkbox"
             },
             {
@@ -19806,7 +20102,7 @@
             },
             {
               "id": "rc_pr_copping",
-              "label": "copping",
+              "label": "coping",
               "type": "checkbox"
             },
             {
@@ -20230,7 +20526,7 @@
             },
             {
               "id": "e5sm_brick",
-              "label": "brick",
+              "label": "bricks",
               "type": "checkbox"
             },
             {
@@ -24666,21 +24962,21 @@
             },
             {
               "id": "e4td_cracking",
-              "label": "cracking",
+              "label": "cracked walls",
               "type": "checkbox",
               "conditionalOn": "actv_trees=Tree defects noted",
               "conditionalMode": "show"
             },
             {
               "id": "e4td_distortion",
-              "label": "distortion",
+              "label": "distorted walls",
               "type": "checkbox",
               "conditionalOn": "actv_trees=Tree defects noted",
               "conditionalMode": "show"
             },
             {
               "id": "e4td_heave",
-              "label": "heave",
+              "label": "floor distortion",
               "type": "checkbox",
               "conditionalOn": "actv_trees=Tree defects noted",
               "conditionalMode": "show"

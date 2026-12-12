@@ -149,6 +149,7 @@ code{font-family:var(--mono);font-size:.92em;background:var(--accent-soft);color
 .row .rk{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .rv{font-size:13px;color:var(--soft);margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .row.hidden-row{background:var(--bg)}
+.row.unused-row{opacity:.7}
 .pill.off{background:#eceff3;color:#5b6573;border:1px solid #d5dbe3}
 .row .pill.off{display:inline-block;margin-top:4px;font-size:11px}
 .row.edited .rk::after{content:" ● edited";color:var(--warn);font-family:var(--sans);font-size:11px}
