@@ -78,69 +78,23 @@
    "section": "D",
    "screen": "group_construction_2",
    "phrases": [
-    "Type: The property is believed to be constructed using traditional masonry, solid wall, cavity wall, timber frame, steel frame, concrete wall, precast concrete panels and system-built construction.",
+    "The property is believed to be constructed using traditional masonry, solid wall, cavity wall, timber frame, steel frame, concrete wall, precast concrete panels and system-built construction. The main roof is of pitched, flat and mansard construction formed with traditional cut timber and prefabricated trussed rafters structural members. The roof covering is formed in clay tiles, concrete tiles, natural slates, artificial slates, fibre cement slates, metal sheeting, mineral felt, rubber membrane and single-ply membrane. The external walls are constructed of solid brick, cavity brick, stone, timber frame, steel frame and rendered masonry construction. Internal walls are formed in solid masonry, timber stud partitions and lath and plaster. Floors are of solid concrete, suspended timber and beam and block construction. Windows are fitted with timber, PVCu, aluminium and steel frames incorporating single, double, triple glazing and secondary glazing, where applicable.",
     "Construction has been identified from visible inspection only and has not been confirmed by opening concealed elements.",
     "Modern Building Design: The building is believed to be of a modern design, framed externally with timber, steel, or other materials, but most of the framework is concealed on both sides by cladding. The durability of the structure is dependent upon the care taken during construction. For this reason, I cannot comment on the condition of the concealed structure, given the limited scope and technique of the inspection. Please be aware that any alteration to this type of building will require specialist advice from a qualified person. The exterior of the property must be adequately maintained to prevent water penetration. It is also important to reduce the risk of condensation that might encourage damage or weaken concealed components. When improving insulation, you should ensure that the material used is appropriate. You can only install insulation within the wall cavity with specialist advice.",
-    "Where the property is of concrete or precast concrete panel construction, some lenders may regard this as a non-standard form of construction. As a result, the availability of mortgage finance may be more limited than for traditionally constructed properties, and some lenders may decline to lend altogether. Lending criteria vary between mortgage providers and may depend on the specific construction type, its condition, and whether any approved repair or certification schemes have been carried out. You should make enquiries with your proposed lender or an independent mortgage broker at an early stage to confirm that satisfactory mortgage finance will be available before committing to the purchase.",
-    "Roof type: The main roof is of pitched, flat and mansard construction formed with traditional cut timber and prefabricated trussed rafters structural members.",
-    "Roof cover: The roof covering is formed in clay tiles, concrete tiles, natural slates, artificial slates, fibre cement slates, metal sheeting, mineral felt, rubber membrane and single-ply membrane.",
-    "External walls: The external walls are constructed of solid brick, cavity brick, stone, timber frame, steel frame and rendered masonry construction.",
-    "Internal walls: Internal walls are formed in solid masonry, timber stud partitions and lath and plaster.",
-    "Floors: Floors are of solid concrete, suspended timber and beam and block construction.",
-    "Windows: Windows are fitted with timber, PVCu, aluminium and steel frames incorporating single, double, triple glazing and secondary glazing, where applicable."
+    "Where the property is of concrete or precast concrete panel construction, some lenders may regard this as a non-standard form of construction. As a result, the availability of mortgage finance may be more limited than for traditionally constructed properties, and some lenders may decline to lend altogether. Lending criteria vary between mortgage providers and may depend on the specific construction type, its condition, and whether any approved repair or certification schemes have been carried out. You should make enquiries with your proposed lender or an independent mortgage broker at an early stage to confirm that satisfactory mortgage finance will be available before committing to the purchase."
    ]
   },
   {
    "section": "D",
-   "screen": "activity_topography",
+   "screen": "group_ground_3",
    "phrases": [
-    "Topology: The property occupies level ground."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_front_garden",
-   "phrases": [
-    "Front garden: The front garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding.",
-    "Fencing: The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_rear_garden",
-   "phrases": [
-    "Rear garden: The rear garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding.",
-    "Fencing: The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_other_garden",
-   "phrases": [
-    "Sample detail: The sample detail is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding.",
-    "Fencing: Boundaries are formed by timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_communal_garden",
-   "phrases": [
-    "Communal garden: The communal garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding.",
-    "Fencing: The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_parking__parking",
-   "phrases": [
-    "Type: The property comes with residential, private, allocated, communal, off-street and underground facility parking.",
-    "Paid parking: Pay and display parking operates in the immediate area."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_gated_community",
-   "phrases": [
+    "Topology: The property occupies level ground.",
+    "Front garden: The front garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding. The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings.",
+    "Rear garden: The rear garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding. The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings.",
+    "Sample detail: The sample detail is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding. Boundaries are formed by timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings.",
+    "Communal garden: The communal garden is laid to lawn, artificial lawn, paving, timber decking, gravel, stones and hardstanding. The boundaries are formed of timber fencing, brick wall, block wall, hedging, wire mesh, concrete sections and metal railings.",
+    "Parking: The property comes with residential, private, allocated, communal, off-street and underground facility parking.",
+    "Paid parking: Pay and display parking operates in the immediate area.",
     "Gated: The property is located within a gated development and accessed via security-operated or access-controlled gates."
    ]
   },
@@ -156,7 +110,8 @@
    "screen": "section_d_energy_merged",
    "phrases": [
     "Energy performance: According to the available Energy Performance Certificate: Energy Efficiency Rating: A. Potential Rating: A. This information has not been independently verified.",
-    "Other services: The property is fitted with photovoltaic (solar PV) panels, solar water heating panels, an inverter and battery storage. Where renewable energy systems are present, your legal adviser should confirm ownership, maintenance obligations, guarantees and any agreements with electricity providers."
+    "Other services: The property is fitted with photovoltaic (solar PV) panels, solar water heating panels, an inverter and battery storage. Where renewable energy systems are present, your legal adviser should confirm ownership, maintenance obligations, guarantees and any agreements with electricity providers.",
+    "There are no other services or energy sources connected to the property at the time of my inspection."
    ]
   },
   {
@@ -181,6 +136,7 @@
    "screen": "activity_property_local_environment",
    "phrases": [
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
+    "There are no known or apparent adverse features of the location, and I am not aware of any adverse features that will materially affect the subject property.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
     "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
@@ -189,7 +145,7 @@
    "section": "D",
    "screen": "activity_property_private_road",
    "phrases": [
-    "Road: The property is located on a adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
+    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
    ]
   },
   {
@@ -216,7 +172,7 @@
    "phrases": [
     "Condition rating is: 1.",
     "The element(s) are performing their intended function, and no significant defects were observed. Routine maintenance appropriate to the age and construction should be expected.",
-    "Description: The chimney stack is constructed of brick, stone and rendered masonry. The chimney stack appears original. The chimney stack is fitted with clay pots, terracotta pots, metal flues, cowls and caps. The property has one stack, and the chimney stacks are located to the front, rear, side and centre.",
+    "Description: The property has one stack, and the chimney stacks are located to the front, rear, side and centre. The chimney stack is constructed of brick, stone and rendered masonry and is fitted with clay pots, terracotta pots, metal flues, cowls and caps. The chimney stack appears original.",
     "Flashings: The waterproofing between the chimney stack and the roof covering (called the flashing) appears to be formed in lead, lead substitute, mortar, bricks and tiles. Where visible, the flashings appear in good condition. Defective flashings may allow water penetration and should be repaired by an appropriately qualified roofing contractor.",
     "Flaunching: The cement bedding around the base of the chimney pot (called flaunching) appears to be formed in mortar, bricks, concrete and tiles. Where visible, the flaunching appears in good condition. Defective flaunching may permit water penetration and reduce the stability of chimney pots. Repairs should be undertaken as part of routine maintenance or sooner where deterioration is significant.",
     "Pointing Condition: The mortar joints to the chimney stack appear in good, reasonable, weathered, eroded and poor condition(s). Weathered or eroded pointing should be renewed to reduce further deterioration and water penetration.",
@@ -792,7 +748,9 @@
     "Significant cracking: Significant cracking was observed on some of the walls. Further investigation is recommended where cracking appears progressive or is associated with distortion.",
     "Structural Movement: Evidence of historic, localised and progressive movement was observed. Where movement appears progressive or structurally significant, further investigation by an appropriately qualified structural engineer is recommended before legal commitment.",
     "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered and new opening created. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
+    "The altered wall is in the lounge, dining room, bedroom and kitchen.",
     "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided.",
+    "The defect location is in the lounge, dining room, bedroom and kitchen.",
     "Hollow Plaster: Localised areas of hollow-sounding plaster were noted. This usually indicates that the plaster has lost adhesion to the underlying surface. Although stable at the time of inspection, affected areas may become loose or detached over time. Localised repairs may be possible; however, where deterioration is more extensive, or the plaster becomes unstable, it may be more practical and cost-effective to remove and replace the affected section. Repairs can be undertaken as part of routine maintenance or redecoration, as necessary.",
     "The walls of the property, lounge, bedroom, kitchen and bathroom are badly cracked, hollow over large areas, badly stained, largely missing and affected by dampness (See Section J1 - Risks). This should be repaired now.",
     "Immediate: Action required immediately to address an immediate danger or serious safety concern."
@@ -915,6 +873,7 @@
    "phrases": [
     "Condition rating is: 1.",
     "sample detail",
+    "You should ask the management company whether any repairs to the communal or shared areas have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the communal areas with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge.",
     "Not inspected: Access to the communal areas was not available at the time of inspection. Consequently, I was unable to inspect these areas and cannot comment on their condition.",
     "Description: Internal communal parts to the property comprise entrance lobby, hallway, landing, staircases, lift lobby, fire lobby, balcony, communal storage and common room.",
     "No defects noted: No significant defects requiring immediate attention were identified unless otherwise stated below. Routine maintenance appropriate to the installations should be expected.",
@@ -1043,10 +1002,13 @@
     "Not found. I was unable to locate the water heating system. Please ask the vendor about the location of the water heating system, as it is important that you know where it is located.",
     "Communal water heating: The property has hot water centrally by a communal water heating system, gas-powered. It is likely to be metered or supplied as part of combined services. I could not inspect the system due to access restrictions and cannot comment on the type and condition.",
     "Water heating: The hot water is provided by the combination boiler, conventional boiler, sealed boiler system, electrical boiler and oil-fired boiler installed in the airing cupboard, kitchen, utility room, bedroom, garage and loft. The property must be maintained in the normal way.",
+    "Hot water availability: Hot water was running and available during my inspection.",
+    "Service reports not inspected: No current service history was available for review. Accessible hot-water pipework was visually inspected where exposed. The distribution pipework appeared to comprise copper/plastic components. Concealed pipework, insulation and the full distribution arrangement could not be inspected. It is recommended that a competent services engineer be instructed to test the system and carry out any repairs as found necessary.",
     "Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard, kitchen, utility room, bedroom, garage and loft. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
     "Poor cylinder insulation: The hot water cylinder is not properly insulated. Hot water tanks store water for long periods, and there will be a waste of energy if these tanks and the adjacent pipes are not properly insulated. This should be insulated soon.",
     "Point-of-use: Hot water is provided by individual electric point-of-use water heaters serving individual outlets or appliances. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or remaining service life was undertaken. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
-    "Solar thermal (hot water): The property is fitted with solar thermal panels installed on the roof slope(s). These use solar energy to heat water for the domestic hot water system. No significant defects were apparent from the limited visual inspection. Routine maintenance should be carried out in accordance with the manufacturer's recommendations. The installation appears to have been professionally completed; however, this cannot be confirmed during a visual inspection. Your legal adviser should verify that appropriate planning permission (where required), Building Regulations approval, commissioning certificates and any applicable MCS certification are available (see Section I1 – Regulations). They should also confirm whether transferable warranties or guarantees exist for the installation (see Section I2 – Guarantees). If the necessary approvals or certification are unavailable, further investigation should be undertaken before legal purchase commitment."
+    "Solar thermal (hot water): The property is fitted with solar thermal panels installed on the roof slope(s). These use solar energy to heat water for the domestic hot water system. No significant defects were apparent from the limited visual inspection. Routine maintenance should be carried out in accordance with the manufacturer's recommendations. The installation appears to have been professionally completed; however, this cannot be confirmed during a visual inspection. Your legal adviser should verify that appropriate planning permission (where required), Building Regulations approval, commissioning certificates and any applicable MCS certification are available (see Section I1 – Regulations). They should also confirm whether transferable warranties or guarantees exist for the installation (see Section I2 – Guarantees). If the necessary approvals or certification are unavailable, further investigation should be undertaken before legal purchase commitment.",
+    "The water heating installations were not tested, and I recommend a test prior to purchase commitment by an appropriately qualified person to be certain of the condition. All recommendations should be carried out. The Gas Safe, OFTEC or other registered engineer should leave appropriate documentation with the homeowner that identifies the type and extent of the work done. This should include all heating systems and appliances, for example, boilers, individual room heaters, all open fires, etc."
    ]
   },
   {
@@ -1160,11 +1122,37 @@
     "Drainage: Evidence of blocked gullies, standing water, poor surface drainage and localised ponding was observed. Maintenance or further investigation should be undertaken where necessary.",
     "Significant subsidence: Significant cracks associated with structural movement were noted to the building, the corresponding internal walls, and the party walls. I am unable to confirm, from a single visual inspection, whether the movement is historic and stable or progressive. I recommend that you instruct a suitably qualified structural engineer to investigate the cause, extent, and current activity of the movement before you exchange contracts.",
     "Tree defects: One or more trees are located close to the property. Detrimental effects on the property were noted. You should contact a qualified person for further investigation and advice.",
+    "No Movement: I did not observe any evidence of structural movement. However, I cannot be categorical, as all buildings are susceptible to movement, e.g. settlement. It is possible that movement cracks may be concealed within covered or decorated parts of the property.",
+    "Acceptable Movement: There are signs that the property has been affected by structural movement, as evidenced by minor cracking and general distortion to walls and around openings. This does not appear to be progressive or significant at present. However, should the movement continue, I recommend that you seek further advice from an appropriately qualified person.",
+    "Significant/Investigate: There are signs that the property has been affected by structural movement, as evidenced by cracking and general distortion to walls and around openings. This appears to exceed acceptable tolerances. I recommend that you seek further advice from an appropriately qualified person.",
+    "Subsidence: Although no obvious signs of subsidence were noted, your legal adviser should make the usual enquiries to establish whether there have been any previous or outstanding subsidence claims before you legally commit to the purchase.",
+    "Repair and monitor: There are signs of minor movement, as evidenced by stepped cracking around window and door lintels, extension joints and bay windows. The defects do not currently appear significant; however, should the movement continue, I recommend that you seek further advice from an appropriately qualified person. You should make good the cracks and redecorate where necessary.",
+    "Investigate: There are signs of possible subsidence, as evidenced by stepped cracking around window and door lintels, extension joints and bay windows. The extent of the movement requires further investigation. I recommend that you contact an appropriately qualified person for further investigation and advice before legal commitment.",
+    "Dampness: Testing internally, with the aid of a conductance-type moisture meter, indicated no evidence of dampness. However, I cannot be categorical, as dampness may be present in concealed parts of the property.",
+    "Repair and monitor: Testing internally, with the aid of a conductance-type moisture meter, indicated evidence of dampness within the property. Please carry out the recommended remedial works and monitor the affected areas afterwards for any recurrence.",
+    "Investigate: Testing internally, with the aid of a conductance-type moisture meter, indicated evidence of dampness within the property. I recommend that you contact an appropriately qualified person for further investigation and advice.",
+    "Timber decay: Although I did not observe any evidence of timber decay, I cannot be categorical, as decay may be present in concealed or inaccessible parts of the property.",
+    "Trees: There are tree(s) close to the building. Trees can cause damage to buildings and services, although no associated damage was observed at the time of inspection. The trees should be regularly monitored and appropriately managed to minimise the risk of damage.",
+    "Investigate: I observed decay to the staircase timber, roof timber, garage and floor joists in the basement. Further investigation of the affected and associated timbers is required to establish the full extent of the problem. Reports and quotations should be obtained from an appropriately qualified person before legal commitment.",
+    "Infestation: Woodworm infestation was observed to staircase timber, roof timber, flooring, garage and floor joists in the basement. Further investigation is required to establish the extent of the infestation and any associated timber damage. Reports and quotations should be obtained from an appropriately qualified person before legal commitment.",
     "The chimney stack(s) is leaning and the movement appears significant, and immediate action is required (see section E1 - Chimney Stacks).",
     "One or more chimney stack(s) is in poor condition. This is a safety hazard. Further investigation and repair should be arranged immediately (see section E1 - Chimney Stacks).",
     "The surface of the roof slope(s) of the building is significantly distorted, uneven or undulating (see section E2 - Roof Coverings).",
     "The roof slopes to the front, side and rear of the building appear uneven or undulating, and the adjoining wall appears distorted, cracked, bowing or leaning outwards (see section E2 - Roof Coverings).",
-    "Elevated moisture readings and associated defects to wall finishes were recorded on internal wall surfaces, suggesting the presence of rising damp. Further investigation by a suitably qualified damp and timber specialist is recommended to determine the cause and extent of the problem (see section E4 - Main Walls)."
+    "Elevated moisture readings and associated defects to wall finishes were recorded on internal wall surfaces, suggesting the presence of rising damp. Further investigation by a suitably qualified damp and timber specialist is recommended to determine the cause and extent of the problem (see section E4 - Main Walls).",
+    "Influencing trees: There are small trees within influencing distance of the property. Where no evidence of damage was observed, no immediate action is required. However, where damage is evident, further investigation should be undertaken by an appropriately qualified tree specialist. Routine tree management should be carried out as necessary."
+   ]
+  },
+  {
+   "section": "J",
+   "screen": "activity_risks_risk_to_grounds_",
+   "phrases": [
+    "Contamination: Some areas of the country are identified as having elevated concentrations of radon gas, which may pose a health risk to occupants. Your legal adviser should make the appropriate enquiries through the environmental searches and advise you further. Additional information is available from the UK Health Security Agency (UKHSA).",
+    "Your legal adviser should make further enquiries and advise you on whether the building is located near to, or over, a landfill site and what precautions, if any, have been taken to remove, control or prevent any contamination.",
+    "Flooding: Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made with the Environment Agency.",
+    "Sloping Ground: The property may be situated on gently sloping ground. Sloping sites may be more susceptible to drainage problems, erosion, ground movement and retaining wall issues if not properly maintained. Regular monitoring and routine maintenance of drainage systems, external ground levels and retaining structures (where present) are recommended to help minimise future risks.",
+    "Retaining Walls: Evidence of movement, bulging, cracking or deterioration was observed. Further investigation should be undertaken where structural stability appears to be affected, with appropriate repairs or rebuilding organised as necessary.",
+    "Parts of the boundary fencing to the front, rear, side and communal garden are broken, unstable, leaning, loose in places, badly damaged, rotted in places and missing in places. Defective boundary structures should be repaired where deterioration affects stability or security."
    ]
   },
   {
@@ -1172,12 +1160,18 @@
    "screen": "activity_risks_risk_to_people_",
    "phrases": [
     "Trip Hazards: Potential trip hazards were identified, including uneven paving, damaged steps, raised thresholds, uneven floor surfaces, loose floor coverings and damaged decking. Repairs should be undertaken to reduce the risk of injury.",
-    "Damaged Stairs: The staircase requires some repairs based upon a visual inspection. Where loose handrails, damaged balustrades or uneven treads are present, these should be repaired promptly. Also, defective guarding should be repaired without delay.",
-    "Electrical Safety: Visible defects were identified. Further inspection by a qualified electrician is recommended before legal commitment.",
+    "Damaged Stairs: The staircase requires some repairs based on a visual inspection. Where loose handrails, damaged balustrades or uneven treads are present, these should be repaired promptly. Any defective guarding should also be repaired without delay.",
+    "Electrical Safety: Visible defects were identified. Further inspection by a suitably qualified and competent electrician is recommended before legal commitment.",
     "Gas Safety: Gas appliances and installations were not assessed. Where there is any doubt regarding their age, condition or maintenance history, inspection by a Gas Safe registered engineer is recommended before legal commitment.",
-    "Asbestos: Properties constructed before 2000 may contain asbestos-containing materials (ACMs). As a precaution, we recommend that an asbestos identification survey is carried out by a suitably qualified and licensed asbestos surveyor before purchase, particularly if you intend to undertake refurbishment, alterations, or demolition works. In addition to any asbestos-containing materials specifically referred to elsewhere in this report, other concealed or inaccessible asbestos materials may also be present. The inspection undertaken for this survey is not intended to identify or confirm the presence of asbestos. According to the Health and Safety Executive (HSE), asbestos-containing materials do not normally present a significant health risk if they are in good condition and remain undisturbed. However, if such materials are damaged, drilled, cut, or otherwise disturbed, asbestos fibres may be released, posing a health hazard and requiring specialist management or removal. Any work involving suspected asbestos-containing materials must comply with the Control of Asbestos Regulations 2012. These regulations impose strict requirements on the assessment, handling, removal, and disposal of asbestos, which can significantly increase the cost of repair, maintenance, or alteration works. If asbestos is suspected or confirmed, your legal adviser should make appropriate enquiries regarding any previous asbestos surveys, removal works, or management records relating to the property. Further advice should be obtained where refurbishment is proposed.",
-    "Mould Growth: Localised mould growth associated with condensation was observed. Maintaining adequate heating and ventilation should assist in reducing further mould growth.",
-    "General Advice: The inspection identified matters requiring repair, maintenance, or further investigation. These should be considered before legal commitment and reflected in your future maintenance planning. Buildings require regular inspection and maintenance throughout their service life. Prompt attention to isolated defects will normally reduce the likelihood of more extensive deterioration and costly future repairs. Where specialist inspections have been recommended within this report, these should be obtained before legal commitment where practicable.",
+    "Asbestos: Properties constructed before 2000 may contain asbestos-containing materials (ACMs). As a precaution, we recommend that an appropriate asbestos survey is carried out by a suitably qualified asbestos surveyor before purchase, particularly if you intend to undertake refurbishment, alteration or demolition works.",
+    "In addition to any asbestos-containing materials specifically referred to elsewhere in this report, other concealed or inaccessible asbestos materials may also be present. The inspection undertaken for this survey is not intended to identify or confirm the presence of asbestos.",
+    "According to the Health and Safety Executive (HSE), asbestos-containing materials do not normally present a significant health risk if they are in good condition and remain undisturbed. However, if such materials are damaged, drilled, cut or otherwise disturbed, asbestos fibres may be released, posing a health hazard and potentially requiring specialist management or removal.",
+    "Any work involving suspected asbestos-containing materials must comply with the Control of Asbestos Regulations 2012. These regulations impose requirements on the assessment, handling, removal and disposal of asbestos, which can significantly increase the cost of repair, maintenance or alteration works.",
+    "If asbestos is suspected or confirmed, your legal adviser should make appropriate enquiries regarding any previous asbestos surveys, removal works or management records relating to the property. Further specialist advice should be obtained where refurbishment is proposed.",
+    "Mould Growth: Localised mould growth associated with condensation was observed. Maintaining adequate heating and ventilation should help reduce further mould growth.",
+    "General Advice: The inspection identified matters requiring repair, maintenance or further investigation. These should be considered before legal commitment and reflected in your future maintenance planning.",
+    "Buildings require regular inspection and maintenance throughout their service life. Prompt attention to isolated defects will normally reduce the likelihood of more extensive deterioration and costly future repairs. Where specialist inspections have been recommended within this report, these should be obtained before legal commitment where practicable.",
+    "Confirm External Wall Cladding: An EWS1 form may be required to confirm the fire risk assessment of the external wall system, including cladding and other relevant external wall materials. Your legal adviser should make further enquiries to establish whether an EWS1 form is available, whether any remediation works are required and how these will be funded, as this could affect the value and saleability of the property.",
     "The design of one or more windows does not provide a suitable means of escape for occupants in the event of a fire (see section E5 - Windows).",
     "Trip Hazards: Potential trip hazards were identified, including uneven paving, damaged steps, raised thresholds, uneven floor surfaces, loose floor coverings, damaged decking, other. Repairs should be undertaken to reduce the risk of injury.",
     "The electrical system is below current standards because of observed defects, and this is a safety hazard (see section G1 - Electricity)."
@@ -1185,30 +1179,21 @@
   },
   {
    "section": "J",
-   "screen": "derived_j2_risk_to_grounds",
-   "phrases": [
-    "Sloping Ground: The property may be situated on gently sloping ground. Sloping sites are more susceptible to drainage problems, erosion, ground movement, and retaining wall issues if not properly maintained. Regular monitoring and routine maintenance of drainage systems, external ground levels, and retaining structures (where present) are recommended to help minimise future risks.",
-    "Influencing trees: There are small trees within influencing distance of the property. Where no evidence of damage was observed, no further action is required. However, where damage is evident, further investigation should be undertaken by a qualified tree specialist. Routine tree management should be carried out as necessary.",
-    "Retaining Walls: Evidence of movement, bulging, cracking, deterioration was observed. Further investigation should be undertaken where structural stability appears affected and appropriate repair or rebuild organised.",
-    "Parts of the boundary fencing to the front, rear, side and communal garden are broken, unstable, leaning, loose in places, badly damaged, rotted in places and missing in places. Defective boundary structures should be repaired where deterioration affects stability or security."
-   ]
-  },
-  {
-   "section": "J",
    "screen": "activity_risks_other_",
    "phrases": [
-    "Airport: The property is located close to an airport and/or flight path. Aircraft operations may result in noise and disturbance, which could affect the enjoyment, marketability, and value of the property.",
-    "Train Station: The property is located close to a railway station. Associated rail operations, passenger activity, traffic, and noise may affect the enjoyment, marketability, and value of the property.",
-    "Railway Line: The property is located close to a railway line. Passing trains may generate noise and vibration, which could affect the enjoyment, marketability, and value of the property.",
-    "Motorway: The property is located close to a motorway. Traffic noise, air quality, and associated activity may affect the enjoyment, marketability, and value of the property.",
-    "No other risks were identified during the inspection."
+    "Airport/Flight Path: The property is located close to an airport and associated flight paths. Aircraft movements and airport operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a train station, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a train line, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a motorway, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "No further comments: No further comments required."
    ]
   },
   {
    "section": "J",
    "screen": "activity_risks_repair_or_improve",
    "phrases": [
-    "Further Investigations and Repairs: Where repairs or further investigations are recommended, you should obtain quotations from suitably qualified and reputable contractors before exchanging contracts. The results of these investigations, together with advice from your legal adviser, may influence your decision to proceed or the price you are prepared to pay. Until these enquiries have been completed, the extent and cost of any necessary remedial works cannot be confirmed. Proceeding with the purchase before obtaining this information means accepting the risk that additional defects or costs may become apparent after completion."
+    "Obtain Repair Quotations: In respect of the repairs required, you are strongly advised to obtain competitive quotations from reputable contractors before exchanging contracts. Once you have received the quotations, reports and responses from your legal adviser, I will be pleased to advise whether these would cause me to reconsider the advice or valuation given in this report. Only when you have all this information will you be fully equipped to make a reasoned and informed judgement on whether to proceed with the purchase. Remedial works could be costly, and quotations are required to establish the likely expenditure.",
+    "I must advise you, however, that if you decide to exchange contracts without obtaining this information, you will have to accept the risk that adverse factors may come to light in the future."
    ]
   },
   {
@@ -1348,7 +1333,7 @@
    "section": "D",
    "screen": "activity_parking__parking",
    "phrases": [
-    "Type: The property comes with residential, private, allocated, communal, off-street and underground facility parking.",
+    "Parking: The property comes with residential, private, allocated, communal, off-street and underground facility parking.",
     "Paid parking: Pay and display parking operates in the immediate area."
    ]
   },
@@ -1377,7 +1362,8 @@
    "section": "D",
    "screen": "activity_other_service",
    "phrases": [
-    "Other services: The property is fitted with photovoltaic (solar PV) panels, solar water heating panels, an inverter and battery storage. Where renewable energy systems are present, your legal adviser should confirm ownership, maintenance obligations, guarantees and any agreements with electricity providers."
+    "Other services: The property is fitted with photovoltaic (solar PV) panels, solar water heating panels, an inverter and battery storage. Where renewable energy systems are present, your legal adviser should confirm ownership, maintenance obligations, guarantees and any agreements with electricity providers.",
+    "There are no other services or energy sources connected to the property at the time of my inspection."
    ]
   },
   {
@@ -1402,6 +1388,7 @@
    "screen": "activity_property_local_environment",
    "phrases": [
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
+    "There are no known or apparent adverse features of the location, and I am not aware of any adverse features that will materially affect the subject property.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
     "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
@@ -1410,7 +1397,7 @@
    "section": "D",
    "screen": "activity_property_private_road",
    "phrases": [
-    "Road: The property is located on a adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
+    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
    ]
   },
   {
@@ -1856,6 +1843,8 @@
     "Not found. I was unable to locate the water heating system. Please ask the vendor about the location of the water heating system, as it is important that you know where it is located.",
     "Communal water heating: The property has hot water centrally by a communal water heating system, gas-powered. It is likely to be metered or supplied as part of combined services. I could not inspect the system due to access restrictions and cannot comment on the type and condition.",
     "Water heating: The hot water is provided by the combination boiler, conventional boiler, sealed boiler system, electrical boiler and oil-fired boiler installed in the airing cupboard, kitchen, utility room, bedroom, garage and loft. The property must be maintained in the normal way.",
+    "Hot water availability: Hot water was running and available during my inspection.",
+    "Service reports not inspected: No current service history was available for review. Accessible hot-water pipework was visually inspected where exposed. The distribution pipework appeared to comprise copper/plastic components. Concealed pipework, insulation and the full distribution arrangement could not be inspected. It is recommended that a competent services engineer be instructed to test the system and carry out any repairs as found necessary.",
     "Electric Immersion: The hot water is provided by an insulated cylinder located in the airing cupboard, kitchen, utility room, bedroom, garage and loft. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken.",
     "Poor cylinder insulation: The hot water cylinder is not properly insulated. Hot water tanks store water for long periods, and there will be a waste of energy if these tanks and the adjacent pipes are not properly insulated. This should be insulated soon.",
     "Point-of-use: Hot water is provided by individual electric point-of-use water heaters serving individual outlets or appliances. The installation was inspected visually only. No operational testing or assessment of performance, efficiency or remaining service life was undertaken. The installation was inspected visually only. No operational testing or assessment of efficiency was undertaken."
@@ -2459,7 +2448,9 @@
    "screen": "activity_in_side_property_wap_removed_wall",
    "phrases": [
     "Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered and new opening created. Where an internal wall has been removed or altered, other parts of the property must be properly supported.",
-    "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided."
+    "The altered wall is in the lounge, dining room, bedroom and kitchen.",
+    "Defects noted: An original internal wall has been removed to form an opening at sample detail. Distortion, cracking and inadequate support issues were noted around the altered area. While no significant progressive movement was evident at the time of inspection, the structural adequacy of the alteration cannot be confirmed during a visual inspection. Your legal adviser should verify that Building Regulations approval and a completion certificate were obtained for the work. If satisfactory documentation is unavailable, I recommend further investigation by a suitably qualified structural engineer. This may require opening parts of the structure, with the owner's agreement, to confirm that adequate support has been provided.",
+    "The defect location is in the lounge, dining room, bedroom and kitchen."
    ]
   },
   {
@@ -2679,7 +2670,8 @@
     "Condition rating is: 1.",
     "Notes:",
     "sample detail",
-    "General Maintenance: Ancillary internal areas should be inspected periodically as part of routine property maintenance. Adequate heating and ventilation should be maintained to minimise condensation. Minor decorative defects and isolated repairs should be addressed before deterioration becomes more extensive. Stored items should not obstruct inspection hatches, ventilation openings, or access to services."
+    "General Maintenance: Ancillary internal areas should be inspected periodically as part of routine property maintenance. Adequate heating and ventilation should be maintained to minimise condensation. Minor decorative defects and isolated repairs should be addressed before deterioration becomes more extensive. Stored items should not obstruct inspection hatches, ventilation openings, or access to services.",
+    "You should ask the management company whether any repairs to the communal or shared areas have been carried out previously or are currently proposed. Your legal adviser should confirm responsibility for repairs to the communal areas with the management company and ensure that an adequate sinking or reserve fund is in place to meet the cost of future repairs or replacement, should the need arise. This may help reduce the risk of unexpected repair costs or increases in the service charge."
    ]
   },
   {
@@ -2778,7 +2770,29 @@
     "Condensation: Evidence of condensation, surface mould growth and limited ventilation was observed. Maintaining appropriate heating and ventilation should assist in reducing condensation.",
     "Drainage: Evidence of blocked gullies, standing water, poor surface drainage and localised ponding was observed. Maintenance or further investigation should be undertaken where necessary.",
     "Significant subsidence: Significant cracks associated with structural movement were noted to the building, the corresponding internal walls, and the party walls. I am unable to confirm, from a single visual inspection, whether the movement is historic and stable or progressive. I recommend that you instruct a suitably qualified structural engineer to investigate the cause, extent, and current activity of the movement before you exchange contracts.",
-    "Tree defects: One or more trees are located close to the property. Detrimental effects on the property were noted. You should contact a qualified person for further investigation and advice."
+    "Tree defects: One or more trees are located close to the property. Detrimental effects on the property were noted. You should contact a qualified person for further investigation and advice.",
+    "No Movement: I did not observe any evidence of structural movement. However, I cannot be categorical, as all buildings are susceptible to movement, e.g. settlement. It is possible that movement cracks may be concealed within covered or decorated parts of the property.",
+    "Acceptable Movement: There are signs that the property has been affected by structural movement, as evidenced by minor cracking and general distortion to walls and around openings. This does not appear to be progressive or significant at present. However, should the movement continue, I recommend that you seek further advice from an appropriately qualified person.",
+    "Significant/Investigate: There are signs that the property has been affected by structural movement, as evidenced by cracking and general distortion to walls and around openings. This appears to exceed acceptable tolerances. I recommend that you seek further advice from an appropriately qualified person.",
+    "Subsidence: Although no obvious signs of subsidence were noted, your legal adviser should make the usual enquiries to establish whether there have been any previous or outstanding subsidence claims before you legally commit to the purchase.",
+    "Repair and monitor: There are signs of minor movement, as evidenced by stepped cracking around window and door lintels, extension joints and bay windows. The defects do not currently appear significant; however, should the movement continue, I recommend that you seek further advice from an appropriately qualified person. You should make good the cracks and redecorate where necessary.",
+    "Investigate: There are signs of possible subsidence, as evidenced by stepped cracking around window and door lintels, extension joints and bay windows. The extent of the movement requires further investigation. I recommend that you contact an appropriately qualified person for further investigation and advice before legal commitment.",
+    "Dampness: Testing internally, with the aid of a conductance-type moisture meter, indicated no evidence of dampness. However, I cannot be categorical, as dampness may be present in concealed parts of the property.",
+    "Repair and monitor: Testing internally, with the aid of a conductance-type moisture meter, indicated evidence of dampness within the property. Please carry out the recommended remedial works and monitor the affected areas afterwards for any recurrence.",
+    "Investigate: Testing internally, with the aid of a conductance-type moisture meter, indicated evidence of dampness within the property. I recommend that you contact an appropriately qualified person for further investigation and advice.",
+    "Timber decay: Although I did not observe any evidence of timber decay, I cannot be categorical, as decay may be present in concealed or inaccessible parts of the property.",
+    "Trees: There are tree(s) close to the building. Trees can cause damage to buildings and services, although no associated damage was observed at the time of inspection. The trees should be regularly monitored and appropriately managed to minimise the risk of damage.",
+    "Investigate: I observed decay to the staircase timber, roof timber, garage and floor joists in the basement. Further investigation of the affected and associated timbers is required to establish the full extent of the problem. Reports and quotations should be obtained from an appropriately qualified person before legal commitment.",
+    "Infestation: Woodworm infestation was observed to staircase timber, roof timber, flooring, garage and floor joists in the basement. Further investigation is required to establish the extent of the infestation and any associated timber damage. Reports and quotations should be obtained from an appropriately qualified person before legal commitment."
+   ]
+  },
+  {
+   "section": "J",
+   "screen": "activity_risks_risk_to_grounds_",
+   "phrases": [
+    "Contamination: Some areas of the country are identified as having elevated concentrations of radon gas, which may pose a health risk to occupants. Your legal adviser should make the appropriate enquiries through the environmental searches and advise you further. Additional information is available from the UK Health Security Agency (UKHSA).",
+    "Your legal adviser should make further enquiries and advise you on whether the building is located near to, or over, a landfill site and what precautions, if any, have been taken to remove, control or prevent any contamination.",
+    "Flooding: Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made with the Environment Agency."
    ]
   },
   {
@@ -2786,30 +2800,37 @@
    "screen": "activity_risks_risk_to_people_",
    "phrases": [
     "Trip Hazards: Potential trip hazards were identified, including uneven paving, damaged steps, raised thresholds, uneven floor surfaces, loose floor coverings and damaged decking. Repairs should be undertaken to reduce the risk of injury.",
-    "Damaged Stairs: The staircase requires some repairs based upon a visual inspection. Where loose handrails, damaged balustrades or uneven treads are present, these should be repaired promptly. Also, defective guarding should be repaired without delay.",
-    "Electrical Safety: Visible defects were identified. Further inspection by a qualified electrician is recommended before legal commitment.",
+    "Damaged Stairs: The staircase requires some repairs based on a visual inspection. Where loose handrails, damaged balustrades or uneven treads are present, these should be repaired promptly. Any defective guarding should also be repaired without delay.",
+    "Electrical Safety: Visible defects were identified. Further inspection by a suitably qualified and competent electrician is recommended before legal commitment.",
     "Gas Safety: Gas appliances and installations were not assessed. Where there is any doubt regarding their age, condition or maintenance history, inspection by a Gas Safe registered engineer is recommended before legal commitment.",
-    "Asbestos: Properties constructed before 2000 may contain asbestos-containing materials (ACMs). As a precaution, we recommend that an asbestos identification survey is carried out by a suitably qualified and licensed asbestos surveyor before purchase, particularly if you intend to undertake refurbishment, alterations, or demolition works. In addition to any asbestos-containing materials specifically referred to elsewhere in this report, other concealed or inaccessible asbestos materials may also be present. The inspection undertaken for this survey is not intended to identify or confirm the presence of asbestos. According to the Health and Safety Executive (HSE), asbestos-containing materials do not normally present a significant health risk if they are in good condition and remain undisturbed. However, if such materials are damaged, drilled, cut, or otherwise disturbed, asbestos fibres may be released, posing a health hazard and requiring specialist management or removal. Any work involving suspected asbestos-containing materials must comply with the Control of Asbestos Regulations 2012. These regulations impose strict requirements on the assessment, handling, removal, and disposal of asbestos, which can significantly increase the cost of repair, maintenance, or alteration works. If asbestos is suspected or confirmed, your legal adviser should make appropriate enquiries regarding any previous asbestos surveys, removal works, or management records relating to the property. Further advice should be obtained where refurbishment is proposed.",
-    "Mould Growth: Localised mould growth associated with condensation was observed. Maintaining adequate heating and ventilation should assist in reducing further mould growth.",
-    "General Advice: The inspection identified matters requiring repair, maintenance, or further investigation. These should be considered before legal commitment and reflected in your future maintenance planning. Buildings require regular inspection and maintenance throughout their service life. Prompt attention to isolated defects will normally reduce the likelihood of more extensive deterioration and costly future repairs. Where specialist inspections have been recommended within this report, these should be obtained before legal commitment where practicable."
+    "Asbestos: Properties constructed before 2000 may contain asbestos-containing materials (ACMs). As a precaution, we recommend that an appropriate asbestos survey is carried out by a suitably qualified asbestos surveyor before purchase, particularly if you intend to undertake refurbishment, alteration or demolition works.",
+    "In addition to any asbestos-containing materials specifically referred to elsewhere in this report, other concealed or inaccessible asbestos materials may also be present. The inspection undertaken for this survey is not intended to identify or confirm the presence of asbestos.",
+    "According to the Health and Safety Executive (HSE), asbestos-containing materials do not normally present a significant health risk if they are in good condition and remain undisturbed. However, if such materials are damaged, drilled, cut or otherwise disturbed, asbestos fibres may be released, posing a health hazard and potentially requiring specialist management or removal.",
+    "Any work involving suspected asbestos-containing materials must comply with the Control of Asbestos Regulations 2012. These regulations impose requirements on the assessment, handling, removal and disposal of asbestos, which can significantly increase the cost of repair, maintenance or alteration works.",
+    "If asbestos is suspected or confirmed, your legal adviser should make appropriate enquiries regarding any previous asbestos surveys, removal works or management records relating to the property. Further specialist advice should be obtained where refurbishment is proposed.",
+    "Mould Growth: Localised mould growth associated with condensation was observed. Maintaining adequate heating and ventilation should help reduce further mould growth.",
+    "General Advice: The inspection identified matters requiring repair, maintenance or further investigation. These should be considered before legal commitment and reflected in your future maintenance planning.",
+    "Buildings require regular inspection and maintenance throughout their service life. Prompt attention to isolated defects will normally reduce the likelihood of more extensive deterioration and costly future repairs. Where specialist inspections have been recommended within this report, these should be obtained before legal commitment where practicable.",
+    "Confirm External Wall Cladding: An EWS1 form may be required to confirm the fire risk assessment of the external wall system, including cladding and other relevant external wall materials. Your legal adviser should make further enquiries to establish whether an EWS1 form is available, whether any remediation works are required and how these will be funded, as this could affect the value and saleability of the property."
    ]
   },
   {
    "section": "J",
    "screen": "activity_risks_other_",
    "phrases": [
-    "Airport: The property is located close to an airport and/or flight path. Aircraft operations may result in noise and disturbance, which could affect the enjoyment, marketability, and value of the property.",
-    "Train Station: The property is located close to a railway station. Associated rail operations, passenger activity, traffic, and noise may affect the enjoyment, marketability, and value of the property.",
-    "Railway Line: The property is located close to a railway line. Passing trains may generate noise and vibration, which could affect the enjoyment, marketability, and value of the property.",
-    "Motorway: The property is located close to a motorway. Traffic noise, air quality, and associated activity may affect the enjoyment, marketability, and value of the property.",
-    "No other risks were identified during the inspection."
+    "Airport/Flight Path: The property is located close to an airport and associated flight paths. Aircraft movements and airport operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a train station, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a train line, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "Noisy Location: The property is located close to a motorway, and associated operations may affect the enjoyment of the property, its saleability and value.",
+    "No further comments: No further comments required."
    ]
   },
   {
    "section": "J",
    "screen": "activity_risks_repair_or_improve",
    "phrases": [
-    "Further Investigations and Repairs: Where repairs or further investigations are recommended, you should obtain quotations from suitably qualified and reputable contractors before exchanging contracts. The results of these investigations, together with advice from your legal adviser, may influence your decision to proceed or the price you are prepared to pay. Until these enquiries have been completed, the extent and cost of any necessary remedial works cannot be confirmed. Proceeding with the purchase before obtaining this information means accepting the risk that additional defects or costs may become apparent after completion."
+    "Obtain Repair Quotations: In respect of the repairs required, you are strongly advised to obtain competitive quotations from reputable contractors before exchanging contracts. Once you have received the quotations, reports and responses from your legal adviser, I will be pleased to advise whether these would cause me to reconsider the advice or valuation given in this report. Only when you have all this information will you be fully equipped to make a reasoned and informed judgement on whether to proceed with the purchase. Remedial works could be costly, and quotations are required to establish the likely expenditure.",
+    "I must advise you, however, that if you decide to exchange contracts without obtaining this information, you will have to accept the risk that adverse factors may come to light in the future."
    ]
   },
   {

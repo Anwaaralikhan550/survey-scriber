@@ -834,6 +834,8 @@ class InspectionPhraseEngine {
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_risks_risk_to_building_':
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
+      case 'activity_risks_risk_to_grounds_':
+        return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_risks_other_':
         return const [];  // verbatim rules (inspection_verbatim_spec.dart)
       case 'activity_risks_repair_or_improve':
@@ -1046,10 +1048,33 @@ class InspectionPhraseEngine {
         'No roofing underlay or timber boarding was visible beneath the roof covering. This reduces the secondary protection available against wind-driven rain and may increase the risk of water penetration, condensation and heat loss. No immediate repair is required solely because an underlay is absent, but a competent roofing contractor should confirm the watertightness of the covering and advise on any work required.',
       );
 
-      phrase = phrase.replaceAll(RegExp(r'\s+'), ' ').trim();
+      phrase = tidyWording(phrase.replaceAll(RegExp(r'\s+'), ' ').trim());
       if (phrase.isNotEmpty) result.add(phrase);
     }
     return result;
+  }
+
+  static final RegExp _doubleArticle = RegExp(r'\b(a|an) (a|an)\b', caseSensitive: false);
+  // "a" before a vowel letter, except the words that start with a consonant sound (one, once, uni..., use..., usu..., uti..., eu..., ura/uri...)
+  static final RegExp _aBeforeVowel = RegExp(r'\ba (?!(?:one|once|uni|use|usu|uti|eu|ur[ai]))([aeiou][A-Za-z-]*)');
+  static final RegExp _repeatedWord = RegExp(r'\b([A-Za-z]{2,})\s+\1\b', caseSensitive: false);
+  static final RegExp _doubleStop = RegExp(r'(?<=[A-Za-z0-9)])\.\.(?!\.)');
+
+  /// Wording defects that come from putting a ticked label into a bank sentence (client, 11 Dec 2026: "a few sentences do not
+  /// generate correctly"): a word said twice in a row ("concrete sections sections", "other garden garden", "shared shared"),
+  /// two articles ("a an attached"), "a" before a vowel ("a unmade road") and a sentence ended twice ("engineer..").
+  static String tidyWording(String text) {
+    var s = text.replaceAllMapped(_doubleArticle, (m) {
+      final second = m.group(2)!;
+      final first = m.group(1)!;
+      return first.startsWith(RegExp('[A-Z]')) ? '${second[0].toUpperCase()}${second.substring(1)}' : second;
+    });
+    s = s.replaceAllMapped(_aBeforeVowel, (m) => 'an ${m.group(1)}');
+    s = s.replaceAllMapped(_repeatedWord, (m) {
+      final word = m.group(1)!.toLowerCase();
+      return word == 'that' || word == 'had' ? m.group(0)! : m.group(1)!;
+    });
+    return s.replaceAll(_doubleStop, '.');
   }
 
   /// Generic "main screen" condition-rating + notes emitter shared by
@@ -1377,7 +1402,7 @@ class InspectionPhraseEngine {
         .replaceAll(RegExp(r' {2,}'), ' ');
     return _split(tidied);
   }
-
+
   List<String> _otherJoineryConditionRating(Map<String, String> answers) {
     final rating = _firstNonEmpty(answers, const ['actv_condition', 'llMainContainer']);
     if (rating.isEmpty) return const [];
@@ -1782,7 +1807,7 @@ class InspectionPhraseEngine {
   }
 
   // ── Section D: About the Property ──────────────────────────────
-
+
   // ── New methods for uncovered screens ──────────────────────────
 
   // Section D: Residential garden (combined front/rear/communal)

@@ -42,7 +42,11 @@ void main() {
         expect(l, isNot(contains('rendered wall')), reason: s);
         final first = l.indexOf('rendered');
         expect(first, greaterThan(-1), reason: s);
-        expect(l.sublist(first, first + 4), ['rendered', 'rendered with painted', 'coated with pebble dash', 'installed with mock tudor'], reason: s);
+        // she re-worded two of the choices on the first wall screen only (11 Dec 2026); the other four screens still have the older words
+        final expected = s == wallPrefix
+            ? ['rendered', 'painted', 'coated with pebble dash', 'installed with mock Tudor effect cladding']
+            : ['rendered', 'rendered with painted', 'coated with pebble dash', 'installed with mock tudor'];
+        expect(l.sublist(first, first + 4), expected, reason: s);
         final f = {for (final x in nodes[s]!.fields) x.id: x};
         expect(f['wf_other']!.label, 'Other', reason: s);
         expect(f['wf_other_text']!.conditionalOn, 'wf_other', reason: s);

@@ -612,13 +612,13 @@ class DocxGeneratorService {
     _DocxImageRef? logo,
   ) {
     final meta = doc.surveyMeta;
-    final accentHex = _pdfColorToHex(_config.accentColor);
     final company = _config.reportCompanyName.trim();
     final isInspection = doc.reportType == ReportType.inspection;
 
     _writeBanner(
       buf,
-      fillHex: accentHex,
+      fillHex: null,
+      textHex: '333333',
       logo: logo,
       lines: [
         if (company.isNotEmpty) (text: company, size: 40, bold: true),
@@ -698,10 +698,11 @@ class DocxGeneratorService {
     buf.write('<w:t xml:space="preserve">${_escapeXml(text)}</w:t></w:r></w:p></w:tc>');
   }
 
-  /// Full-width coloured block with centred white text.
+  /// Full-width block with centred text; coloured with white text, or (no fill) plain with dark text.
   void _writeBanner(
     StringBuffer buf, {
-    required String fillHex,
+    required String? fillHex,
+    String textHex = 'FFFFFF',
     required List<({String text, int size, bool bold})> lines,
     _DocxImageRef? logo,
   }) {
@@ -712,13 +713,14 @@ class DocxGeneratorService {
     buf.write('<w:bottom w:w="160" w:type="dxa"/><w:right w:w="160" w:type="dxa"/>');
     buf.write('</w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="9638"/></w:tblGrid>');
     buf.write('<w:tr><w:tc><w:tcPr><w:tcW w:w="9638" w:type="dxa"/>');
-    buf.write('<w:shd w:val="clear" w:color="auto" w:fill="$fillHex"/></w:tcPr>');
+    if (fillHex != null) buf.write('<w:shd w:val="clear" w:color="auto" w:fill="$fillHex"/>');
+    buf.write('</w:tcPr>');
     for (final line in lines) {
       buf.write('<w:p><w:pPr><w:spacing w:after="40"/>$indent<w:jc w:val="center"/></w:pPr>');
       if (logo != null && line == lines.first) _writeFloatingLogo(buf, logo);
       buf.write('<w:r><w:rPr>');
       if (line.bold) buf.write('<w:b/>');
-      buf.write('<w:color w:val="FFFFFF"/><w:sz w:val="${line.size}"/></w:rPr>');
+      buf.write('<w:color w:val="$textHex"/><w:sz w:val="${line.size}"/></w:rPr>');
       buf.write('<w:t xml:space="preserve">${_escapeXml(line.text)}</w:t></w:r></w:p>');
     }
     buf.write('</w:tc></w:tr></w:tbl>');

@@ -11,6 +11,8 @@ import 'pdf_shared_utils.dart';
 
 const _chimneyGroup = 'group_e1_chimney_5';
 
+const _constructionGroup = 'group_construction_2';
+
 const _otherJoineryGroup = 'group_e8_other_joinery_and_finishes_31';
 
 const clientParagraphGroups = <String>{
@@ -44,6 +46,7 @@ List<String> applyClientParagraphRules(
   List<String> basement = const [],
 }) {
   if (groupId == _insideOtherGroup) return _cellarParagraphs(phrases, basement);
+  if (groupId == _constructionGroup) return _constructionParagraphs(phrases);
   if (!clientParagraphGroups.contains(groupId)) return phrases;
   final items = [
     for (final p in phrases)
@@ -220,17 +223,30 @@ final _waterproofingCondition =
 List<String> _chimneyParagraphs(List<String> items) {
   final out = <String>[];
   int? descriptionAt;
+  // The Description paragraph (client, 11 Dec 2026): how many stacks and where they are, then what they are built of and
+  // that they are fitted with pots, then the rest (appearance, rendering).
+  final built = <String>[];
+  final pots = <String>[];
+  final number = <String>[];
+  final location = <String>[];
+  var labelled = false;
   for (final raw in items) {
     final item = raw.replaceAll('stacks(s)', 'stack(s)');
 
     final isDescription = item.startsWith('Description: ');
     if (isDescription || _descriptionTitle.hasMatch(item)) {
+      descriptionAt ??= out.length;
+      if (descriptionAt == out.length) out.add('');
       final sentence = item.replaceFirst(_descriptionTitle, '');
-      if (descriptionAt == null) {
-        descriptionAt = out.length;
-        out.add(sentence);
+      if (isDescription) {
+        labelled = true;
+        built.add(sentence.substring('Description: '.length));
+      } else if (item.startsWith('Pots: ')) {
+        pots.add(sentence);
+      } else if (item.startsWith('Number: ')) {
+        number.add(sentence);
       } else {
-        out[descriptionAt] = _joinDescription(out[descriptionAt], sentence);
+        location.add(sentence);
       }
       continue;
     }
@@ -248,7 +264,48 @@ List<String> _chimneyParagraphs(List<String> items) {
 
     out.add(item);
   }
+  if (descriptionAt != null) {
+    out[descriptionAt] = _stackDescription(labelled, built, pots, number, location);
+  }
   return out;
+}
+
+final _builtOf = RegExp(r'^The chimney stack(?:\(s\)|s)? (?:are|is) (?:built|constructed) of ');
+final _stackSubject = RegExp(r'^The chimney stack(?:\(s\)|s)? ');
+final _sentenceEnd = RegExp(r'(?<=[.!?])\s+');
+
+/// "Description: The property has one stack(s), and the chimney stack(s) are located at side of the building. The chimney
+/// stack(s) are built of brick and is fitted with clay pots." The number and the place come first, what the stacks are built
+/// of and the pots are one sentence, the rest of the description (appearance, rendering) follows.
+String _stackDescription(bool labelled, List<String> built, List<String> pots, List<String> number, List<String> location) {
+  final sentences = <String>[
+    for (final b in built) ...b.split(_sentenceEnd),
+  ];
+  final builtOf = sentences.indexWhere(_builtOf.hasMatch);
+  final parts = <String>[];
+  final where = location.join(' ');
+  final count = number.join(' ');
+  if (count.isNotEmpty && where.isNotEmpty) {
+    parts.add(_joinDescription(count, where));
+  } else if (count.isNotEmpty || where.isNotEmpty) {
+    parts.add(count.isNotEmpty ? count : where);
+  }
+  final potsSentence = pots.join(' ');
+  final rest = [...sentences];
+  if (builtOf >= 0) {
+    final first = rest.removeAt(builtOf);
+    if (potsSentence.isNotEmpty && _stackSubject.hasMatch(potsSentence)) {
+      parts.add('${first.replaceFirst(RegExp(r'\.$'), '')} and ${potsSentence.replaceFirst(_stackSubject, '')}');
+    } else {
+      parts.add(first);
+      if (potsSentence.isNotEmpty) parts.add(potsSentence);
+    }
+  } else if (potsSentence.isNotEmpty) {
+    parts.add(potsSentence);
+  }
+  parts.addAll(rest);
+  final text = parts.where((p) => p.trim().isNotEmpty).join(' ');
+  return labelled ? 'Description: $text' : text;
 }
 
 /// "The property has two stacks" and "The chimney stacks are located ..."
@@ -263,4 +320,77 @@ String _joinDescription(String current, String next) {
     return '$number, and the${next.substring(3)}';
   }
   return '$current $next';
+}
+
+// Construction (client, 11 Dec 2026): one continuous paragraph without the titles ("Type:", "Roof type:" ...), the
+// external and the internal walls in one sentence. What else Construction says (visible inspection only, modern design,
+// concrete advice) stays its own paragraph after it.
+const _constructionTitles = <String>['Type', 'Roof type', 'Roof cover', 'External walls', 'Internal walls', 'Floors', 'Windows'];
+final _constructionTitle = RegExp('^(${_constructionTitles.join('|')}): ');
+final _externalWallsSentence = RegExp(r'^The external walls are constructed of .+\.$');
+final _internalWallsSentence = RegExp(r'^Internal walls are constructed of (.+)\.$');
+
+List<String> _constructionParagraphs(List<String> phrases) {
+  final items = [
+    for (final p in phrases) ...p.split(_labelStart),
+  ];
+  final byTitle = <String, String>{};
+  final firstAt = items.indexWhere(_constructionTitle.hasMatch);
+  if (firstAt < 0) return phrases;
+  final rest = <String>[];
+  final restAt = <int>[];
+  for (var i = 0; i < items.length; i++) {
+    final m = _constructionTitle.firstMatch(items[i]);
+    if (m == null) {
+      rest.add(items[i]);
+      restAt.add(i);
+      continue;
+    }
+    final title = m.group(1)!;
+    final sentence = items[i].substring(m.end).trim();
+    byTitle[title] = byTitle.containsKey(title) ? '${byTitle[title]} $sentence' : sentence;
+  }
+  final sentences = <String>[];
+  for (final title in _constructionTitles) {
+    final sentence = byTitle[title];
+    if (sentence == null || sentence.isEmpty) continue;
+    if (title == 'Internal walls' && sentences.isNotEmpty && byTitle.containsKey('External walls')) {
+      final internal = _internalWallsSentence.firstMatch(sentence);
+      if (internal != null && _externalWallsSentence.hasMatch(sentences.last)) {
+        final external = sentences.removeLast();
+        sentences.add('${external.substring(0, external.length - 1)}, and the internal walls are constructed of ${internal.group(1)}.');
+        continue;
+      }
+    }
+    sentences.add(sentence);
+  }
+  final paragraph = sentences.join(' ');
+  // the paragraph takes the place of the first Construction sentence; the other paragraphs keep their order
+  final out = <String>[];
+  var placed = false;
+  for (var i = 0; i < items.length; i++) {
+    if (_constructionTitle.hasMatch(items[i])) {
+      if (!placed) {
+        out.add(paragraph);
+        placed = true;
+      }
+    } else {
+      out.add(items[i]);
+    }
+  }
+  return out;
+}
+
+/// Grounds (client, 11 Dec 2026): the fencing of a garden belongs to that garden's sentence ("Front garden: The front garden is laid
+/// to paving. The property boundaries are formed by timber fencing sections."). Only the phrases of one garden screen are given,
+/// so a screen that has a fence and no finishes keeps its "Fencing:" line.
+List<String> gardenWithFencing(List<String> phrases) {
+  if (phrases.length < 2) return phrases;
+  final fence = phrases.last;
+  if (!fence.startsWith('Fencing: ') || phrases.first.startsWith('Fencing: ')) return phrases;
+  final head = phrases.sublist(0, phrases.length - 1);
+  return [
+    ...head.sublist(0, head.length - 1),
+    '${head.last} ${fence.substring('Fencing: '.length)}',
+  ];
 }

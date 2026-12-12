@@ -41,15 +41,33 @@ void main() {
 
   walk(tree);
 
-  // The client re-worded 46 field labels in the admin on 4 Dec 2026 ("radiator(s)" became "radiator"). They are part of the
-  // form now (tool/inspection_tree/dec5_client_labels.py), so the form shows her wording where the PDF said the older one.
-  final clientLabels = <String, ({String was, String label})>{
-    for (final e in jsonDecode(File('tool/inspection_tree/client_label_edits_2026-12-04.json').readAsStringSync()) as List)
-      '${e['screen']}|${e['field']}': (was: e['was'] as String, label: e['label'] as String),
-  };
+  // The client re-worded 46 field labels in the admin on 4 Dec 2026 ("radiator(s)" became "radiator") and 88 more on 11 Dec 2026. They
+  // are part of the form now (tool/inspection_tree/dec5_client_labels.py), so the form shows her wording where the PDF said the
+  // older one. The edit files are applied in date order: a label she changed twice follows both edits.
+  final editFiles = Directory('tool/inspection_tree')
+      .listSync()
+      .whereType<File>()
+      .where((f) => RegExp(r'client_label_edits_[\d-]+\.json$').hasMatch(f.path))
+      .toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  final clientLabelEdits = <List<({String screen, String field, String was, String label})>>[
+    for (final f in editFiles)
+      [
+        for (final e in jsonDecode(f.readAsStringSync()) as List)
+          (screen: e['screen'] as String, field: e['field'] as String, was: e['was'] as String, label: e['label'] as String),
+      ],
+  ];
   String formLabel(String screen, String id, String pdfLabel) {
-    final e = clientLabels['$screen|$id'];
-    return e != null && e.was == pdfLabel ? e.label : pdfLabel;
+    var label = pdfLabel;
+    for (final edits in clientLabelEdits) {
+      for (final e in edits) {
+        if (e.screen == screen && e.field == id && e.was == label) {
+          label = e.label;
+          break;
+        }
+      }
+    }
+    return label;
   }
 
   String collapse(String t) => t.replaceAll(RegExp(r'\s+'), ' ').trim();
@@ -60,7 +78,7 @@ void main() {
     c = c.replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n');
     c = c.replaceAll(RegExp(r'<[^>]+>'), '').replaceAll(' ', ' ');
     c = c.replaceAll(RegExp(r'\bPVC\b'), 'uPVC');
-    return collapse(c);
+    return InspectionPhraseEngine.tidyWording(collapse(c));
   }
 
   /// The value as it is printed (lower-cased when the rule says so).

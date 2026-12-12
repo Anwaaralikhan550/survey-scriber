@@ -90,7 +90,7 @@ void main() {
       expect(n.where((f) => (f.options ?? const []).any((o) => o == 'Repair now' || o == 'Repaired now')).length, 15);
     });
     test('the tree is a new bundled version, so a tree published for the old one stops applying', () {
-      expect(InspectionRepository.bundledVersion, 16);
+      expect(InspectionRepository.bundledVersion, 17);
     });
   });
 

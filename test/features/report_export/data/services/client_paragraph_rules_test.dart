@@ -6,7 +6,7 @@ void main() {
   const chimney = 'group_e1_chimney_5';
 
   group('Chimney', () {
-    test('Description is one paragraph without inner titles', () {
+    test('Description is one paragraph without inner titles: number and place first, then built of and pots as one sentence (client, 11 Dec 2026)', () {
       expect(
         applyClientParagraphRules(chimney, [
           'Description: The chimney stack(s) are constructed of brick. The chimney stack(s) appear '
@@ -15,10 +15,40 @@ void main() {
           'Location: The chimney stack(s) are located to the rear and centre.',
         ]),
         [
-          'Description: The chimney stack(s) are constructed of brick. The chimney stack(s) appear '
-              'original. The chimney stack(s) are fitted with clay pots and metal flues. The property '
-              'has two stack(s), and the chimney stack(s) are located to the rear and centre.',
+          'Description: The property has two stack(s), and the chimney stack(s) are located to the rear and centre. '
+              'The chimney stack(s) are constructed of brick and are fitted with clay pots and metal flues. '
+              'The chimney stack(s) appear original.',
         ],
+      );
+    });
+
+    test('the client sample of 11 Dec 2026', () {
+      expect(
+        applyClientParagraphRules(chimney, [
+          'Description: The chimney stack(s) are built of brick.',
+          'Pots: The chimney stack is fitted with clay pots.',
+          'Number: The property has one stack(s).',
+          'Location: The chimney stack(s) are located at side of the building.',
+        ]),
+        [
+          'Description: The property has one stack(s), and the chimney stack(s) are located at side of the building. '
+              'The chimney stack(s) are built of brick and is fitted with clay pots.',
+        ],
+      );
+    });
+
+    test('Description with only some of its parts', () {
+      expect(
+        applyClientParagraphRules(chimney, ['Description: The chimney stack(s) are built of brick.']),
+        ['Description: The chimney stack(s) are built of brick.'],
+      );
+      expect(
+        applyClientParagraphRules(chimney, ['Pots: The chimney stack(s) are fitted with clay pots.', 'Number: The property has one stack(s).']),
+        ['The property has one stack(s). The chimney stack(s) are fitted with clay pots.'],
+      );
+      expect(
+        applyClientParagraphRules(chimney, ['Number: The property has one stack(s).']),
+        ['The property has one stack(s).'],
       );
     });
 
@@ -181,6 +211,48 @@ void main() {
         'Description: Internal communal parts to the property comprise a hallway.',
       ];
       expect(applyClientParagraphRules(inside, phrases), phrases);
+    });
+  });
+
+  group('Construction (client, 11 Dec 2026): one continuous paragraph without the titles', () {
+    const construction = 'group_construction_2';
+    test('the seven lines become one paragraph, the walls in one sentence', () {
+      expect(
+        applyClientParagraphRules(construction, [
+          'Type: The property is believed to be built using cavity wall construction.',
+          'Roof type: The main pitched roof over the building is built of prefabricated trussed rafters.',
+          'Roof cover: The roof is covered with concrete tiles.',
+          'External walls: The external walls are constructed of cavity brick walls.',
+          'Internal walls: Internal walls are constructed of solid masonry and timber stud partitions.',
+          'Floors: The floors are of solid concrete and suspended timber construction.',
+          'Windows: The windows are fitted with PVCu frames incorporating double glazed units.',
+        ]),
+        [
+          'The property is believed to be built using cavity wall construction. The main pitched roof over the building is built of '
+              'prefabricated trussed rafters. The roof is covered with concrete tiles. The external walls are constructed of cavity brick walls, '
+              'and the internal walls are constructed of solid masonry and timber stud partitions. The floors are of solid concrete and '
+              'suspended timber construction. The windows are fitted with PVCu frames incorporating double glazed units.',
+        ],
+      );
+    });
+
+    test('only some lines: the same paragraph without the missing ones; the other paragraphs stay after it', () {
+      expect(
+        applyClientParagraphRules(construction, [
+          'Type: The property is believed to be built using cavity wall construction.',
+          'Internal walls: Internal walls are constructed of solid masonry.',
+          'Construction has been identified from visible inspection only and has not been confirmed by opening concealed elements.',
+        ]),
+        [
+          'The property is believed to be built using cavity wall construction. Internal walls are constructed of solid masonry.',
+          'Construction has been identified from visible inspection only and has not been confirmed by opening concealed elements.',
+        ],
+      );
+    });
+
+    test('nothing of Construction answered: nothing is added', () {
+      expect(applyClientParagraphRules(construction, const []), isEmpty);
+      expect(applyClientParagraphRules(construction, ['Something else.']), ['Something else.']);
     });
   });
 }

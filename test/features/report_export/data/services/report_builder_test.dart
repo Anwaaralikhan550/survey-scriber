@@ -2186,8 +2186,15 @@ void main() {
       expect(j2.title, 'J2 Risk To Grounds');
       final j2Text = j2.phrases.join(' ').toLowerCase();
       expect(j2Text, contains('the property occupies a sloping site'));
+      // Influencing trees is a risk to the building: J1 lists it (client, 11 Dec 2026), J2 no longer does.
+      expect(j2Text, isNot(contains('influencing distance')));
+      final j1Text = section.screens
+          .firstWhere((s) => s.screenId == 'activity_risks_risk_to_building_')
+          .phrases
+          .join(' ')
+          .toLowerCase();
       expect(
-        j2Text,
+        j1Text,
         contains(
             'several trees within influencing distance of the property, and these appear to be causing cracks to the property'),
       );
@@ -2263,10 +2270,11 @@ void main() {
       final j2 = section.screens
           .firstWhere((s) => s.screenId == 'derived_j2_risk_to_grounds');
       final j2Text = j2.phrases.join('\n');
-      // Verbatim revised-spec wording, straight from the approved bank keys.
+      // Verbatim revised-spec wording, straight from the approved bank keys (the client's own wording of 11 Dec 2026).
       expect(j2Text, contains('Sloping Ground: The property may be situated on sloping ground.'));
-      expect(j2Text, contains('Influencing trees: There are trees within influencing distance of the property.'));
-      expect(j2Text, contains('Retaining Walls: Evidence of movement, bulging, cracking, deterioration was observed.'));
+      expect(j2Text, contains('Retaining Walls: Evidence of movement, bulging, cracking or deterioration was observed.'));
+      final j1 = section.screens.firstWhere((s) => s.screenId == 'derived_j1_risk_to_building');
+      expect(j1.phrases.join('\n'), contains('Influencing trees: There are trees within influencing distance of the property.'));
     });
 
     test(

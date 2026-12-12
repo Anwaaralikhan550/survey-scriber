@@ -356,7 +356,7 @@ void main() {
   group('C6 Inspection Chamber wording', () {
     const s = 'activity_services_drainage';
     test('tick, finding and sentence follow the client wording', () {
-      expect(labels(s), containsAll(['Inspection chamber is inspected', 'No blockage']));
+      expect(labels(s), containsAll(['Chamber inspection', 'No blockage']));
       expect(say(s, ticks(['cb_dr_chamber', 'g6cf_blockage'])), contains('Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. No blockage was noted.'));
       expect(say(s, ticks(['cb_dr_chamber', 'g6cf_recent_blockage'])), contains('Recent blockage was noted.'));
     });

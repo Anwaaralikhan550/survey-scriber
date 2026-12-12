@@ -1,21 +1,21 @@
 # Phrase Permutation Audit Summary
 
-Generated: 2026-12-07T21:14:10.183989
+Generated: 2026-12-12T11:39:49.849038
 
 ## Inspection tree
 
 | Metric | Value |
 |---|---|
-| Screens audited | 362 |
+| Screens audited | 363 |
 | Screens with findings | 0 |
 | GAP (no phrase generated) | 0 |
 | UNAPPROVED phrases present | 0 |
 | Grammar smells | 0 |
 | Placeholder leaks | 0 |
 | Engine errors | 0 |
-| Distinct phrases emitted | 2834 |
-| Matching legacy approved bank | 119 |
-| Matching current bank only (edited) | 2688 |
+| Distinct phrases emitted | 2885 |
+| Matching legacy approved bank | 120 |
+| Matching current bank only (edited) | 2738 |
 | Unapproved (engine-invented) | 0 |
 
 ### Top findings

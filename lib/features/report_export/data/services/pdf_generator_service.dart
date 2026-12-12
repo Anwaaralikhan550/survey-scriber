@@ -1376,18 +1376,18 @@ class PdfGeneratorService {
               style: pw.TextStyle(
                   fontSize: 20,
                   fontWeight: pw.FontWeight.bold,
-                  color: PdfColors.white)),
+                  color: PdfSharedUtils.headerDark)),
           pw.SizedBox(height: 4),
         ],
         pw.Text(mainTitle,
             style: pw.TextStyle(
                 fontSize: company.isEmpty ? 28 : 16,
                 fontWeight: pw.FontWeight.bold,
-                color: PdfColors.white)),
+                color: PdfSharedUtils.headerDark)),
         if (isInspection) ...[
           pw.SizedBox(height: 4),
           pw.Text(subtitle,
-              style: const pw.TextStyle(fontSize: 14, color: PdfColors.white)),
+              style: const pw.TextStyle(fontSize: 14, color: PdfSharedUtils.headerDark)),
         ],
       ],
     );
@@ -1415,31 +1415,27 @@ class PdfGeneratorService {
         return pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.center,
           children: [
-            // ── Full-width accent banner ───────────────────────────
+            // ── Header: logo and title on the white page, no colour banner (client, 11 Dec 2026) ──
             pw.Container(
               width: double.infinity,
               constraints: const pw.BoxConstraints(minHeight: 80),
               padding: const pw.EdgeInsets.all(10),
-              decoration: pw.BoxDecoration(
-                color: accent,
-                borderRadius: pw.BorderRadius.circular(4),
-              ),
               alignment: pw.Alignment.center,
               child: logo == null
                   ? bannerText
                   : pw.Row(
                       children: [
-                        // The empty end keeps the text in the middle of the bar.
+                        // The empty end keeps the text in the middle of the page.
                         pw.SizedBox(
-                          width: 80,
-                          height: 64,
+                          width: 110,
+                          height: 86,
                           child: pw.Image(pw.MemoryImage(logo),
                               fit: pw.BoxFit.contain,
                               alignment: pw.Alignment.centerLeft),
                         ),
                         pw.SizedBox(width: 8),
                         pw.Expanded(child: bannerText),
-                        pw.SizedBox(width: 88),
+                        pw.SizedBox(width: 118),
                       ],
                     ),
             ),

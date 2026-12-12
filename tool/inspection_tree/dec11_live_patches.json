@@ -1,0 +1,6 @@
+[
+  {"key": "{D_GROUND}::{A4_FRONT_GARDEN}", "old": "Front garden: The rear garden is landscaped", "new": "Front garden: The front garden is landscaped", "why": "the client's own edit of the Front garden sentence says rear (copied from the Rear garden)"},
+  {"key": "{D_GROUND}::{A4_GG_FRONT_GARDEN}", "old": "Front garden: The rear garden is landscaped", "new": "Front garden: The front garden is landscaped", "why": "same"},
+  {"key": "{D_GROUND}::{GROUND_FRONT_GARDEN}", "old": "The rear garden is landscaped", "new": "The front garden is landscaped", "why": "same"},
+  {"key": "{D_GROUND}::{A4_REAR_GARDEN}", "old": "comprising  {A4_REAR_FINISHES}", "new": "comprising {A4_REAR_FINISHES}", "why": "double space"}
+]

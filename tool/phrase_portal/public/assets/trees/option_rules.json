@@ -687,6 +687,12 @@
     "Metre not found"
    ]
   },
+  "activity_services_water_heating_gas_heating": {
+   "actv_g5_availability": [
+    "Available",
+    "Not available"
+   ]
+  },
   "activity_services_water_main_water": {
    "actv_g3_stopcock": [
     "Not found",
@@ -865,6 +871,12 @@
    "actv_condition": [
     "Metre",
     "Metre not found"
+   ]
+  },
+  "activity_services_water_heating_gas_heating": {
+   "actv_g5_availability": [
+    "Available",
+    "Not available"
    ]
   },
   "activity_services_water_main_water": {

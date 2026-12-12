@@ -98,6 +98,7 @@ class ReportBuilder {
     'activity_issues_glazed_sections',
     'activity_issues_other_matters',
     'activity_risks_risk_to_building_',
+    'activity_risks_risk_to_grounds_',
     'activity_risks_risk_to_people_',
     'activity_risks_other_',
     'activity_risks_repair_or_improve',
@@ -446,7 +447,9 @@ class ReportBuilder {
     final groupTitle = node.title.trim().toLowerCase();
     final isConstructionGroup =
         groupId == 'group_construction_2' || groupTitle == 'construction';
-    return sectionKey == 'D' && isConstructionGroup;
+    // Ground (topography, gardens, parking) is one block too (client, 11 Dec 2026: "Grounds ... just like construction").
+    final isGroundGroup = groupId == 'group_ground_3' || groupTitle == 'ground';
+    return sectionKey == 'D' && (isConstructionGroup || isGroundGroup);
   }
 
   String _reportTitleForNode(
@@ -458,6 +461,9 @@ class ReportBuilder {
 
     if (key == 'D' && id == 'activity_property_location') {
       return 'Location';
+    }
+    if (key == 'D' && id == 'group_ground_3') {
+      return 'Grounds';
     }
     if (key == 'E' && id == 'group_e1_chimney_5') {
       return 'Chimney Stacks';
@@ -478,6 +484,16 @@ class ReportBuilder {
     final groupTitle = group.title.trim().toLowerCase();
     return sectionKey == 'D' &&
         (groupId == 'group_construction_2' || groupTitle == 'construction');
+  }
+
+  bool _isSectionDGroundGroup(
+    InspectionSectionDefinition sectionDef,
+    InspectionNodeDefinition group,
+  ) {
+    final sectionKey = sectionDef.key.trim().toUpperCase();
+    final groupId = group.id.trim().toLowerCase();
+    final groupTitle = group.title.trim().toLowerCase();
+    return sectionKey == 'D' && (groupId == 'group_ground_3' || groupTitle == 'ground');
   }
 
   bool _isSectionGLegacyGroup(
@@ -505,6 +521,7 @@ class ReportBuilder {
       return false;
     }
     if (_isSectionDConstructionGroup(sectionDef, group)) return false;
+    if (_isSectionDGroundGroup(sectionDef, group)) return false;
     return true;
   }
 
@@ -798,10 +815,15 @@ class ReportBuilder {
           'activity_services_water_heating_main_screen',
           isInspection,
         ));
-        final standard2 = engine.buildStaticSubPhrases(
+        // The general comment of Water Heating is the bank's STANDARD_TEXT (client, 11 Dec 2026: "add General comment");
+        // the group asked for a STANDARD_TEXT_2 the bank never had, so it printed nothing.
+        var standard2 = engine.buildStaticSubPhrases(
           '{G_WATER_HEATING}',
           '{STANDARD_TEXT_2}',
         );
+        if (standard2.isEmpty) {
+          standard2 = engine.buildStaticSubPhrases('{G_WATER_HEATING}', '{STANDARD_TEXT}');
+        }
         final body = _withoutMatchingPhrases(main.body, standard2);
         final repairs = <String>[
           ..._buildPhrasesForScreenId(
@@ -1168,6 +1190,8 @@ class ReportBuilder {
       }
     }
 
+    phrases.addAll(_influencingTreesPhrases(rawData));
+
     return _cleanupPhrases(phrases);
   }
 
@@ -1199,22 +1223,9 @@ class ReportBuilder {
     return v.trim();
   }
 
-  List<String> _legacyDerivedSectionFRiskToGrounds(V2RawReportData rawData) {
+  /// Influencing trees (client, 11 Dec 2026: it is a risk to the building, listed under J1 after Trees).
+  List<String> _influencingTreesPhrases(V2RawReportData rawData) {
     final phrases = <String>[];
-
-    // Sloping Ground: H2's grounds-topography screen.
-    final groundsTopo =
-        _answersForScreen(rawData, 'activity_grounds_other_grounds');
-    final topoType = (groundsTopo['actv_type'] ?? '').trim().toLowerCase();
-    final slopeChosen = (groundsTopo['actv_j2_slope'] ?? '').trim().isNotEmpty;
-    if (slopeChosen || (topoType.isNotEmpty && topoType != 'level')) {
-      final slopeBank =
-          _approvedBankPhrase('{RISK_TO_GROUNDS}::{GROUNDS_SLOPING_GROUND}');
-      phrases.add(slopeBank != null
-          ? _fillJ2Token(slopeBank, '{J2_SLOPE}',
-              (groundsTopo['actv_j2_slope'] ?? '').trim().toLowerCase(), 'sloping')
-          : 'The property occupies a $topoType site. Although no evidence of instability was observed during the inspection, sloping ground can influence drainage and foundations, and should be considered as part of routine maintenance.');
-    }
 
     // Trees: H2's nearby-trees repair screen.
     final nearbyTrees =
@@ -1249,6 +1260,26 @@ class ReportBuilder {
         phrases.add(
             'There are $proximityText within influencing distance of the property. Although no evidence of damage was observed during the inspection, trees may influence buildings depending upon soil type, species and proximity. Routine management should be maintained where appropriate.');
       }
+    }
+
+    return phrases;
+  }
+
+  List<String> _legacyDerivedSectionFRiskToGrounds(V2RawReportData rawData) {
+    final phrases = <String>[];
+
+    // Sloping Ground: H2's grounds-topography screen.
+    final groundsTopo =
+        _answersForScreen(rawData, 'activity_grounds_other_grounds');
+    final topoType = (groundsTopo['actv_type'] ?? '').trim().toLowerCase();
+    final slopeChosen = (groundsTopo['actv_j2_slope'] ?? '').trim().isNotEmpty;
+    if (slopeChosen || (topoType.isNotEmpty && topoType != 'level')) {
+      final slopeBank =
+          _approvedBankPhrase('{RISK_TO_GROUNDS}::{GROUNDS_SLOPING_GROUND}');
+      phrases.add(slopeBank != null
+          ? _fillJ2Token(slopeBank, '{J2_SLOPE}',
+              (groundsTopo['actv_j2_slope'] ?? '').trim().toLowerCase(), 'sloping')
+          : 'The property occupies a $topoType site. Although no evidence of instability was observed during the inspection, sloping ground can influence drainage and foundations, and should be considered as part of routine maintenance.');
     }
 
     // Retaining Walls: H2's retaining-walls repair screen.
@@ -1574,6 +1605,7 @@ class ReportBuilder {
     if (id == 'activity_property_flate') return 50;
     if (id == 'group_construction_2') return 60;
     // Ground comes straight after Construction (client edit, 2 Nov 2026).
+    if (id == 'group_ground_3') return 61;
     if (id == 'activity_topography') return 61;
     if (id == 'activity_front_garden') return 62;
     if (id == 'activity_rear_garden') return 63;
@@ -2040,6 +2072,7 @@ class ReportBuilder {
           );
           final isLegacyConstructionSummary =
               _isSectionDConstructionGroup(sectionDef, group);
+          final isGroundGroup = _isSectionDGroundGroup(sectionDef, group);
           final isLegacySectionGSummary =
               _isSectionGLegacyGroup(sectionDef, group);
           final useLegacySectionGComposite = config.includePhrases &&
@@ -2093,8 +2126,9 @@ class ReportBuilder {
                 : _buildFields(screen, answers);
 
             if (config.includePhrases) {
-              final screenPhrases =
-                  _phrasesForScreen(screen, rawData, isInspection);
+              final screenPhrases = isGroundGroup
+                  ? gardenWithFencing(_phrasesForScreen(screen, rawData, isInspection))
+                  : _phrasesForScreen(screen, rawData, isInspection);
               final screenReportTitle = _reportTitleForNode(
                 sectionDef.key,
                 screen,
@@ -2308,10 +2342,30 @@ class ReportBuilder {
 
       // J2 Risks to the Grounds (synthesized; no native screen).
       final riskToGrounds = _legacyDerivedSectionFRiskToGrounds(rawData);
-      if (riskToGrounds.isNotEmpty) {
-        final j2InsertAt = screens.indexWhere(
-          (s) => s.screenId.trim().toLowerCase() == anchorId,
+      final nativeJ2 = screens.indexWhere((s) => s.screenId.trim().toLowerCase() == 'activity_risks_risk_to_grounds_');
+      if (riskToGrounds.isNotEmpty && nativeJ2 >= 0) {
+        // J2 has ticks of its own (Contamination, Flooding): what the other screens say about the grounds follows them.
+        final own = screens[nativeJ2];
+        screens[nativeJ2] = ReportScreen(
+          screenId: own.screenId,
+          title: own.title,
+          fields: own.fields,
+          phrases: [...own.phrases, ...riskToGrounds],
+          userNote: own.userNote,
+          parentId: own.parentId,
+          isCompleted: own.isCompleted,
+          isMergedGroup: own.isMergedGroup,
         );
+      } else if (riskToGrounds.isNotEmpty) {
+        // J2 goes before the native J3 screen when there is one (client, 11 Dec 2026: "J3 is generated before J2"); otherwise before J4.
+        var j2InsertAt = screens.indexWhere(
+          (s) => s.screenId.trim().toLowerCase() == 'activity_risks_risk_to_people_',
+        );
+        if (j2InsertAt < 0) {
+          j2InsertAt = screens.indexWhere(
+            (s) => s.screenId.trim().toLowerCase() == anchorId,
+          );
+        }
         final j2Screen = ReportScreen(
           screenId: 'derived_j2_risk_to_grounds',
           title: 'J2 Risk To Grounds',
@@ -2356,8 +2410,9 @@ class ReportBuilder {
       // which only runs when that screen has its own answers. When J1's own
       // screen produced nothing but cross-injected content exists, insert it
       // as its own synthesized J1 entry so it is not silently dropped.
+      // A native J1 screen with nothing printed does not carry the derived lines (Influencing trees, the chimney cross-injections).
       final hasNativeJ1 = screens.any(
-        (s) => s.screenId.trim().toLowerCase() == 'activity_risks_risk_to_building_',
+        (s) => s.screenId.trim().toLowerCase() == 'activity_risks_risk_to_building_' && s.phrases.isNotEmpty,
       );
       if (!hasNativeJ1) {
         final riskToBuilding = _legacyDerivedSectionFRiskToBuilding(rawData);

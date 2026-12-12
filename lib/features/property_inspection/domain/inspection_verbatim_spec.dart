@@ -116,6 +116,10 @@ class VerbatimRule {
     this.whenAny = const [],
     this.joinAfter,
     this.needsAny = false,
+    this.unlessField,
+    this.unlessValue,
+    this.gateByChoices = false,
+    this.partial = false,
   });
 
   /// Stable name used in test output.
@@ -157,6 +161,18 @@ class VerbatimRule {
 
   /// All tokens are optional, but at least one must have a choice or the sentence is not printed.
   final bool needsAny;
+
+  /// The rule does not fire when this dropdown holds this value (Parking "No Parking" with a kind ticked).
+  final String? unlessField;
+  final String? unlessValue;
+
+  /// A choice made under the gate counts as the gate being met (the client does not have to set "Available" or tick
+  /// "Flat information" first; 11 Dec 2026: "no sentence generated at all").
+  final bool gateByChoices;
+
+  /// Each sentence of the bank text is printed when its own blanks are filled; a sentence whose blank has no answer is left
+  /// out instead of the whole text (Flat information with the storeys not chosen). Sentences with no blank always stay.
+  final bool partial;
 }
 
 /// All PDF-verbatim rules. Grouped by PDF section; keep PDF order.
@@ -6825,6 +6841,28 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         'Internal Alterations: Evidence was observed that an internal wall has been removed, partially removed, altered, new opening created.',
   ),
   VerbatimRule(
+    'f3_ia_loc',
+    'activity_in_side_property_wap_removed_wall',
+    '{F_WALLS_AND_PARTITIONS}',
+    '{F3_ALTERATION_LOCATION}',
+    [
+      VerbatimToken(
+        '{IA_ALT_LOCATIONS}',
+        options: {
+          'f3ia_loc_lounge': 'lounge',
+          'f3ia_loc_dining_room': 'dining room',
+          'f3ia_loc_bedroom': 'bedroom',
+          'f3ia_loc_kitchen': 'kitchen',
+        },
+        otherCheckbox: 'f3ia_loc_other',
+        otherText: 'f3ia_loc_other_text',
+        pdfOptions: ['lounge', 'dining room', 'bedroom', 'kitchen'],
+      ),
+    ],
+    pdf:
+        'The altered wall is in the lounge, dining room, bedroom, kitchen, other.',
+  ),
+  VerbatimRule(
     'f3_ia_ok',
     'activity_in_side_property_wap_removed_wall',
     '{F_WALLS_AND_PARTITIONS}',
@@ -6846,6 +6884,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       ),
       VerbatimToken(
         '{IA_ISSUES}',
+        cap: true,
         options: {
           'f3iad_distortion': 'Distortion',
           'f3iad_cracking': 'cracking',
@@ -6861,6 +6900,31 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     pdfMore: [
       'Distortion, cracking, inadequate support, other issues were noted around the altered area.',
     ],
+    whenField: 'actv_ia_outcome',
+    whenValue: 'Defects noted',
+    partial: true,
+  ),
+  VerbatimRule(
+    'f3_iad_loc',
+    'activity_in_side_property_wap_removed_wall',
+    '{F_WALLS_AND_PARTITIONS}',
+    '{F3_DEFECT_LOCATION}',
+    [
+      VerbatimToken(
+        '{IA_DEF_LOCATIONS}',
+        options: {
+          'f3iad_loc_lounge': 'lounge',
+          'f3iad_loc_dining_room': 'dining room',
+          'f3iad_loc_bedroom': 'bedroom',
+          'f3iad_loc_kitchen': 'kitchen',
+        },
+        otherCheckbox: 'f3iad_loc_other',
+        otherText: 'f3iad_loc_other_text',
+        pdfOptions: ['lounge', 'dining room', 'bedroom', 'kitchen'],
+      ),
+    ],
+    pdf:
+        'The defect location is in the lounge, dining room, bedroom, kitchen, other.',
     whenField: 'actv_ia_outcome',
     whenValue: 'Defects noted',
   ),
@@ -8715,6 +8779,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenValue: 'true',
   ),
   VerbatimRule(
+    'f9_flat',
+    'activity_inside_property_other_main_screen',
+    '{F_OTHER}',
+    '{FLAT_MANAGEMENT}',
+    [
+    ],
+    whenField: 'cb_property_is_flat',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
     'g1_meter',
     'activity_service_about_electricity',
     '{G_ELECTRICITY}',
@@ -9468,6 +9542,42 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     pdf:
         'Water heating: The hot water is provided by the combination boiler, conventional boiler, sealed boiler system, electrical boiler, oil-fired boiler, other installed in the airing cupboard, kitchen, utility room, bedroom, garage, loft, other.',
     whenField: 'cb_wh_boiler',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'g5_available',
+    'activity_services_water_heating_gas_heating',
+    '{G_WATER_HEATING}',
+    '{G5_HOT_WATER_AVAILABLE}',
+    [
+    ],
+    whenField: 'actv_g5_availability',
+    whenValue: 'Available',
+  ),
+  VerbatimRule(
+    'g5_not_available',
+    'activity_services_water_heating_gas_heating',
+    '{G_WATER_HEATING}',
+    '{G5_HOT_WATER_NOT_AVAILABLE}',
+    [
+      VerbatimToken(
+        '{G5_UNAVAILABLE_REASON}',
+        dropdown: 'actv_g5_unavailable_reason',
+        dropdownOptions: ['the boiler was not on', 'the boiler was switched off', 'the electric immersion was switched off', 'the system was switched off', 'the system or boiler was faulty', 'Other'],
+        pdfOptions: ['the boiler was not on', 'the boiler was switched off', 'the electric immersion was switched off', 'the system was switched off', 'the system or boiler was faulty'],
+      ),
+    ],
+    whenField: 'actv_g5_availability',
+    whenValue: 'Not available',
+  ),
+  VerbatimRule(
+    'g5_service_reports',
+    'activity_services_water_heating_gas_heating',
+    '{G_WATER_HEATING}',
+    '{G5_SERVICE_REPORTS}',
+    [
+    ],
+    whenField: 'cb_wh_service_reports',
     whenValue: 'true',
   ),
   VerbatimRule(
@@ -12826,6 +12936,8 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     ],
     whenField: 'cb_a2_flat',
     whenValue: 'true',
+    gateByChoices: true,
+    partial: true,
   ),
   VerbatimRule(
     'a3_type',
@@ -13085,6 +13197,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     pdf:
         'Other services: The property is fitted with photovoltaic (solar PV) panels, solar water heating panels, an inverter, battery storage, other renewable energy installations.',
     whenField: 'cb_a3_services',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'a3_no_services',
+    'activity_other_service',
+    '{D_CONSTRUCTION}',
+    '{A3_NO_OTHER_SERVICES}',
+    [
+    ],
+    whenField: 'a3_os_none',
     whenValue: 'true',
   ),
   VerbatimRule(
@@ -13394,6 +13516,9 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         'Type: The property comes with residential, private, allocated, communal, off-street, underground facility, other parking.',
     whenField: 'android_material_design_spinner',
     whenValue: 'Available',
+    gateByChoices: true,
+    unlessField: 'android_material_design_spinner',
+    unlessValue: 'No Parking',
   ),
   VerbatimRule(
     'a4_pp_paid',
@@ -13566,6 +13691,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenField: 'a4_lenv_0_electricity_substation',
     whenValue: 'true',
     whenAny: [['a4_lenv_0_overhead_power_lines', 'true']],
+  ),
+  VerbatimRule(
+    'a4_lenv_none',
+    'activity_property_local_environment',
+    '{D_LOCATION}',
+    '{A4_LENV_NONE}',
+    [
+    ],
+    whenField: 'a4_lenv_0_none',
+    whenValue: 'true',
   ),
   VerbatimRule(
     'a4_flood',
@@ -14531,6 +14666,215 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenValue: 'true',
   ),
   // <<verbatim-rules-end>>
+  VerbatimRule(
+    'j1_no_movement',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_NO_MOVEMENT}',
+    [
+    ],
+    whenField: 'cb_j1_no_movement',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_acceptable_movement',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_ACCEPTABLE_MOVEMENT}',
+    [
+    ],
+    whenField: 'cb_j1_acceptable_movement',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_significant_movement',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_SIGNIFICANT_MOVEMENT}',
+    [
+    ],
+    whenField: 'cb_j1_significant_movement',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_no_subsidence',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_NO_SUBSIDENCE}',
+    [
+    ],
+    whenField: 'cb_j1_no_subsidence',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_subsidence_repair',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_SUBSIDENCE_REPAIR}',
+    [
+    ],
+    whenField: 'cb_j1_subsidence_repair',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_subsidence_investigate',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_SUBSIDENCE_INVESTIGATE}',
+    [
+    ],
+    whenField: 'cb_j1_subsidence_investigate',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_no_dampness',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_NO_DAMPNESS}',
+    [
+    ],
+    whenField: 'cb_j1_no_dampness',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_damp_repair',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_DAMP_REPAIR}',
+    [
+    ],
+    whenField: 'cb_j1_damp_repair',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_damp_investigate',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_DAMP_INVESTIGATE}',
+    [
+    ],
+    whenField: 'cb_j1_damp_investigate',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_no_timber_decay',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_NO_TIMBER_DECAY}',
+    [
+    ],
+    whenField: 'cb_j1_no_timber_decay',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_trees_close',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_TREES_CLOSE}',
+    [
+    ],
+    whenField: 'cb_j1_trees_close',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j2_radon',
+    'activity_risks_risk_to_grounds_',
+    '{RISK_TO_GROUNDS}',
+    '{J2_CONTAMINATION_RADON}',
+    [
+    ],
+    whenField: 'cb_j2_contamination_radon',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j2_landfill',
+    'activity_risks_risk_to_grounds_',
+    '{RISK_TO_GROUNDS}',
+    '{J2_CONTAMINATION_LANDFILL}',
+    [
+    ],
+    whenField: 'cb_j2_contamination_landfill',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j2_flooding',
+    'activity_risks_risk_to_grounds_',
+    '{RISK_TO_GROUNDS}',
+    '{J2_FLOODING}',
+    [
+    ],
+    whenField: 'cb_j2_flooding',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j3_cladding',
+    'activity_risks_risk_to_people_',
+    '{RISK_TO_PEOPLE}',
+    '{J3_CLADDING}',
+    [
+    ],
+    whenField: 'cb_j3_cladding',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_decay_investigate',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_DECAY_INVESTIGATE}',
+    [
+      VerbatimToken(
+        '{J1_DECAY_PLACES}',
+        options: {
+          'j1_decay_staircase': 'staircase timber',
+          'j1_decay_roof': 'roof timber',
+          'j1_decay_garage': 'garage',
+          'j1_decay_basement': 'floor joists in the basement',
+        },
+        otherCheckbox: 'j1_decay_other',
+        otherText: 'j1_decay_other_text',
+        pdfOptions: ['staircase timber', 'roof timber', 'garage', 'floor joists in the basement'],
+      ),
+    ],
+    whenField: 'cb_j1_decay_investigate',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j1_infestation',
+    'activity_risks_risk_to_building_',
+    '{RISK_TO_BUILDING}',
+    '{J1_INFESTATION}',
+    [
+      VerbatimToken(
+        '{J1_INFESTATION_PLACES}',
+        options: {
+          'j1_woodworm_staircase': 'staircase timber',
+          'j1_woodworm_roof': 'roof timber',
+          'j1_woodworm_flooring': 'flooring',
+          'j1_woodworm_garage': 'garage',
+          'j1_woodworm_basement': 'floor joists in the basement',
+        },
+        otherCheckbox: 'j1_woodworm_other',
+        otherText: 'j1_woodworm_other_text',
+        pdfOptions: ['staircase timber', 'roof timber', 'flooring', 'garage', 'floor joists in the basement'],
+      ),
+    ],
+    whenField: 'cb_j1_infestation',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'j4_noisy_other',
+    'activity_risks_other_',
+    '{RISK_TO_OTHER}',
+    '{J4_NOISY_LOCATION_OTHER}',
+    [
+      VerbatimToken(
+        '{J4_NOISY_OTHER}',
+        text: 'cb_j4_noisy_other_text',
+      ),
+    ],
+    whenField: 'cb_j4_noisy_other',
+    whenValue: 'true',
+  ),
 ];
 
 extension _VerbatimSpec on InspectionPhraseEngine {
@@ -14547,12 +14891,14 @@ extension _VerbatimSpec on InspectionPhraseEngine {
     String? lastRuleId;
     for (final rule in kVerbatimRules) {
       if (rule.screen != screenId || rule.first != first) continue;
+      bool hit(String? f, String? v) =>
+          (answers[f] ?? '').trim().toLowerCase() == (v ?? '').toLowerCase();
+      if (rule.unlessField != null && hit(rule.unlessField, rule.unlessValue)) continue;
       if (rule.whenField != null) {
-        bool hit(String? f, String? v) =>
-            (answers[f] ?? '').trim().toLowerCase() == (v ?? '').toLowerCase();
         if (!hit(rule.whenField, rule.whenValue) &&
             !rule.whenAny.any((p) => hit(p[0], p[1])) &&
-            !_choiceTicksGate(rule, answers)) {
+            !_choiceTicksGate(rule, answers) &&
+            !(rule.gateByChoices && _anyChoiceMade(screenId, rule, answers))) {
           continue;
         }
       }
@@ -14572,6 +14918,15 @@ extension _VerbatimSpec on InspectionPhraseEngine {
         // "(s)" where the answers say how many there are; otherwise the sentence stays as the bank has it.
         final plural = _numberOf(agreement, rule, screenId, answers);
         if (plural != null) text = agreement.apply(text, plural);
+      }
+      if (rule.partial && textFor == null) {
+        final partialText = _partialText(screenId, rule, text, answers, labelOverrides);
+        if (partialText == null) continue;
+        final parts = InspectionPhraseEngine._split(InspectionPhraseEngine._normalize(partialText));
+        if (parts.isEmpty) continue;
+        out.addAll(parts);
+        lastRuleId = rule.id;
+        continue;
       }
       var complete = true;
       var count = 0;
@@ -14615,6 +14970,45 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       lastRuleId = rule.id;
     }
     return out;
+  }
+
+  /// True when any blank of [rule] has a choice (a dropdown answered, a box ticked, a text typed).
+  bool _anyChoiceMade(String screenId, VerbatimRule rule, Map<String, String> answers) =>
+      rule.tokens.any((t) => _verbatimTokenItems(screenId, t, answers).isNotEmpty);
+
+  /// The bank text of a [VerbatimRule.partial] rule with the sentences whose blanks have no answer left out; null when
+  /// nothing of it can be printed.
+  String? _partialText(
+    String screenId,
+    VerbatimRule rule,
+    String text,
+    Map<String, String> answers,
+    Map<String, String> labelOverrides,
+  ) {
+    final kept = <String>[];
+    var filled = false;
+    for (final sentence in text.split(RegExp(r'(?<=[.!?])\s+'))) {
+      var out = sentence;
+      var ok = true;
+      for (final token in rule.tokens) {
+        if (!out.contains(token.token)) continue;
+        final items = _verbatimTokenItems(screenId, token, answers, labelOverrides);
+        if (items.isEmpty) {
+          if (token.optional) {
+            out = out.replaceAll(token.token, '');
+            continue;
+          }
+          ok = false;
+          break;
+        }
+        filled = true;
+        var value = token.joint != null && items.length > 1 ? token.joint! : _joinWithPrefixes(token, items, answers);
+        if (token.cap) value = InspectionPhraseEngine._capitalizeFirst(value);
+        out = out.replaceAll(token.token, '${token.lead ?? ''}$value');
+      }
+      if (ok) kept.add(out);
+    }
+    return filled ? kept.join(' ') : null;
   }
 
   /// Several things (true), one (false) or not known (null) for the sentence of [rule]: from the "Number of stacks"

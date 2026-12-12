@@ -27,6 +27,7 @@ const state = {
   edited: new Map(),     // key -> unsaved text (current bank only)
   selected: null,
   filter: '',
+  unused: new Set(),     // Home Survey keys no screen of the app prints (editing them changes no report)
 };
 const cur = () => state.banks[state.bank];
 
@@ -166,6 +167,7 @@ function renderPage(view) {
 // ── bank loading ───────────────────────────────────────────────────
 async function fetchBank(name) {
   const type = L.API_TYPE[name];
+  if (name === 'inspection') await loadUnusedKeys();
   const r = await apiJson('/config/phrase-bank/' + type);
   if (r.status === 200 && r.body.bank) {
     let raw = r.body.bank;
@@ -185,6 +187,15 @@ async function fetchBank(name) {
     return { raw, entries: L.visibleEntries(raw), baseline: raw, newKeys: 0, published: null };
   }
   return { error: r.body.message || ('Server error ' + r.status) };
+}
+
+/** Sentences of the Home Survey bank the app never prints (client, 11 Dec 2026: edits that "record" but the report still says the old text). */
+async function loadUnusedKeys() {
+  try {
+    const r = await fetch('assets/trees/unused_keys.json', { cache: 'no-store' });
+    const j = r.ok ? await r.json() : null;
+    state.unused = new Set(j && Array.isArray(j.keys) ? j.keys : []);
+  } catch (e) { state.unused = new Set(); }
 }
 
 /** The bank built into the app (what "Restore app wording" puts back). Null when it cannot be read. */
@@ -306,11 +317,13 @@ function renderList() {
     shown++;
     if (shown > 400) continue; // keep the DOM light; narrow the search
     const hidden = L.isBlank(currentValue(e.key));
-    const row = el('button', 'row' + (e.key === state.selected ? ' active' : '') + (state.edited.has(e.key) ? ' edited' : '') + (hidden ? ' hidden-row' : ''));
+    const unused = state.bank === 'inspection' && state.unused.has(e.key);
+    const row = el('button', 'row' + (e.key === state.selected ? ' active' : '') + (state.edited.has(e.key) ? ' edited' : '') + (hidden ? ' hidden-row' : '') + (unused ? ' unused-row' : ''));
     row.type = 'button';
     row.append(el('div', 'rk', e.screenId ? e.key + '  ·  ' + e.screenId : e.key));
     if (hidden) row.append(el('div', 'rv', ''), el('span', 'pill off', 'Hidden in report'));
     else row.append(el('div', 'rv', currentValue(e.key)));
+    if (unused) row.append(el('span', 'pill idle', 'Not used by the app'));
     row.onclick = () => select(e.key);
     frag.appendChild(row);
   }
@@ -355,6 +368,7 @@ function validate() {
   $('dirtyBadge').hidden = !dirty;
   const hiddenNow = L.isBlank($('editValue').value);
   $('hiddenBadge').hidden = !hiddenNow;
+  $('unusedBadge').hidden = !(state.bank === 'inspection' && state.unused.has(key));
 
   const v = $('validation');
   const override = $('overrideChk').checked;

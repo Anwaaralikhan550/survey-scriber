@@ -79,7 +79,9 @@ void main() {
       expect(xml, contains('Level 2 Home Survey'));
       expect(xml, isNot(contains('RICS')));
       expect(xml, isNot(contains('Home Survey Inspection Report')));
-      expect(xml, contains('w:fill="1461BF"'));
+      // The blue banner is gone (client, 11 Dec 2026): the name and the title are dark on the white page.
+      expect(xml, isNot(contains('w:fill="1461BF"')));
+      expect(xml, contains('<w:color w:val="333333"/><w:sz w:val="56"/>')); // no company name: the title is the big line
       final order = ['Property Address', 'Client Name', 'Job Reference', 'Inspection Date',
         'Report Generated', 'Survey Duration'];
       var at = 0;
@@ -99,7 +101,7 @@ void main() {
       expect(xml, contains('Property Valuation Report'));
       expect(xml, isNot(contains('Mortgage Valuation Report')));
       expect(xml, isNot(contains('Professional property valuation report')));
-      expect(xml, contains('w:fill="1461BF"'));
+      expect(xml, isNot(contains('w:fill="1461BF"')));
       expect(xml, contains('Property Address'));
       expect(xml, contains('Report Generated'));
       expect(xml, isNot(contains('Prepared by:')));

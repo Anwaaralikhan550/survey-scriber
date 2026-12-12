@@ -7590,6 +7590,23 @@
       "screenId": "val_damp_meter",
       "text": "No Damp: Random moisture readings were taken to accessible wall surfaces using a hand-held electronic moisture meter. No elevated moisture readings were recorded at the time of inspection.",
       "allowedTokens": []
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_AVAILABLE": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_NOT_AVAILABLE": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": [
+        "{G5_UNAVAILABLE_REASON}"
+      ]
+    },
+    "VB.activity_services_water_heating_gas_heating.G5_SERVICE_REPORTS": {
+      "screenId": "activity_services_water_heating_gas_heating",
+      "text": "",
+      "allowedTokens": []
     }
   }
 }
