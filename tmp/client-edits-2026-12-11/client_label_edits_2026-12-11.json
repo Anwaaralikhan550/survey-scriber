@@ -1,0 +1,530 @@
+[
+ {
+  "screen": "activity_property_type",
+  "field": "a2t_semi_detached",
+  "was": "semi-detached",
+  "label": "semi-detached house"
+ },
+ {
+  "screen": "activity_property_type",
+  "field": "a2t_end_of_terrace",
+  "was": "end-of-terrace",
+  "label": "end-of-terrace house"
+ },
+ {
+  "screen": "activity_property_type",
+  "field": "a2t_mid_terrace",
+  "was": "mid-terrace",
+  "label": "mid-terrace house"
+ },
+ {
+  "screen": "activity_internal_wall",
+  "field": "a3_int_walls_0_timber_stud_partitions",
+  "was": "timber stud partitions",
+  "label": "stud partition"
+ },
+ {
+  "screen": "activity_construction_window",
+  "field": "a3_windows_1_single",
+  "was": "single",
+  "label": "single glazing"
+ },
+ {
+  "screen": "activity_construction_window",
+  "field": "a3_windows_1_double",
+  "was": "double",
+  "label": "double glazing"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1d_an_attached",
+  "was": "an attached",
+  "label": "a semi-detached garage"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1d_a_detached",
+  "was": "a detached",
+  "label": "a detached garage"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1d_an_integral",
+  "was": "an integral",
+  "label": "an integral garage"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1d_garage",
+  "was": "garage",
+  "label": "a garage"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1d_undercroft",
+  "was": "undercroft",
+  "label": "an undercroft"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_single_skin_brick",
+  "was": "single skin brick",
+  "label": "single skin brick walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_cavity_brick",
+  "was": "cavity brick",
+  "label": "cavity brick walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_block",
+  "was": "block",
+  "label": "block walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_prefabricated_concrete",
+  "was": "prefabricated concrete",
+  "label": "prefabricated concrete walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_timber_frame",
+  "was": "timber frame",
+  "label": "timber frame walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1w_steel_frame",
+  "was": "steel frame",
+  "label": "steel frame walls"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1rc_felt_sheets",
+  "was": "felt sheets",
+  "label": "felt sheet"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1f_stone",
+  "was": "stone",
+  "label": "paving stones"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1do_manually",
+  "was": "manually",
+  "label": "a manually operated door"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1do_electrically_operated_up_and_over",
+  "was": "electrically operated up-and-over",
+  "label": "an electrically operated up-and-over door"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1do_roller_shutter",
+  "was": "roller shutter",
+  "label": "a roller shutter door"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1do_side_hinged_door",
+  "was": "side-hinged door",
+  "label": "a side-hinged door"
+ },
+ {
+  "screen": "activity_grounds_garage",
+  "field": "h1do_rear_or_side_door",
+  "was": "rear or side door",
+  "label": "a rear or side door"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1mi_cracked_walls",
+  "was": "cracked walls",
+  "label": "cracked wall(s)"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1mi_a_cracked_floor",
+  "was": "a cracked floor",
+  "label": "cracked floor"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1mi_damaged_door_s",
+  "was": "damaged door",
+  "label": "a damaged door(s)"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_a_badly_leaking_roof",
+  "was": "a badly leaking roof",
+  "label": "leaking roof"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_badly_cracked_or_unstable_walls",
+  "was": "badly cracked or unstable walls",
+  "label": "cracked or unstable walls"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_beetle_infestation",
+  "was": "beetle infestation",
+  "label": "beetle infested element"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_a_badly_cracked_floor",
+  "was": "a badly cracked floor",
+  "label": "cracked floor"
+ },
+ {
+  "screen": "activity_grounds_garage_garage_repair",
+  "field": "h1si_door_s_in_disrepair",
+  "was": "door in disrepair",
+  "label": "damaged door(s)"
+ },
+ {
+  "screen": "activity_grounds_shared_access",
+  "field": "h2_shared_areas_0_shared_driveway",
+  "was": "shared driveway",
+  "label": "driveway"
+ },
+ {
+  "screen": "activity_grounds_shared_access",
+  "field": "h2_shared_areas_0_shared_garden",
+  "was": "shared garden",
+  "label": "garden"
+ },
+ {
+  "screen": "activity_grounds_shared_access",
+  "field": "h2_shared_areas_0_communal_parking",
+  "was": "communal parking",
+  "label": "parking"
+ },
+ {
+  "screen": "activity_grounds_shared_access",
+  "field": "h2_shared_areas_0_communal_gardens",
+  "was": "communal gardens",
+  "label": "bicycle rack or storage"
+ },
+ {
+  "screen": "activity_grounds_shared_access",
+  "field": "h2_shared_areas_0_shared_pathways",
+  "was": "shared pathways",
+  "label": "pathways"
+ },
+ {
+  "screen": "activity_grounds_other_area_flooding",
+  "field": "h3f_river",
+  "was": "river",
+  "label": "a river"
+ },
+ {
+  "screen": "activity_grounds_other_area_flooding",
+  "field": "h3f_canal",
+  "was": "canal",
+  "label": "a canal"
+ },
+ {
+  "screen": "activity_grounds_other_area_flooding",
+  "field": "h3f_reservoir",
+  "was": "reservoir",
+  "label": "a reservoir"
+ },
+ {
+  "screen": "activity_services_drainage",
+  "field": "cb_dr_chamber",
+  "was": "Inspection chamber is inspected",
+  "label": "Chamber inspection"
+ },
+ {
+  "screen": "activity_services_drainage",
+  "field": "label_drain_chamber_finding",
+  "was": "Chamber finding",
+  "label": "Chamber condition"
+ },
+ {
+  "screen": "activity_services_drainage",
+  "field": "g6cf_recent_blockage",
+  "was": "recent blockage",
+  "label": "a recent blockage"
+ },
+ {
+  "screen": "activity_services_drainage",
+  "field": "label_drain_svp_material",
+  "was": "Constructed of",
+  "label": "Soil and vent type"
+ },
+ {
+  "screen": "activity_services_drainage",
+  "field": "label_drain_svp_visible_in",
+  "was": "Sections visible in the",
+  "label": "Visible internally"
+ },
+ {
+  "screen": "activity_services_shared_services",
+  "field": "g7s_parking_areas",
+  "was": "parking areas",
+  "label": "parking"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "label_f0_rnfi_reasons",
+  "was": "Because of",
+  "label": "Because"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "f0r_limited_roof_height_the_floor_was_not_safe_to_walk_on",
+  "was": "limited roof height; the floor was not safe to walk on",
+  "label": "of limited roof height"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "f0r_floor_was_boarded",
+  "was": "floor was boarded",
+  "label": "the floor was boarded"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "f0r_excessive_storage",
+  "was": "excessive storage",
+  "label": "of excessive storage"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "f0r_insulation",
+  "was": "insulation",
+  "label": "the floor was not safe to walk on"
+ },
+ {
+  "screen": "activity_inside_property_limitation",
+  "field": "f0r_underlining",
+  "was": "underlining",
+  "label": "of concealed timbers"
+ },
+ {
+  "screen": "activity_in_side_property_built_in_fittings",
+  "field": "f6wt_laminate_particle_board",
+  "was": "laminate particle board",
+  "label": "laminated timber"
+ },
+ {
+  "screen": "activity_in_side_property_built_in_fittings",
+  "field": "f6wt_compressed_composite",
+  "was": "compressed composite",
+  "label": "composite"
+ },
+ {
+  "screen": "inside_property_ceilings_about_ceilings",
+  "field": "f2m_plaster",
+  "was": "plaster",
+  "label": "plasterboard"
+ },
+ {
+  "screen": "inside_property_ceilings_about_ceilings",
+  "field": "f2m_plasterboard",
+  "was": "plasterboard",
+  "label": "lath and plaster"
+ },
+ {
+  "screen": "inside_property_ceilings_about_ceilings",
+  "field": "f2m_lath_and_plaster",
+  "was": "lath and plaster",
+  "label": "concrete"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3m_timber_stud_partitions",
+  "was": "timber stud partitions",
+  "label": "stud partition"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_paint",
+  "was": "paint",
+  "label": "painted"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_plaster",
+  "was": "plaster",
+  "label": "rendered"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_wallpaper",
+  "was": "wallpaper",
+  "label": "wallpapered"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_tiling",
+  "was": "tiling",
+  "label": "tiled"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_timber_panelling",
+  "was": "timber panelling",
+  "label": "timber panelled"
+ },
+ {
+  "screen": "activity_inside_property_wap_walls",
+  "field": "f3f_textured_coating",
+  "was": "textured coating",
+  "label": "texture/artex coated"
+ },
+ {
+  "screen": "activity_in_side_property_other_communal_area",
+  "field": "f9c_staircases",
+  "was": "staircases",
+  "label": "staircase"
+ },
+ {
+  "screen": "activity_inside_property_roof_structure_not_inspected",
+  "field": "f1n_limited_roof_height",
+  "was": "limited roof height",
+  "label": "of limited roof height"
+ },
+ {
+  "screen": "activity_inside_property_roof_structure_not_inspected",
+  "field": "f1n_floor_was_boarded",
+  "was": "floor was boarded",
+  "label": "the floor was boarded"
+ },
+ {
+  "screen": "activity_inside_property_roof_structure_not_inspected",
+  "field": "f1n_excessive_storage",
+  "was": "excessive storage",
+  "label": "of excessive storage"
+ },
+ {
+  "screen": "activity_inside_property_roof_structure_not_inspected",
+  "field": "f1n_insulation",
+  "was": "insulation",
+  "label": "the floor was not safe to walk on"
+ },
+ {
+  "screen": "activity_inside_property_roof_structure_not_inspected",
+  "field": "f1n_underlining",
+  "was": "underlining",
+  "label": "of concealed timbers"
+ },
+ {
+  "screen": "activity_inside_property_water_tank",
+  "field": "cb_tank_leaking",
+  "was": "Leaking",
+  "label": "is Leaking"
+ },
+ {
+  "screen": "activity_inside_property_water_tank",
+  "field": "f1c_galvanised_metal",
+  "was": "galvanised metal",
+  "label": "galvanised steel"
+ },
+ {
+  "screen": "activity_in_side_property_floors_timber_decay",
+  "field": "f4dc_floor_timbers",
+  "was": "floor timbers",
+  "label": "to floor timbers"
+ },
+ {
+  "screen": "activity_in_side_property_floors_timber_decay",
+  "field": "f4dc_staircase_timbers",
+  "was": "staircase timbers",
+  "label": "to staircase timbers"
+ },
+ {
+  "screen": "activity_in_side_property_floors_timber_decay",
+  "field": "f4dc_bathroom_floor",
+  "was": "bathroom floor",
+  "label": "in the bathroom floor"
+ },
+ {
+  "screen": "activity_in_side_property_floors_timber_decay",
+  "field": "f4dc_kitchen_floor",
+  "was": "kitchen floor",
+  "label": "in the kitchen floor"
+ },
+ {
+  "screen": "activity_in_side_property_floors_timber_decay",
+  "field": "f4dc_basement_floor_joists",
+  "was": "basement floor joists",
+  "label": "in exposed joists in the basement"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall",
+  "field": "label_wall_finished",
+  "was": "Wall finished",
+  "label": "Wall finishing"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall",
+  "field": "wf_rendered_painted",
+  "was": "rendered with painted",
+  "label": "painted"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall",
+  "field": "wf_mock_tudor",
+  "was": "installed with mock tudor",
+  "label": "installed with mock Tudor effect cladding"
+ },
+ {
+  "screen": "activity_outside_property_main_walls_about_wall",
+  "field": "cb_painted",
+  "was": "Painted walls",
+  "label": "Painted walls Caution"
+ },
+ {
+  "screen": "activity_outside_property_out_side_doors_defective_operation",
+  "field": "e6do_be_distorted",
+  "was": "be distorted",
+  "label": "are distorted"
+ },
+ {
+  "screen": "activity_outside_property_other_communal_area",
+  "field": "e9ca_parking_areas",
+  "was": "parking areas",
+  "label": "parking"
+ },
+ {
+  "screen": "activity_outside_property_roof_repair_parapet_wall",
+  "field": "rc_pr_copping",
+  "was": "copping",
+  "label": "coping"
+ },
+ {
+  "screen": "activity_outside_property_windows_windowsills",
+  "field": "e5sm_brick",
+  "was": "brick",
+  "label": "bricks"
+ },
+ {
+  "screen": "activity_outside_property_main_wall_repairs_near_by_tress",
+  "field": "e4td_cracking",
+  "was": "cracking",
+  "label": "cracked walls"
+ },
+ {
+  "screen": "activity_outside_property_main_wall_repairs_near_by_tress",
+  "field": "e4td_distortion",
+  "was": "distortion",
+  "label": "distorted walls"
+ },
+ {
+  "screen": "activity_outside_property_main_wall_repairs_near_by_tress",
+  "field": "e4td_heave",
+  "was": "heave",
+  "label": "floor distortion"
+ }
+]

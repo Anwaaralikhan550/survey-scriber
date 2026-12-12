@@ -20,9 +20,9 @@ import 'report_image.dart';
 /// DOCX is essentially a ZIP containing XML files following the Open XML spec.
 class DocxGeneratorService {
   static const _logoDocPrId = 99999;
-  // The logo floats over the left end of the first page's bar.
-  static const _logoMaxWidthEmu = 740000;
-  static const _logoMaxHeightEmu = 640000;
+  // The logo floats at the left end of the first page's header (client, 11 Dec 2026: logo and header text more visible).
+  static const _logoMaxWidthEmu = 1100000;
+  static const _logoMaxHeightEmu = 860000;
 
   /// A table on the text margins. Word draws a table's left edge one cell margin
   /// outside the indent, so the indent equals the table's left cell margin.
@@ -707,7 +707,7 @@ class DocxGeneratorService {
     _DocxImageRef? logo,
   }) {
     // Text stays clear of the logo on both sides, so it keeps to the bar's middle.
-    final indent = logo == null ? '' : '<w:ind w:left="1340" w:right="1340"/>';
+    final indent = logo == null ? '' : '<w:ind w:left="1900" w:right="1900"/>';
     buf.write('<w:tbl><w:tblPr>${_fullWidthTable(160)}<w:tblCellMar>');
     buf.write('<w:top w:w="160" w:type="dxa"/><w:left w:w="160" w:type="dxa"/>');
     buf.write('<w:bottom w:w="160" w:type="dxa"/><w:right w:w="160" w:type="dxa"/>');
@@ -730,7 +730,7 @@ class DocxGeneratorService {
   /// around it.
   void _writeFloatingLogo(StringBuffer buf, _DocxImageRef ref) {
     // Centred against a three-line bar, whose inner height is about 66 pt.
-    final top = ((838200 - ref.heightEmu) / 2).round();
+    final top = ((838200 - ref.heightEmu) / 2).round().clamp(0, 838200);
     buf.write('<w:r><w:drawing>');
     buf.write('<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" '
         'relativeHeight="1" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">');

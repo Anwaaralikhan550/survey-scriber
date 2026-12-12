@@ -137,17 +137,17 @@ void main() {
       expect(xml, isNot(contains('<w:drawing>')));
     });
 
-    test('logo floats at the left end of the bar, in its own shape', () async {
+    test('logo floats at the left end of the header (no colour bar), in its own shape', () async {
       final config = ExportConfig(
         reportCompanyName: 'Francis Blackstone Surveyor',
         reportCompanyLogo: _png(400, 100),
       );
       final xml = await _xml(_doc(), 'word/document.xml', config);
       expect(xml.indexOf('<w:drawing>'), lessThan(xml.indexOf('Francis Blackstone Surveyor')));
-      expect(xml, contains('<wp:extent cx="740000" cy="185000"/>'));
+      expect(xml, contains('<wp:extent cx="1100000" cy="275000"/>'));
       expect(xml, contains('<wp:anchor '));
       expect(xml, contains('<wp:wrapNone/>'));
-      expect(xml, contains('<w:ind w:left="1340" w:right="1340"/>'));
+      expect(xml, contains('<w:ind w:left="1900" w:right="1900"/>'));
       final rels = await _xml(_doc(), 'word/_rels/document.xml.rels', config);
       expect(rels, contains('media/image1.png'));
       expect(await _xml(_doc(), '[Content_Types].xml', config), contains('image/png'));
