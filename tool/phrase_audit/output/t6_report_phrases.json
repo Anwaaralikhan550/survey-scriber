@@ -125,6 +125,20 @@
   },
   {
    "section": "D",
+   "screen": "activity_property_private_road",
+   "phrases": [
+    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
+   ]
+  },
+  {
+   "section": "D",
+   "screen": "activity_property_is_noisy_area",
+   "phrases": [
+    "Noise: The property is located adjacent to, or close to, train lines or a station, major roads, commercial premises, industrial premises, public open space and schools. Such features may influence future enjoyment or marketability and should be considered before purchase."
+   ]
+  },
+  {
+   "section": "D",
    "screen": "activity_property_facelities",
    "phrases": [
     "Facilities: Local amenities observed within reasonable proximity include schools, shops, medical facilities, bus services, train stations and parks. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
@@ -138,21 +152,7 @@
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
     "There are no known or apparent adverse features of the location, and I am not aware of any adverse features that will materially affect the subject property.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_property_private_road",
-   "phrases": [
-    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_property_is_noisy_area",
-   "phrases": [
-    "Noise: The property is located adjacent to, or close to, train lines or a station, major roads, commercial premises, industrial premises, public open space and schools. Such features may influence future enjoyment or marketability and should be considered before purchase."
+    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
   },
   {
@@ -1377,6 +1377,20 @@
   },
   {
    "section": "D",
+   "screen": "activity_property_private_road",
+   "phrases": [
+    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
+   ]
+  },
+  {
+   "section": "D",
+   "screen": "activity_property_is_noisy_area",
+   "phrases": [
+    "Noise: The property is located adjacent to, or close to, train lines or a station, major roads, commercial premises, industrial premises, public open space and schools. Such features may influence future enjoyment or marketability and should be considered before purchase."
+   ]
+  },
+  {
+   "section": "D",
    "screen": "activity_property_facelities",
    "phrases": [
     "Facilities: Local amenities observed within reasonable proximity include schools, shops, medical facilities, bus services, train stations and parks. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
@@ -1390,21 +1404,7 @@
     "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company.",
     "There are no known or apparent adverse features of the location, and I am not aware of any adverse features that will materially affect the subject property.",
     "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Railway line, Busy road, Commercial premises, Industrial premises, Public house, School, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_property_private_road",
-   "phrases": [
-    "Road: The property is located on an adopted public road, private road, cul-de-sac and unmade road. Where the property is situated on a private road, your legal adviser should confirm maintenance responsibilities and any associated financial liabilities."
-   ]
-  },
-  {
-   "section": "D",
-   "screen": "activity_property_is_noisy_area",
-   "phrases": [
-    "Noise: The property is located adjacent to, or close to, train lines or a station, major roads, commercial premises, industrial premises, public open space and schools. Such features may influence future enjoyment or marketability and should be considered before purchase."
+    "Local environment: I observed the following environmental features that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding, Electricity substation, Overhead power lines, Pylons and Airport flight path. Where environmental concerns exist, you should make your own enquiries before legal commitment."
    ]
   },
   {

@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 2885,
+   "distinctEmitted": 2879,
    "approvedLegacyBank": 120,
-   "approvedCurrentBankOnly": 2738,
+   "approvedCurrentBankOnly": 2732,
    "unapproved": 0
   }
  },
@@ -433,44 +433,6 @@
   },
   {
    "sectionKey": "D",
-   "screenId": "activity_property_facelities",
-   "title": "Facilities",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
-   "severities": [],
-   "phraseStats": {
-    "total": 8,
-    "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 8,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "Facilities: Local amenities observed within reasonable proximity include schools. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
-    "Facilities: Local amenities observed within reasonable proximity include shops. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
-    "Facilities: Local amenities observed within reasonable proximity include medical facilities. The availability, quality and suitability of local amenities have not been investigated as part of this inspection."
-   ]
-  },
-  {
-   "sectionKey": "D",
-   "screenId": "activity_property_local_environment",
-   "title": "Local Environment",
-   "dataFieldCount": 15,
-   "permutationCount": 17,
-   "severities": [],
-   "phraseStats": {
-    "total": 15,
-    "approvedLegacy": 1,
-    "approvedCurrentBankOnly": 14,
-    "unapproved": 0
-   },
-   "editedBankSamples": [
-    "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
-    "Local environment: I observed the following environmental feature that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding. Where environmental concerns exist, you should make your own enquiries before legal commitment.",
-    "Local environment: I observed the following environmental feature that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Railway line. Where environmental concerns exist, you should make your own enquiries before legal commitment."
-   ]
-  },
-  {
-   "sectionKey": "D",
    "screenId": "activity_property_private_road",
    "title": "Road",
    "dataFieldCount": 7,
@@ -505,6 +467,44 @@
     "Noise: The property is located adjacent to, or close to, train lines or a station. Such features may influence future enjoyment or marketability and should be considered before purchase.",
     "Noise: The property is located adjacent to, or close to, major roads. Such features may influence future enjoyment or marketability and should be considered before purchase.",
     "Noise: The property is located adjacent to, or close to, commercial premises. Such features may influence future enjoyment or marketability and should be considered before purchase."
+   ]
+  },
+  {
+   "sectionKey": "D",
+   "screenId": "activity_property_facelities",
+   "title": "Facilities",
+   "dataFieldCount": 10,
+   "permutationCount": 12,
+   "severities": [],
+   "phraseStats": {
+    "total": 8,
+    "approvedLegacy": 0,
+    "approvedCurrentBankOnly": 8,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "Facilities: Local amenities observed within reasonable proximity include schools. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
+    "Facilities: Local amenities observed within reasonable proximity include shops. The availability, quality and suitability of local amenities have not been investigated as part of this inspection.",
+    "Facilities: Local amenities observed within reasonable proximity include medical facilities. The availability, quality and suitability of local amenities have not been investigated as part of this inspection."
+   ]
+  },
+  {
+   "sectionKey": "D",
+   "screenId": "activity_property_local_environment",
+   "title": "Local Environment",
+   "dataFieldCount": 9,
+   "permutationCount": 11,
+   "severities": [],
+   "phraseStats": {
+    "total": 9,
+    "approvedLegacy": 1,
+    "approvedCurrentBankOnly": 8,
+    "unapproved": 0
+   },
+   "editedBankSamples": [
+    "The property is situated close to the sea, river, a canal, reservoir, or in a low-lying area, and may be susceptible to occasional or seasonal flooding. Your legal adviser should make further enquiries and advise you whether the building has been flooded in the past or is at risk of flooding. Enquiries should also be made to the Environment Agency.",
+    "Local environment: I observed the following environmental feature that may influence your enjoyment of the property, its future marketability or materially affect the subject property: Susceptible to flooding. Where environmental concerns exist, you should make your own enquiries before legal commitment.",
+    "The property is in a location that could be affected by electromagnetic fields from an electricity substation or pylons located near the property. In addition to being unsightly, it may cause noise and disturbance, or interference may deter some future buyers, thus limiting saleability. The possible effects of electromagnetic fields have been the subject of media coverage. The Health Protection Agency (HPA), an independent body with responsibility for advising on electromagnetic fields, has advised that following the studies in 2000 and 2001, there may be risks, in specified circumstances, to the health of certain categories of people. Public perception may, however, affect marketability and future value of the property. If required, technical information can be obtained from the HPA or local electricity company."
    ]
   },
   {
