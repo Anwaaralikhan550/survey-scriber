@@ -49,7 +49,22 @@ class PdfUploadService {
   Future<bool> uploadReportPdf({
     required String surveyId,
     required String pdfPath,
+  }) =>
+      _uploadReportFile(surveyId: surveyId, path: pdfPath, docx: false);
+
+  /// Upload the Word version of a report, so the server can e-mail it (client, 11 Dec 2026: the server sent the PDF only).
+  Future<bool> uploadReportDocx({
+    required String surveyId,
+    required String docxPath,
+  }) =>
+      _uploadReportFile(surveyId: surveyId, path: docxPath, docx: true);
+
+  Future<bool> _uploadReportFile({
+    required String surveyId,
+    required String path,
+    required bool docx,
   }) async {
+    final pdfPath = path;
     try {
       final trimmedSurveyId = surveyId.trim();
       if (trimmedSurveyId.isEmpty) {
@@ -65,13 +80,15 @@ class PdfUploadService {
       final formData = FormData.fromMap({
         'file': MultipartFile.fromBytes(
           bytes,
-          filename: 'report.pdf',
-          contentType: DioMediaType('application', 'pdf'),
+          filename: docx ? 'report.docx' : 'report.pdf',
+          contentType: docx
+              ? DioMediaType('application', 'vnd.openxmlformats-officedocument.wordprocessingml.document')
+              : DioMediaType('application', 'pdf'),
         ),
       });
 
       await _apiClient.post(
-        'surveys/$trimmedSurveyId/report-pdf',
+        'surveys/$trimmedSurveyId/${docx ? 'report-docx' : 'report-pdf'}',
         data: formData,
         options: Options(
           contentType: 'multipart/form-data',

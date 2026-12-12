@@ -13,6 +13,7 @@ import '../../domain/entities/booking.dart';
 import '../../domain/entities/booking_status.dart';
 import '../providers/scheduling_providers.dart';
 import 'create_booking_page.dart';
+import '../widgets/open_in_maps.dart';
 import '../widgets/remove_booking.dart';
 import '../widgets/status_chip.dart';
 import '../../../../shared/presentation/widgets/safe_page_padding.dart';
@@ -312,6 +313,16 @@ class _BookingDetailContent extends ConsumerWidget {
                           icon: Icons.location_on,
                           label: 'Address',
                           value: address,
+                        ),
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: OutlinedButton.icon(
+                            key: const Key('open_in_google_maps'),
+                            onPressed: () => openInGoogleMaps(context, address),
+                            icon: const Icon(Icons.map_outlined),
+                            label: const Text('Open in Google Maps'),
+                          ),
                         ),
                       ],
                     ],

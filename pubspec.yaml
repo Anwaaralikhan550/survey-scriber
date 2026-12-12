@@ -78,6 +78,9 @@ dependencies:
 
   # Open files in native viewer (Word, Docs, etc.)
   open_filex: ^4.5.0
+
+  # Open the property of a booking in Google Maps
+  url_launcher: ^6.3.1
   file_picker: ^11.0.3
 
 dev_dependencies:

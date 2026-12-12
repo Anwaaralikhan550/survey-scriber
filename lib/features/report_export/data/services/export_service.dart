@@ -443,11 +443,15 @@ class ExportService {
       AppLogger.w('Export', 'Failed to save report record: $e');
     }
 
-    // Best-effort upload for PDF only
+    // Best-effort upload of the report, PDF or Word, so the server holds it (it e-mails what it holds)
+    final isPdfExport = config.format == ExportFormat.pdf;
+    Future<bool> uploadReport() => isPdfExport
+        ? uploadService.uploadReportPdf(surveyId: surveyId, pdfPath: outputPath)
+        : uploadService.uploadReportDocx(surveyId: surveyId, docxPath: outputPath);
     var uploaded = false;
     String? remoteUrl;
     String? uploadWarning;
-    if (config.format == ExportFormat.pdf) {
+    {
       onProgress?.call(const ExportProgress(
           stage: 'Uploading',
           percent: 0.85,
@@ -458,12 +462,9 @@ class ExportService {
         await _ensureSurveySynced(surveyId, onProgress);
 
         onProgress?.call(const ExportProgress(
-            stage: 'Uploading', percent: 0.92, message: 'Uploading PDF...'));
+            stage: 'Uploading', percent: 0.92, message: 'Uploading report...'));
 
-        uploaded = await uploadService.uploadReportPdf(
-          surveyId: surveyId,
-          pdfPath: outputPath,
-        );
+        uploaded = await uploadReport();
       } on SurveyNotFoundOnServerException {
         // Survey still not on server after sync attempt — force resync and retry once
         AppLogger.w(
@@ -507,10 +508,7 @@ class ExportService {
                   percent: 0.95,
                   message: 'Retrying upload...'));
 
-              uploaded = await uploadService.uploadReportPdf(
-                surveyId: surveyId,
-                pdfPath: outputPath,
-              );
+              uploaded = await uploadReport();
             }
           }
         } catch (retryError) {
@@ -527,7 +525,7 @@ class ExportService {
       }
 
       if (uploaded) {
-        remoteUrl = 'surveys/$surveyId/report-pdf';
+        remoteUrl = 'surveys/$surveyId/report-${isPdfExport ? 'pdf' : 'docx'}';
         try {
           await reportsDao.updateReport(
             reportId,

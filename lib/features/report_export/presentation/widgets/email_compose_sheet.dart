@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../core/error/exceptions.dart';
 import '../../../../shared/services/pdf_upload_service.dart';
 import '../../../surveys/presentation/providers/survey_providers.dart';
 import '../../domain/models/export_config.dart';
@@ -378,15 +379,6 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
   Future<void> _send() async {
     if (!_formKey.currentState!.validate()) return;
 
-    // Backend email only supports PDF — direct DOCX users to share
-    if (!report.isPdf) {
-      setState(() {
-        _errorMessage = 'Server-side email is only available for PDF reports. '
-            'Use "Share via other app" below to send the DOCX.';
-      });
-      return;
-    }
-
     setState(() {
       _isSending = true;
       _errorMessage = null;
@@ -396,13 +388,12 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
     final uploadService = ref.read(pdfUploadServiceProvider);
 
     try {
-      // If the PDF hasn't been uploaded yet, upload it first so the
-      // backend has the file to attach to the email.
+      // If the file hasn't been uploaded yet, upload it first so the
+      // backend has it to attach to the email (the PDF, or the Word file).
       if (report.remoteUrl == null) {
-        final uploaded = await uploadService.uploadReportPdf(
-          surveyId: report.surveyId,
-          pdfPath: report.filePath,
-        );
+        final uploaded = report.isPdf
+            ? await uploadService.uploadReportPdf(surveyId: report.surveyId, pdfPath: report.filePath)
+            : await uploadService.uploadReportDocx(surveyId: report.surveyId, docxPath: report.filePath);
         if (!mounted) return;
         if (!uploaded) {
           setState(() {
@@ -445,6 +436,19 @@ class _EmailComposeSheetState extends ConsumerState<EmailComposeSheet> {
             ? 'No internet connection. '
               'Use "Share via other app" to send manually.'
             : 'Network error: ${e.message}';
+      });
+    } on ServerException catch (e) {
+      // The server says why (for example that no mail server is set up): show its words, not a stack of letters.
+      if (!mounted) return;
+      setState(() {
+        _isSending = false;
+        _errorMessage = '${e.message ?? 'The server could not send the e-mail.'} Use "Share via other app" to send manually.';
+      });
+    } on ValidationException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isSending = false;
+        _errorMessage = '${e.message ?? 'The server could not send the e-mail.'} Use "Share via other app" to send manually.';
       });
     } catch (e) {
       if (!mounted) return;
