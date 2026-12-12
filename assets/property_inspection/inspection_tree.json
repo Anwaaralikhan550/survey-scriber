@@ -1524,7 +1524,7 @@
         },
 {
           "id": "activity_property_location",
-          "title": "Property Location density",
+          "title": "Property Location",
           "type": "screen",
           "parentId": null,
           "order": 22,

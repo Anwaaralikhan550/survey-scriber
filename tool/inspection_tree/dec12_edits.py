@@ -49,6 +49,8 @@ def main():
         t.raw = t.raw[:first] + gap.join(text[o] for o in want) + t.raw[last:]
     for oid, order in ORDER:
         t.set(oid, 'order', order)
+    # her own live edit of 12 Dec (form v51): the typo "Property Location density" is now the title "Property Location"
+    t.set('activity_property_location', 'title', 'Property Location')
     # 2. the six ticks
     for fid in REMOVE:
         if re.search(r'^[ \t]*"id": "' + re.escape(fid) + r'",?\r?$', t.raw, flags=re.M):
