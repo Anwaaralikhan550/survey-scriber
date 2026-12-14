@@ -181,14 +181,14 @@ para('Date: 14 December 2026. This is the answer to your file "Surveyscriber Edi
      'For each point it says whether the problem really existed, what the cause was, what we changed, a picture of the result, and how it was checked. '
      'Every picture is the real app (run in a browser against a test server) or a page of the real PDF or Word report the app produces.')
 para('Status: everything below is LIVE since 12 December 2026. The server program and the phrase bank (sentences) are updated, the phrase portal is updated, and the phone app is built as version 27. '
-     'What is left on your side: install version 27 on the phones, and give us the mail login (see "What we need from you"). Your own edits in the phrase portal were not overwritten (see point 20).')
+     'What is left on your side: install version 27 on the phones, and give us the mail sender (see "What we need from you"). Your own edits in the phrase portal were not overwritten (see point 20).')
 
 heading('What is live now', size=13, before=8)
 table([
     ['Part', 'State', 'How we know (checked again on 14 December)'],
     ['Server program (e-mail, Word upload, editor session)', 'Live since 12 Dec, 12:50 UTC',
      'The new database column was added; the 8 changed program files on the server are byte for byte the tested ones; the server has run since then without a restart; its health check answers "ok" with the database up (3 ms). '
-     'A mail request without a login is refused (401), as it must be.'],
+     'A "send report" request from someone not logged in to the app is refused (401), as it must be.'],
     ['Home Survey sentences (phrase bank)', 'Version 650, live since 12 Dec, 12:51 UTC',
      '1,316 sentences (26 added, 13 updated, 4 replaced by your 11 December wording, 4 typos corrected, 3 of your edits carried to the sentence the app prints). The sentences the server serves are identical to the tested file. Your other edits are untouched.'],
     ['Valuation sentences (phrase bank)', 'Version 35, live since 12 Dec, 12:51 UTC',
@@ -208,7 +208,7 @@ table([
     ['#', 'Your point', 'Did it exist?', 'Result'],
     ['1', 'Remove the blue banner on the report cover', 'Yes', 'Done, PDF and Word'],
     ['2', 'No Google Map link in the booking', 'Yes', 'Done: "Open in Google Maps" button'],
-    ['3', 'Send report by e-mail: no Word file, the PDF does not arrive', 'Yes, two causes', 'Live: Word is stored and can be sent; the server no longer says "sent" when it was not. The mail itself still needs a sender and a login from you (see "What we need from you")'],
+    ['3', 'Send report by e-mail: no Word file, the PDF does not arrive', 'Yes, two causes', 'Live: Word is stored and can be sent; the server no longer says "sent" when it was not. A real sender address is still needed from you for the mail to arrive reliably (see "What we need from you")'],
     ['4', 'Environment: "No adverse features found"', 'Yes', 'Done: new tick, your sentence'],
     ['5', 'Walls and Partitions: Alteration location / Defect location', 'Yes', 'Done: location ticks, both sentences'],
     ['6', 'Construction as one continuous paragraph', 'Yes', 'Done'],
@@ -233,8 +233,8 @@ table([
 heading('What we need from you', size=12, before=6)
 bullets([
     'Install version 27 on every phone (file SurveyScriber-v27-arm64.apk).',
-    'Mail from the server (point 3): a real sender address (for example noreply@francisblackstonesurveyors.com) and the login of a mail account or mail service that may send for it. '
-    'Without it the app says "the e-mail could not be sent" instead of "sent", and no mail leaves the server. Details in point 3.',
+    'Mail from the server (point 3): the mailbox the reports should come from (for example noreply@francisblackstonesurveyors.com on your Google Workspace) and an "app password" for it. '
+    'Until then the sender is a placeholder and report mails may be refused or end up in spam. Details in point 3.',
     'Your answers to the eight questions in section 5. Where you say nothing we keep what we did.',
 ])
 
@@ -253,13 +253,19 @@ heading('Points 3 and 19: sending the report, and the Word file', size=12, befor
 para('What we found, three separate causes:', keep=True)
 bullets([
     'The server had no mail login. Its mail setting points to the server itself with no user name and password, so every mail (4 report mails and 21 booking mails so far) was written to a log and never left the server, '
-    'while the app still said "sent". That is why the PDF never arrives. We cannot fix this part alone: it needs the sender address and login named under "What we need from you".',
+    'while the app still said "sent". That is why the PDF never arrived. This part is changed, see "Where mail stands now" below.',
     'Only the PDF was ever stored as the survey\'s report. The Word file was never uploaded, so the server could not mail it, and after several edits the phone and the cloud disagreed about which Word version was current (your point 19).',
     'The e-mail screen was written for the PDF only.',
 ])
 para('What we changed: the app uploads the PDF and the Word report each time you export. The e-mail screen has a format choice (PDF, Word or both) and the server mails exactly what was asked. '
      'When the mail cannot be sent, or the Word report was never stored, the answer says so in words instead of "sent".', keep=True)
 para('Checked with the real server code and a stand-in mail server that keeps what it receives: PDF only, Word only and both each arrive with the right attachments; a wrong file is refused; no mail server gives an error, not "sent"; Word asked for but never stored gives a clear message (12 checks).')
+para('Where mail stands now (14 December): since the update the server no longer throws mails away; it hands each mail to the mail program that runs on the same machine. We have not sent a real mail yet, and we expect it not to be good enough, for two reasons. '
+     'First, the sender address the server uses is still a placeholder (noreply@surveyscriber.local), which mail providers refuse or put in the spam folder. '
+     'Second, your domain francisblackstonesurveyors.com sends its mail through Google Workspace, and its sender record (SPF) lists only Google, so a mail that comes from our server under your domain may be judged not genuine and land in spam.')
+para('What we propose: the server sends through your Google Workspace. We need (1) a mailbox of your domain for the reports, for example noreply@francisblackstonesurveyors.com, and (2) an "app password" for that mailbox '
+     '(in the Google account: 2-Step Verification on, then Security, App passwords; or your Workspace administrator creates it). We enter the address and the app password in the server settings, restart the server and send one test mail to an address you name. '
+     'If you prefer another sending service, tell us and we use that instead.', keep=False)
 
 heading('Point 18: the editor asking for a new link', size=12, before=8)
 para('The editor used to end exactly 2 hours after the link was opened, however busy you were. Now the 2 hours count from your last action: every read and every save moves the end forward, so a reviewer who keeps working is never thrown out. '
@@ -356,7 +362,7 @@ table([
     ['3', '14', 'Inside Property / Other: which wording do you want for "Condition"? Your example is the bathroom sentence. Until you tell us we left the screen as it was.'],
     ['4', '17', 'Risks: Subsidence and Dampness each have a "repair and monitor" and an "investigate" version in your text. We made each version its own tick, so the surveyor picks one. Is that what you want?'],
     ['5', '10', 'The Front garden sentence said "The rear garden is landscaped"; we changed it to "front". Right?'],
-    ['6', '3', 'Which sender address should the report mails come from, and which mail account or service sends them? We need its login to make the server mail work.'],
+    ['6', '3', 'Which mailbox should the report mails come from? We suggest noreply@francisblackstonesurveyors.com on your Google Workspace, with an "app password" that we enter in the server settings (see point 3). Or name another sending service.'],
     ['7', '22', 'Public house: Noisy Area has no "Public house" tick, and you asked us to remove it from Local Environment. Do you want a "public house" tick added to Noisy Area, so that the option is not lost?'],
     ['8', '22', 'Bus stop: on 12 December you renamed the Local Environment tick "Public house" to "Bus stop" in the form editor, and later asked for Public house to be removed. We removed the tick, so "Bus stop" is not on the form any more. Do you want "Bus stop" as a tick of its own (we would add it to Local Environment)?'],
 ], [1, 1.6, 14.4])
@@ -384,7 +390,7 @@ heading('What we could not check', size=12, before=6)
 bullets([
     'The app on a real phone: we have no phone here. The pictures are the real app in a browser. Please try version 27 on a phone and tell us what you see.',
     'A live log-in test of the server: we have no password of yours and do not create users on your live system; the server checks above need no login.',
-    'A real e-mail delivery: until the server has a sender and login (see "What we need from you") a real mail cannot leave it. We proved the part we control with a stand-in mail server.',
+    'A real e-mail delivery: the server now hands mail to its own mail program, but we sent no real mail (it would reach a real person) and the sender address is still a placeholder; see "Where mail stands now" under point 3. We proved the part we control with a stand-in mail server.',
     'Point 19 on a phone: we could not make the Word sync fail in our tests. The fix comes from the cause found in the program (the Word file was never stored as the report); if it still goes wrong, tell us the job reference and the time.',
 ])
 
