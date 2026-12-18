@@ -22,6 +22,7 @@ class CreateSurveyState {
   const CreateSurveyState({
     this.step = CreateSurveyStep.selectType,
     this.surveyType,
+    this.level = SurveyLevel.level2,
     this.jobRef = '',
     this.address = '',
     this.clientName = '',
@@ -40,6 +41,9 @@ class CreateSurveyState {
 
   final CreateSurveyStep step;
   final SurveyType? surveyType;
+
+  /// Level 2 or Level 3 report of an inspection; ignored for any other survey type.
+  final SurveyLevel level;
   final String jobRef;
   final String address;
   final String clientName;
@@ -62,6 +66,7 @@ class CreateSurveyState {
   CreateSurveyState copyWith({
     CreateSurveyStep? step,
     SurveyType? surveyType,
+    SurveyLevel? level,
     String? jobRef,
     String? address,
     String? clientName,
@@ -80,6 +85,7 @@ class CreateSurveyState {
       CreateSurveyState(
         step: step ?? this.step,
         surveyType: surveyType ?? this.surveyType,
+        level: level ?? this.level,
         jobRef: jobRef ?? this.jobRef,
         address: address ?? this.address,
         clientName: clientName ?? this.clientName,
@@ -107,8 +113,14 @@ class CreateSurveyNotifier extends StateNotifier<CreateSurveyState> {
   void selectType(SurveyType type) {
     state = state.copyWith(
       surveyType: type,
+      level: type == SurveyType.inspection ? state.level : SurveyLevel.level2,
       step: CreateSurveyStep.basicInfo,
     );
+  }
+
+  /// Level 2 Home Survey or Level 3 Building Survey (inspections only).
+  void setLevel(SurveyLevel level) {
+    state = state.copyWith(level: level);
   }
 
   void goBackToTypeSelection() {
@@ -196,6 +208,7 @@ class CreateSurveyNotifier extends StateNotifier<CreateSurveyState> {
         id: surveyId,
         title: _generateTitle(),
         type: state.surveyType!,
+        level: state.surveyType == SurveyType.inspection ? state.level : SurveyLevel.level2,
         status: SurveyStatus.draft,
         createdAt: now,
         jobRef: state.jobRef.trim(),
@@ -257,6 +270,7 @@ class CreateSurveyNotifier extends StateNotifier<CreateSurveyState> {
     final typeLabel = switch (state.surveyType) {
       SurveyType.valuation => 'Valuation',
       SurveyType.reinspection => 'Reinspection',
+      SurveyType.inspection when state.level == SurveyLevel.level3 => 'Building Survey',
       _ => 'Inspection',
     };
     return '$typeLabel - ${state.jobRef.trim()}';

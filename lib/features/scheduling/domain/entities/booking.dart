@@ -7,17 +7,28 @@ import 'booking_status.dart';
 /// replacing the separate "Select Survey Type" step.
 enum BookingSurveyType {
   homeSurvey,
-  valuation;
+  valuation,
 
-  String get wireValue => this == BookingSurveyType.valuation
-      ? 'valuation'
-      : 'home_survey';
+  /// Level 3 Building Survey: an inspection whose report is the Level 3 one.
+  buildingSurvey;
 
-  String get label =>
-      this == BookingSurveyType.valuation ? 'Valuation' : 'Home Survey';
+  String get wireValue => switch (this) {
+        BookingSurveyType.valuation => 'valuation',
+        BookingSurveyType.buildingSurvey => 'building_survey',
+        BookingSurveyType.homeSurvey => 'home_survey',
+      };
 
-  static BookingSurveyType fromWire(String? v) =>
-      v == 'valuation' ? BookingSurveyType.valuation : BookingSurveyType.homeSurvey;
+  String get label => switch (this) {
+        BookingSurveyType.valuation => 'Valuation',
+        BookingSurveyType.buildingSurvey => 'Building Survey',
+        BookingSurveyType.homeSurvey => 'Home Survey',
+      };
+
+  static BookingSurveyType fromWire(String? v) => switch (v) {
+        'valuation' => BookingSurveyType.valuation,
+        'building_survey' => BookingSurveyType.buildingSurvey,
+        _ => BookingSurveyType.homeSurvey,
+      };
 }
 
 /// How the surveyor gains access to the property.

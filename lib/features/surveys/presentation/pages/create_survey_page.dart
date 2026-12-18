@@ -347,6 +347,29 @@ class _BasicInfoViewState extends ConsumerState<_BasicInfoView> {
                   ),
                   const SizedBox(height: 28),
 
+                  // --- Report level (inspections only) ---
+                  if (state.surveyType == SurveyType.inspection) ...[
+                    SegmentedButton<SurveyLevel>(
+                      key: const ValueKey('survey-level'),
+                      segments: const [
+                        ButtonSegment(value: SurveyLevel.level2, label: Text('Level 2')),
+                        ButtonSegment(value: SurveyLevel.level3, label: Text('Level 3')),
+                      ],
+                      selected: {state.level},
+                      onSelectionChanged: (s) => notifier.setLevel(s.first),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      state.level == SurveyLevel.level3
+                          ? 'Report: Level 3 Building Survey'
+                          : 'Report: Level 2 Home Survey',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+
                   // --- Job Reference ---
                   TextFormField(
                     controller: _jobRefController,

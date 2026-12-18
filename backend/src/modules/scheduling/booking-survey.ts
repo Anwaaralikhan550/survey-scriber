@@ -14,7 +14,9 @@ const blankToNull = (value: string | null | undefined): string | null =>
  */
 export function surveyFieldsFromBooking(booking: BookingSurveyFields) {
   const isValuation = booking.surveyType === 'valuation';
-  const label = isValuation ? 'Valuation' : 'Inspection';
+  // A Level 3 Building Survey is an inspection whose survey type is LEVEL_3.
+  const isBuilding = booking.surveyType === 'building_survey';
+  const label = isValuation ? 'Valuation' : isBuilding ? 'Building Survey' : 'Inspection';
   const titleEnd =
     blankToNull(booking.jobRef) ??
     blankToNull(booking.clientName) ??
@@ -29,7 +31,7 @@ export function surveyFieldsFromBooking(booking: BookingSurveyFields) {
   return {
     title: `${label} - ${titleEnd}`.slice(0, 255),
     propertyAddress: booking.propertyAddress ?? '',
-    type: isValuation ? SurveyType.VALUATION : SurveyType.INSPECTION,
+    type: isValuation ? SurveyType.VALUATION : isBuilding ? SurveyType.LEVEL_3 : SurveyType.INSPECTION,
     jobRef: blankToNull(booking.jobRef),
     clientName: blankToNull(booking.clientName),
     inspectionDate: booking.date,

@@ -427,16 +427,23 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
             _sectionLabel(theme, 'Survey Type'),
             const SizedBox(height: 8),
             SegmentedButton<BookingSurveyType>(
+              // Three labels share one row on a 360 dp phone: no icons, tighter padding.
+              showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
               segments: const [
                 ButtonSegment(
                   value: BookingSurveyType.homeSurvey,
                   label: Text('Home Survey'),
-                  icon: Icon(Icons.home_work_outlined),
+                ),
+                ButtonSegment(
+                  value: BookingSurveyType.buildingSurvey,
+                  label: Text('Building'),
                 ),
                 ButtonSegment(
                   value: BookingSurveyType.valuation,
                   label: Text('Valuation'),
-                  icon: Icon(Icons.request_quote_outlined),
                 ),
               ],
               selected: {_surveyType},

@@ -112,9 +112,8 @@ Future<List<int>> countWeekBookings(
       .subtract(Duration(days: today.weekday - 1));
   final sunday = monday.add(const Duration(days: 6));
   final counts = List<int>.filled(7, 0);
-  final wanted = segment == HomeSegment.valuations
-      ? BookingSurveyType.valuation
-      : BookingSurveyType.homeSurvey;
+  // A Building Survey (Level 3) is a home-survey family booking, like the Home Survey one.
+  final wantValuation = segment == HomeSegment.valuations;
   for (var page = 1; page <= 10; page++) {
     final batch = await repo.getMyBookings(
       startDate: monday,
@@ -123,7 +122,10 @@ Future<List<int>> countWeekBookings(
       limit: 100,
     );
     for (final b in batch) {
-      if (b.status == BookingStatus.cancelled || b.surveyType != wanted) continue;
+      if (b.status == BookingStatus.cancelled ||
+          (b.surveyType == BookingSurveyType.valuation) != wantValuation) {
+        continue;
+      }
       final day = DateTime(b.date.year, b.date.month, b.date.day)
           .difference(monday)
           .inDays;

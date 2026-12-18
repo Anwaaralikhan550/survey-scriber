@@ -267,9 +267,9 @@ export class UpdateBookingDto {
   @MaxLength(2000)
   notes?: string;
 
-  @ApiPropertyOptional({ enum: ['home_survey', 'valuation'] })
+  @ApiPropertyOptional({ enum: ['home_survey', 'building_survey', 'valuation'] })
   @IsOptional()
-  @IsIn(['home_survey', 'valuation'])
+  @IsIn(['home_survey', 'building_survey', 'valuation'])
   surveyType?: string;
 
   @ApiPropertyOptional({ maxLength: 100 })

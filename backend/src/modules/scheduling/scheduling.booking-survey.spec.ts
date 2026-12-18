@@ -128,6 +128,13 @@ describe('Booking and its inspection', () => {
       expect(data.title).toBe('Valuation - REF-1');
     });
 
+    it('a building survey booking creates a Level 3 survey', async () => {
+      await service.createBooking(dto({ surveyType: 'building_survey' }) as any, currentUser);
+      const { data } = prisma.survey.create.mock.calls[0][0];
+      expect(data.type).toBe(SurveyType.LEVEL_3);
+      expect(data.title).toBe('Building Survey - REF-1');
+    });
+
     it('a booking refused for its slot creates no inspection', async () => {
       prisma.booking.findMany.mockResolvedValue([{ startTime: '09:30', endTime: '10:30' }]);
       await expect(service.createBooking(dto() as any, currentUser)).rejects.toBeInstanceOf(
@@ -158,6 +165,14 @@ describe('Booking and its inspection', () => {
 
     it('a booking with no address still makes a valid inspection', () => {
       expect(fields({}).propertyAddress).toBe('');
+    });
+
+    it('the booking type decides the survey type: home survey, building survey (Level 3), valuation', () => {
+      expect(fields({ surveyType: 'home_survey' }).type).toBe(SurveyType.INSPECTION);
+      expect(fields({ surveyType: 'building_survey' }).type).toBe(SurveyType.LEVEL_3);
+      expect(fields({ surveyType: 'valuation' }).type).toBe(SurveyType.VALUATION);
+      expect(fields({ surveyType: null }).type).toBe(SurveyType.INSPECTION);
+      expect(fields({ surveyType: 'building_survey', jobRef: 'R1' }).title).toBe('Building Survey - R1');
     });
   });
 

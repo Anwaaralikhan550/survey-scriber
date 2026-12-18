@@ -52,7 +52,7 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 | Step | Work | Done when | Status |
 |---|---|---|---|
 | L1.1 | `level` column (schema 23), `Survey.level`, DAO mapping, sync push / pull, backend check | migration test v22 to v23 keeps every survey as Level 2; push sends `LEVEL_3`, pull restores level 3; Level 2 sync unchanged; AC02 data path | DONE (18 Dec: `SurveyLevel` + `Survey.level` / `isLevel3` / `backendType`; DAO maps the column; 5 push sites (`sync_manager` x3, `create_survey_provider`, `survey_providers`) send `backendType`; `_mapServerSurvey` and search read the level back; Drift file regenerated (+54 lines, additive); tests: `survey_level_migration_test`, `survey_level_test`, old migration test pin 22 to 23; 274 tests green in database, entities, core/sync, surveys, section-type filter; backend needed no change: `LEVEL_3` is in the DTO enum and nothing singles out `LEVEL_2`) |
-| L1.2 | Create a Level 3 survey: booking type, create-form choice | AC01: Level 3 survey created, saved, reopened, level kept; widget test | TODO |
+| L1.2 | Create a Level 3 survey: booking type, create-form choice | AC01: Level 3 survey created, saved, reopened, level kept; widget test | DONE (18 Dec: backend booking type `building_survey` makes a `LEVEL_3` survey titled "Building Survey - ...", also on booking edit; DTO accepts it; 60 scheduling specs green. App: `BookingSurveyType.buildingSurvey`, booking form has Home Survey / Building / Valuation (icons dropped so three labels fit 360 dp, checked also at 115% text), Building counts with Home Surveys in the dashboard week card; create form has a Level 2 / Level 3 choice for inspections, Level 3 saves `level3`, title "Building Survey - ...", syncs `LEVEL_3`, a valuation drops the choice; 8 tests in `create_level3_survey_test.dart`) |
 | L1.3 | Report meta follows the level (cover title, header, Word + PDF) | Level 2 output unchanged (golden); Level 3 shows "Level 3 Building Survey"; PDF and Word pages looked at | TODO |
 | L1.4 | Level 3 report structure as configuration (spec 4.3 list), read by the existing report builder | AC04, AC05: Level 3 PDF and Word generate; Level 2 report identical to before; structure editable without an app change | TODO |
 | L1.5 | Level limit on tree nodes and fields (shared tree), portal shows it | all 25 sections reused (AC03); a node limited to Level 3 hidden in Level 2 and the reverse; portal test | TODO |
@@ -101,6 +101,8 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 - Mixed fleet: an old app (v27) updating a Level 3 survey sends type `INSPECTION`, and the server then stores it as Level 2. Level 3 must only be used with the new APK on every phone that touches those surveys.
 - L1.2: the booking creates its survey on the SERVER (`backend/src/modules/scheduling/booking-survey.ts:32`, only `VALUATION` or `INSPECTION` today; booking `surveyType` is `home_survey` or `valuation`, app enum `BookingSurveyType`). A Level 3 booking type needs a new wire value, the mapping to `SurveyType.LEVEL_3`, and the app's booking forms.
 - L1.5: `survey_detail_provider.dart:131` filters the screens by section type with `survey.type.toBackendString()` (so a Level 3 survey uses the `INSPECTION` list). The admin already has a LEVEL_3 column for section types (`section_type_management_page.dart`); decide there whether Level 3 gets its own list.
+- Found, not fixed (outside this plan): the date row of the booking form (`create_booking_page.dart`, `_iconRow` near line 667: a `Row` with a `Text` that is not in an `Expanded`) overflows by 25 px on a 360 dp phone for a long date such as "Wednesday, 30 September 2026". Needs a decision from the user whether to fix it.
+- Level 3 e-mail wording: the report e-mail calls every non-valuation survey "Inspection Report" (`notification-email.service.ts:492`); decide with L1.3 whether a Level 3 survey says "Building Survey Report".
 - `dart analyze lib test` crashes inside the analyzer on this machine (lint `AvoidRedundantArgumentValues`); compile errors are caught by the test runs instead.
 
 ## Client questions (to send)
@@ -116,3 +118,4 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 
 - 18 Dec 2026: plan written from the client file and a code check (state table above).
 - 18 Dec 2026: L0 and L1.1 done (baseline 194 tests; level column, sync, tests 274 green).
+- 18 Dec 2026: L1.2 done (booking type, create form choice; backend + app tests green).
