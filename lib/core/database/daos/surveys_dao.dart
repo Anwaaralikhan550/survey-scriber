@@ -256,6 +256,7 @@ class SurveysDao extends DatabaseAccessor<AppDatabase> with _$SurveysDaoMixin {
           (t) => t.name == row.type,
           orElse: () => entities.SurveyType.other,
         ),
+        level: entities.SurveyLevel.fromBackendString(row.level),
         status: entities.SurveyStatus.values.firstWhere(
           (s) => s.name == row.status,
           orElse: () => entities.SurveyStatus.draft,
@@ -286,6 +287,7 @@ class SurveysDao extends DatabaseAccessor<AppDatabase> with _$SurveysDaoMixin {
         id: Value(survey.id),
         title: Value(survey.title),
         type: Value(survey.type.name),
+        level: Value(survey.level.backendValue),
         status: Value(survey.status.name),
         createdAt: Value(survey.createdAt),
         updatedAt: Value(survey.updatedAt),

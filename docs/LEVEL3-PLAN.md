@@ -1,0 +1,118 @@
+# Level 3 Building Survey: plan and progress
+
+Source: client file "Level Upgrade Plan.docx" (`C:\Users\DELL\Downloads\Level Upgrade Plan.docx`, "SurveyScriber Level 3 Building Survey, Practical Development Specification", v1.0, 3 December 2026).
+Started 18 December 2026. Branch `level3` (from `main`). Principle of the spec: reuse what works, configure what can be configured, extend the existing platform, protect Level 2.
+
+## Rules (locked)
+
+1. Reuse first. No new tables, screens, APIs or services until the existing ones are shown not to fit (spec section 14). Anything that cannot be done inside the existing architecture is written down with the technical reason BEFORE substantial redevelopment (spec section 15).
+2. No wording of our own. Level 3 report text, phrase-bank content and Completeness Assistant prompts come from the client (the spec itself says a RICS review is needed). Structure and plumbing can be built without it.
+3. Level 2 must not change. Every step that touches shared code keeps the Level 2 golden / report tests green. Existing Level 2 surveys and reports stay readable and print the same.
+4. AI never invents, never sets RICS condition ratings, never overwrites the surveyor's original answer, and a failed or offline AI call never blocks saving (spec 5.4, 10.3, AC17).
+5. A step is done only when every item of its "Done when" is checked and the result looked at. Commit after each step. Tests: the feature's own tests per step, one full gate before release. No push or deploy without the user's go.
+6. Defaults taken where the client has not decided (to confirm with the client, see questions): they are marked **[default]**.
+
+## Decisions taken (defaults)
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | `SurveyType` stays `inspection`; a new `surveys.level` column (`LEVEL_2` default, `LEVEL_3`) says which report it is. Sync sends backend type `LEVEL_3` for a Level 3 survey and reads `LEVEL_3` back into type `inspection` + level `LEVEL_3`. | 20 places check `SurveyType.inspection`; a new enum value would put Level 2 at risk. The DB enum and backend already accept `LEVEL_3`. |
+| D2 | A Level 3 survey is made from a booking whose type is Level 3 (like Valuation today); the create form also gets a small Level 2 / Level 3 choice, not a separate step. **[default]** | The client cancelled the separate "Select Survey Type" step earlier. |
+| D3 | One shared inspection tree. A node or field can be limited to a level; with no limit it shows for both. The 25 sections are reused as they are. | Spec 3.2: do not duplicate the 25 sections. |
+| D4 | Report structure for Level 3 is configuration (list of report sections in the spec's order, 4.3), not code in the app. | Spec 4.3. |
+| D5 | AI: extend the existing backend module (Gemini), new per-section enhance endpoint; store original / AI suggestion / edited text / approval status per section in the existing survey data. | Spec 5 and 10.2. |
+| D6 | Completeness Assistant prompts are bank-style configuration edited in the portal, ON/OFF in app settings, no AI call. | Spec 6.3. |
+
+## What exists today (checked 18 Dec 2026)
+
+| Spec item | State |
+|---|---|
+| 7.1 action priority terms | DONE and live (4-5 Dec): Immediate / Urgent / Short-term / Planned / Monitor / Investigate, field `actv_recommended_priority`, heading "Recommended Action / Priority". Nothing left except Level 3 reuse. |
+| 7.2 grammar resolver | PARTIAL (about 30%): `number_agreement.dart` resolves "(s)" only where the answers give a count (about 17 inspection rules + some valuation). Spec wants general placeholders (`{item:door}`, `{verb:requires}`), articles, pronouns, irregular plurals. |
+| 7.3 phrase-bank quality | Ongoing; large part done (verbatim alignment). Rest is a client-led exercise. |
+| 3.1 survey type | DB enum `SurveyType` has `LEVEL_3`; backend create / list / config accept it; admin lists it. App: `fromBackendString` turns `LEVEL_3` into `inspection`; `toBackendString` always sends `INSPECTION`. The Level 3 identity is lost. |
+| Report title | `SurveyType.reportLevel` (survey.dart:98) returns "Level 2 Home Survey" for everything; the file says Level 3 adds its line there. Used by pdf / docx generators and `report_builder.dart:201`. |
+| AI | Backend `modules/ai`: Gemini, endpoints report / recommendations / risk-summary / consistency-check / photo-tags, "do not invent" prompt rules, disclaimers, cache. App: result sheet with accept / edit / discard; accepted text saved in 3 survey columns (`aiSummary`, `riskSummary`, `repairRecommendations`). No Level 3, no per-section enhancement, no cross-section analysis, no original-vs-AI-vs-edited storage. |
+| Completeness Assistant | Nothing. |
+| Admin portal | Trees, banks, options, versions and rollback exist; no Level 3 variants. |
+| Local DB | Drift schema version 22. |
+
+## Steps
+
+Status values: TODO, DOING, DONE, BLOCKED (reason).
+
+### Phase 0: preparation
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| L0 | Plan file, memory entry, branch `level3`, Level 2 baseline run (survey / sync / report_export suites green before any change), list of client questions | plan committed; baseline results recorded below | DONE (18 Dec: 194 tests green on the untouched tree: survey entity, DB migration, core/sync, create-survey, booking flow, section-type filter, report_builder, client_edits_report, export dialog) |
+
+### Phase 1: Level 3 activation and reporting foundation (Critical)
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| L1.1 | `level` column (schema 23), `Survey.level`, DAO mapping, sync push / pull, backend check | migration test v22 to v23 keeps every survey as Level 2; push sends `LEVEL_3`, pull restores level 3; Level 2 sync unchanged; AC02 data path | DONE (18 Dec: `SurveyLevel` + `Survey.level` / `isLevel3` / `backendType`; DAO maps the column; 5 push sites (`sync_manager` x3, `create_survey_provider`, `survey_providers`) send `backendType`; `_mapServerSurvey` and search read the level back; Drift file regenerated (+54 lines, additive); tests: `survey_level_migration_test`, `survey_level_test`, old migration test pin 22 to 23; 274 tests green in database, entities, core/sync, surveys, section-type filter; backend needed no change: `LEVEL_3` is in the DTO enum and nothing singles out `LEVEL_2`) |
+| L1.2 | Create a Level 3 survey: booking type, create-form choice | AC01: Level 3 survey created, saved, reopened, level kept; widget test | TODO |
+| L1.3 | Report meta follows the level (cover title, header, Word + PDF) | Level 2 output unchanged (golden); Level 3 shows "Level 3 Building Survey"; PDF and Word pages looked at | TODO |
+| L1.4 | Level 3 report structure as configuration (spec 4.3 list), read by the existing report builder | AC04, AC05: Level 3 PDF and Word generate; Level 2 report identical to before; structure editable without an app change | TODO |
+| L1.5 | Level limit on tree nodes and fields (shared tree), portal shows it | all 25 sections reused (AC03); a node limited to Level 3 hidden in Level 2 and the reverse; portal test | TODO |
+| L1.6 | Level 3 phrase-bank content | BLOCKED until client wording; plumbing (keys, level-aware lookup) built and tested with placeholder-free fixtures | TODO |
+| L1.7 | First Level 3 sample report, PDF and Word, pages looked at | AC04, AC05, AC06 evidence | TODO |
+
+### Phase 3 (the part that is left): global improvements (High), done before AI
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| G1 | Audit: which "(s)" and "has/have" style sentences exist, where the count is available in the answers | list with counts per class, no code change | TODO |
+| G2 | Resolver core: placeholders `{item:...}`, `{verb:...}`, articles, pronouns, irregular plurals; old entries still valid | unit tests per word type; existing `number_agreement` rules give the same output | TODO |
+| G3 | Move the known "(s)" rules onto placeholders, progressively (not the whole bank) | AC13 on the moved rules; Level 2 golden unchanged except the intended lines | TODO |
+| G4 | Priority terms reused for Level 3 (check only), phrase-bank improvement support list | AC12 confirmed on Level 3; list handed to the client | TODO |
+| G5 | Level 2 regression | AC14, AC16 | TODO |
+
+### Phase 2: AI enhancement (Critical)
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| A1 | Storage: original / AI suggestion / edited / approval status / version per section, sync, backend column or table (Prisma migration) | survives offline, sync, stale data does not overwrite newer approved content (spec 11); AC02, AC16 | TODO |
+| A2 | Backend: per-section enhance endpoint, Level 3 prompts, evidence-first rules, cross-section context | tests for the 9 safeguards of 5.4 (AC07, AC09, AC10); output only from recorded answers | TODO |
+| A3 | App: request, review, edit, accept / reject per section; original never overwritten; offline queue | AC08, AC17, AC18; widget tests | TODO |
+| A4 | Report uses approved text only; AI text marked as such in the data | AC06, AC18 | TODO |
+| A5 | Safeguard test pack on realistic sample surveys | all AC07 to AC10 shown with real output | TODO |
+
+### Phase 4: Inspection Completeness Assistant (Medium)
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| C1 | Prompt configuration in the portal (bank style, versioned) | edit in portal, app picks it up | TODO |
+| C2 | ON/OFF setting, prompts per section, dismissible, never written to the report | AC11 | TODO |
+| C3 | Level 2 / Level 3 variants | prompts differ by level where configured | TODO |
+| C4 | Prompt content | BLOCKED until client wording | TODO |
+
+### Phase 5: testing and release (Critical)
+
+| Step | Work | Done when | Status |
+|---|---|---|---|
+| T1 | Full Level 3 workflow, PDF, Word, offline, sync, AI safeguards, approval, Level 2 regression | AC01 to AC18 table with evidence | TODO |
+| T2 | Technical documentation and release notes; list of anything that could not use the existing architecture | doc written | TODO |
+| T3 | Release (after the user's go): DB backup, backend migration, bank / tree publish, portal, APK | live checks | TODO |
+
+## Risks and notes found while building
+
+- Mixed fleet: an old app (v27) updating a Level 3 survey sends type `INSPECTION`, and the server then stores it as Level 2. Level 3 must only be used with the new APK on every phone that touches those surveys.
+- L1.2: the booking creates its survey on the SERVER (`backend/src/modules/scheduling/booking-survey.ts:32`, only `VALUATION` or `INSPECTION` today; booking `surveyType` is `home_survey` or `valuation`, app enum `BookingSurveyType`). A Level 3 booking type needs a new wire value, the mapping to `SurveyType.LEVEL_3`, and the app's booking forms.
+- L1.5: `survey_detail_provider.dart:131` filters the screens by section type with `survey.type.toBackendString()` (so a Level 3 survey uses the `INSPECTION` list). The admin already has a LEVEL_3 column for section types (`section_type_management_page.dart`); decide there whether Level 3 gets its own list.
+- `dart analyze lib test` crashes inside the analyzer on this machine (lint `AvoidRedundantArgumentValues`); compile errors are caught by the test runs instead.
+
+## Client questions (to send)
+
+1. Who supplies the Level 3 wording (phrase-bank content, report text, Completeness Assistant prompts)? Without it Level 3 prints the Level 2 sentences under Level 3 headings.
+2. How is Level 3 chosen: from the booking type, from a choice in the create form, or both? (Earlier you cancelled the separate "Select Survey Type" step.)
+3. Which of the 25 sections need Level 3-only fields? The spec says "minor refinements" for 14 sections: what exactly?
+4. AI: is the existing Gemini service and its monthly budget acceptable? Should an AI request be allowed offline later (queued) or only when online?
+5. What time expectation goes with each priority term (Immediate, Urgent, ...) in the Level 3 report, or no times?
+6. RICS review of the sample Level 3 report: who and when?
+
+## Progress log
+
+- 18 Dec 2026: plan written from the client file and a code check (state table above).
+- 18 Dec 2026: L0 and L1.1 done (baseline 194 tests; level column, sync, tests 274 green).

@@ -46,7 +46,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -173,6 +173,14 @@ class AppDatabase extends _$AppDatabase {
               'INTEGER',
             );
           }
+          if (from < 23) {
+            await _addColumnIfNotExists(
+              m,
+              'surveys',
+              'level',
+              "TEXT NOT NULL DEFAULT 'LEVEL_2'",
+            );
+          }
         },
         beforeOpen: (details) async {
           // Safety check: ensure required columns exist even if schema version is current
@@ -212,6 +220,9 @@ class AppDatabase extends _$AppDatabase {
     }
     if (!surveysColumns.contains('inspection_date')) {
       await customStatement('ALTER TABLE surveys ADD COLUMN inspection_date INTEGER');
+    }
+    if (!surveysColumns.contains('level')) {
+      await customStatement("ALTER TABLE surveys ADD COLUMN level TEXT NOT NULL DEFAULT 'LEVEL_2'");
     }
 
     // Check sync_queue table columns

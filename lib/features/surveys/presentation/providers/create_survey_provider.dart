@@ -223,7 +223,7 @@ class CreateSurveyNotifier extends StateNotifier<CreateSurveyState> {
           'title': survey.title,
           'propertyAddress': survey.address ?? '',
           'status': survey.status.toBackendString(),
-          'type': survey.type.toBackendString(),
+          'type': survey.backendType,
           'jobRef': survey.jobRef,
           'clientName': survey.clientName,
         },

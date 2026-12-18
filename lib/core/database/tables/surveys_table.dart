@@ -5,6 +5,9 @@ class Surveys extends Table {
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get type => text()(); // SurveyType enum name
+
+  /// Report level of an inspection: 'LEVEL_2' (default, every survey made before Level 3) or 'LEVEL_3'.
+  TextColumn get level => text().withDefault(const Constant('LEVEL_2'))();
   TextColumn get status => text()(); // SurveyStatus enum name
   TextColumn get jobRef => text().nullable()();
   TextColumn get address => text().nullable()();

@@ -1258,7 +1258,7 @@ class SyncManager {
               'title': survey.title,
               'propertyAddress': survey.address ?? '',
               'status': survey.status.toBackendString(),
-              'type': survey.type.toBackendString(),
+              'type': survey.backendType,
               if (survey.jobRef != null) 'jobRef': survey.jobRef,
               if (survey.clientName != null) 'clientName': survey.clientName,
               if (survey.parentSurveyId != null)
@@ -1662,7 +1662,7 @@ class SyncManager {
       'title': survey.title,
       'propertyAddress': survey.address ?? '',
       'status': survey.status.toBackendString(),
-      'type': survey.type.toBackendString(),
+      'type': survey.backendType,
       if (survey.jobRef != null) 'jobRef': survey.jobRef,
       if (survey.clientName != null) 'clientName': survey.clientName,
       if (survey.parentSurveyId != null)
@@ -2284,6 +2284,7 @@ class SyncManager {
         type: entities.SurveyType.fromBackendString(
           data['type'] as String? ?? 'OTHER',
         ),
+        level: entities.SurveyLevel.fromBackendString(data['type'] as String?),
         status: entities.SurveyStatus.fromBackendString(
           data['status'] as String? ?? 'DRAFT',
         ),
@@ -2963,7 +2964,7 @@ class SyncManager {
             'title': survey.title,
             'propertyAddress': survey.address ?? '',
             'status': survey.status.toBackendString(),
-            'type': survey.type.toBackendString(),
+            'type': survey.backendType,
             if (survey.jobRef != null) 'jobRef': survey.jobRef,
             if (survey.clientName != null) 'clientName': survey.clientName,
             if (survey.parentSurveyId != null)

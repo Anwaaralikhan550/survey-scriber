@@ -23,6 +23,13 @@ class $SurveysTable extends Surveys with TableInfo<$SurveysTable, Survey> {
   late final GeneratedColumn<String> type = GeneratedColumn<String>(
       'type', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<String> level = GeneratedColumn<String>(
+      'level', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('LEVEL_2'));
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -158,6 +165,7 @@ class $SurveysTable extends Surveys with TableInfo<$SurveysTable, Survey> {
         id,
         title,
         type,
+        level,
         status,
         jobRef,
         address,
@@ -205,6 +213,10 @@ class $SurveysTable extends Surveys with TableInfo<$SurveysTable, Survey> {
           _typeMeta, type.isAcceptableOrUnknown(data['type']!, _typeMeta));
     } else if (isInserting) {
       context.missing(_typeMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+          _levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
     }
     if (data.containsKey('status')) {
       context.handle(_statusMeta,
@@ -325,6 +337,8 @@ class $SurveysTable extends Surveys with TableInfo<$SurveysTable, Survey> {
           .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
       type: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}type'])!,
+      level: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}level'])!,
       status: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}status'])!,
       jobRef: attachedDatabase.typeMapping
@@ -379,6 +393,9 @@ class Survey extends DataClass implements Insertable<Survey> {
   final String id;
   final String title;
   final String type;
+
+  /// Report level of an inspection: 'LEVEL_2' (default, every survey made before Level 3) or 'LEVEL_3'.
+  final String level;
   final String status;
   final String? jobRef;
   final String? address;
@@ -419,6 +436,7 @@ class Survey extends DataClass implements Insertable<Survey> {
       {required this.id,
       required this.title,
       required this.type,
+      required this.level,
       required this.status,
       this.jobRef,
       this.address,
@@ -445,6 +463,7 @@ class Survey extends DataClass implements Insertable<Survey> {
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['type'] = Variable<String>(type);
+    map['level'] = Variable<String>(level);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || jobRef != null) {
       map['job_ref'] = Variable<String>(jobRef);
@@ -497,6 +516,7 @@ class Survey extends DataClass implements Insertable<Survey> {
       id: Value(id),
       title: Value(title),
       type: Value(type),
+      level: Value(level),
       status: Value(status),
       jobRef:
           jobRef == null && nullToAbsent ? const Value.absent() : Value(jobRef),
@@ -550,6 +570,7 @@ class Survey extends DataClass implements Insertable<Survey> {
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       type: serializer.fromJson<String>(json['type']),
+      level: serializer.fromJson<String>(json['level']),
       status: serializer.fromJson<String>(json['status']),
       jobRef: serializer.fromJson<String?>(json['jobRef']),
       address: serializer.fromJson<String?>(json['address']),
@@ -580,6 +601,7 @@ class Survey extends DataClass implements Insertable<Survey> {
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'type': serializer.toJson<String>(type),
+      'level': serializer.toJson<String>(level),
       'status': serializer.toJson<String>(status),
       'jobRef': serializer.toJson<String?>(jobRef),
       'address': serializer.toJson<String?>(address),
@@ -608,6 +630,7 @@ class Survey extends DataClass implements Insertable<Survey> {
           {String? id,
           String? title,
           String? type,
+          String? level,
           String? status,
           Value<String?> jobRef = const Value.absent(),
           Value<String?> address = const Value.absent(),
@@ -632,6 +655,7 @@ class Survey extends DataClass implements Insertable<Survey> {
         id: id ?? this.id,
         title: title ?? this.title,
         type: type ?? this.type,
+        level: level ?? this.level,
         status: status ?? this.status,
         jobRef: jobRef.present ? jobRef.value : this.jobRef,
         address: address.present ? address.value : this.address,
@@ -662,6 +686,7 @@ class Survey extends DataClass implements Insertable<Survey> {
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       type: data.type.present ? data.type.value : this.type,
+      level: data.level.present ? data.level.value : this.level,
       status: data.status.present ? data.status.value : this.status,
       jobRef: data.jobRef.present ? data.jobRef.value : this.jobRef,
       address: data.address.present ? data.address.value : this.address,
@@ -707,6 +732,7 @@ class Survey extends DataClass implements Insertable<Survey> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('type: $type, ')
+          ..write('level: $level, ')
           ..write('status: $status, ')
           ..write('jobRef: $jobRef, ')
           ..write('address: $address, ')
@@ -736,6 +762,7 @@ class Survey extends DataClass implements Insertable<Survey> {
         id,
         title,
         type,
+        level,
         status,
         jobRef,
         address,
@@ -764,6 +791,7 @@ class Survey extends DataClass implements Insertable<Survey> {
           other.id == this.id &&
           other.title == this.title &&
           other.type == this.type &&
+          other.level == this.level &&
           other.status == this.status &&
           other.jobRef == this.jobRef &&
           other.address == this.address &&
@@ -790,6 +818,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
   final Value<String> id;
   final Value<String> title;
   final Value<String> type;
+  final Value<String> level;
   final Value<String> status;
   final Value<String?> jobRef;
   final Value<String?> address;
@@ -815,6 +844,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.type = const Value.absent(),
+    this.level = const Value.absent(),
     this.status = const Value.absent(),
     this.jobRef = const Value.absent(),
     this.address = const Value.absent(),
@@ -841,6 +871,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
     required String id,
     required String title,
     required String type,
+    this.level = const Value.absent(),
     required String status,
     this.jobRef = const Value.absent(),
     this.address = const Value.absent(),
@@ -871,6 +902,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
     Expression<String>? id,
     Expression<String>? title,
     Expression<String>? type,
+    Expression<String>? level,
     Expression<String>? status,
     Expression<String>? jobRef,
     Expression<String>? address,
@@ -897,6 +929,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (type != null) 'type': type,
+      if (level != null) 'level': level,
       if (status != null) 'status': status,
       if (jobRef != null) 'job_ref': jobRef,
       if (address != null) 'address': address,
@@ -926,6 +959,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
       {Value<String>? id,
       Value<String>? title,
       Value<String>? type,
+      Value<String>? level,
       Value<String>? status,
       Value<String?>? jobRef,
       Value<String?>? address,
@@ -951,6 +985,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
       id: id ?? this.id,
       title: title ?? this.title,
       type: type ?? this.type,
+      level: level ?? this.level,
       status: status ?? this.status,
       jobRef: jobRef ?? this.jobRef,
       address: address ?? this.address,
@@ -987,6 +1022,9 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
     }
     if (type.present) {
       map['type'] = Variable<String>(type.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<String>(level.value);
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
@@ -1061,6 +1099,7 @@ class SurveysCompanion extends UpdateCompanion<Survey> {
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('type: $type, ')
+          ..write('level: $level, ')
           ..write('status: $status, ')
           ..write('jobRef: $jobRef, ')
           ..write('address: $address, ')
@@ -7534,6 +7573,7 @@ typedef $$SurveysTableCreateCompanionBuilder = SurveysCompanion Function({
   required String id,
   required String title,
   required String type,
+  Value<String> level,
   required String status,
   Value<String?> jobRef,
   Value<String?> address,
@@ -7560,6 +7600,7 @@ typedef $$SurveysTableUpdateCompanionBuilder = SurveysCompanion Function({
   Value<String> id,
   Value<String> title,
   Value<String> type,
+  Value<String> level,
   Value<String> status,
   Value<String?> jobRef,
   Value<String?> address,
@@ -7600,6 +7641,9 @@ class $$SurveysTableFilterComposer
 
   ColumnFilters<String> get type => $composableBuilder(
       column: $table.type, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get status => $composableBuilder(
       column: $table.status, builder: (column) => ColumnFilters(column));
@@ -7685,6 +7729,9 @@ class $$SurveysTableOrderingComposer
   ColumnOrderings<String> get type => $composableBuilder(
       column: $table.type, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get level => $composableBuilder(
+      column: $table.level, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get status => $composableBuilder(
       column: $table.status, builder: (column) => ColumnOrderings(column));
 
@@ -7769,6 +7816,9 @@ class $$SurveysTableAnnotationComposer
 
   GeneratedColumn<String> get type =>
       $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -7857,6 +7907,7 @@ class $$SurveysTableTableManager extends RootTableManager<
             Value<String> id = const Value.absent(),
             Value<String> title = const Value.absent(),
             Value<String> type = const Value.absent(),
+            Value<String> level = const Value.absent(),
             Value<String> status = const Value.absent(),
             Value<String?> jobRef = const Value.absent(),
             Value<String?> address = const Value.absent(),
@@ -7883,6 +7934,7 @@ class $$SurveysTableTableManager extends RootTableManager<
             id: id,
             title: title,
             type: type,
+            level: level,
             status: status,
             jobRef: jobRef,
             address: address,
@@ -7909,6 +7961,7 @@ class $$SurveysTableTableManager extends RootTableManager<
             required String id,
             required String title,
             required String type,
+            Value<String> level = const Value.absent(),
             required String status,
             Value<String?> jobRef = const Value.absent(),
             Value<String?> address = const Value.absent(),
@@ -7935,6 +7988,7 @@ class $$SurveysTableTableManager extends RootTableManager<
             id: id,
             title: title,
             type: type,
+            level: level,
             status: status,
             jobRef: jobRef,
             address: address,

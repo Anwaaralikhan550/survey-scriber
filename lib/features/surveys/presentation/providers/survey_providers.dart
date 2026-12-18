@@ -53,7 +53,7 @@ final localSurveyRepositoryProvider = Provider<SurveyRepository>(
           'title': survey.title,
           'propertyAddress': survey.address ?? '',
           'status': survey.status.toBackendString(),
-          'type': survey.type.toBackendString(),
+          'type': survey.backendType,
           if (survey.jobRef != null) 'jobRef': survey.jobRef,
           if (survey.clientName != null) 'clientName': survey.clientName,
           if (survey.parentSurveyId != null) 'parentSurveyId': survey.parentSurveyId,

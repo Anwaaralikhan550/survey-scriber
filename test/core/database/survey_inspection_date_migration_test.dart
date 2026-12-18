@@ -70,7 +70,7 @@ void main() {
     expect((await dao.getSurveyById('s1'))!.inspectionDate, DateTime(2026, 12, 1));
     final version = await db.customSelect('PRAGMA user_version').getSingle();
     expect(version.read<int>('user_version'), db.schemaVersion);
-    expect(db.schemaVersion, 22);
+    expect(db.schemaVersion, 23);
   });
 
   test('a database that already has the column opens without trouble', () async {

@@ -402,6 +402,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
       id: json['id'] as String,
       title: json['title'] as String? ?? 'Untitled Survey',
       type: SurveyType.fromBackendString(typeStr),
+      level: SurveyLevel.fromBackendString(typeStr),
       status: _mapStatusFromBackend(statusStr),
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt'] as String) : null,

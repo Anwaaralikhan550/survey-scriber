@@ -122,6 +122,21 @@ enum SurveyType {
   }
 }
 
+/// Which home survey report an inspection makes. Kept apart from [SurveyType] so every
+/// `SurveyType.inspection` check keeps working for both; the backend holds it as its own survey
+/// type (`LEVEL_2` or `LEVEL_3`).
+enum SurveyLevel {
+  level2,
+  level3;
+
+  /// The backend survey type of an inspection of this level.
+  String get backendValue => this == level3 ? 'LEVEL_3' : 'LEVEL_2';
+
+  /// Level 3 only when the backend says `LEVEL_3`; every other value (including a missing one) is Level 2.
+  static SurveyLevel fromBackendString(String? value) =>
+      value?.toUpperCase() == 'LEVEL_3' ? level3 : level2;
+}
+
 class Survey extends Equatable {
   const Survey({
     required this.id,
@@ -129,6 +144,7 @@ class Survey extends Equatable {
     required this.type,
     required this.status,
     required this.createdAt,
+    this.level = SurveyLevel.level2,
     this.updatedAt,
     this.startedAt,
     this.completedAt,
@@ -152,6 +168,9 @@ class Survey extends Equatable {
   final String id;
   final String title;
   final SurveyType type;
+
+  /// Level 2 or Level 3 report. Only meaningful for an inspection survey.
+  final SurveyLevel level;
   final SurveyStatus status;
   final DateTime createdAt;
   final DateTime? updatedAt;
@@ -190,6 +209,13 @@ class Survey extends Equatable {
   /// Whether this survey has been soft-deleted.
   bool get isDeleted => deletedAt != null;
 
+  /// A Level 3 Building Survey: an inspection survey whose report level is 3.
+  bool get isLevel3 => type == SurveyType.inspection && level == SurveyLevel.level3;
+
+  /// The survey type the backend stores: `LEVEL_3` for a Level 3 survey, otherwise the plain type.
+  String get backendType =>
+      isLevel3 ? SurveyLevel.level3.backendValue : type.toBackendString();
+
   bool get isDraft => status == SurveyStatus.draft;
   bool get isInProgress => status == SurveyStatus.inProgress;
   bool get isPaused => status == SurveyStatus.paused;
@@ -207,6 +233,7 @@ class Survey extends Equatable {
     String? id,
     String? title,
     SurveyType? type,
+    SurveyLevel? level,
     SurveyStatus? status,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -232,6 +259,7 @@ class Survey extends Equatable {
         id: id ?? this.id,
         title: title ?? this.title,
         type: type ?? this.type,
+        level: level ?? this.level,
         status: status ?? this.status,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
@@ -259,6 +287,7 @@ class Survey extends Equatable {
         id,
         title,
         type,
+        level,
         status,
         createdAt,
         updatedAt,
