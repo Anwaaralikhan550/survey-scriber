@@ -19,7 +19,7 @@
 /// paragraph group.
 library;
 
-import '../../../property_inspection/domain/inspection_phrase_engine.dart' show numberAgreementForBankKey;
+import '../../../property_inspection/domain/inspection_phrase_engine.dart' show bankTextVariants, numberAgreementForBankKey;
 
 class ParagraphComposer {
   ParagraphComposer(Map<String, String> phraseTexts) {
@@ -70,7 +70,7 @@ class ParagraphComposer {
       if (group == null) return; // sub-code not referenced by its master
 
       // A sentence made singular or plural by the answers ("(s)" resolved) is still this sub-phrase.
-      final wordings = numberAgreementForBankKey(key)?.variants(template).toSet() ?? {template};
+      final wordings = bankTextVariants(template, numberAgreementForBankKey(key));
       for (final wording in wordings) {
         for (final segment in wording.split(_brSplit)) {
           final regex = _templateToRegex(segment);

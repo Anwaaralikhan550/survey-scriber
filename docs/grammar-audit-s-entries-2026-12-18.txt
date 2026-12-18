@@ -1,0 +1,142 @@
+COVERED | e1_stack_construction | {E_CHIMNEY_SINGLE_STACK}::{STACK_CONSTRUCTION} | s×1 | lists={CS_STACK_CONSTRUCTION} | isAre=false | Description: The chimney stack(s) are constructed of {CS_STACK_CONSTRUCTION}.
+COVERED | e1_stack_construction | {E_CHIMNEY_MULTI_STACK}::{STACK_CONSTRUCTION} | s×1 | lists={CS_STACK_CONSTRUCTION} | isAre=false | Description: The chimney stack(s) are constructed of {CS_STACK_CONSTRUCTION}.
+COVERED | e1_stack_appearance | {E_CHIMNEY_SINGLE_STACK}::{STACK_APPEARANCE} | s×1 | lists= | isAre=false | The chimney stack(s) appear {CS_STACK_APPEARANCE}.
+COVERED | e1_stack_appearance | {E_CHIMNEY_MULTI_STACK}::{STACK_APPEARANCE} | s×1 | lists= | isAre=false | The chimney stack(s) appear {CS_STACK_APPEARANCE}.
+open    | e1_stack_dummy | {E_CHIMNEY_SINGLE_STACK}::{STACK_DUMMY} | s×1 | lists= | isAre=false | Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. 
+open    | e1_stack_dummy | {E_CHIMNEY_MULTI_STACK}::{STACK_DUMMY} | s×1 | lists= | isAre=false | Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. 
+COVERED | e1_stack_pots | {E_CHIMNEY_SINGLE_STACK}::{STACK_POTS} | s×1 | lists={CS_STACK_POT_TYPES} | isAre=false | Pots: The chimney stack(s) are fitted with {CS_STACK_POT_TYPES}.
+COVERED | e1_stack_pots | {E_CHIMNEY_MULTI_STACK}::{STACK_POTS} | s×1 | lists={CS_STACK_POT_TYPES} | isAre=false | Pots: The chimney stack(s) are fitted with {CS_STACK_POT_TYPES}.
+open    | e1_partial_view | {E_CS_CHIMNEY_INSPECTION_STATUS}::{PARTIAL_VIEW} | s×1 | lists={CS_PARTIAL_REASONS} | isAre=false | Not fully inspected: The chimney stack(s) could not be fully inspected because of {CS_PARTIAL_REASONS}. I cann
+open    | e1_pointing_condition | {E_CHIMNEY_SINGLE_STACK}::{POINTING_CONDITION} | s×1 | lists={CS_POINTING_CONDITION} | isAre=false | Pointing Condition: The mortar joints to the chimney stack appear in {CS_POINTING_CONDITION} condition(s). Wea
+open    | e1_pointing_condition | {E_CHIMNEY_MULTI_STACK}::{POINTING_CONDITION} | s×1 | lists={CS_POINTING_CONDITION} | isAre=false | Pointing Condition: The mortar joints to the chimney stack appear in {CS_POINTING_CONDITION} condition(s). Wea
+open    | e2_parapet | {E_ROOF_COVERING}::{E_RC_PARAPET_WALL} | s×1 | lists={RC_PARAPET_WALL_BUILT_WITH} | isAre=false | Parapet walls: The parapet wall(s) are constructed of {RC_PARAPET_WALL_BUILT_WITH}.
+COVERED | e2_struct_defect | {E_ROOF_COVERING_ROOF_CONDITION}::{RC_ROOF_CONDITION_INVESTIGATE} | s×1 | lists={RC_ROOF_INVESTIGATE_LOCATION} | isAre=false | Repair defect: The surface of the {RC_ROOF_INVESTIGATE_LOCATION} roof slope(s) of the building is significantl
+open    | e2_parapetrepair_soon | {E_RC_PARAPET_WALL_REPAIR}::{REPAIR_SOON} | s×1 | lists={RC_PARAPET_WALL_REPAIR_SUBJECT},{RC_PARAPET_WALL_REPAIR_ISSUE} | isAre=false | Repair parapet: The {RC_PARAPET_WALL_REPAIR_SUBJECT} of the parapet(s) of the roof are {RC_PARAPET_WALL_REPAIR
+open    | e2_parapetrepair_now | {E_RC_PARAPET_WALL_REPAIR}::{REPAIR_NOW} | s×1 | lists={RC_PARAPET_WALL_REPAIR_SUBJECT},{RC_PARAPET_WALL_REPAIR_ISSUE} | isAre=false | Repair parapet: The {RC_PARAPET_WALL_REPAIR_SUBJECT} of the parapet(s) of the roof are {RC_PARAPET_WALL_REPAIR
+open    | e4_rising | {E_MAIN_WALLS}::{E4_RISING_DAMP} | s×1 | lists= | isAre=false | Rising damp: The wall(s) may be affected by rising damp. Probable causes include a damaged, deteriorated or br
+COVERED | e4_mv_recurring | {E_MAIN_WALLS}::{E4_MOVE_RECURRING} | s×1 | lists={MOVE_LOCATIONS_RECURRING} | isAre=false | Recurring defects: The outside wall(s) to the {MOVE_LOCATIONS_RECURRING} have been repaired, indicating that t
+open    | e4_sill | {E_MAIN_WALLS}::{E4_WINDOWSILL} | s×1 | lists={SILL_WALLS},{SILL_LOCATIONS},{SILL_DEFECTS} | isAre=false | Windowsill defect: The windowsill(s) to the {SILL_WALLS} wall of the {SILL_LOCATIONS} is {SILL_DEFECTS}.
+open    | e4_sill_major | {E_MAIN_WALLS}::{E4_SILL_SIGNIFICANT} | s×1 | lists= | isAre=false | Significant Defect: The windowsill(s) is significantly damaged or defective and may be allowing water penetrat
+open    | e5_repair | {E_WINDOWS}::{E5_REPAIR_WINDOWS} | s×1 | lists={REPAIR_LOCATIONS},{REPAIR_DEFECTS} | isAre=false | Repair windows: The window(s) in the {REPAIR_LOCATIONS} {REPAIR_DEFECTS}. Where the defects are minor and do n
+COVERED | e5_fire_trap | {E_WINDOWS}::{E5_FIRE_TRAP} | s×2 | lists={FIRE_LOCATIONS},{FIRE_OPENINGS} | isAre=false | Fire Trap Risk: The design of the window(s) does not provide a suitable means of escape in the event of a fire
+open    | e6_repair | {E_OUTSIDE_DOORS}::{E6_REPAIR_DOORS} | s×1 | lists={REPAIR_LOCATIONS},{REPAIR_DEFECTS} | isAre=false | Repair doors: The door(s) in the {REPAIR_LOCATIONS} {REPAIR_DEFECTS}. Where the defects are minor and do not p
+COVERED | e7c_loc | {E_CONSERVATORY_PORCHES}::{E7_C_LOCATION} | s×1 | lists={CP_LOCATIONS},{CP_WALLS} | isAre=false | Conservatory: The conservatory(s) is located to the {CP_LOCATIONS} of the building. The walls comprise {CP_WAL
+open    | e7c_doors | {E_CONSERVATORY_PORCHES}::{E7_C_DOORS_WINDOWS} | s×2 | lists={CP_DOORS_WINDOWS} | isAre=false | Doors and Windows: The conservatory comprises {CP_DOORS_WINDOWS} door(s), and window(s).
+COVERED | e7c_floor | {E_CONSERVATORY_PORCHES}::{E7_C_FLOOR} | s×1 | lists={CP_FLOOR_CONSTRUCTION},{CP_FLOOR_COVERING} | isAre=false | Floor: The floor is of {CP_FLOOR_CONSTRUCTION} construction, and the floor is covered with {CP_FLOOR_COVERING}
+open    | e7p_loc | {E_CONSERVATORY_PORCHES}::{E7_P_LOCATION} | s×1 | lists={CP_LOCATIONS},{CP_WALLS} | isAre=false | Porch: The porch(s) located to the {CP_LOCATIONS} of the building. The walls comprise {CP_WALLS} wall sections
+open    | e7p_doors | {E_CONSERVATORY_PORCHES}::{E7_P_DOORS_WINDOWS} | s×2 | lists={CP_DOORS_WINDOWS} | isAre=false | Doors and Windows: The porch comprises {CP_DOORS_WINDOWS} door(s), and window(s).
+COVERED | e7p_floor | {E_CONSERVATORY_PORCHES}::{E7_P_FLOOR} | s×1 | lists={CP_FLOOR_CONSTRUCTION},{CP_FLOOR_COVERING} | isAre=false | Floor: The floor is of {CP_FLOOR_CONSTRUCTION} construction, and the floor is covered with {CP_FLOOR_COVERING}
+open    | e7_not_applicable | {E_CONSERVATORY_PORCHES}::{NOT_INSPECTED_NOT_APPLICABLE} | s×1 | lists= | isAre=false | Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comme
+open    | e9_balcony | {E_OTHER_AREA}::{E9_BALCONY} | s×1 | lists={E9_BALCONY_TYPES} | isAre=false | Balcony: The property incorporates a {E9_BALCONY_TYPES} balcony(s).
+open    | e9_juliet | {E_OTHER_AREA}::{E9_JULIET} | s×1 | lists={E9_JULIET_MATERIALS} | isAre=false | Juliet Balcony: The property incorporates Juliet balcony(s) formed in {E9_JULIET_MATERIALS} materials.
+open    | e9_stairs_elements | {E_OTHER_AREA}::{E9_STAIRS_ELEMENTS} | s×1 | lists={E9_STAIR_ELEMENT_MATERIALS} | isAre=false | Element (s): The handrails, landing, and steps are formed in {E9_STAIR_ELEMENT_MATERIALS} materials.
+open    | e9_r_wall | {E_OTHER_AREA}::{E9_E9_R_WALL} | s×1 | lists={E9_R_STRUCTURES},{E9_R_DEFECTS} | isAre=false | Walls: The {E9_R_STRUCTURES} wall(s) {E9_R_DEFECTS}. Repairs should be carried out as soon as practicable to p
+COVERED | e9_r_rails | {E_OTHER_AREA}::{E9_E9_R_RAILS} | s×2 | lists={E9_R_STRUCTURES},{E9_R_DEFECTS} | isAre=false | Handrails: The handrail(s) of the {E9_R_STRUCTURES} are {E9_R_DEFECTS} and may not provide adequate protection
+open    | f1_tank_cover | {F_ABOUT_ROOF_STRUCTURE}::{F1_TANK_COVER} | s×1 | lists={TANK_COVER_MATERIALS} | isAre=false | Missing or Inadequate tank cover: The {TANK_COVER_MATERIALS} cold water tank cover(s) are missing or inadequat
+open    | f1_tank_disused | {F_ABOUT_ROOF_STRUCTURE}::{F1_TANK_DISUSED} | s×1 | lists={DISUSED_TANKS} | isAre=false | Disused Water Tank: {DISUSED_TANKS} disused water storage tank(s) remain within the roof space. Removal may be
+open    | f3_known | {F_WALLS_AND_PARTITIONS}::{F3_DAMP_SOURCE_KNOWN} | s×1 | lists={DAMP_CAUSES} | isAre=false | Damp source known: Dampness was noted and is likely to result from {DAMP_CAUSES}. Where remedial action(s) hav
+open    | f3_rising | {F_WALLS_AND_PARTITIONS}::{F3_SUSPECTED_RISING_DAMP} | s×1 | lists= | isAre=false | Suspected rising damp: Elevated moisture readings were recorded at the base of the wall(s), consistent with po
+COVERED | f4_repair | {F_FLOORS}::{F4_REPAIR_TIMBER_FLOOR} | s×1 | lists={FLOOR_LOCATIONS},{FLOOR_DEFECTS} | isAre=false | Repair timber floor: The timber floor to the {FLOOR_LOCATIONS} is {FLOOR_DEFECTS}, and the defect(s) is consid
+open    | f5_cond | {F_FIREPLACES_AND_CHIMNEYS}::{F5_CONDITION} | s×2 | lists= | isAre=false | Condition: Where visible, the fireplace(s) and chimney breast(s) appear in {FIREPLACE_CONDITION} condition, co
+COVERED | f5_vented | {F_FIREPLACES_AND_CHIMNEYS}::{F5_VENTED_BLOCKED} | s×1 | lists={BLOCKED_LOCATIONS} | isAre=false | Vented blocked fireplace: The fireplace(s) in the {BLOCKED_LOCATIONS} are vented.
+COVERED | f5_unvented | {F_FIREPLACES_AND_CHIMNEYS}::{F5_UNVENTED_BLOCKED} | s×1 | lists={BLOCKED_LOCATIONS} | isAre=false | Unvented blocked fireplace: The fireplace(s) in the {BLOCKED_LOCATIONS} have been sealed, but no ventilation t
+open    | f6_worktops | {F_BUILT_IN_FITTINGS}::{F6_WORKTOPS} | s×1 | lists={WT_ROOMS},{WORKTOP_MATERIALS} | isAre=false | Worktop(s): The {WT_ROOMS} worktops comprise {WORKTOP_MATERIALS} material.
+COVERED | f6_sink | {F_BUILT_IN_FITTINGS}::{F6_KITCHEN_SINK} | s×1 | lists={SINK_ROOMS},{SINK_MATERIAL} | isAre=false | Kitchen Sink: The {SINK_ROOMS} sink(s) is formed in {SINK_MATERIAL} material. Where visible, it appears in {SI
+open    | f7_oos | {F_WOODWORK}::{F7_OUT_OF_SQUARE} | s×2 | lists= | isAre=false | Out of square door/frames: Some internal doors and frames are distorted, and the door(s) do not shut properly.
+open    | f7_investigate | {F_WOODWORK}::{F7_INVESTIGATE} | s×1 | lists= | isAre=false | Investigate: Some internal doors and frames are distorted, and the door(s) do not shut properly. I noted signs
+open    | f8_fan_ok | {F_BATHROOM_FITTINGS}::{F8_FAN_WORKING} | s×3 | lists={FAN_ROOMS} | isAre=false | Working extractor fan: The extractor fan(s) installed in the {FAN_ROOMS} were working at the time of inspectio
+open    | f8_fan_bad | {F_BATHROOM_FITTINGS}::{F8_FAN_NOT_WORKING} | s×2 | lists={FAN_ROOMS} | isAre=false | Fan not working: The extractor fan(s) installed in the {FAN_ROOMS} were not working at the time of inspection.
+COVERED | g1_cu | {G_ELECTRICITY}::{G1_CONSUMER_UNIT} | s×1 | lists={ELE_CU_LOCATION} | isAre=false | Consumer unit: There is a consumer unit(s) installed {ELE_CU_LOCATION}.
+open    | g1_cu_nf | {G_ELECTRICITY}::{G1_CONSUMER_UNIT_NOT_FOUND} | s×1 | lists= | isAre=false | Not found: I did not find the consumer unit(s). Please ask the vendor about the location of the fuse box, as y
+open    | g1_poor | {G_ELECTRICITY}::{G1_POOR_STANDARDS} | s×1 | lists={ELE_POOR_STANDARDS} | isAre=false | Poor Standards: The electrical system is below current standards because there are {ELE_POOR_STANDARDS} issues
+open    | g1_pv | {G_ELECTRICITY}::{G1_SOLAR_PV} | s×1 | lists= | isAre=false | Solar photovoltaic (PV) system: The property is fitted with photovoltaic (PV) panels installed on the roof slo
+open    | g1_thermal | {G_ELECTRICITY}::{G1_SOLAR_THERMAL} | s×1 | lists= | isAre=false | Solar thermal (hot water): The property is fitted with solar thermal panels installed on the roof slope(s). Th
+open    | g3_lid | {G_WATER}::{G3_MISSING_LID} | s×1 | lists= | isAre=false | Missing lid: The cold-water storage tank(s) has no lid, or the lid is not properly fitted, which may allow con
+open    | g6_chamber | {G_DRAINAGE}::{G6_INSPECTION_CHAMBER} | s×1 | lists={DRAIN_CHAMBER_FINDING} | isAre=false | Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. {DRAIN_CHAMBER_FI
+open    | g6_not_inspected | {G_DRAINAGE}::{G6_NOT_INSPECTED} | s×1 | lists= | isAre=false | Inspection chamber not inspected: The inspection chamber cover(s) could not be lifted, and the condition of th
+open    | g6_cover | {G_DRAINAGE}::{G6_CHAMBER_COVER} | s×1 | lists={DRAIN_COVER_DEFECT} | isAre=false | Inspection Chamber Cover: The inspection chamber cover(s) are {DRAIN_COVER_DEFECT} and presents a safety hazar
+open    | h1_not_inspected | {H_GARAGE}::{H1_NOT_INSPECTED} | s×2 | lists= | isAre=false | Not Inspected: Because access keys were not provided by the vendor or estate agent, or the provided keys could
+open    | h1_description | {H_GARAGE}::{H1_DESCRIPTION} | s×1 | lists={H1_GARAGE_TYPE} | isAre=false | Description: The property incorporates {H1_GARAGE_TYPE} garage(s).
+open    | h1_walls | {H_GARAGE}::{H1_WALLS} | s×1 | lists={H1_WALLS} | isAre=false | Walls: The garage is constructed of {H1_WALLS} wall(s). Where the garage comprises single skin brick walls, it
+open    | h1_doors | {H_GARAGE}::{H1_DOORS} | s×1 | lists={H1_DOOR_TYPE},{H1_DOOR_MATERIAL} | isAre=false | Garage Doors: The garage is fitted with a {H1_DOOR_TYPE} constructed of {H1_DOOR_MATERIAL} material. The door(
+open    | h2_boundaries | {H_OTHER}::{H2_BOUNDARIES} | s×1 | lists={H2_BOUNDARIES} | isAre=false | Fence: The boundaries comprise {H2_BOUNDARIES}. Boundary ownership cannot be confirmed during a visual inspect
+open    | h2_sheds | {H_OTHER}::{H2_SHEDS} | s×2 | lists={H2_SHED_MATERIAL},{H2_SHED_ROOF},{H2_SHED_COVER} | isAre=false | Sheds: There is {H2_SHED_MATERIAL} shed(s) located within the grounds of the property. The roof(s) are {H2_SHE
+open    | h2_shed_cond | {H_OTHER}::{H2_SHED_CONDITION} | s×1 | lists= | isAre=false | Condition: Where visible, the shed(s) appear in {H2_SHED_CONDITION_COND} condition. Routine maintenance approp
+open    | h2_ob_large_shed | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_large_shed | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_large_shed | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_workshop | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_workshop | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_workshop | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_annex | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_annex | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_annex | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_summer_house | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_summer_house | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_summer_house | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_office | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_office | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_office | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_studio | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_studio | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_studio | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_ob_other | {H_OTHER}::{H2_OUTBUILDING} | s×1 | lists= | isAre=false | Outbuilding: The property incorporates {H2_OB_TYPE} permanent structure (s).
+open    | h2_ob_cons_other | {H_OTHER}::{H2_OB_CONSTRUCTION} | s×1 | lists={H2_OB_CONSTRUCTION} | isAre=false | Construction: The structure(s) is formed of {H2_OB_CONSTRUCTION} materials.
+open    | h2_ob_doors_other | {H_OTHER}::{H2_OB_DOORS} | s×3 | lists={H2_OB_DOORS} | isAre=false | Doors and windows: The outbuilding(s) are fitted with door(s) and/or window(s) formed of {H2_OB_DOORS} framed 
+open    | h2_rw | {H_OTHER}::{H2_RETAINING_WALL} | s×1 | lists={H2_RW_DEFECTS} | isAre=false | Retaining Wall: The retaining wall(s) is {H2_RW_DEFECTS} and may present a potential safety hazard. As retaini
+open    | flat_e1 | {E_CHIMNEY_SINGLE_STACK}::{FLAT_MANAGEMENT} | s×2 | lists= | isAre=false | You should ask the management company whether any repairs to the chimney stack(s) have been carried out previo
+open    | flat_e1 | {E_CHIMNEY_MULTI_STACK}::{FLAT_MANAGEMENT} | s×2 | lists= | isAre=false | You should ask the management company whether any repairs to the chimney stack(s) have been carried out previo
+COVERED | a4_lenv | {D_LOCATION}::{A4_LOCAL_ENVIRONMENT} | s×1 | lists={A4_FEATURES} | isAre=false | Local environment: I observed the following environmental feature(s) that may influence your enjoyment of the 
+COVERED | e1l_number | {E_CHIMNEY}::{E1L_NUMBER} | s×1 | lists= | isAre=false | Number: The property has {CS_NUMBER} stacks(s).
+open    | e1l_condition | {E_CHIMNEY}::{E1L_STACK_CONDITION} | s×1 | lists= | isAre=false | Condition: Where visible, the chimney stack(s) appear in {CS_STACK_CONDITION} condition, consistent with their
+COVERED | e1l_removed | {E_CHIMNEY}::{E1L_REMOVED} | s×2 | lists={CS_REMOVED_LOCATIONS},{CS_REMOVED_WHAT} | isAre=false | Removed chimney or pots: The chimney stack(s) or pots to the {CS_REMOVED_LOCATIONS} have been {CS_REMOVED_WHAT
+open    | e1l_na | {E_CHIMNEY}::{E1L_NOT_APPLICABLE} | s×1 | lists= | isAre=false | Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comme
+open    | e1l_ni | {E_CHIMNEY}::{E1L_NOT_INSPECTED} | s×1 | lists= | isAre=false | Not Inspected: The chimney stack(s) could not be inspected due to access restrictions and the height and confi
+open    | e1l_dummy | {E_CHIMNEY}::{E1L_DUMMY_BREAST} | s×1 | lists= | isAre=false | Dummy chimney breast: The property is installed with false or dummy chimney(s) with no internal brick breast. 
+COVERED | e1l_poor | {E_CHIMNEY}::{E1L_POOR_CHIMNEY} | s×1 | lists={CS_POOR_LOCATIONS} | isAre=false | Poor chimney condition: The chimney stack(s) on the {CS_POOR_LOCATIONS} of the building are in poor condition.
+COVERED | e1l_location | {E_CHIMNEY}::{E1L_LOCATION} | s×1 | lists={CS_LOCATIONS} | isAre=false | Location: The chimney stack(s) are located to the {CS_LOCATIONS}.
+open    | e0_roof_ni | {E_ROOF_COVERING}::{E0_NOT_INSPECTED_E2} | s×1 | lists= | isAre=false | Not Inspected: The roof covering(s) could not be inspected due to access restrictions and the height and confi
+open    | j1_trees_close | {RISK_TO_BUILDING}::{J1_TREES_CLOSE} | s×1 | lists= | isAre=false | Trees: There are tree(s) close to the building. Trees can cause damage to buildings and services, although no 
+--- rule-backed entries with (s): 99 | covered=23 | with a list token=65 | without=34 | isAre=0
+--- bank entries with (s) not backed by a verbatim rule: 41
+ORPHAN | {E_MAIN_WALL_REPAIR}::{WALL_RENDER_REPAIR_WALLS} | Repair render: Parts of the render coating to the {MAIN_WALL_REPAIR_RENDER_WALLS} wall(s) of the {MAIN_WALL_RE
+ORPHAN | {E_WINDOWS_REPAIR}::{WINDOWS_REPAIR} | Repair windows: The window(s) in the {WINDOWS_REPAIR_WINDOW_LOCATION} {WINDOWS_REPAIR_WINDOW_DEFECT}. These sh
+ORPHAN | {E_WINDOWS_REPAIR}::{WINDOWS_DEFECT_IF_IN_DISREPAIR} | However, severely or significantly damaged window(s) should be repaired immediately. Windows that are in poor 
+ORPHAN | {G_DRAINAGE}::{STANDARD_TEXT_2} | Inspection of the accessible inspection chamber(s) cannot confirm the condition of the concealed drainage syst
+ORPHAN | {ENERGY_OTHER_SERVICES}::{ENERGY_OTHER_SERVICES_SOLAR_ELECTRICITY} | The property has photovoltaic panels designed to produce electricity from sunlight installed on the roof slope
+ORPHAN | {ENERGY_OTHER_SERVICES}::{ENERGY_OTHER_SERVICES_SOLAR_HOT_WATER} | The property has solar water heating panels installed on the roof slope(s).\r\n
+ORPHAN | {E_CS_CHIMNEY_INSPECTION_STATUS}::{NOT_APPLICABLE} | Not Applicable: The property does not incorporate the element(s) referred to in this section. No further comme
+ORPHAN | {E_CS_CHIMNEY_INSPECTION_STATUS}::{REMOVED_CHIMNEY_STACK} | Removed chimney or pots: The chimney stack(s) to the {CS_INSPECTION_STATUS_REMOVED_CS} have been removed, alte
+ORPHAN | {E_CS_CHIMNEY_INSPECTION_STATUS}::{REMOVED_POTS} | Removed chimney or pots: The pots to the {CS_INSPECTION_STATUS_REMOVED_CHIMNEY_POTS} chimney stack(s) have bee
+ORPHAN | {E_CHIMNEY_MULTI_STACK}::{STACK_LOCATION} | Location: The chimney stack(s) are located to the {CS_LOCATION}.
+ORPHAN | {E_CHIMNEY_MULTI_STACK}::{STACK_RENDERING} | The chimney stack(s) are {CS_RENDERING} rendered.
+ORPHAN | {E_CHIMNEY_MULTI_STACK}::{CONDITION} | Condition: Where visible, the chimney stack(s) appear in {CS_CONDITION} condition, consistent with their age a
+ORPHAN | {E_ROOF_COVERING}::{E_RC_NOT_INSPECTED} | Not Inspected: The roof covering(s) could not be inspected due to access restrictions and the height and confi
+ORPHAN | {E_WINDOWS_REPAIR}::{WINDOWS_REPAIR_NO_FIRE_ESCAPE_RISK} | Fire Trap Risk: The design of the window(s) in the {WINDOWS_REPAIR_NO_FIRE_ESCAPE_RISK_LOCATION} does not prov
+ORPHAN | {E_OUTSIDE_DOORS}::{DOOR_LOCATION} | Description: The property incorporates {REPLACEMENT} {DOOR_LOCATION} door(s). The external door(s) are formed 
+ORPHAN | {E_CONSERVATORY_PORCHES}::{CP_DOORS} | Doors and Windows: The conservatory comprises {CP_DOORS_INCORPORATES} glazed {CP_DOORS_GLAZZING} framed door(s
+ORPHAN | {E_CONSERVATORY_PORCHES}::{CP_WINDOWS} | The conservatory also comprises {CP_WINDOWS_INCORPORATES} glazed {CP_WINDOWS_GLAZZING} framed window(s).
+ORPHAN | {E_CONSERVATORY_PORCHES}::{PORCH_DOORS} | Doors and Windows: The porch comprises {CP_DOORS_INCORPORATES_PORCH} glazed {CP_DOORS_GLAZZING_PORCH} framed d
+ORPHAN | {OTHER_REPAIR}::{OTHER_REPAIR_HANDRAILS} | Handrails: The handrail to the {OTHER_EXTERNAL_AREA} is {HANDRAILS_DEFECT} and may not provide adequate protec
+ORPHAN | {E_OUTSIDE_DOORS}::{DOOR_REPAIR_SOON} | The {DOOR_LOCATION} door(s) to the property {DOOR_DEFECT}. These should be repaired without delay, as the secu
+ORPHAN | {E_OUTSIDE_DOORS}::{DOOR_REPAIR_NOW} | The {DOOR_LOCATION} door(s) to the property {DOOR_DEFECT}. These should be repaired without delay, as the secu
+ORPHAN | {F_ROOF_STRUCTURE_WATER_TANK}::{WATERL_TANK_MATERIAL_LOCATION} | Water Storage Tanks: The cold water tank(s) within the {RS_WT_LOCATION} are formed in {RS_WT_MATERIAL} and, wh
+ORPHAN | {F_FIREPLACES_AND_CHIMNEYS_NOT_INSPECTED}::{NO_STACK_FIRE_PLACE} | There are no chimney stack(s) or fireplace(s) to the property.
+ORPHAN | {F_WOOD_WORK}::{OUT_OF_SQUARE_DOORS} | Some internal doors and frames are distorted, and the door(s) do not shut properly. This may have been affecte
+ORPHAN | {F_WOOD_WORK}::{DOOR_REPAIR} | Defects: The door(s) to the {WWR_DR_LOCATION} are {WWR_DR_DEFECT}. Repairs should be undertaken to maintain sa
+ORPHAN | {F_WOOD_WORK}::{IF_NOT_CLOSING_WELL_IS_SELECTED} | Operation: The internal door(s) do not shut correctly. One or more doors require adjustment, repair, or replac
+ORPHAN | {F_WOOD_WORK}::{REPAIR_DAMAGED_LOCK} | Ironmongery: The lock(s) to the {WWR_DL_DAMAGED_LOCK} door(s) are {WWR_DL_DEFECT}. Loose or defective ironmong
+ORPHAN | {F_BATHROOM_FITTINGS}::{WOOD_ROT} | The {BF_WR_ITEM} to the {BF_WR_LOCATION} fitting(s) are {BF_WR_DEFECT} and could conceal more extensive proble
+ORPHAN | {G_ELECTRICITY}::{SOLAR_POWER_INSTALLED_LOCATION} | Solar Electricity: The electrical supply is supplemented by photovoltaic panels installed on the {ELE_SO_PV_IN
+ORPHAN | {G_WATER_HEATING}::{COMMUNAL_HOT_WATER} | The hot water in the property is provided centrally by gas powered communal boiler(s). I could not inspect the
+ORPHAN | {H_GARAGE}::{REPAIR_ROOF_TIMBER} | Parts of the garage roof timber(s) {GAR_REP_ROOF_TIMBER_DEF}. You should contact a qualified person for furthe
+ORPHAN | {H_OTHER}::{REPAIR_FENCE} | Parts of the boundary fencing to the {OTH_REP_FENCES_GARD} garden are {OTH_REP_FENCES_DEF}. This should be rep
+ORPHAN | {E_CHIMNEY_REPAIR_CONDITION_RATING}::{CONDITION_RATING_1} | The element(s) are performing their intended function, and no significant defects were observed. Routine maint
+ORPHAN | {E_MAIN_WALLS_REPAIR}::{CONDITION_RATING_1} | The element(s) are performing their intended function, and no significant defects were observed. Routine maint
+ORPHAN | {E_ROOF_COVERING_REPAIR}::{CONDITION_RATING_1} | The element(s) are performing their intended function, and no significant defects were observed. Routine maint
+ORPHAN | {E_RAINWATER_GOODS_ABOUT}::{CONDITION_RATING_1} | The element(s) are performing their intended function, and no significant defects were observed. Routine maint
+ORPHAN | {E_WINDOWS_REPAIR}::{CONDITION_RATING_1} | The element(s) are performing their intended function, and no significant defects were observed. Routine maint
+ORPHAN | {RISK_TO_BUILDING}::{CHIMNEY_LEANING_SIGNIFICANT} | The chimney stack(s) is leaning and the movement appears significant, and immediate action is required (see se
+ORPHAN | {RISK_TO_BUILDING}::{CHIMNEY_POOR_CONDITION} | One or more chimney stack(s) is in poor condition. This is a safety hazard. Further investigation and repair s
+ORPHAN | {RISK_TO_BUILDING}::{ROOF_LINE_DEFLECTION} | The surface of the roof slope(s) of the building is significantly distorted, uneven or undulating (see section
+ORPHAN | {E_CONSERVATORY_PORCHES}::{PORCH_WINDOWS} | The porch also comprises {CP_WINDOWS_INCORPORATES_PORCH} glazed {CP_WINDOWS_GLAZZING_PORCH} framed window(s).

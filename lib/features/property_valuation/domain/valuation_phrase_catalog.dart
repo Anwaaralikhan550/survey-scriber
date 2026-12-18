@@ -137,7 +137,7 @@ class ValuationPhraseTemplate {
   bool matches(String normalizedText) {
     // the id is `VB.<screen>.<RULE_ID>`; a sentence made from an Inspection rule with a number agreement has its variants
     final agreement = kNumberAgreement[id.split('.').last.toLowerCase()];
-    final wordings = agreement == null ? [text] : agreement.variants(text).toSet().toList();
+    final wordings = bankTextVariants(text, agreement).toList();
     return wordings.any((wording) => _matchesWording(wording, normalizedText));
   }
 

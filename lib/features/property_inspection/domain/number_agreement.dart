@@ -9,6 +9,8 @@
 /// (the client edited it in the portal) is left alone.
 library;
 
+import 'grammar_resolver.dart';
+
 /// One fragment of a bank sentence and how it reads for one thing and for several.
 class AgreementFix {
   const AgreementFix(this.from, this.singular, this.plural);
@@ -43,7 +45,19 @@ class NumberAgreement {
 
   /// The bank text as it stands and as it reads for one and for several things: what a matcher of the bank's templates has
   /// to accept for this sentence.
-  List<String> variants(String template) => [template, apply(template, false), apply(template, true)];
+  List<String> variants(String template) {
+    final one = apply(template, false);
+    final several = apply(template, true);
+    // A sentence may also carry structured placeholders (grammar_resolver.dart): their wordings count too.
+    return {
+      template,
+      one,
+      several,
+      ...GrammarTemplate.variants(template),
+      ...GrammarTemplate.variants(one),
+      ...GrammarTemplate.variants(several),
+    }.toList();
+  }
 
   /// Several (true), one (false) or not known (null) from the value of a "Number of stacks" dropdown.
   static bool? ofNumberDropdown(String? value) {
@@ -145,3 +159,8 @@ const Map<String, NumberAgreement> kNumberAgreement = {
     AgreementFix('environmental feature(s) that', 'environmental feature that', 'environmental features that'),
   ]),
 };
+
+/// Every wording a bank sentence can print as, for a matcher of the bank's templates: the sentence itself, the forms the
+/// number agreement gives it, and the forms of its structured placeholders. [agreement] is null for a sentence with none.
+Set<String> bankTextVariants(String template, NumberAgreement? agreement) =>
+    agreement?.variants(template).toSet() ?? {template, ...GrammarTemplate.variants(template)};

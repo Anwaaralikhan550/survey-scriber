@@ -1,12 +1,13 @@
 import 'dart:convert';
 
 import '../../../core/utils/number_to_words.dart';
+import 'grammar_resolver.dart';
 import 'models/inspection_models.dart';
 import 'number_agreement.dart';
 import 'option_labels.dart';
 import 'recommended_priority_lines.dart';
 
-export 'number_agreement.dart' show AgreementFix, NumberAgreement, kNumberAgreement;
+export 'number_agreement.dart' show AgreementFix, NumberAgreement, bankTextVariants, kNumberAgreement;
 
 part 'inspection_verbatim_spec.dart';
 
@@ -2064,6 +2065,9 @@ class InspectionPhraseEngine {
   }
 
   static String _normalize(String text) {
+    // A structured placeholder no rule filled (see grammar_resolver.dart) never reaches the report as braces: it reads as
+    // when the number is not known.
+    text = GrammarTemplate.resolve(text, null);
     // Replace literal \r\n sequences (JSON \\r\\n → Dart \r\n) with newlines
     var cleaned = text.replaceAll(r'\r\n', '\n');
     // Replace <br>, <br/>, <br /> tags with newlines

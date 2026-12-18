@@ -14914,15 +14914,23 @@ extension _VerbatimSpec on InspectionPhraseEngine {
           '';
       if (text.trim().isEmpty) continue;
       final agreement = keepWording.contains(rule.id) ? null : kNumberAgreement[rule.id];
+      // Several things (true), one (false) or not known (null) for this sentence.
+      bool? plural;
       if (agreement != null) {
         // "(s)" where the answers say how many there are; otherwise the sentence stays as the bank has it.
-        final plural = _numberOf(agreement, rule, screenId, answers);
+        plural = _numberOf(agreement, rule, screenId, answers);
         if (plural != null) text = agreement.apply(text, plural);
+      } else if (GrammarTemplate.hasPlaceholders(text)) {
+        // Structured placeholders (grammar_resolver.dart) with no table entry: the one list of things on the screen counts them.
+        final inferred = _inferredAgreement(rule);
+        if (inferred != null) plural = _numberOf(inferred, rule, screenId, answers);
       }
       if (rule.partial && textFor == null) {
         final partialText = _partialText(screenId, rule, text, answers, labelOverrides);
         if (partialText == null) continue;
-        final parts = InspectionPhraseEngine._split(InspectionPhraseEngine._normalize(partialText));
+        final parts = InspectionPhraseEngine._split(
+          InspectionPhraseEngine._normalize(GrammarTemplate.resolve(partialText, plural)),
+        );
         if (parts.isEmpty) continue;
         out.addAll(parts);
         lastRuleId = rule.id;
@@ -14956,6 +14964,8 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       if (rule.isAre) {
         text = text.replaceAll('{IS_ARE}', count > 1 ? 'are' : 'is');
       }
+      // The blanks are filled, so an article can look at the word that follows it.
+      text = GrammarTemplate.resolve(text, plural);
       final parts = InspectionPhraseEngine._split(
         InspectionPhraseEngine._normalize(text),
       );
@@ -15009,6 +15019,17 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       if (ok) kept.add(out);
     }
     return filled ? kept.join(' ') : null;
+  }
+
+  /// Where the number comes from for a sentence with structured placeholders and no entry in [kNumberAgreement]: the one
+  /// token of the rule that lists several choices (rooms, locations, features). No such token, or more than one, and the
+  /// number is not known.
+  NumberAgreement? _inferredAgreement(VerbatimRule rule) {
+    final lists = [
+      for (final t in rule.tokens)
+        if (t.dropdown == null && t.text == null && t.constant == null && t.options.length + t.legacy.length > 1) t,
+    ];
+    return lists.length == 1 ? NumberAgreement(countToken: lists.single.token, fixes: const []) : null;
   }
 
   /// Several things (true), one (false) or not known (null) for the sentence of [rule]: from the "Number of stacks"

@@ -63,8 +63,8 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 
 | Step | Work | Done when | Status |
 |---|---|---|---|
-| G1 | Audit: which "(s)" and "has/have" style sentences exist, where the count is available in the answers | list with counts per class, no code change | TODO |
-| G2 | Resolver core: placeholders `{item:...}`, `{verb:...}`, articles, pronouns, irregular plurals; old entries still valid | unit tests per word type; existing `number_agreement` rules give the same output | TODO |
+| G1 | Audit: which "(s)" and "has/have" style sentences exist, where the count is available in the answers | list with counts per class, no code change | DONE (18 Dec, list in `docs/grammar-audit-s-entries-2026-12-18.txt`). 122 Inspection bank entries contain "(s)" (no "has/have" or "is/are" slash forms exist). 99 of them are printed by a verbatim rule: 23 (20 rules) are resolved today through the `kNumberAgreement` table; 76 are open: 45 have a token that lists the things (35 of those exactly one, so the count source can be inferred; 10 have two or more, e.g. locations and defects, so the rule must name its count token) and 31 have no token that counts the things ("The wall(s) may be affected by rising damp": the app does not record how many walls; they stay "(s)" unless the client wants a number question). The other 41 entries are printed by hand-coded handlers, not by a verbatim rule (the remainder of chimney, roof covering, windows, doors, woodwork, risks...); the resolver reaches them only in its not-known form until each handler passes its number |
+| G2 | Resolver core: placeholders `{item:...}`, `{verb:...}`, articles, pronouns, irregular plurals; old entries still valid | unit tests per word type; existing `number_agreement` rules give the same output | DONE (18 Dec: `grammar_resolver.dart` (`Grammar`, `GrammarTemplate`); syntax below; engine resolves them after the blanks are filled, number from the rule's `kNumberAgreement` entry or, with no entry, from the one list token of the rule; not known gives the old forms (`door(s)`, `require(s)`, `is/are`, `it/they`, no article); `_normalize` resolves any leftover so braces never print; `bankTextVariants` lets the four matchers (paragraph composer, valuation catalog, two audit tests) accept the resolved wordings. 62 new tests; regression: phrase_audit, property_inspection, property_valuation, report_export, core/phrases, tool = 5303 passed, 3 failed = the 3 Nearby Trees tests of `client_edits_2026_11_12_test.dart` that were already failing before this work) |
 | G3 | Move the known "(s)" rules onto placeholders, progressively (not the whole bank) | AC13 on the moved rules; Level 2 golden unchanged except the intended lines | TODO |
 | G4 | Priority terms reused for Level 3 (check only), phrase-bank improvement support list | AC12 confirmed on Level 3; list handed to the client | TODO |
 | G5 | Level 2 regression | AC14, AC16 | TODO |
@@ -96,6 +96,20 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 | T2 | Technical documentation and release notes; list of anything that could not use the existing architecture | doc written | TODO |
 | T3 | Release (after the user's go): DB backup, backend migration, bank / tree publish, portal, APK | live checks | TODO |
 
+## Grammar placeholders (G2)
+
+Written in a bank sentence, lower case with a colon, so they never meet the `{UPPER_CASE}` blanks:
+
+| Placeholder | One thing | Several | Not known |
+|---|---|---|---|
+| `{item:door}` / `{item:child|children}` / `{item:chimney stack}` | door | doors | door(s) |
+| `{verb:requires}` (give the singular form) | requires | require | require(s) |
+| `{verb:is}`, `{verb:has}`, `{verb:does}`, `{verb:was}` | is, has, does, was | are, have, do, were | is/are, has/have, does/do, was/were |
+| `{pron:it}`, `{pron:its}`, `{pron:itself}`, `{pron:this}`, `{pron:that}` | it, its, itself, this, that | they, their, themselves, these, those | it/they ... |
+| `{art:a}` | a / an (by the next word) | nothing | nothing |
+
+A capital in the kind (`{Item:..}`, `{Pron:..}`, `{Art:..}`) capitalises the result. The number is several / one / not known, taken from the answers (ticked choices of the token that lists the things, or the Number of stacks dropdown). Example: `The {item:door} {verb:requires} adjustment.` reads "The door requires adjustment." or "The doors require adjustment." (the specification's own example writes it as `require{verb:requires}`; ours replaces the whole word).
+
 ## Risks and notes found while building
 
 - Mixed fleet: an old app (v27) updating a Level 3 survey sends type `INSPECTION`, and the server then stores it as Level 2. Level 3 must only be used with the new APK on every phone that touches those surveys.
@@ -124,3 +138,4 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 - 18 Dec 2026: L1.2 done (booking type, create form choice; backend + app tests green).
 - 18 Dec 2026: L1.3 done (cover and header follow the level; 417 report/editing tests green; PDF and Word covers looked at).
 - 18 Dec 2026: L1.4 and L1.7 done, L1.5 deferred, L1.6 blocked on client wording (403 report tests green).
+- 18 Dec 2026: G1 and G2 done (audit of 122 "(s)" entries; grammar resolver in the engine, 62 tests, regression 5303 green except the 3 known Nearby Trees tests).
