@@ -6,8 +6,10 @@ import '../../domain/inspection_breadcrumb.dart';
 import '../../domain/field_phrase_processor.dart';
 import '../../domain/models/inspection_models.dart';
 import '../../../../app/router/routes.dart';
+import '../providers/completeness_providers.dart';
 import '../providers/inspection_providers.dart';
 import '../widgets/inspection_breadcrumb_bar.dart';
+import '../widgets/completeness_card.dart';
 import '../widgets/inspection_fields.dart';
 import '../../../media/presentation/widgets/photo_grid.dart';
 import '../../../ai/presentation/providers/section_commentary_providers.dart';
@@ -138,6 +140,9 @@ class _InspectionScreenPageState extends ConsumerState<InspectionScreenPage> {
     // The AI commentary of a Level 3 survey sits at the end of the screen's fields.
     final showCommentary = !isFloorPlanCapture &&
         ref.watch(isLevel3SurveyProvider(surveyId)).valueOrNull == true;
+    // The optional Inspection Completeness Assistant: reminders above the fields, only when it is on and has some here.
+    final showReminders = !isFloorPlanCapture &&
+        ref.watch(completenessRemindersProvider(params)) != null;
     final floorPlanSectionId = 'inspection_v2_floor_plan_$surveyId';
     final screenSectionKey = state.screenMeta?.sectionKey;
     final breadcrumb = screenSectionKey == null
@@ -268,11 +273,19 @@ class _InspectionScreenPageState extends ConsumerState<InspectionScreenPage> {
                         : ListView.separated(
                             padding: const EdgeInsets.all(16),
                             itemCount: visibleFields.length +
+                                (showReminders ? 1 : 0) +
                                 (showCompass ? 1 : 0) +
                                 (showCommentary ? 1 : 0),
                             separatorBuilder: (_, __) =>
                                 const SizedBox(height: 12),
-                            itemBuilder: (context, index) {
+                            itemBuilder: (context, listIndex) {
+                              if (showReminders && listIndex == 0) {
+                                return CompletenessCard(
+                                  surveyId: surveyId,
+                                  screenId: screenId,
+                                );
+                              }
+                              final index = showReminders ? listIndex - 1 : listIndex;
                               if (showCommentary &&
                                   index ==
                                       visibleFields.length +

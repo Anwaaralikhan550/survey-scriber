@@ -9,6 +9,7 @@ import '../../../../core/permissions/permission.dart';
 import '../../../../core/sync/sync_manager.dart';
 import '../../../dashboard/presentation/providers/dashboard_provider.dart';
 import '../../../forms/presentation/providers/forms_provider.dart';
+import '../../../property_inspection/presentation/providers/completeness_providers.dart';
 import '../../../../core/permissions/permission_providers.dart';
 import '../../../../core/security/biometric_service.dart';
 import '../../../../core/storage/storage_service.dart';
@@ -257,6 +258,12 @@ class _SurveyPreferencesSection extends ConsumerWidget {
           subtitle: 'Prevent screen from sleeping during surveys',
           value: prefs.keepScreenAwake,
           onChanged: notifier.setKeepScreenAwake,
+        ),
+        SettingsSwitchItem(
+          title: 'Inspection Reminders',
+          subtitle: 'Show short reminders on inspection screens (optional)',
+          value: ref.watch(completenessAssistantEnabledProvider),
+          onChanged: (value) => ref.read(completenessAssistantEnabledProvider.notifier).setEnabled(value),
         ),
         SettingsSwitchItem(
           title: 'Completion Animations',

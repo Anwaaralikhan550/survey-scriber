@@ -11,7 +11,10 @@ import '../network/api_client.dart';
 /// Phrase banks that admins can edit and publish to every phone.
 enum PhraseBank {
   inspection('inspection_phrases'),
-  valuation('valuation_phrases');
+  valuation('valuation_phrases'),
+
+  /// The short reminders of the optional Inspection Completeness Assistant (screen or group id to lines of text).
+  completenessPrompts('completeness_prompts');
 
   const PhraseBank(this.apiType);
 

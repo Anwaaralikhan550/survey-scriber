@@ -83,10 +83,10 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 
 | Step | Work | Done when | Status |
 |---|---|---|---|
-| C1 | Prompt configuration in the portal (bank style, versioned) | edit in portal, app picks it up | TODO |
-| C2 | ON/OFF setting, prompts per section, dismissible, never written to the report | AC11 | TODO |
-| C3 | Level 2 / Level 3 variants | prompts differ by level where configured | TODO |
-| C4 | Prompt content | BLOCKED until client wording | TODO |
+| C1 | Prompt configuration in the portal (bank style, versioned) | edit in portal, app picks it up | DONE except the portal screen (18 Dec: the reminders are a third phrase-bank type, `completeness_prompts`, so they are published, versioned, rolled back and fetched exactly like the phrase banks: backend `PHRASE_BANK_TYPES` + validation (a flat map of text) + 3 specs; app `PhraseBank.completenessPrompts` (cached copy, else the bundled `assets/property_inspection/completeness_prompts.json`, newer ones fetched in the background). Format: key = a screen id or a group id (a group covers every screen under it), value = one reminder per line (bullets and blank lines ignored); `<id>@LEVEL_2` / `<id>@LEVEL_3` give a level its own reminders, an empty level entry switches that level off. **Not done: the phrase portal has no tab for this bank yet**; until it has, the bank is published with the existing upload route (`POST /config/phrase-bank/upload`, as `publish_bank.js` does for the phrase bank) or through the app's own admin pages. Say if the portal tab is wanted) |
+| C2 | ON/OFF setting, prompts per section, dismissible, never written to the report | AC11 | DONE (18 Dec: Settings > Survey Preferences > "Inspection Reminders" switch, OFF by default (it is optional) and remembered; when ON, a card "Inspection considerations" with the reminders at the top of the screens that have some, with "Hide" (hides that group for that survey on this phone, remembered); the card says the surveyor decides what to inspect and record. Nothing is written to the answers or the report (tested: showing and hiding the card adds no answer), no AI call, no network call to show it. 21 tests, including the real screen page) |
+| C3 | Level 2 / Level 3 variants | prompts differ by level where configured | DONE (18 Dec: `<id>@LEVEL_2` / `<id>@LEVEL_3` entries in the same bank; a Level 3 survey gets its variant, a Level 2 survey the plain or Level 2 one; tested) |
+| C4 | Prompt content | BLOCKED until client wording | BLOCKED on client wording. Seeded with the one set the specification itself gives (6.2: Roof Structure: visible condition of roof timbers, signs of distortion or structural movement, timber decay or insect activity, roof ventilation, insulation and underlay, alterations to structural members, access restrictions and concealed areas), on the Roof Structure group. Every other section and the Level 3 variants need the client's text |
 
 ### Phase 5: testing and release (Critical)
 
@@ -145,3 +145,4 @@ A capital in the kind (`{Item:..}`, `{Pron:..}`, `{Art:..}`) capitalises the res
 - 18 Dec 2026: A3 done (card and sheet on Level 3 screens; service, input builder, relations file).
 - 18 Dec 2026: A4 done (accepted commentary prints in a Level 3 report; counts and an export warning for what is left out; 621 tests green).
 - 18 Dec 2026: A5 partly done: the safeguard pack on sample screens is green (mock model); the run against the real Gemini waits for a key.
+- 18 Dec 2026: Phase 4 mechanism done (C1 to C3): reminders bank, ON/OFF setting, card on screens, level variants; content (C4) needs the client.

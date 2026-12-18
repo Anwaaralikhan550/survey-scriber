@@ -55,6 +55,33 @@ describe('ConfigService - phrase bank publishing (live phrase edits)', () => {
     expect(audit.log).toHaveBeenCalledWith(expect.objectContaining({ action: 'config.phrase_bank_published' }));
   });
 
+  describe('completeness prompts (the reminders of the Inspection Completeness Assistant)', () => {
+    const prompts = () => ({
+      group_roof_structure_58: 'Visible condition of roof timbers.\nRoof ventilation.',
+      'group_roof_structure_58@LEVEL_3': 'Visible condition of roof timbers.\nRoof ventilation.\nAccess restrictions and concealed areas.',
+    });
+
+    it('is a bank like the others: published as a version, and phones get the latest', async () => {
+      const r = await service.uploadPhraseBank({ bankType: 'completeness_prompts', bank: prompts() }, 'admin-1');
+      expect(r.version).toBe(1);
+      const latest = await service.getLatestPhraseBank('completeness_prompts');
+      expect(latest.bankType).toBe('completeness_prompts');
+      expect((latest.bank as Record<string, string>)['group_roof_structure_58@LEVEL_3']).toContain('concealed areas');
+    });
+
+    it('a prompt that is not text is refused', async () => {
+      await expect(
+        service.uploadPhraseBank({ bankType: 'completeness_prompts', bank: { group_a: ['a', 'b'] } as any }, 'a'),
+      ).rejects.toBeInstanceOf(BadRequestException);
+    });
+
+    it('its versions are kept apart from the phrase banks', async () => {
+      await service.uploadPhraseBank({ bankType: 'inspection_phrases', bank: inspectionBank() }, 'a');
+      const r = await service.uploadPhraseBank({ bankType: 'completeness_prompts', bank: prompts() }, 'a');
+      expect(r.version).toBe(1);
+    });
+  });
+
   it('a changed bank becomes the next version and phones get it', async () => {
     await service.uploadPhraseBank({ bankType: 'inspection_phrases', bank: inspectionBank() }, 'a');
     const edited = { ...inspectionBank(), '{M}::{S0}': 'New wording {TOKEN_0}.' };

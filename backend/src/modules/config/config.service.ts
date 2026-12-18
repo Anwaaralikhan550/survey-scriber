@@ -1614,7 +1614,7 @@ export class ConfigService {
 
   /**
    * Shape check so a broken file can never reach the phones:
-   * inspection_phrases = {key: string}; valuation_phrases = {meta, templates: {id: {text: string}}}.
+   * inspection_phrases and completeness_prompts = {key: string}; valuation_phrases = {meta, templates: {id: {text: string}}}.
    */
   private validatePhraseBank(bankType: string, bank: Record<string, unknown>): void {
     if (bankType === 'valuation_phrases') {
@@ -1741,7 +1741,7 @@ export class ConfigService {
     knownChecksum?: string,
   ): Promise<PhraseBankLatestResponseDto> {
     if (!(PHRASE_BANK_TYPES as readonly string[]).includes(bankType)) {
-      throw new BadRequestException('bankType must be "inspection_phrases" or "valuation_phrases"');
+      throw new BadRequestException('bankType must be "inspection_phrases", "valuation_phrases" or "completeness_prompts"');
     }
     const latest = await this.prisma.v2TreeVersion.findFirst({
       where: { treeType: bankType },
