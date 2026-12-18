@@ -1,13 +1,14 @@
 import 'dart:convert';
 
-import 'package:crypto/crypto.dart';
-
 import '../../../../shared/domain/entities/section_ai_enhancement.dart';
 import '../../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../../property_inspection/domain/models/inspection_models.dart';
 import '../../../property_inspection/presentation/widgets/inspection_fields.dart' show shouldShowInspectionField;
 import '../section_enhance.dart';
+import 'commentary_record.dart';
 import 'section_commentary_service.dart';
+
+export 'commentary_record.dart';
 
 /// Which parts of a survey are looked at together (assets/property_inspection/level3_ai_relations.json).
 class AiRelations {
@@ -31,7 +32,8 @@ class AiRelations {
 ///
 /// Items are: the screen's own answers (observations), the sentences the report already has for it (phrases), the surveyor's
 /// note, the recorded limitations of the section, and, from the related screens, a summary of what was recorded there. The
-/// fingerprint covers the screen's own items only, so a change in a related screen does not undo an approval.
+/// fingerprint ([CommentaryRecord]) covers the answers and the note only, not the wording of the sentences and not the
+/// related screens, so a change in a related screen does not undo an approval.
 class SectionCommentaryInputBuilder {
   SectionCommentaryInputBuilder({
     required this.tree,
@@ -61,6 +63,7 @@ class SectionCommentaryInputBuilder {
     required String screenId,
     required Map<String, Map<String, String>> allAnswers,
     String? userNote,
+    List<String>? persistedPhrases,
   }) {
     final node = _nodes[screenId];
     if (node == null || node.type != InspectionNodeType.screen) return null;
@@ -81,7 +84,12 @@ class SectionCommentaryInputBuilder {
       ));
     }
 
-    final phrases = [for (final p in engine.buildPhrases(screenId, answers)) if (p.trim().isNotEmpty) p.trim()];
+    // The sentences the report prints: the ones saved with the screen (the surveyor may have reworded them), else the
+    // engine's own.
+    final saved = [for (final p in persistedPhrases ?? const <String>[]) if (p.trim().isNotEmpty) p.trim()];
+    final phrases = saved.isNotEmpty
+        ? saved
+        : [for (final p in engine.buildPhrases(screenId, answers)) if (p.trim().isNotEmpty) p.trim()];
     for (var i = 0; i < phrases.length; i++) {
       own.add(EnhanceItemInput(id: 'p$i', kind: EnhanceItemKind.phrase, text: phrases[i]));
     }
@@ -100,7 +108,7 @@ class SectionCommentaryInputBuilder {
     return CommentaryInput(
       screenTitle: node.title,
       items: [...own, ...related],
-      baseHash: fingerprint(own),
+      baseHash: CommentaryRecord(tree).hash(screenId, allAnswers, userNote),
     );
   }
 
@@ -163,13 +171,5 @@ class SectionCommentaryInputBuilder {
       id = _nodes[id]?.parentId;
     }
     return ids;
-  }
-
-  /// A fingerprint of the items: the same recorded observation gives the same value.
-  static String fingerprint(List<EnhanceItemInput> items) {
-    final canonical = jsonEncode([
-      for (final i in items) [i.id, i.kind.name, i.label ?? '', i.text],
-    ]);
-    return sha256.convert(utf8.encode(canonical)).toString().substring(0, 32);
   }
 }

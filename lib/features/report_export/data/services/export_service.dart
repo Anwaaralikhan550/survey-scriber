@@ -558,9 +558,14 @@ class ExportService {
             '${document.totalScreens} screens, uploaded=$uploaded');
 
     // Merge AI warning and upload warning into a single message.
+    final review = document.aiCommentaryNeedsReview;
     final warnings = [
       if (_lastAiWarning != null) _lastAiWarning!,
       if (uploadWarning != null) uploadWarning,
+      // Never leave AI commentary out without saying so.
+      if (review > 0)
+        '$review ${review == 1 ? 'screen has' : 'screens have'} AI commentary that is not in this report: it is not accepted yet, '
+            'or what you recorded changed after you accepted it. Open ${review == 1 ? 'that screen' : 'those screens'} to review it.',
     ];
 
     return ExportResult(

@@ -80,9 +80,18 @@ class ReportDocument {
     this.recommendationItems = const [],
     this.accommodationSchedule = const [],
     this.valuationMatrix = const [],
+    this.aiCommentaryIncluded = 0,
+    this.aiCommentaryNeedsReview = 0,
   });
 
   final ReportType reportType;
+
+  /// Level 3: screens whose approved AI commentary is printed in this report.
+  final int aiCommentaryIncluded;
+
+  /// Level 3: screens whose AI commentary is not printed because the surveyor has not accepted it, or changed the
+  /// observation after accepting it. The surveyor is told, so that nothing is left out unknowingly.
+  final int aiCommentaryNeedsReview;
   final String title;
   final DateTime generatedAt;
   final SurveyMeta surveyMeta;
@@ -158,6 +167,8 @@ class ReportDocument {
       accommodationSchedule:
           accommodationSchedule ?? this.accommodationSchedule,
       valuationMatrix: valuationMatrix ?? this.valuationMatrix,
+      aiCommentaryIncluded: aiCommentaryIncluded,
+      aiCommentaryNeedsReview: aiCommentaryNeedsReview,
     );
   }
 }
@@ -265,12 +276,17 @@ class ReportScreen {
     this.parentId,
     this.isCompleted = false,
     this.isMergedGroup = false,
+    this.aiPhraseStart,
   });
 
   final String screenId;
   final String title;
   final List<ReportField> fields;
   final List<String> phrases;
+
+  /// Where the approved AI commentary begins in [phrases] (the paragraphs from this index on); null when there is none.
+  /// The commentary prints as ordinary paragraphs; this keeps it distinguishable in the data.
+  final int? aiPhraseStart;
   final String userNote;
   final String? parentId;
   final bool isCompleted;

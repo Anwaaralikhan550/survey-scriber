@@ -11,6 +11,8 @@ import '../../../property_valuation/domain/valuation_phrase_engine.dart';
 import '../../domain/models/export_config.dart';
 import '../../domain/models/report_document.dart';
 import '../../domain/models/report_structure.dart';
+import '../../../../shared/domain/entities/section_ai_enhancement.dart';
+import '../../../ai/domain/services/commentary_record.dart';
 import 'client_paragraph_rules.dart';
 import 'paragraph_composer.dart';
 import '../../../property_inspection/domain/option_labels.dart';
@@ -186,6 +188,11 @@ class ReportBuilder {
         ? level3Structure!.apply(sections)
         : sections;
 
+    // A Level 3 report carries the AI commentary the surveyor accepted, and only that.
+    final commentary = isInspection && rawData.survey.isLevel3 && config.includePhrases
+        ? _withApprovedCommentary(shaped, rawData)
+        : null;
+
     final signatures = rawData.signatureRows
         .map((s) => ReportSignature(
               signerName: s.signerName,
@@ -213,7 +220,9 @@ class ReportBuilder {
         reportLevel: rawData.survey.reportLevel,
         reportTitle: rawData.survey.reportTitle,
       ),
-      sections: isInspection ? shaped : _regroupValuationSections(sections, rawData.tree),
+      sections: isInspection ? (commentary?.sections ?? shaped) : _regroupValuationSections(sections, rawData.tree),
+      aiCommentaryIncluded: commentary?.included ?? 0,
+      aiCommentaryNeedsReview: commentary?.needsReview ?? 0,
       signatures: config.includeSignatures ? signatures : [],
       photoFilePaths: config.includePhotos ? rawData.photoFilePaths : [],
       accommodationSchedule: isInspection
@@ -225,6 +234,86 @@ class ReportBuilder {
           : ValuationMatrix.tableRows(
               ValuationMatrix.parse(_answersForScreen(rawData, ValuationMatrix.screenId)[ValuationMatrix.fieldId]),
             ),
+    );
+  }
+
+  /// The AI commentary the surveyor accepted, added after the sentences of its screen (client specification 5.6 and 10.2).
+  ///
+  /// Only an accepted text is added, and only while what was recorded is still what the AI wrote for: a suggestion not yet
+  /// decided, a text turned down, or an accepted text whose observation has since changed is left out and counted, so the
+  /// surveyor can be told. A screen merged into a group (for example "E1 Chimney") has its commentary added to that group.
+  ({List<ReportSection> sections, int included, int needsReview}) _withApprovedCommentary(
+    List<ReportSection> sections,
+    V2RawReportData rawData,
+  ) {
+    final record = CommentaryRecord(rawData.tree);
+    final parentOf = <String, String?>{
+      for (final s in rawData.tree.sections)
+        for (final n in s.nodes) n.id: n.parentId,
+    };
+    final reportScreens = {
+      for (final s in sections)
+        for (final sc in s.screens) sc.screenId,
+    };
+
+    String? holderOf(String screenId) {
+      String? id = screenId;
+      for (var i = 0; i < 12 && id != null; i++) {
+        if (reportScreens.contains(id)) return id;
+        id = parentOf[id];
+      }
+      return null;
+    }
+
+    final add = <String, List<String>>{};
+    var included = 0;
+    var needsReview = 0;
+    for (final entry in rawData.allAnswers.entries) {
+      final enhancement = SectionAiEnhancement.tryParse(entry.value[kAiEnhancementKey]);
+      if (enhancement == null || enhancement.status == AiEnhancementStatus.rejected) continue;
+      final text = enhancement.approvedText;
+      final note = rawData.persistedUserNotes[entry.key] ?? '';
+      final current = record.hash(entry.key, rawData.allAnswers, note);
+      final holder = holderOf(entry.key);
+      if (text == null || enhancement.isStale(current) || holder == null) {
+        needsReview++;
+        continue;
+      }
+      final paragraphs = text.split(RegExp(r'\n\s*\n')).map((p) => p.trim()).where((p) => p.isNotEmpty);
+      (add[holder] ??= []).addAll(paragraphs);
+      included++;
+    }
+    if (add.isEmpty) return (sections: sections, included: included, needsReview: needsReview);
+
+    ReportScreen withCommentary(ReportScreen s) {
+      final extra = add[s.screenId];
+      if (extra == null) return s;
+      return ReportScreen(
+        screenId: s.screenId,
+        title: s.title,
+        fields: s.fields,
+        phrases: [...s.phrases, ...extra],
+        userNote: s.userNote,
+        parentId: s.parentId,
+        isCompleted: s.isCompleted,
+        isMergedGroup: s.isMergedGroup,
+        aiPhraseStart: s.aiPhraseStart ?? s.phrases.length,
+      );
+    }
+
+    return (
+      sections: [
+        for (final s in sections)
+          ReportSection(
+            key: s.key,
+            title: s.title,
+            description: s.description,
+            screens: [for (final sc in s.screens) withCommentary(sc)],
+            displayOrder: s.displayOrder,
+          ),
+      ],
+      included: included,
+      needsReview: needsReview,
     );
   }
 

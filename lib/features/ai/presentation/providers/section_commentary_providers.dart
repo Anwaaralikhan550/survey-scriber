@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -117,8 +119,23 @@ class SectionCommentaryController extends StateNotifier<SectionCommentaryState> 
     final answers = await _ref.read(aiInspectionAllAnswersProvider(_key.surveyId).future);
     final relations = await _ref.read(level3AiRelationsProvider.future);
     final screen = await _ref.read(inspectionRepositoryProvider).getScreen(_key.surveyId, _key.screenId);
-    return SectionCommentaryInputBuilder(tree: tree, engine: engine, relations: relations)
-        .build(screenId: _key.screenId, allAnswers: answers, userNote: screen?.userNote);
+    return SectionCommentaryInputBuilder(tree: tree, engine: engine, relations: relations).build(
+      screenId: _key.screenId,
+      allAnswers: answers,
+      userNote: screen?.userNote,
+      persistedPhrases: _savedPhrases(screen?.phraseOutput),
+    );
+  }
+
+  /// The sentences saved with the screen (JSON list), which the surveyor may have reworded.
+  static List<String>? _savedPhrases(String? json) {
+    if (json == null || json.trim().isEmpty) return null;
+    try {
+      final decoded = jsonDecode(json);
+      return decoded is List ? [for (final p in decoded) p.toString()] : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Reads the stored commentary and what is recorded now.
