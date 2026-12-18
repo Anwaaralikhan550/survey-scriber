@@ -2,6 +2,12 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { AiFeatureType } from '@prisma/client';
 import { AI_FEATURE_MODEL_TYPE, AI_MODELS_DEFAULT, AI_TOKEN_LIMITS } from './ai.constants';
+import {
+  SECTION_ENHANCE_OUTPUT_SCHEMA,
+  SECTION_ENHANCE_PROMPT_VERSION,
+  SECTION_ENHANCE_SYSTEM_PROMPT,
+  SECTION_ENHANCE_USER_TEMPLATE,
+} from './section-enhance.prompt';
 
 export interface PromptTemplate {
   version: string;
@@ -56,7 +62,7 @@ export class AiPromptService implements OnModuleInit {
 
       // Check if any code-defined prompts have a newer version than the DB.
       // This ensures prompt updates in code are picked up on next deploy.
-      const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK'];
+      const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK', 'SECTION_ENHANCE'];
       let needsReseed = false;
       for (const feature of features) {
         const codeDefault = this.getDefaultPrompt(feature);
@@ -172,6 +178,15 @@ export class AiPromptService implements OnModuleInit {
         userPromptTemplate: this.getConsistencyUserTemplate(),
         outputSchema: this.getConsistencyOutputSchema(),
       },
+      SECTION_ENHANCE: {
+        version: SECTION_ENHANCE_PROMPT_VERSION,
+        model: getModelForFeature('SECTION_ENHANCE'),
+        maxTokens: AI_TOKEN_LIMITS.SECTION_ENHANCE.output,
+        temperature: 0.2,
+        systemPrompt: SECTION_ENHANCE_SYSTEM_PROMPT,
+        userPromptTemplate: SECTION_ENHANCE_USER_TEMPLATE,
+        outputSchema: SECTION_ENHANCE_OUTPUT_SCHEMA,
+      },
     };
 
     return defaults[featureType];
@@ -181,7 +196,7 @@ export class AiPromptService implements OnModuleInit {
    * Seed fallback prompts (in-memory only)
    */
   private seedFallbackPrompts(): void {
-    const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK'];
+    const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK', 'SECTION_ENHANCE'];
     for (const feature of features) {
       this.promptCache.set(feature, this.getDefaultPrompt(feature));
     }
@@ -194,7 +209,7 @@ export class AiPromptService implements OnModuleInit {
   private async seedDefaultPrompts(): Promise<void> {
     this.logger.log('Seeding default AI prompt templates...');
 
-    const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK'];
+    const features: AiFeatureType[] = ['REPORT', 'RECOMMENDATIONS', 'PHOTO_TAGS', 'RISK_SUMMARY', 'CONSISTENCY_CHECK', 'SECTION_ENHANCE'];
 
     for (const feature of features) {
       const prompt = this.getDefaultPrompt(feature);

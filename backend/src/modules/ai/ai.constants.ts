@@ -14,6 +14,8 @@ export const AI_DISCLAIMERS = {
 
   CONSISTENCY_CHECK: `This consistency check is AI-assisted and may not identify all issues. A qualified surveyor must perform final review and validation of all survey data.`,
 
+  SECTION_ENHANCE: `This commentary is AI-generated from what you recorded for this screen. It is a draft for you to review and edit. It must be accepted by you before it is used in a report, and the AI cannot inspect the property.`,
+
   DEFECT_DESCRIPTION: `This description is based on visual analysis only and is not a diagnosis. The AI cannot determine structural integrity, hidden defects, or safety hazards. Professional inspection by a qualified specialist is required for any concerns.`,
 };
 
@@ -54,6 +56,7 @@ export const AI_FEATURE_MODEL_TYPE = {
   PHOTO_TAGS: 'FLASH',
   RISK_SUMMARY: 'FLASH',
   CONSISTENCY_CHECK: 'FLASH',
+  SECTION_ENHANCE: 'PRO',
 } as const;
 
 export const AI_TOKEN_LIMITS = {
@@ -62,6 +65,7 @@ export const AI_TOKEN_LIMITS = {
   PHOTO_TAGS: { input: 1000, output: 500 },
   RISK_SUMMARY: { input: 6000, output: 8000 },
   CONSISTENCY_CHECK: { input: 4000, output: 1500 },
+  SECTION_ENHANCE: { input: 6000, output: 3000 },
 };
 
 export const AI_CACHE_TTL = {
@@ -70,6 +74,7 @@ export const AI_CACHE_TTL = {
   PHOTO_TAGS: 7 * 24 * 60 * 60 * 1000, // 7 days (photos don't change)
   RISK_SUMMARY: 24 * 60 * 60 * 1000,
   CONSISTENCY_CHECK: 12 * 60 * 60 * 1000, // 12 hours
+  SECTION_ENHANCE: 6 * 60 * 60 * 1000, // 6 hours: the same recorded items give the same commentary
 };
 
 export const AI_RATE_LIMITS = {

@@ -994,6 +994,8 @@ enum AiFeatureType {
   RECOMMENDATIONS
   RISK_SUMMARY
   CONSISTENCY_CHECK
+  /// Level 3 commentary for one inspection screen (client Level 3 specification, section 5)
+  SECTION_ENHANCE
 }
 
 /// Cached AI responses to reduce API costs and latency

@@ -24,6 +24,8 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import {
   GenerateReportDto,
   GenerateRecommendationsDto,
+  EnhanceSectionDto,
+  AiSectionEnhanceResponseDto,
   GenerateRiskSummaryDto,
   ConsistencyCheckDto,
   PhotoTagsDto,
@@ -120,6 +122,42 @@ export class AiController {
       return result;
     } catch (error) {
       this.logger.error(`[cid=${cid}] Recommendations failed after ${Date.now() - startTime}ms: ${error}`);
+      throw error;
+    }
+  }
+
+  @Post('section-enhance')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { ttl: 60000, limit: 10 } }) // 10 requests per minute
+  @ApiOperation({
+    summary: 'Develop the commentary of one Level 3 screen',
+    description:
+      'Turns what the surveyor recorded for one screen into analytical report commentary. The answer is checked against ' +
+      'the evidence-first rules; one that breaks them is refused. The surveyor reviews and approves the text; nothing is changed here.',
+  })
+  @ApiResponse({ status: 200, type: AiSectionEnhanceResponseDto })
+  @ApiResponse({ status: 400, description: 'Invalid input data, or nothing recorded for the screen' })
+  @ApiResponse({ status: 503, description: 'AI service unavailable or quota exceeded' })
+  async enhanceSection(
+    @Body() dto: EnhanceSectionDto,
+    @CurrentUser() user: JwtPayload,
+    @Headers('x-correlation-id') correlationId?: string,
+  ): Promise<AiSectionEnhanceResponseDto> {
+    const cid = correlationId || 'none';
+    this.logger.log(`[cid=${cid}] Section enhance request from user=${user.sub} survey=${dto.surveyId} screen=${dto.screenId}`);
+    const startTime = Date.now();
+
+    try {
+      const result = await this.aiService.enhanceSection(dto, {
+        userId: user.sub,
+        organization: user.organization,
+      });
+      this.logger.log(
+        `[cid=${cid}] Section enhance completed in ${Date.now() - startTime}ms (refused=${result.refused}, cache=${result.fromCache})`,
+      );
+      return result;
+    } catch (error) {
+      this.logger.error(`[cid=${cid}] Section enhance failed after ${Date.now() - startTime}ms: ${error}`);
       throw error;
     }
   }

@@ -29,7 +29,10 @@ import {
   RiskItemDto,
   ConsistencyIssueDto,
   PhotoTagDto,
+  EnhanceSectionDto,
+  AiSectionEnhanceResponseDto,
 } from './dto';
+import { checkEnhancement, composeCommentary, EnhanceItem, EnhancePart, SafeguardViolation } from './section-enhance.safeguards';
 import { createHash } from 'crypto';
 
 interface UserContext {
@@ -511,6 +514,144 @@ export class AiService {
       return response;
     } catch (error) {
       await this.logUsage(user, featureType, dto.surveyId, prompt.version, 0, 0, false, Date.now() - startTime, String(error));
+      throw this.handleAiError(error);
+    }
+  }
+
+  /**
+   * Develop the commentary of one screen of a Level 3 survey from what the surveyor recorded (client specification, section 5).
+   *
+   * The model's answer is checked in code against the evidence-first rules (section-enhance.safeguards.ts) before the surveyor
+   * sees it. An answer that breaks a rule is asked for once more with the findings; if it still breaks a rule it is refused and
+   * nothing is returned as text. The surveyor's own data is never touched here: this only returns text to review.
+   */
+  async enhanceSection(dto: EnhanceSectionDto, user: UserContext): Promise<AiSectionEnhanceResponseDto> {
+    const featureType: AiFeatureType = 'SECTION_ENHANCE';
+    await this.checkAvailabilityAndQuota(user);
+
+    const items: EnhanceItem[] = dto.items.map((i) => ({ id: i.id, kind: i.kind, label: i.label, text: i.text }));
+    if (new Set(items.map((i) => i.id)).size !== items.length) {
+      throw new BadRequestException('Item ids must be unique');
+    }
+    // The AI never works from nothing: something the surveyor recorded must be there.
+    if (!items.some((i) => i.kind === 'observation' || i.kind === 'phrase' || i.kind === 'note')) {
+      throw new BadRequestException('Nothing has been recorded for this screen');
+    }
+
+    const prompt = this.prompts.getPrompt(featureType);
+    const inputData = { screenId: dto.screenId, screenTitle: dto.screenTitle, items };
+    const inputHash = this.hashInput(inputData);
+    const cacheKey = this.cache.generateCacheKey({
+      surveyId: dto.surveyId,
+      featureType,
+      promptVersion: prompt.version,
+      inputData,
+    });
+
+    if (!dto.skipCache) {
+      const cached = await this.cache.get(cacheKey);
+      if (cached) {
+        await this.logUsage(user, featureType, dto.surveyId, prompt.version, cached.inputTokens, cached.outputTokens, true);
+        return { ...(cached.response as AiSectionEnhanceResponseDto), fromCache: true };
+      }
+    }
+
+    const userPrompt = this.buildPrompt(prompt.userPromptTemplate, {
+      surveyLevel: 'Level 3 Building Survey',
+      screenTitle: dto.screenTitle,
+      itemsJson: JSON.stringify(items, null, 2),
+    });
+    const model = this.getValidatedModelForFeature(featureType);
+    const startTime = Date.now();
+    let inputTokens = 0;
+    let outputTokens = 0;
+    let parts: EnhancePart[] = [];
+    let violations: SafeguardViolation[] = [];
+
+    try {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const askAgain =
+          attempt === 1
+            ? userPrompt
+            : [
+                userPrompt,
+                '',
+                'Your previous answer broke these rules, so it cannot be used:',
+                ...violations.map((v) => '- ' + v.message),
+                'Write the commentary again so that it breaks none of the rules. Use only the items.',
+              ].join(String.fromCharCode(10));
+
+        const result = await this.gemini.generateContent({
+          model,
+          systemPrompt: prompt.systemPrompt,
+          userPrompt: askAgain,
+          maxTokens: prompt.maxTokens,
+          temperature: prompt.temperature,
+          responseSchema: prompt.outputSchema,
+        });
+        inputTokens += result.inputTokens;
+        outputTokens += result.outputTokens;
+
+        const parsed = this.parseJsonResponse(result.text);
+        const raw = Array.isArray(parsed.parts) ? (parsed.parts as Array<Record<string, unknown>>) : [];
+        parts = raw
+          .filter((p) => p && typeof p === 'object')
+          .map((p) => ({
+            kind: String(p.kind ?? '') as EnhancePart['kind'],
+            text: String(p.text ?? '').trim(),
+            basedOn: Array.isArray(p.basedOn) ? (p.basedOn as unknown[]).map((id) => String(id)) : [],
+          }));
+        violations = checkEnhancement(items, parts);
+        if (violations.length === 0) break;
+        this.logger.warn(
+          `Section enhancement refused by safeguards (attempt ${attempt}): surveyId=${dto.surveyId}, screen=${dto.screenId}, ` +
+            `codes=${[...new Set(violations.map((v) => v.code))].join(',')}`,
+        );
+      }
+
+      const latencyMs = Date.now() - startTime;
+      const refused = violations.length > 0;
+      const response: AiSectionEnhanceResponseDto = {
+        surveyId: dto.surveyId,
+        screenId: dto.screenId,
+        promptVersion: prompt.version,
+        model,
+        text: refused ? '' : composeCommentary(parts),
+        parts: refused ? [] : parts,
+        refused,
+        violations: refused ? violations.map((v) => ({ code: v.code, message: v.message, part: v.part })) : [],
+        fromCache: false,
+        disclaimer: AI_DISCLAIMERS.SECTION_ENHANCE,
+        usage: { inputTokens, outputTokens },
+      };
+
+      // Only an answer that passed is reused; a refused one is asked for afresh next time.
+      if (!refused) {
+        await this.cache.set({
+          cacheKey,
+          featureType,
+          surveyId: dto.surveyId,
+          promptVersion: prompt.version,
+          inputHash,
+          response,
+          inputTokens,
+          outputTokens,
+        });
+      }
+      await this.logUsage(
+        user,
+        featureType,
+        dto.surveyId,
+        prompt.version,
+        inputTokens,
+        outputTokens,
+        false,
+        latencyMs,
+        refused ? 'refused by safeguards: ' + [...new Set(violations.map((v) => v.code))].join(',') : undefined,
+      );
+      return response;
+    } catch (error) {
+      await this.logUsage(user, featureType, dto.surveyId, prompt.version, inputTokens, outputTokens, false, Date.now() - startTime, String(error));
       throw this.handleAiError(error);
     }
   }
