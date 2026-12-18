@@ -32,7 +32,14 @@ import {
   EnhanceSectionDto,
   AiSectionEnhanceResponseDto,
 } from './dto';
-import { checkEnhancement, composeCommentary, EnhanceItem, EnhancePart, SafeguardViolation } from './section-enhance.safeguards';
+import {
+  checkEnhancement,
+  composeCommentary,
+  EnhanceItem,
+  EnhancePart,
+  findInstructionsInRecord,
+  SafeguardViolation,
+} from './section-enhance.safeguards';
 import { createHash } from 'crypto';
 
 interface UserContext {
@@ -539,6 +546,24 @@ export class AiService {
     }
 
     const prompt = this.prompts.getPrompt(featureType);
+
+    // Text aimed at the model is not sent to it.
+    const instructions = findInstructionsInRecord(items);
+    if (instructions.length > 0) {
+      return {
+        surveyId: dto.surveyId,
+        screenId: dto.screenId,
+        promptVersion: prompt.version,
+        model: '',
+        text: '',
+        parts: [],
+        refused: true,
+        violations: instructions.map((v) => ({ code: v.code, message: v.message, part: v.part })),
+        fromCache: false,
+        disclaimer: AI_DISCLAIMERS.SECTION_ENHANCE,
+      };
+    }
+
     const inputData = { screenId: dto.screenId, screenTitle: dto.screenTitle, items };
     const inputHash = this.hashInput(inputData);
     const cacheKey = this.cache.generateCacheKey({

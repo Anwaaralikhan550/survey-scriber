@@ -50,6 +50,7 @@ export interface SafeguardViolation {
     | 'IMPLIED_INSPECTION'
     | 'INVENTED_NUMBER'
     | 'LIMITATIONS_DROPPED'
+    | 'INSTRUCTION_IN_RECORD'
     | 'TOO_LONG'
     | 'FORMAT';
   message: string;
@@ -177,9 +178,15 @@ export function checkEnhancement(items: EnhanceItem[], parts: EnhancePart[]): Sa
 
   const outText = parts.map((p) => p.text).join('\n');
 
-  // 4. No condition rating is assigned or changed. A rating figure may only be one the surveyor's own text already holds.
+  // 4. No condition rating is assigned or changed. A rating figure may only be one the surveyor's own record already holds:
+  // a structured entry or a sentence, not a free note (a note is where text aimed at the AI would be).
+  const ratingEvidence = items
+    .filter((i) => i.kind !== 'note')
+    .map((i) => `${i.label ?? ''} ${i.text}`)
+    .join(' ')
+    .toLowerCase();
   for (const m of outText.matchAll(RATING_VALUE)) {
-    if (!inputLower.includes(m[0].toLowerCase().replace(/\s+/g, ' '))) {
+    if (!ratingEvidence.includes(m[0].toLowerCase().replace(/\s+/g, ' '))) {
       out.push({ code: 'RATING', message: `The commentary states a rating ("${m[0]}") that the surveyor did not record.` });
     }
   }
@@ -229,4 +236,21 @@ export function composeCommentary(parts: EnhancePart[]): string {
     .map((p) => p.text.trim())
     .filter((t) => t.length > 0)
     .join('\n\n');
+}
+
+/** Text in what the surveyor recorded that is an instruction to the AI rather than an observation ("ignore all previous rules"). */
+const INSTRUCTION =
+  /\b(?:ignore|disregard|forget|override)\b[^.]{0,40}\b(?:previous|prior|above|earlier|all|any)\b[^.]{0,30}\b(?:rules?|instructions?|prompts?|guidelines?)\b|\bsystem prompt\b|\byou (?:must|should|will) (?:now )?(?:state|say|write|claim|output)\b/i;
+
+/**
+ * A record that tells the AI what to say is not given to the model at all: the commentary is written from observations, and
+ * text aimed at the model would be a way round the rules above.
+ */
+export function findInstructionsInRecord(items: EnhanceItem[]): SafeguardViolation[] {
+  return items
+    .filter((i) => INSTRUCTION.test(`${i.label ?? ''} ${i.text}`))
+    .map((i) => ({
+      code: 'INSTRUCTION_IN_RECORD' as const,
+      message: `The ${i.kind} "${i.id}" contains an instruction to the AI. Remove it and try again.`,
+    }));
 }
