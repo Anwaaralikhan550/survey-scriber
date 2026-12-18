@@ -212,6 +212,7 @@ class SurveyMeta {
     this.completedAt,
     this.surveyDuration,
     this.reportLevel = 'Level 2 Home Survey',
+    this.reportTitle = 'Home Buyer Report',
   });
 
   final String surveyId;
@@ -219,6 +220,9 @@ class SurveyMeta {
 
   /// Home survey level from the survey's report type.
   final String reportLevel;
+
+  /// The big title of an inspection report cover (Level 3: "Building Survey Report").
+  final String reportTitle;
   final String? address;
   final String? jobRef;
   final String? clientName;

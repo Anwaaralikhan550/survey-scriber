@@ -1361,7 +1361,7 @@ class PdfGeneratorService {
   ) {
     final meta = doc.surveyMeta;
     final isInspection = doc.reportType == ReportType.inspection;
-    final mainTitle = isInspection ? 'Home Buyer Report' : 'Property Valuation Report';
+    final mainTitle = isInspection ? meta.reportTitle : 'Property Valuation Report';
     final subtitle =
         isInspection ? meta.reportLevel : 'Mortgage Valuation Report';
     final company = _config.reportCompanyName.trim();

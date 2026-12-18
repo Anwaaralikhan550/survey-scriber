@@ -623,7 +623,7 @@ class DocxGeneratorService {
       lines: [
         if (company.isNotEmpty) (text: company, size: 40, bold: true),
         (
-          text: isInspection ? 'Home Buyer Report' : 'Property Valuation Report',
+          text: isInspection ? meta.reportTitle : 'Property Valuation Report',
           size: company.isEmpty ? 56 : 32,
           bold: true,
         ),

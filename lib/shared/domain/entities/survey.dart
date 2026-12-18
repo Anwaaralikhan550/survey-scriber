@@ -135,6 +135,12 @@ enum SurveyLevel {
   /// Level 3 only when the backend says `LEVEL_3`; every other value (including a missing one) is Level 2.
   static SurveyLevel fromBackendString(String? value) =>
       value?.toUpperCase() == 'LEVEL_3' ? level3 : level2;
+
+  /// The level line on the report cover and in the page header.
+  String get reportLevel => this == level3 ? 'Level 3 Building Survey' : 'Level 2 Home Survey';
+
+  /// The big title on the cover of an inspection report.
+  String get reportTitle => this == level3 ? 'Building Survey Report' : 'Home Buyer Report';
 }
 
 class Survey extends Equatable {
@@ -211,6 +217,12 @@ class Survey extends Equatable {
 
   /// A Level 3 Building Survey: an inspection survey whose report level is 3.
   bool get isLevel3 => type == SurveyType.inspection && level == SurveyLevel.level3;
+
+  /// The level line of the report: Level 3 Building Survey, otherwise what the type says.
+  String get reportLevel => isLevel3 ? level.reportLevel : type.reportLevel;
+
+  /// The big title on the cover of this survey's inspection report.
+  String get reportTitle => level.reportTitle;
 
   /// The survey type the backend stores: `LEVEL_3` for a Level 3 survey, otherwise the plain type.
   String get backendType =>
