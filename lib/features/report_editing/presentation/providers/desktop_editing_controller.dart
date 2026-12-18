@@ -258,7 +258,8 @@ class DesktopEditingController extends StateNotifier<DesktopEditingState> {
     final up = await api.uploadSnapshot(
       surveyId,
       baseVersion: cloud == null ? null : record.appVersion,
-      reportType: reportType,
+      // A Level 3 survey is filed as L3 whatever the screen was opened with.
+      reportType: reportType == 'L2' && doc.surveyMeta.isLevel3 ? 'L3' : reportType,
       sections: ReportBlocksMapper.toSections(doc),
     );
     await store.saveUploaded(surveyId, up.version, baseline: ReportBlocksMapper.screenTexts(ReportBlocksMapper.toSections(doc)));

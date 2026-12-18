@@ -29,7 +29,7 @@ class ReportDocumentUploader {
         if (sections.isEmpty) return null;
         info = await api.uploadSnapshot(
           surveyId,
-          reportType: document.reportType == ReportType.valuation ? 'VALUATION' : 'L2',
+          reportType: document.reportType == ReportType.valuation ? 'VALUATION' : (document.surveyMeta.isLevel3 ? 'L3' : 'L2'),
           sections: sections,
         );
         await store.saveUploaded(surveyId, info.version);

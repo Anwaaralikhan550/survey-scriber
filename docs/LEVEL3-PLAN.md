@@ -92,8 +92,8 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 
 | Step | Work | Done when | Status |
 |---|---|---|---|
-| T1 | Full Level 3 workflow, PDF, Word, offline, sync, AI safeguards, approval, Level 2 regression | AC01 to AC18 table with evidence | TODO |
-| T2 | Technical documentation and release notes; list of anything that could not use the existing architecture | doc written | TODO |
+| T1 | Full Level 3 workflow, PDF, Word, offline, sync, AI safeguards, approval, Level 2 regression | AC01 to AC18 table with evidence | DONE except what needs the model, the phone or the client (18 Dec: `test/features/level3_workflow_test.dart` runs one Level 3 survey from the create form to the Word report with the real tree, phrase bank and report builder (creation and sync type, same tree as Level 2, Level 3 cover, AI input, accept and print, changed observation, AI offline, remote-editor round trip, Level 2 unchanged). Found and fixed on the way: a Level 3 survey was filed in the remote editor as report type L2; it is now L3 (the backend already accepted it). Full gate: Flutter 6,627 passed (370 core, 7 phrase audit, 6,250 features) with only the 3 known Nearby Trees failures; backend 767 passed (one worker was killed by the machine and passed on its own); portal 43 passed. Evidence table: `docs/LEVEL3-ACCEPTANCE.md`: 13 of 18 shown, AC07, AC09, AC10 for the checking code only, AC13 partly, AC06 not met) |
+| T2 | Technical documentation and release notes; list of anything that could not use the existing architecture | doc written | DONE (18 Dec: `docs/LEVEL3-TECHNICAL.md`: what changed by layer, what to deploy in what order, rollback, mixed-fleet warning, and what is not verified; the list for specification section 15: moving a single screen between report headings, a portal tab for the reminders bank, an offline request queue for the AI) |
 | T3 | Release (after the user's go): DB backup, backend migration, bank / tree publish, portal, APK | live checks | TODO |
 
 ## Grammar placeholders (G2)
@@ -146,3 +146,4 @@ A capital in the kind (`{Item:..}`, `{Pron:..}`, `{Art:..}`) capitalises the res
 - 18 Dec 2026: A4 done (accepted commentary prints in a Level 3 report; counts and an export warning for what is left out; 621 tests green).
 - 18 Dec 2026: A5 partly done: the safeguard pack on sample screens is green (mock model); the run against the real Gemini waits for a key.
 - 18 Dec 2026: Phase 4 mechanism done (C1 to C3): reminders bank, ON/OFF setting, card on screens, level variants; content (C4) needs the client.
+- 18 Dec 2026: T1 and T2 done (workflow test, acceptance table, technical document, full gate green apart from the 3 known tests). Only T3 (release) is left, and it waits for the owner's go.

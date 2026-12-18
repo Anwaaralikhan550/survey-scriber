@@ -146,6 +146,21 @@ void main() {
     expect(c.state.updateAvailable, isFalse);
   });
 
+  test('a Level 3 survey is filed as report type L3 (a Level 2 one stays L2, see below)', () async {
+    final level3 = ReportDocument(
+      reportType: ReportType.inspection,
+      title: 'T',
+      generatedAt: DateTime(2026, 12, 18),
+      surveyMeta: const SurveyMeta(surveyId: _survey, title: 'T', isLevel3: true),
+      sections: _doc().sections,
+    );
+    final l3 = DesktopEditingController(surveyId: _survey, reportType: 'L2', api: cloud, store: store, buildDocument: () async => level3);
+    addTearDown(l3.dispose);
+    await l3.refresh();
+    await l3.generateLink();
+    expect(cloud.uploads.single['reportType'], 'L3');
+  });
+
   test('Generate link uploads the report first, makes the link and keeps its address', () async {
     await c.refresh();
     await c.generateLink();

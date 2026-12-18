@@ -219,6 +219,7 @@ class ReportBuilder {
         surveyDuration: surveyDuration,
         reportLevel: rawData.survey.reportLevel,
         reportTitle: rawData.survey.reportTitle,
+        isLevel3: rawData.survey.isLevel3,
       ),
       sections: isInspection ? (commentary?.sections ?? shaped) : _regroupValuationSections(sections, rawData.tree),
       aiCommentaryIncluded: commentary?.included ?? 0,
