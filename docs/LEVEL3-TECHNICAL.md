@@ -67,22 +67,27 @@ No change to the phrase portal, to the phrase banks or to the inspection tree. T
 | Step | State |
 |---|---|
 | 1. Database backup | done: `ss-dec18-level3-before-20261218_150107.dump` on the server (81 MB) |
-| 2. Backend deploy and migration | **not done** (skipped on purpose) |
-| 3. Publish the `completeness_prompts` bank | **not done** (needs step 2 first: the live server refuses that bank type) |
+| 2. Backend deploy and migration | **done and live**: migration `20261218120000_ai_section_enhance` applied by `surveyscriber-deploy` (its build step failed EACCES as documented); 53 compiled files copied into the live `dist` (old ones kept in `~/deploy-backups/ss-dec18-olddist`; the old schema in `~/deploy-backups/ss-dec18-schema.prisma.before`); every live file now equals the local build except 3 unneeded test-fixture files; service restarted 15:17 UTC, active, health ok with the database up, start-up log clean apart from the Gemini line below, the new AI prompt was seeded |
+| 3. Publish the `completeness_prompts` bank | **done and live**: version 1, 1 key (`group_roof_structure_58`), 266 bytes, checksum `1fd590f8...efb6`; the served bank equals the bundled file; backup of the version tables `ss-dec18-banks-before-20261218_151934.dump`; the Inspection bank (v702) and Valuation bank (v37) are untouched |
 | 4. APK v28 | built and checked, not yet installed anywhere: `tool/phrase_audit/output/SurveyScriber-v28-arm64.apk`, SHA256 `da5d6d1bc8aa132e06d764e76936cc21444e623d4aecc0e1459052fb43e0c5fe` |
 | 5. Merge into `main` and push | done |
 | 6. One real Level 3 survey on a phone | **not done** (skipped on purpose) |
 
-### Known gaps while the backend is not deployed
+### What was checked live after the deploy (unauthenticated requests only)
 
-The live server still runs the 12 December backend (checked: `POST /ai/section-enhance` answers 404; the bank type `completeness_prompts` is refused with 400). With APK v28 on a phone:
+- `GET /health`: ok, database up.
+- `POST /ai/section-enhance`: 401 (the route exists and wants a login; before it was 404).
+- `GET /config/phrase-bank/completeness_prompts`: version 1, equal to the bundled file (before: 400, then 404 with nothing published).
+- `GET /config/phrase-bank/inspection_phrases` v702 and `valuation_phrases` v37: unchanged.
+- Not checked live: a login, a booking of type Building, the commentary endpoint with a real request (there is no production login on this machine, and see the key below).
 
-- **A booking made with the "Building" type creates a Level 2 survey on the server** (the old backend does not know `building_survey`), and editing such a booking is refused. Do not use the Building booking type until the backend is deployed. The Level 2 / Level 3 choice in the create form works, because the old backend already accepts `LEVEL_3`.
-- The AI commentary card says that commentary is not available (the endpoint is missing). The inspection is untouched.
-- The Inspection Reminders use the text bundled in the app; the app's request for newer reminders is refused by the old server and ignored.
-- Everything else is as in version 27: the report cover, headings, priority terms, grammar and Level 2 reports do not depend on the backend.
+### Known gaps now
 
-## Release order (after the owner's go; steps 2, 3 and 6 are still open)
+- **The server's Gemini key is rejected by Google** (`403 PERMISSION_DENIED / ACCESS_DENIED` on `generativelanguage.googleapis.com` at every start-up; the log shows `AI service disabled` on every restart since at least 29 November). So every AI feature on the live server is off, the older ones (summaries, risk, recommendations) and the new Level 3 commentary. The app shows that commentary is not available and the inspection is untouched. It starts working when a key with access is put in the server's `.env` (`GEMINI_API_KEY`) and the service is restarted.
+- APK v28 is not installed on any phone yet. An older app (version 27 or earlier) that updates a Level 3 survey makes it a Level 2 survey on the server: use Level 3 only on phones with v28.
+- The reminders text beyond the specification's Roof Structure example, the Level 3 phrase wording and the report heading mapping are the client's to supply.
+
+## Release order (as followed; only step 6 is still open)
 1. Full database backup (as for every release).
 2. Backend: deploy the compiled files and apply the migration; check health and that Level 2 endpoints answer as before.
 3. Publish the `completeness_prompts` bank (the bundled seed) through the existing upload route.

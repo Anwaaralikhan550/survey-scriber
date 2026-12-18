@@ -41,8 +41,9 @@ Count: 13 shown (AC01, 02, 03, 04, 05, 08, 11, 12, 14, 15, 16, 17, 18; the phone
 
 | Item | Needed from |
 |---|---|
+| A Gemini key that Google accepts, in `backend/.env` for the test run and in the server's `.env` for live use (the key now on the server is refused with 403: the AI features there have been off since at least 29 November) | owner |
 | Real Gemini run on the sample screens (`cd backend && RUN_LIVE_AI=1 npx jest src/modules/ai/section-enhance.live.spec.ts`, writes `docs/level3-ai-live-results.md`) | a Gemini key in `backend/.env` |
 | Level 3 wording of the phrase-bank sentences, including three that name the Level 2 survey | client |
 | Mapping of the other report headings (plan question 8), approval of the grammar sentences (question 9), reminder text, any Level 3-only fields | client |
 | Professional (RICS) review of a sample Level 3 report before release (spec 4.3) | client |
-| A trial on a real phone (create, fill, AI, PDF and Word, sync, offline) and on the live server | owner, after the release steps in `LEVEL3-TECHNICAL.md` |
+| A trial on a real phone (create, fill, AI, PDF and Word, sync, offline) with APK v28 against the live server (backend and reminders bank are now live) | owner |
