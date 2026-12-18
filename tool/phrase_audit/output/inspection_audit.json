@@ -415,7 +415,7 @@
   {
    "sectionKey": "D",
    "screenId": "activity_property_location",
-   "title": "Property Location density",
+   "title": "Property Location",
    "dataFieldCount": 9,
    "permutationCount": 15,
    "severities": [],
