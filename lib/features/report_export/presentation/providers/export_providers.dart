@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/database/database_providers.dart';
@@ -17,6 +18,7 @@ import '../../data/services/report_builder.dart';
 import '../../../surveys/presentation/providers/survey_lifecycle.dart';
 import '../../data/services/report_data_service.dart';
 import '../../domain/models/export_config.dart';
+import '../../domain/models/report_structure.dart';
 
 // ── PDF upload provider (moved from deleted pdf_export_provider.dart) ─────
 
@@ -36,10 +38,18 @@ final reportDataServiceProvider = Provider<ReportDataService>((ref) {
   );
 });
 
+/// Order and headings of a Level 3 report (assets/property_inspection/level3_report_structure.json).
+final level3ReportStructureProvider = FutureProvider<ReportStructure>((ref) async {
+  return ReportStructure.parse(
+    await rootBundle.loadString('assets/property_inspection/level3_report_structure.json'),
+  );
+});
+
 final reportBuilderProvider = Provider<ReportBuilder>((ref) {
   return ReportBuilder(
     inspectionPhraseEngine: ref.watch(inspectionPhraseEngineProvider),
     valuationPhraseEngine: ref.watch(valuationPhraseEngineProvider),
+    level3Structure: ref.watch(level3ReportStructureProvider).valueOrNull,
   );
 });
 
@@ -140,6 +150,8 @@ class ExportNotifier extends StateNotifier<ExportState> {
         // Ensure phrase texts are loaded so report export uses the same
         // inspection phrase engine as the live preview pipeline.
         await _ref.read(inspectionPhraseTextsProvider.future);
+        // Same for the Level 3 section order; the service is read after it, so it carries it.
+        await _ref.read(level3ReportStructureProvider.future);
         return _exportService.exportInspection(
           surveyId,
           config,

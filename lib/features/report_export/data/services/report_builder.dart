@@ -10,6 +10,7 @@ import '../../../property_valuation/domain/valuation_merged_screens.dart';
 import '../../../property_valuation/domain/valuation_phrase_engine.dart';
 import '../../domain/models/export_config.dart';
 import '../../domain/models/report_document.dart';
+import '../../domain/models/report_structure.dart';
 import 'client_paragraph_rules.dart';
 import 'paragraph_composer.dart';
 import '../../../property_inspection/domain/option_labels.dart';
@@ -22,10 +23,15 @@ class ReportBuilder {
   ReportBuilder({
     this.inspectionPhraseEngine,
     this.valuationPhraseEngine,
+    this.level3Structure,
   });
 
   final InspectionPhraseEngine? inspectionPhraseEngine;
   final ValuationPhraseEngine? valuationPhraseEngine;
+
+  /// Order and headings of a Level 3 survey's sections (a JSON file, so it is changed without an app change).
+  /// Null: a Level 3 report keeps the tree's order and headings.
+  final ReportStructure? level3Structure;
 
   /// The fixed sentence that follows a numeric condition rating.
   late final Set<String> _ratingExplanations = {
@@ -144,6 +150,7 @@ class ReportBuilder {
       return ReportBuilder(
         inspectionPhraseEngine: inspectionPhraseEngine?.withLabelsFrom(rawData.tree.sections),
         valuationPhraseEngine: valuationPhraseEngine?.withLabelsFrom(rawData.tree.sections),
+        level3Structure: level3Structure,
       ).build(rawData, config, surveyDuration: surveyDuration);
     }
 
@@ -174,6 +181,11 @@ class ReportBuilder {
       }
     }
 
+    // A Level 3 survey's sections follow the Level 3 structure; everything else is as built above.
+    final shaped = isInspection && rawData.survey.isLevel3 && level3Structure != null
+        ? level3Structure!.apply(sections)
+        : sections;
+
     final signatures = rawData.signatureRows
         .map((s) => ReportSignature(
               signerName: s.signerName,
@@ -201,7 +213,7 @@ class ReportBuilder {
         reportLevel: rawData.survey.reportLevel,
         reportTitle: rawData.survey.reportTitle,
       ),
-      sections: isInspection ? sections : _regroupValuationSections(sections, rawData.tree),
+      sections: isInspection ? shaped : _regroupValuationSections(sections, rawData.tree),
       signatures: config.includeSignatures ? signatures : [],
       photoFilePaths: config.includePhotos ? rawData.photoFilePaths : [],
       accommodationSchedule: isInspection

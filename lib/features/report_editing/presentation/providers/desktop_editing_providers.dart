@@ -52,7 +52,10 @@ final desktopEditingProvider = StateNotifierProvider.autoDispose.family<DesktopE
     api: ref.watch(reportEditingApiProvider),
     store: ref.watch(desktopEditStoreProvider),
     photos: ref.watch(photoSyncServiceProvider),
-    buildDocument: () => ref.read(exportServiceProvider).buildDocumentForEditing(args.surveyId, valuation: args.isValuation),
+    buildDocument: () async {
+      await ref.read(level3ReportStructureProvider.future); // the Level 3 section order, loaded before the builder is read
+      return ref.read(exportServiceProvider).buildDocumentForEditing(args.surveyId, valuation: args.isValuation);
+    },
     archive: ref.watch(reportArchiveClientProvider),
     archiveDir: archivesDirectory,
     heldBack: () async => (await _heldBackItems(ref, args.surveyId)).length,
