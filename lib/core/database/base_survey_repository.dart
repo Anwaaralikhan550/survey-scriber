@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:drift/drift.dart';
 
 import 'app_database.dart';
+import '../../shared/domain/entities/section_ai_enhancement.dart';
 import '../survey_tree/tree_sync.dart';
 import '../../features/property_inspection/domain/models/inspection_models.dart';
 import '../../features/property_inspection/domain/field_phrase_processor.dart';
@@ -368,7 +369,9 @@ abstract class BaseSurveyRepository {
   }) async {
     final now = DateTime.now();
 
-    final rows = answers.entries.map((entry) {
+    // The AI commentary of a screen is written only by [saveAiEnhancement]: a screen that was opened before the surveyor
+    // decided on it must not write its old copy back.
+    final rows = answers.entries.where((entry) => entry.key != kAiEnhancementKey).map((entry) {
       return InspectionV2AnswersCompanion.insert(
         id: '${surveyId}_$_idPrefix${screenId}_${entry.key}',
         surveyId: surveyId,
@@ -383,6 +386,41 @@ abstract class BaseSurveyRepository {
     await _db.batch((batch) {
       batch.insertAllOnConflictUpdate(_db.inspectionV2Answers, rows);
     });
+  }
+
+  /// The AI commentary kept for a screen, or null when it has none.
+  Future<SectionAiEnhancement?> getAiEnhancement(String surveyId, String screenId) async {
+    final row = await (_db.select(_db.inspectionV2Answers)
+          ..where((tbl) =>
+              tbl.surveyId.equals(surveyId) &
+              tbl.screenId.equals(screenId) &
+              tbl.fieldKey.equals(kAiEnhancementKey)))
+        .getSingleOrNull();
+    return SectionAiEnhancement.tryParse(row?.value);
+  }
+
+  /// Keeps [enhancement] as an answer row of the screen (the surveyor's own answers are not touched). True when the
+  /// screen had no commentary row before.
+  Future<bool> saveAiEnhancement(
+    String surveyId,
+    String screenId,
+    SectionAiEnhancement enhancement,
+  ) async {
+    final id = '${surveyId}_$_idPrefix${screenId}_$kAiEnhancementKey';
+    final existing = await (_db.select(_db.inspectionV2Answers)..where((tbl) => tbl.id.equals(id))).getSingleOrNull();
+    final now = DateTime.now();
+    await _db.into(_db.inspectionV2Answers).insertOnConflictUpdate(
+          InspectionV2AnswersCompanion.insert(
+            id: id,
+            surveyId: surveyId,
+            screenId: screenId,
+            fieldKey: kAiEnhancementKey,
+            value: Value(enhancement.toJsonString()),
+            createdAt: existing?.createdAt ?? now,
+            updatedAt: Value(now),
+          ),
+        );
+    return existing == null;
   }
 
   Future<void> setScreenCompleted({
