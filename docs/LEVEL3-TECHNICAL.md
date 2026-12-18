@@ -62,7 +62,27 @@ The principle of the specification was followed: Level 3 is an extension of the 
 
 No change to the phrase portal, to the phrase banks or to the inspection tree. The tree's `bundledVersion` is **not** bumped, so the client's edits to the live tree stay in force.
 
-## Release order (after the owner's go; none of it has been done)
+## Release status (18 December 2026)
+
+| Step | State |
+|---|---|
+| 1. Database backup | done: `ss-dec18-level3-before-20261218_150107.dump` on the server (81 MB) |
+| 2. Backend deploy and migration | **not done** (skipped on purpose) |
+| 3. Publish the `completeness_prompts` bank | **not done** (needs step 2 first: the live server refuses that bank type) |
+| 4. APK v28 | built and checked, not yet installed anywhere: `tool/phrase_audit/output/SurveyScriber-v28-arm64.apk`, SHA256 `da5d6d1bc8aa132e06d764e76936cc21444e623d4aecc0e1459052fb43e0c5fe` |
+| 5. Merge into `main` and push | done |
+| 6. One real Level 3 survey on a phone | **not done** (skipped on purpose) |
+
+### Known gaps while the backend is not deployed
+
+The live server still runs the 12 December backend (checked: `POST /ai/section-enhance` answers 404; the bank type `completeness_prompts` is refused with 400). With APK v28 on a phone:
+
+- **A booking made with the "Building" type creates a Level 2 survey on the server** (the old backend does not know `building_survey`), and editing such a booking is refused. Do not use the Building booking type until the backend is deployed. The Level 2 / Level 3 choice in the create form works, because the old backend already accepts `LEVEL_3`.
+- The AI commentary card says that commentary is not available (the endpoint is missing). The inspection is untouched.
+- The Inspection Reminders use the text bundled in the app; the app's request for newer reminders is refused by the old server and ignored.
+- Everything else is as in version 27: the report cover, headings, priority terms, grammar and Level 2 reports do not depend on the backend.
+
+## Release order (after the owner's go; steps 2, 3 and 6 are still open)
 1. Full database backup (as for every release).
 2. Backend: deploy the compiled files and apply the migration; check health and that Level 2 endpoints answer as before.
 3. Publish the `completeness_prompts` bank (the bundled seed) through the existing upload route.
