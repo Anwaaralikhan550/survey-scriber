@@ -95,8 +95,13 @@ void main() {
       expect(keys.length, AiFeature.values.length);
     });
 
-    test('has 9 features', () {
-      expect(AiFeature.values.length, 9);
+    test('has 10 features', () {
+      expect(AiFeature.values.length, 10);
+    });
+
+    test('the Level 3 commentary is one of them, and on by default', () {
+      expect(AiFeature.values, contains(AiFeature.level3Commentary));
+      expect(AiFeature.level3Commentary.key, 'ai_level3_commentary');
     });
   });
 }

@@ -5,9 +5,10 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/logger.dart';
 import '../../domain/entities/ai_response.dart';
 import '../../domain/repositories/ai_repository.dart';
+import '../../domain/section_enhance.dart';
 
 /// Remote datasource for AI API calls
-class AiRemoteDataSource {
+class AiRemoteDataSource implements SectionEnhanceApi {
   const AiRemoteDataSource(this._apiClient);
 
   final ApiClient _apiClient;
@@ -49,6 +50,23 @@ class AiRemoteDataSource {
 
     AppLogger.d(_tag, 'POST /ai/report [cid=$correlationId] => OK');
     return AiReportResponse.fromJson(response.data ?? {});
+  }
+
+  /// The Level 3 commentary of one screen. Uses the extended timeout, as the other generation calls do.
+  @override
+  Future<SectionEnhanceResponse> enhanceSection(SectionEnhanceRequest request) async {
+    final correlationId = _uuid.v4();
+    AppLogger.d(_tag, 'POST /ai/section-enhance [cid=$correlationId] '
+        'survey=${request.surveyId} screen=${request.screenId}');
+
+    final response = await _apiClient.post<Map<String, dynamic>>(
+      '$_basePath/section-enhance',
+      data: request.toJson(),
+      options: _aiOptions(correlationId),
+    );
+
+    AppLogger.d(_tag, 'POST /ai/section-enhance [cid=$correlationId] => OK');
+    return SectionEnhanceResponse.fromJson(response.data ?? {});
   }
 
   /// Generate recommendations

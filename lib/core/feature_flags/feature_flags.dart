@@ -34,7 +34,10 @@ enum AiFeature {
 
   /// AI professional narrative analysis (hybrid Layer 2 — Gemini-powered)
   aiProfessionalAnalysis(
-      'ai_professional_analysis', 'AI Professional Analysis');
+      'ai_professional_analysis', 'AI Professional Analysis'),
+
+  /// AI commentary for one screen of a Level 3 survey (surveyor reviews and approves)
+  level3Commentary('ai_level3_commentary', 'AI Level 3 Commentary');
 
   const AiFeature(this.key, this.displayName);
 

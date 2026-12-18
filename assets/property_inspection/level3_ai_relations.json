@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "Which parts of a survey the Level 3 AI commentary may look at together (client specification 5.5). Each entry names two or more screens or groups of the inspection tree (a group stands for every screen inside it); the commentary of a screen in one of them is given what was recorded in the others, so that it can point out a POSSIBLE relationship. It never concludes that one defect caused another. The list is the client's to extend; change this file, not the app.",
+  "relations": [
+    {
+      "about": "Defective rainwater goods, and dampness and deterioration of the external walls",
+      "between": ["group_rainwater_goods_14", "group_main_walls_16"]
+    },
+    {
+      "about": "Cracked external walls, and internal cracking or possible structural movement",
+      "between": ["group_main_walls_16", "group_walls_and_partitions_64"]
+    },
+    {
+      "about": "Nearby mature trees, ground conditions and possible foundation movement",
+      "between": [
+        "activity_other_repair_nearby_trees",
+        "activity_outside_property_main_wall_repairs_near_by_tress",
+        "group_main_walls_16",
+        "group_walls_and_partitions_64",
+        "group_floors_67"
+      ]
+    },
+    {
+      "about": "Defective roof coverings, water penetration and internal ceiling damage",
+      "between": ["group_roof_covering_10", "group_roof_structure_58", "group_ceilings_61"]
+    },
+    {
+      "about": "Damaged heating pipework, and dampness or deterioration of adjacent building elements",
+      "between": ["group_g4_heating_92", "group_walls_and_partitions_64", "group_ceilings_61", "group_floors_67"]
+    },
+    {
+      "about": "Basement dampness, external ground levels, drainage and waterproofing",
+      "between": ["group_basement_84", "group_cellar_83", "group_drainage_102", "group_main_walls_16"]
+    }
+  ]
+}

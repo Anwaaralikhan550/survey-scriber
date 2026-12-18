@@ -10,6 +10,8 @@ import '../providers/inspection_providers.dart';
 import '../widgets/inspection_breadcrumb_bar.dart';
 import '../widgets/inspection_fields.dart';
 import '../../../media/presentation/widgets/photo_grid.dart';
+import '../../../ai/presentation/providers/section_commentary_providers.dart';
+import '../../../ai/presentation/widgets/section_commentary_card.dart';
 
 String _stripLegacyPrefix(String value) {
   return value.replaceFirst(RegExp(r'^\s*[A-Za-z]\d+\s+'), '');
@@ -133,6 +135,9 @@ class _InspectionScreenPageState extends ConsumerState<InspectionScreenPage> {
     final showCompass = screenId == 'activity_property_facing';
     final isFloorPlanCapture =
         screenId == 'activity_capture_floor_site_plan_sketches';
+    // The AI commentary of a Level 3 survey sits at the end of the screen's fields.
+    final showCommentary = !isFloorPlanCapture &&
+        ref.watch(isLevel3SurveyProvider(surveyId)).valueOrNull == true;
     final floorPlanSectionId = 'inspection_v2_floor_plan_$surveyId';
     final screenSectionKey = state.screenMeta?.sectionKey;
     final breadcrumb = screenSectionKey == null
@@ -262,11 +267,21 @@ class _InspectionScreenPageState extends ConsumerState<InspectionScreenPage> {
                                 Text('No fields defined for this screen yet.'))
                         : ListView.separated(
                             padding: const EdgeInsets.all(16),
-                            itemCount:
-                                visibleFields.length + (showCompass ? 1 : 0),
+                            itemCount: visibleFields.length +
+                                (showCompass ? 1 : 0) +
+                                (showCommentary ? 1 : 0),
                             separatorBuilder: (_, __) =>
                                 const SizedBox(height: 12),
                             itemBuilder: (context, index) {
+                              if (showCommentary &&
+                                  index ==
+                                      visibleFields.length +
+                                          (showCompass ? 1 : 0)) {
+                                return SectionCommentaryCard(
+                                  surveyId: surveyId,
+                                  screenId: screenId,
+                                );
+                              }
                               if (showCompass && index == 0) {
                                 return FilledButton.tonalIcon(
                                   onPressed: () => context.push(
