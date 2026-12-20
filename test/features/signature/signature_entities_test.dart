@@ -464,7 +464,7 @@ void main() {
     });
 
     test('all has correct number of roles', () {
-      expect(SignerRoles.all.length, equals(7));
+      expect(SignerRoles.all.length, equals(8));
     });
   });
 

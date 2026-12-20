@@ -227,12 +227,15 @@ abstract class SignerRoles {
   static const String propertyOwner = 'Property Owner';
   static const String tenant = 'Tenant';
   static const String contractor = 'Contractor';
+  static const String other = 'Other';
 
+  /// Surveyor, Inspector and Other come first (client 15 Dec 2026: "Role Surveyor/Inspector/Other").
   static const List<String> all = [
     surveyor,
+    inspector,
+    other,
     client,
     witness,
-    inspector,
     propertyOwner,
     tenant,
     contractor,

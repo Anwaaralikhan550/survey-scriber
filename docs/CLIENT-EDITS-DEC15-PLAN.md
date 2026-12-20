@@ -94,7 +94,7 @@ Same rules as Phase A. The Inspection tree changes in B1 to B3, so `InspectionRe
 | B1 | Extractor fan, Kitchen and Bathroom: "No Fan Installed" option and sentence, Condensation noted / No condensation noted (client wording) | DONE |
 | B2 | Drainage "Inspection chamber not found" (before Not inspected), Soil and vent pipe "S/V not inspected", Walls and Partitions "No condensation found" | DONE |
 | B3 | Fireplaces: Blocked Fireplace, Removed CB, Boiler Flue back under the Fireplaces group | DONE |
-| B4 | Signature line "Unknown (Surveyor) - date - Role": default name from the profile, roles Surveyor / Inspector / Other | TODO |
+| B4 | Signature line "Unknown (Surveyor) - date - Role": default name from the profile, roles Surveyor / Inspector / Other | DONE |
 | B5 | Booking: override of double booking and of outside working hours | TODO |
 | B6 | Level 3: the three renamed headings on Level 2 as well, headings from the report tree (not the bundled Level 3 file) | TODO |
 | B7 | FBS guide as `completeness_prompts` content (bank data) | TODO |
@@ -106,6 +106,7 @@ Facts found (20 Dec):
 - B2: Drainage `activity_services_drainage` has `cb_dr_not_inspected` (sentence "Inspection chamber not inspected: ...") and `cb_dr_svp` with its location and type fields; Condensation `activity_in_side_property_wap_repair_condensation` has rooms and a priority dropdown only.
 - B3: in the 25 Oct tree the three screens sat directly under F5; since 20 Nov under the Repairs group (`group_repairs_71`). Tree only (parentId): bank keys follow the screen ids.
 - B4: the line is the signature block of the report (`report_data_service.dart:293` prints `Unknown` when the signer has no name); the role list today is Surveyor, Client, Witness, Inspector, Property Owner, Tenant, Contractor.
+- B4 done: the signature page starts with the logged-in user's name (profile) and role Surveyor; the role list is Surveyor, Inspector, Other, then Client, Witness, Property Owner, Tenant, Contractor (the others stay: the client wrote only the first three). Older signatures with no name still print `Unknown`.
 - B5: `scheduling.service.ts:640-690` throws 400 for working hours and for overlap; the database has a partial unique index on (surveyor, date, start time) for live bookings (migration 20260108000000 and 20261105090000).
 - B8: the open risers sentence already exists: screen "Open Threads" (`cb_open_threads`, "Open risers (no handrails)") sits beside "Rocking Handrails" under Woodwork, with the sentence the client pasted (bundled bank; her live bank has her later rewording "Open Risers: The staircase incorporates open risers..."). It is unclear what she asks us to add, so nothing is built; question for her.
 

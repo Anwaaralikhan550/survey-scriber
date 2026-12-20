@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_spacing.dart';
+import '../../../auth/presentation/providers/auth_notifier.dart';
 import '../../domain/entities/signature_item.dart';
 import '../providers/signature_provider.dart';
 import '../widgets/signature_pad.dart';
@@ -38,8 +39,10 @@ class _SignatureCapturePageState extends ConsumerState<SignatureCapturePage> {
   @override
   void initState() {
     super.initState();
-    _nameController.text = widget.initialSignerName ?? '';
-    _selectedRole = widget.initialSignerRole;
+    // Client 15 Dec 2026: the signer is the logged-in surveyor unless another name is given, so nobody types it every time.
+    final given = widget.initialSignerName?.trim() ?? '';
+    _nameController.text = given.isNotEmpty ? given : (ref.read(authNotifierProvider).user?.fullName.trim() ?? '');
+    _selectedRole = widget.initialSignerRole ?? SignerRoles.surveyor;
   }
 
   @override
