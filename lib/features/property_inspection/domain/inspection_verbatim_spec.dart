@@ -34,6 +34,7 @@ class VerbatimToken {
     this.fallback,
     this.joint,
     this.article = false,
+    this.before,
   });
 
   /// Placeholder in the bank sentence, e.g. `{CS_STACK_CONSTRUCTION}`.
@@ -97,6 +98,10 @@ class VerbatimToken {
 
   /// Put "a" or "an" in front of the typed words ("a games room", "an office annex").
   final bool article;
+
+  /// The words of the bank sentence that stand directly in front of the blank and belong to it (" in the "). With
+  /// `optional`, an empty blank takes them out too, so the sentence reads on without the clause.
+  final String? before;
 }
 
 /// One approved sentence and where its values come from.
@@ -8059,9 +8064,12 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         otherText: 'f7p_other_text',
         pdfOptions: ['staircase', 'floorboards', 'skirting', 'under stairs', 'cupboards'],
       ),
+      // Client 15 Dec 2026: "no sentence generated" - her sentence has no location clause, so a blank Location must not drop it.
       VerbatimToken(
         '{WB_LOCATION}',
         text: 'et_wb_location',
+        optional: true,
+        before: ' in the ',
       ),
     ],
     pdf:
@@ -14944,7 +14952,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
         if (textFor != null && !text.contains(token.token)) continue;
         final items = _verbatimTokenItems(screenId, token, answers, labelOverrides);
         if (items.isEmpty && (token.optional || optionalTokens.contains(token.token))) {
-          text = text.replaceAll(token.token, '');
+          text = text.replaceAll('${token.before ?? ''}${token.token}', '').replaceAll(token.token, '');
           continue;
         }
         if (items.isEmpty) {
@@ -15005,7 +15013,7 @@ extension _VerbatimSpec on InspectionPhraseEngine {
         final items = _verbatimTokenItems(screenId, token, answers, labelOverrides);
         if (items.isEmpty) {
           if (token.optional) {
-            out = out.replaceAll(token.token, '');
+            out = out.replaceAll('${token.before ?? ''}${token.token}', '').replaceAll(token.token, '');
             continue;
           }
           ok = false;
