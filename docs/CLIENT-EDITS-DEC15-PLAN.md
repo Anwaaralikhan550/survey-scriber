@@ -33,8 +33,8 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 | C3 | Create-survey form: Property Type "Other" text box (R4) | DONE |
 | C4 | Ticked-box words follow the portal labels (R1): Ceilings and Walls now, the rest per the client's answer | DONE |
 | C5 | Valuation: Notes, Removed chimney or pots, Main Walls thickness removed: DONE. Not inspected and Main Walls multiple entry: BLOCKED on the client's answer (R5) | DONE |
-| C6 | Gate, release notes (release itself waits for the owner's go) | TODO |
-| C7 | Questions for the client as a Word file | TODO |
+| C6 | Gate, release notes (release itself waits for the owner's go) | DONE |
+| C7 | Questions for the client as a Word file | DONE |
 
 ### C1: Wood boring without a Location
 Files: `lib/features/property_inspection/domain/inspection_verbatim_spec.dart` (`VerbatimToken`, rule `f7_wb` ~8027, engine `_verbatimPhrases` ~14940), a test under `test/features/property_inspection/domain/`.
@@ -71,11 +71,18 @@ Done when: per sub-step a test that fails before and passes after; old saved Val
 
 **C5 progress (20 Dec).** C5a Notes: `tool/valuation_tree/dec15_edits.py` adds one Notes box (`et_screen_notes`) to the 19 Property Inspection screens that had none (22 of 22 now have one); `ValuationPhraseEngine` prints it after the screen's sentences (the surveyor's own words, capital letter, full stop; a screen that holds others prints it once, last). C5d: the three fields of the Inspection "Removed pots" screen are on Chimney Stacks, held screen `activity_outside_property_chimney_removed_pots`, bank key `VB.activity_outside_property_chimney_removed_pots.E1L_REMOVED` with the client's first sentence only (no legal-adviser sentence: she did not write one). Valuation tree `bundledVersion` 13 -> 14 (before release: check the server for a published Valuation tree and republish it on base 14). Tests: `client_edits_2026_12_15_valuation_test.dart`, six older tests adapted (Notes is now the last field; Limitations has 12 fields; held-screen table has the new screen), all 557 valuation tests pass; real PDF looked at (`tmp/client-edits-2026-12-20/val_report/proof_notes_and_removed_pots.png`). C5b Not inspected: BLOCKED, the Valuation bank has no generic Not inspected sentence and the client gave none; question in C7. C5c: the Thickness box is removed from Main Walls (tree only: the description already drops an empty thickness; a survey with one typed still prints it). "Multiple entry" is BLOCKED: the form has no multi-select list and the sentences are built on one wall type; it is unclear whether she means several types on one entry or a second Main Walls entry, so it is a question in C7 and nothing is built.
 
-### C6: Gate and release notes
-Full gate (phrase_audit, property_inspection, property_valuation, report_export, tool, portal tests, backend untouched in Phase A); release notes in this file. Release (push, bank publish, APK v29) only on the owner's go, with a bank dump first.
+### C6: Gate and release notes (20 Dec 2026)
+Gate result (script `gate_c6.ps1`, Flutter `-j 1`, no backend part: backend untouched): core 376 pass; phrase_audit 7 pass (permutation audit: no new gaps); features 6,271 pass, 3 fail: the three Nearby Trees tests of `client_edits_2026_11_12_test.dart`, the same three that failed before this work; portal node tests 43 pass. The Valuation suite alone: 557 pass.
+What ships (app v29, from branch `dec15-edits`): C1 to C5 above. Nothing in the backend.
+Release order, each step only on the owner's go:
+1. Valuation tree on the server: look for a published Valuation tree (`v2_tree_versions`, type valuation_v2). The bundled version is now 14; a published tree on base 13 is ignored by app v29. If the client has live tree edits there, republish them on base 14 from the new bundled tree (merge, do not overwrite her edits).
+2. Valuation bank: one new key `VB.activity_outside_property_chimney_removed_pots.E1L_REMOVED` (text in `assets/property_valuation/phrase_texts.json`). Dump the live Valuation bank first, add only this key (unedited keys only; never overwrite the client's edits), publish.
+3. Inspection bank: no change needed (C1 and C4 work on the live text as it is).
+4. Push `dec15-edits`, merge to main, APK v29, one real phone test of: wood boring without a Location, a survey of more than 30 minutes (duration in the report), the create form "Other" box, Ceilings and Walls report words, a Valuation with Notes and Removed chimney or pots.
+Known edge: a phone with no cached live bank (first start, offline) uses the bundled Inspection bank, which is older than the client's live edits of 28 sentences; label words and bundled sentences can then read doubled for the Ceilings and Walls descriptions. Phones cache the live bank after the first synchronisation.
 
 ### C7: Questions for the client
-One Word file, short, from the "not clear" list of 20 Dec: Valuation "Add concrete to type" (which field), Internal alterations final wording, Garage (which of the two screens stays, where single/double goes), offline-open (which button), the unanswered lines of the Level 3 answers (Keep / "." / RICS review / sign-off), the three "Home Survey" sentences in a Level 3 report, cause wording of AI versus "no invented causes", the structured limitation record of the guide, the survey-duration rule of C2, the Valuation "Not inspected" wording, the legal-adviser sentence of C5d.
+One Word file (`docs/client-edits-dec15/SurveyScriber_Dec15_Done_and_Questions_20Dec2026.docx`, built by `tmp/docx-build/make_dec15_questions.js`, 7 pages: done list, 10 questions, Appendix of the 87 labels), short, from the "not clear" list of 20 Dec: Valuation "Add concrete to type" (which field), Internal alterations final wording, Garage (which of the two screens stays, where single/double goes), offline-open (which button), the unanswered lines of the Level 3 answers (Keep / "." / RICS review / sign-off), the three "Home Survey" sentences in a Level 3 report, cause wording of AI versus "no invented causes", the structured limitation record of the guide, the survey-duration rule of C2, the Valuation "Not inspected" wording, the legal-adviser sentence of C5d.
 
 ## Phase B (clear, waits for the owner's go; not started)
 

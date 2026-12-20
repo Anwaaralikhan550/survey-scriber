@@ -1,0 +1,524 @@
+[
+ {
+  "where": "Chimney > Chimney > Aerials and Satellite Dishes",
+  "printed": "Aerial",
+  "label": "an aerial",
+  "follows": false
+ },
+ {
+  "where": "Chimney > Chimney > Aerials and Satellite Dishes",
+  "printed": "Satellite dish",
+  "label": "a satellite dish",
+  "follows": false
+ },
+ {
+  "where": "Roof Covering > Repairs > Parapet Wall Repair",
+  "printed": "copping",
+  "label": "coping",
+  "follows": false
+ },
+ {
+  "where": "Roof Covering > Repairs > Parapet Wall Repair",
+  "printed": "copping",
+  "label": "coping",
+  "follows": false
+ },
+ {
+  "where": "Main Walls > Main Walls > About The Wall > Solid brick wall",
+  "printed": "rendered with painted",
+  "label": "painted",
+  "follows": false
+ },
+ {
+  "where": "Main Walls > Main Walls > About The Wall > Solid brick wall",
+  "printed": "installed with mock tudor",
+  "label": "installed with mock Tudor effect cladding",
+  "follows": false
+ },
+ {
+  "where": "Main Walls > Main Walls > Nearby Tree",
+  "printed": "cracking",
+  "label": "cracked walls",
+  "follows": false
+ },
+ {
+  "where": "Main Walls > Main Walls > Nearby Tree",
+  "printed": "distortion",
+  "label": "distorted walls",
+  "follows": false
+ },
+ {
+  "where": "Main Walls > Main Walls > Nearby Tree",
+  "printed": "heave",
+  "label": "floor distortion",
+  "follows": false
+ },
+ {
+  "where": "Windows > Windows > Windowsills",
+  "printed": "brick",
+  "label": "bricks",
+  "follows": false
+ },
+ {
+  "where": "Outside Doors > Outside doors > Defective operation",
+  "printed": "be distorted",
+  "label": "are distorted",
+  "follows": false
+ },
+ {
+  "where": "E9 Other Outside Property > Other Area > Communal Area",
+  "printed": "parking areas",
+  "label": "parking",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Roof Structure > Water Tank",
+  "printed": "galvanised metal",
+  "label": "galvanised steel",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Not Inspected",
+  "printed": "limited roof height",
+  "label": "of limited roof height",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Not Inspected",
+  "printed": "floor was boarded",
+  "label": "the floor was boarded",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Not Inspected",
+  "printed": "excessive storage",
+  "label": "of excessive storage",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Not Inspected",
+  "printed": "insulation",
+  "label": "the floor was not safe to walk on",
+  "follows": false
+ },
+ {
+  "where": "F1 Roof Structure > Not Inspected",
+  "printed": "underlining",
+  "label": "of concealed timbers",
+  "follows": false
+ },
+ {
+  "where": "F2 Ceilings > Ceilings > About Ceilings",
+  "printed": "plaster",
+  "label": "plasterboard",
+  "follows": true
+ },
+ {
+  "where": "F2 Ceilings > Ceilings > About Ceilings",
+  "printed": "plasterboard",
+  "label": "lath and plaster",
+  "follows": true
+ },
+ {
+  "where": "F2 Ceilings > Ceilings > About Ceilings",
+  "printed": "lath and plaster",
+  "label": "concrete",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "timber stud partitions",
+  "label": "stud partition",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "paint",
+  "label": "painted",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "plaster",
+  "label": "rendered",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "wallpaper",
+  "label": "wallpapered",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "tiling",
+  "label": "tiled",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "timber panelling",
+  "label": "timber panelled",
+  "follows": true
+ },
+ {
+  "where": "F3 Walls and Partitions > Walls and Partitions > Walls",
+  "printed": "textured coating",
+  "label": "texture/artex coated",
+  "follows": true
+ },
+ {
+  "where": "F4 Floors > Floors > Timber Decay",
+  "printed": "floor timbers",
+  "label": "to floor timbers",
+  "follows": false
+ },
+ {
+  "where": "F4 Floors > Floors > Timber Decay",
+  "printed": "staircase timbers",
+  "label": "to staircase timbers",
+  "follows": false
+ },
+ {
+  "where": "F4 Floors > Floors > Timber Decay",
+  "printed": "bathroom floor",
+  "label": "in the bathroom floor",
+  "follows": false
+ },
+ {
+  "where": "F4 Floors > Floors > Timber Decay",
+  "printed": "kitchen floor",
+  "label": "in the kitchen floor",
+  "follows": false
+ },
+ {
+  "where": "F4 Floors > Floors > Timber Decay",
+  "printed": "basement floor joists",
+  "label": "in exposed joists in the basement",
+  "follows": false
+ },
+ {
+  "where": "F6 Built In Fittings > Built In Fittings > Built In Fittings",
+  "printed": "laminate particle board",
+  "label": "laminated timber",
+  "follows": false
+ },
+ {
+  "where": "F6 Built In Fittings > Built In Fittings > Built In Fittings",
+  "printed": "compressed composite",
+  "label": "composite",
+  "follows": false
+ },
+ {
+  "where": "F8 Bathroom Fittings > Bathroom Fittings > Bathroom Fittings",
+  "printed": "WCs",
+  "label": "WC",
+  "follows": false
+ },
+ {
+  "where": "F9 Other > Other > Communal Area",
+  "printed": "staircases",
+  "label": "staircase",
+  "follows": false
+ },
+ {
+  "where": "F9 Other > Other > Basement > Damp",
+  "printed": "lower walls",
+  "label": "the lower walls",
+  "follows": false
+ },
+ {
+  "where": "F9 Other > Other > Basement > Damp",
+  "printed": "upper walls",
+  "label": "the upper walls",
+  "follows": false
+ },
+ {
+  "where": "F9 Other > Other > Basement > Damp",
+  "printed": "exposed floor joists",
+  "label": "the exposed floor joists",
+  "follows": false
+ },
+ {
+  "where": "G6 Drainage > Drainage > Drainage",
+  "printed": "recent blockage",
+  "label": "a recent blockage",
+  "follows": false
+ },
+ {
+  "where": "G7 Common Services > Common Services > Common Services",
+  "printed": "parking areas",
+  "label": "parking",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "an attached",
+  "label": "a semi-detached garage",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "a detached",
+  "label": "a detached garage",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "an integral",
+  "label": "an integral garage",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "garage",
+  "label": "a garage",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "undercroft",
+  "label": "an undercroft",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "single skin brick",
+  "label": "single skin brick walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "cavity brick",
+  "label": "cavity brick walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "block",
+  "label": "block walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "prefabricated concrete",
+  "label": "prefabricated concrete walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "timber frame",
+  "label": "timber frame walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "steel frame",
+  "label": "steel frame walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "felt sheets",
+  "label": "felt sheet",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "stone",
+  "label": "paving stones",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "manually",
+  "label": "a manually operated door",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "electrically operated up-and-over",
+  "label": "an electrically operated up-and-over door",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "roller shutter",
+  "label": "a roller shutter door",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "side-hinged door",
+  "label": "a side-hinged door",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Garage > Garage",
+  "printed": "rear or side door",
+  "label": "a rear or side door",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "cracked walls",
+  "label": "cracked wall(s)",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "a cracked floor",
+  "label": "cracked floor",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "damaged door(s)",
+  "label": "a damaged door(s)",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "a badly leaking roof",
+  "label": "leaking roof",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "badly cracked or unstable walls",
+  "label": "cracked or unstable walls",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "beetle infestation",
+  "label": "beetle infested element",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "a badly cracked floor",
+  "label": "cracked floor",
+  "follows": false
+ },
+ {
+  "where": "H1 Garage > Repairs > Garage Defects",
+  "printed": "door(s) in disrepair",
+  "label": "damaged door(s)",
+  "follows": false
+ },
+ {
+  "where": "H2 Other > Other > Shared Access",
+  "printed": "shared driveway",
+  "label": "driveway",
+  "follows": false
+ },
+ {
+  "where": "H2 Other > Other > Shared Access",
+  "printed": "shared garden",
+  "label": "garden",
+  "follows": false
+ },
+ {
+  "where": "H2 Other > Other > Shared Access",
+  "printed": "communal parking",
+  "label": "parking",
+  "follows": false
+ },
+ {
+  "where": "H2 Other > Other > Shared Access",
+  "printed": "communal gardens",
+  "label": "bicycle rack or storage",
+  "follows": false
+ },
+ {
+  "where": "H2 Other > Other > Shared Access",
+  "printed": "shared pathways",
+  "label": "pathways",
+  "follows": false
+ },
+ {
+  "where": "H3 Other Area > Other Area > Flooding",
+  "printed": "river",
+  "label": "a river",
+  "follows": false
+ },
+ {
+  "where": "H3 Other Area > Other Area > Flooding",
+  "printed": "canal",
+  "label": "a canal",
+  "follows": false
+ },
+ {
+  "where": "H3 Other Area > Other Area > Flooding",
+  "printed": "reservoir",
+  "label": "a reservoir",
+  "follows": false
+ },
+ {
+  "where": "Property Type",
+  "printed": "semi-detached",
+  "label": "semi-detached house",
+  "follows": false
+ },
+ {
+  "where": "Property Type",
+  "printed": "end-of-terrace",
+  "label": "end-of-terrace house",
+  "follows": false
+ },
+ {
+  "where": "Property Type",
+  "printed": "mid-terrace",
+  "label": "mid-terrace house",
+  "follows": false
+ },
+ {
+  "where": "Construction > Internal Wall",
+  "printed": "timber stud partitions",
+  "label": "stud partition",
+  "follows": false
+ },
+ {
+  "where": "Construction > Window",
+  "printed": "single",
+  "label": "single glazing",
+  "follows": false
+ },
+ {
+  "where": "Construction > Window",
+  "printed": "double",
+  "label": "double glazing",
+  "follows": false
+ },
+ {
+  "where": "Limitations",
+  "printed": "limited roof height; the floor was not safe to walk on",
+  "label": "of limited roof height",
+  "follows": false
+ },
+ {
+  "where": "Limitations",
+  "printed": "floor was boarded",
+  "label": "the floor was boarded",
+  "follows": false
+ },
+ {
+  "where": "Limitations",
+  "printed": "excessive storage",
+  "label": "of excessive storage",
+  "follows": false
+ },
+ {
+  "where": "Limitations",
+  "printed": "insulation",
+  "label": "the floor was not safe to walk on",
+  "follows": false
+ },
+ {
+  "where": "Limitations",
+  "printed": "underlining",
+  "label": "of concealed timbers",
+  "follows": false
+ }
+]
