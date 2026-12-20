@@ -74,7 +74,7 @@ void main() {
     });
     final titles = {for (final s in doc.sections) s.key: s.title};
     expect(titles['E'], 'Outside Property');
-    expect(titles['H'], 'H Grounds');
+    expect(titles['H'], 'External grounds and structures');
   });
 
   test('Ground items come straight after Construction', () {

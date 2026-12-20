@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "note": "Level 3 Building Survey report: order and headings of the inspection tree's sections. Only the sections listed here are moved or renamed; any section not listed follows, in the tree's own order. Headings G, H and I use the words of the client's Level 3 specification (4.3) and are to be confirmed. Change this file, not the app.",
+  "note": "Level 3 Building Survey report: order of the inspection tree's sections. A section not listed follows, in the tree's own order. Headings are the tree's own: since 20 Dec 2026 (client, 15 Dec) the three headings of the Level 3 specification (Services and installations, External grounds and structures, Legal and documentary enquiries) are titles of the tree, for Level 2 and Level 3 alike, and are changed in the report tree (web admin), not here.",
   "sections": [
     { "key": "A" },
     { "key": "D" },
     { "key": "E" },
-    { "key": "H", "title": "External grounds and structures" },
+    { "key": "H" },
     { "key": "F" },
-    { "key": "G", "title": "Services and installations" },
+    { "key": "G" },
     { "key": "R" },
-    { "key": "I", "title": "Legal and documentary enquiries" },
+    { "key": "I" },
     { "key": "J" },
     { "key": "K" },
     { "key": "O" }

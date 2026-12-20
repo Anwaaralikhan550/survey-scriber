@@ -100,8 +100,10 @@ void main() {
       expect(structure.sections.map((s) => s.key).toSet(), treeKeys.toSet());
     });
 
-    test('headings used are the words of the client specification (to be confirmed)', () {
-      final titles = {for (final s in structure.sections) s.key: s.title};
+    test("the structure file only orders: the headings are the report tree's own (client 15 Dec 2026)", () {
+      expect(structure.sections.every((s) => s.title == null), isTrue);
+      final tree = jsonDecode(File('assets/property_inspection/inspection_tree.json').readAsStringSync()) as Map<String, dynamic>;
+      final titles = {for (final s in tree['sections'] as List) (s as Map<String, dynamic>)['key']: s['title']};
       expect(titles['G'], 'Services and installations');
       expect(titles['H'], 'External grounds and structures');
       expect(titles['I'], 'Legal and documentary enquiries');
@@ -129,10 +131,10 @@ void main() {
       def('A', 'About Inspection'),
       def('D', 'About Property'),
       def('E', 'Outside Property'),
-      def('H', 'H Grounds'),
+      def('H', 'External grounds and structures'),
       def('F', 'F Inside Property'),
-      def('G', 'G Services'),
-      def('I', 'I Issues'),
+      def('G', 'Services and installations'),
+      def('I', 'Legal and documentary enquiries'),
       def('J', 'J Risks'),
     ]);
     final answers = {
@@ -172,6 +174,8 @@ void main() {
       final level2 = build(SurveyLevel.level2, ReportBuilder(level3Structure: structure));
       final level3 = build(SurveyLevel.level3, ReportBuilder(level3Structure: structure));
       final titles = {for (final s in level3.sections) s.key: s.title};
+      // the same three headings at Level 2 (client 15 Dec 2026): they are the tree's titles
+      expect({for (final s in level2.sections) s.key: s.title}['G'], 'Services and installations');
       expect(titles['G'], 'Services and installations');
       expect(titles['H'], 'External grounds and structures');
       expect(titles['I'], 'Legal and documentary enquiries');
