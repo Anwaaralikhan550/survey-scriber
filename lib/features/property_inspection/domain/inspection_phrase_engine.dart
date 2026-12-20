@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../../core/utils/number_to_words.dart';
+import 'field_words.dart';
 import 'grammar_resolver.dart';
 import 'models/inspection_models.dart';
 import 'number_agreement.dart';
@@ -15,6 +16,7 @@ class InspectionPhraseEngine {
   const InspectionPhraseEngine(
     this._phraseTexts, {
     this.optionLabels = OptionLabels.empty,
+    this.fieldWords = FieldWords.empty,
   });
 
   final Map<String, String> _phraseTexts;
@@ -22,9 +24,16 @@ class InspectionPhraseEngine {
   /// Dropdown words chosen in the admin; rules still match the stored value.
   final OptionLabels optionLabels;
 
+  /// Tick box labels typed in the admin: printed where they say something else than the rule's word.
+  final FieldWords fieldWords;
+
   /// This engine with the admin's dropdown words for [sections].
   InspectionPhraseEngine withLabelsFrom(Iterable<InspectionSectionDefinition> sections) =>
-      InspectionPhraseEngine(_phraseTexts, optionLabels: OptionLabels.fromSections(sections));
+      InspectionPhraseEngine(
+        _phraseTexts,
+        optionLabels: OptionLabels.fromSections(sections),
+        fieldWords: FieldWords.fromSections(sections),
+      );
 
   /// Read-only view of the approved phrase bank backing this engine.
   /// Consumed by the report layer to derive paragraph composition from the

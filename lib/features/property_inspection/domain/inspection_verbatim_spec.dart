@@ -35,6 +35,7 @@ class VerbatimToken {
     this.joint,
     this.article = false,
     this.before,
+    this.followLabel = false,
   });
 
   /// Placeholder in the bank sentence, e.g. `{CS_STACK_CONSTRUCTION}`.
@@ -102,6 +103,12 @@ class VerbatimToken {
   /// The words of the bank sentence that stand directly in front of the blank and belong to it (" in the "). With
   /// `optional`, an empty blank takes them out too, so the sentence reads on without the clause.
   final String? before;
+
+  /// The words typed as the label of each tick in the admin are printed, not the rule's own words (see [FieldWords]). Set
+  /// where the client's label and her bank sentence were written together: Ceilings and Walls (15 Dec 2026). Not set
+  /// where the label is the text of the form ("double glazing") and the sentence is built on the rule's word ("double
+  /// glazed units").
+  final bool followLabel;
 }
 
 /// One approved sentence and where its values come from.
@@ -6159,6 +6166,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     [
       VerbatimToken(
         '{CEILING_MATERIALS}',
+        followLabel: true,
         options: {
           'f2m_plaster': 'plaster',
           'f2m_plasterboard': 'plasterboard',
@@ -6500,6 +6508,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     [
       VerbatimToken(
         '{WALL_CONSTRUCTION}',
+        followLabel: true,
         options: {
           'f3m_solid_masonry': 'solid masonry',
           'f3m_timber_stud_partitions': 'timber stud partitions',
@@ -6512,6 +6521,7 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       ),
       VerbatimToken(
         '{WALL_FINISH}',
+        followLabel: true,
         options: {
           'f3f_paint': 'paint',
           'f3f_plaster': 'plaster',
@@ -15125,6 +15135,12 @@ extension _VerbatimSpec on InspectionPhraseEngine {
       return [token.article ? '${'aeiouAEIOU'.contains(w[0]) ? 'an' : 'a'} $w' : w];
     }
     final labels = <String, String>{...token.legacy, ...token.options};
+    if (token.followLabel) {
+      for (final id in token.options.keys) {
+        final typed = fieldWords.instead(screenId, id, token.options[id]!);
+        if (typed != null) labels[id] = typed;
+      }
+    }
     labelOverrides.forEach((id, words) {
       if (labels.containsKey(id)) labels[id] = words;
     });

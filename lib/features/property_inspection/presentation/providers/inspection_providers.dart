@@ -22,6 +22,7 @@ import '../../../surveys/presentation/providers/survey_lifecycle.dart';
 import '../../domain/field_phrase_processor.dart';
 import '../../domain/models/inspection_models.dart';
 import '../../domain/inspection_phrase_engine.dart';
+import '../../domain/field_words.dart';
 import '../../domain/option_labels.dart';
 import '../../../surveys/presentation/providers/survey_detail_provider.dart';
 
@@ -131,6 +132,9 @@ final inspectionPhraseEngineProvider = Provider<InspectionPhraseEngine?>((ref) {
       optionLabels: sections == null
           ? OptionLabels.empty
           : OptionLabels.fromSections(sections),
+      fieldWords: sections == null
+          ? FieldWords.empty
+          : FieldWords.fromSections(sections),
     ),
     orElse: () => null,
   );

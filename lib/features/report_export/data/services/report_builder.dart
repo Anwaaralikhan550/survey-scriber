@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../property_inspection/domain/field_phrase_processor.dart';
+import '../../../property_inspection/domain/field_words.dart';
 import '../../../property_inspection/domain/inspection_phrase_engine.dart';
 import '../../../property_inspection/domain/models/inspection_models.dart';
 import '../../../property_inspection/presentation/widgets/inspection_fields.dart'
@@ -141,6 +142,8 @@ class ReportBuilder {
       (inspectionPhraseEngine?.optionLabels.isEmpty ?? false) ||
       (valuationPhraseEngine?.optionLabels.isEmpty ?? false);
 
+  bool get _inspectionLacksFieldWords => inspectionPhraseEngine?.fieldWords.isEmpty ?? false;
+
   ReportDocument build(
     V2RawReportData rawData,
     ExportConfig config, {
@@ -148,7 +151,9 @@ class ReportBuilder {
   }) {
     // The dropdown words chosen in the admin, from this survey's tree.
     final labels = OptionLabels.fromSections(rawData.tree.sections);
-    if (!labels.isEmpty && _enginesLackLabels) {
+    // The words typed as the label of a tick box (Garage, Ceilings, Walls: 15 Dec 2026) come from the same tree.
+    final fieldWords = FieldWords.fromSections(rawData.tree.sections);
+    if ((!labels.isEmpty && _enginesLackLabels) || (!fieldWords.isEmpty && _inspectionLacksFieldWords)) {
       return ReportBuilder(
         inspectionPhraseEngine: inspectionPhraseEngine?.withLabelsFrom(rawData.tree.sections),
         valuationPhraseEngine: valuationPhraseEngine?.withLabelsFrom(rawData.tree.sections),
