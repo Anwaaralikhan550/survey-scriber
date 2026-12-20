@@ -30,7 +30,7 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 | C0 | Plan file, branch, memory entry | DONE |
 | C1 | Wood boring sentence prints without a Location (R2) | DONE |
 | C2 | Survey duration counted and saved correctly (R3) | DONE |
-| C3 | Create-survey form: Property Type "Other" text box (R4) | TODO |
+| C3 | Create-survey form: Property Type "Other" text box (R4) | DONE |
 | C4 | Ticked-box words follow the portal labels (R1) | TODO |
 | C5 | Valuation: Notes, Not inspected, Main Walls multiple entry, Removed chimney or pots (R5) | TODO |
 | C6 | Gate, release notes (release itself waits for the owner's go) | TODO |

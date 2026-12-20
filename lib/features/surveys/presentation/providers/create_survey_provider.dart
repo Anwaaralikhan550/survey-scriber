@@ -28,6 +28,7 @@ class CreateSurveyState {
     this.clientName = '',
     this.clientPhone = '',
     this.propertyType = '',
+    this.propertyTypeOther = '',
     this.yearBuilt = '',
     this.addressLine = '',
     this.city = '',
@@ -49,6 +50,9 @@ class CreateSurveyState {
   final String clientName;
   final String clientPhone;
   final String propertyType;
+
+  /// The words typed under property type "Other".
+  final String propertyTypeOther;
   final String yearBuilt;
   final String addressLine;
   final String city;
@@ -58,6 +62,14 @@ class CreateSurveyState {
   final String? inspectionTime;
   final String? createdSurveyId;
   final String? errorMessage;
+
+  /// The property type as it reads: under "Other" the words typed there (the word "Other" when nothing is typed).
+  String get propertyTypeText {
+    if (propertyType != 'Other') return propertyType;
+    final typed = propertyTypeOther.trim();
+    if (typed.isEmpty) return 'Other';
+    return typed.length > 50 ? typed.substring(0, 50) : typed;
+  }
 
   bool get canProceedToBasicInfo => surveyType != null;
   bool get canCreate =>
@@ -72,6 +84,7 @@ class CreateSurveyState {
     String? clientName,
     String? clientPhone,
     String? propertyType,
+    String? propertyTypeOther,
     String? yearBuilt,
     String? addressLine,
     String? city,
@@ -91,6 +104,7 @@ class CreateSurveyState {
         clientName: clientName ?? this.clientName,
         clientPhone: clientPhone ?? this.clientPhone,
         propertyType: propertyType ?? this.propertyType,
+        propertyTypeOther: propertyTypeOther ?? this.propertyTypeOther,
         yearBuilt: yearBuilt ?? this.yearBuilt,
         addressLine: addressLine ?? this.addressLine,
         city: city ?? this.city,
@@ -145,6 +159,10 @@ class CreateSurveyNotifier extends StateNotifier<CreateSurveyState> {
 
   void setPropertyType(String value) {
     state = state.copyWith(propertyType: value);
+  }
+
+  void setPropertyTypeOther(String value) {
+    state = state.copyWith(propertyTypeOther: value);
   }
 
   void setYearBuilt(String value) {

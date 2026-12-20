@@ -278,6 +278,7 @@ class _BasicInfoViewState extends ConsumerState<_BasicInfoView> {
   final _clientNameController = TextEditingController();
   final _clientPhoneController = TextEditingController();
   final _yearBuiltController = TextEditingController();
+  final _propertyTypeOtherController = TextEditingController();
   final _addressLineController = TextEditingController();
   final _cityController = TextEditingController();
   final _postcodeController = TextEditingController();
@@ -293,6 +294,7 @@ class _BasicInfoViewState extends ConsumerState<_BasicInfoView> {
     _clientNameController.text = state.clientName;
     _clientPhoneController.text = state.clientPhone;
     _yearBuiltController.text = state.yearBuilt;
+    _propertyTypeOtherController.text = state.propertyTypeOther;
     _addressLineController.text = state.addressLine;
     _cityController.text = state.city;
     _postcodeController.text = state.postcode;
@@ -306,6 +308,7 @@ class _BasicInfoViewState extends ConsumerState<_BasicInfoView> {
     _clientNameController.dispose();
     _clientPhoneController.dispose();
     _yearBuiltController.dispose();
+    _propertyTypeOtherController.dispose();
     _addressLineController.dispose();
     _cityController.dispose();
     _postcodeController.dispose();
@@ -500,6 +503,20 @@ class _BasicInfoViewState extends ConsumerState<_BasicInfoView> {
                       ),
                     ],
                   ),
+                  if (state.propertyType == 'Other') ...[
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _propertyTypeOtherController,
+                      decoration: InputDecoration(
+                        labelText: 'Other property type',
+                        prefixIcon: const Icon(Icons.edit_outlined),
+                        border: OutlineInputBorder(borderRadius: borderRadius),
+                      ),
+                      textCapitalization: TextCapitalization.sentences,
+                      textInputAction: TextInputAction.next,
+                      onChanged: notifier.setPropertyTypeOther,
+                    ),
+                  ],
                   const SizedBox(height: 16),
 
                   // --- Property Address (full) ---
