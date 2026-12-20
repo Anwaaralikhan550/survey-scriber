@@ -6663,6 +6663,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         'Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge, bedrooms, bathrooms, kitchens, other.',
   ),
   VerbatimRule(
+    'f3_cond_none',
+    'activity_in_side_property_wap_repair_condensation',
+    '{F_WALLS_AND_PARTITIONS}',
+    '{F3_NO_CONDENSATION}',
+    [
+    ],
+    whenField: 'cb_f3c_no_condensation',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
     'f3_nodamp',
     'activity_in_side_property_wap_dampness',
     '{F_WALLS_AND_PARTITIONS}',
@@ -7772,13 +7782,46 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
       VerbatimToken(
         '{EXTRACTOR_STATE}',
         dropdown: 'actv_extractor',
-        dropdownOptions: ['Operating', 'Not operating'],
+        // "No Fan Installed" (client 15 Dec 2026) has its own sentence; this one is switched off for it (unlessField below).
+        dropdownOptions: ['Operating', 'Not operating', 'No Fan Installed'],
         lower: true,
-        pdfOptions: ['operating', 'not operating'],
+        pdfOptions: ['operating', 'not operating', 'no fan installed'],
       ),
     ],
     pdf:
         'Extractor Fan: The kitchen extractor fan was operating, not operating at the time of inspection.',
+    unlessField: 'actv_extractor',
+    unlessValue: 'No Fan Installed',
+  ),
+  VerbatimRule(
+    'f6_extractor_none',
+    'activity_in_side_property_built_in_fittings',
+    '{F_BUILT_IN_FITTINGS}',
+    '{F6_NO_EXTRACTOR_FAN}',
+    [
+    ],
+    whenField: 'actv_extractor',
+    whenValue: 'No Fan Installed',
+  ),
+  VerbatimRule(
+    'f6_cond_none',
+    'activity_in_side_property_built_in_fittings',
+    '{F_BUILT_IN_FITTINGS}',
+    '{F6_CONDENSATION_NONE}',
+    [
+    ],
+    whenField: 'actv_kitchen_condensation',
+    whenValue: 'No condensation noted',
+  ),
+  VerbatimRule(
+    'f6_cond_yes',
+    'activity_in_side_property_built_in_fittings',
+    '{F_BUILT_IN_FITTINGS}',
+    '{F6_CONDENSATION_NOTED}',
+    [
+    ],
+    whenField: 'actv_kitchen_condensation',
+    whenValue: 'Condensation noted',
   ),
   VerbatimRule(
     'f6_general',
@@ -8260,6 +8303,36 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
         'Fan not working: The extractor fan(s) installed in the family bathroom(s), shower room(s), ensuite shower room(s), ensuite bathroom(s), separate toilet(s), utility room were not working at the time of inspection.',
     whenField: 'actv_status',
     whenValue: 'Fan not working',
+  ),
+  VerbatimRule(
+    'f8_fan_none',
+    'activity_in_side_property_bathroom_fittings_extractor_fan',
+    '{F_BATHROOM_FITTINGS}',
+    '{F8_FAN_NONE}',
+    [
+    ],
+    whenField: 'actv_status',
+    whenValue: 'No Fan Installed',
+  ),
+  VerbatimRule(
+    'f8_cond_none',
+    'activity_in_side_property_bathroom_fittings_extractor_fan',
+    '{F_BATHROOM_FITTINGS}',
+    '{F8_CONDENSATION_NONE}',
+    [
+    ],
+    whenField: 'actv_fan_condensation',
+    whenValue: 'No condensation noted',
+  ),
+  VerbatimRule(
+    'f8_cond_yes',
+    'activity_in_side_property_bathroom_fittings_extractor_fan',
+    '{F_BATHROOM_FITTINGS}',
+    '{F8_CONDENSATION_NOTED}',
+    [
+    ],
+    whenField: 'actv_fan_condensation',
+    whenValue: 'Condensation noted',
   ),
   VerbatimRule(
     'f8_defects',
@@ -9709,6 +9782,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     whenValue: 'true',
   ),
   VerbatimRule(
+    'g6_chamber_not_found',
+    'activity_services_drainage',
+    '{G_DRAINAGE}',
+    '{G6_CHAMBER_NOT_FOUND}',
+    [
+    ],
+    whenField: 'cb_dr_chamber_not_found',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
     'g6_not_inspected',
     'activity_services_drainage',
     '{G_DRAINAGE}',
@@ -9726,6 +9809,16 @@ const List<VerbatimRule> kVerbatimRules = <VerbatimRule>[
     [
     ],
     whenField: 'cb_shared',
+    whenValue: 'true',
+  ),
+  VerbatimRule(
+    'g6_svp_not_inspected',
+    'activity_services_drainage',
+    '{G_DRAINAGE}',
+    '{G6_SVP_NOT_INSPECTED}',
+    [
+    ],
+    whenField: 'cb_dr_svp_not_inspected',
     whenValue: 'true',
   ),
   VerbatimRule(

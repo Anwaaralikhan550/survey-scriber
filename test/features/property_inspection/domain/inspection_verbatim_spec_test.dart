@@ -232,6 +232,8 @@ void main() {
             for (final v in t.dropdownOptions) {
               // Other prints what was typed (client_edits_2026_11_12_test.dart covers it).
               if (v == 'Other' && !t.pdfOptions.contains('other')) continue;
+              // The option the rule is switched off for has a sentence of its own (client_edits_2026_12_15_test.dart).
+              if (rule.unlessField == t.dropdown && rule.unlessValue == v) continue;
               final a = base()..[t.dropdown!] = v;
               final out = run(a);
               expect(

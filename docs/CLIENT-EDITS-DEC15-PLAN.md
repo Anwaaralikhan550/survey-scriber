@@ -91,9 +91,9 @@ Same rules as Phase A. The Inspection tree changes in B1 to B3, so `InspectionRe
 | Step | What | Status |
 |---|---|---|
 | B0 | Phase B steps in this file, facts below | DONE |
-| B1 | Extractor fan, Kitchen and Bathroom: "No Fan Installed" option and sentence, Condensation noted / No condensation noted (client wording) | TODO |
-| B2 | Drainage "Inspection chamber not found" (before Not inspected), Soil and vent pipe "S/V not inspected", Walls and Partitions "No condensation found" | TODO |
-| B3 | Fireplaces: Blocked Fireplace, Removed CB, Boiler Flue back under the Fireplaces group | TODO |
+| B1 | Extractor fan, Kitchen and Bathroom: "No Fan Installed" option and sentence, Condensation noted / No condensation noted (client wording) | DONE |
+| B2 | Drainage "Inspection chamber not found" (before Not inspected), Soil and vent pipe "S/V not inspected", Walls and Partitions "No condensation found" | DONE |
+| B3 | Fireplaces: Blocked Fireplace, Removed CB, Boiler Flue back under the Fireplaces group | DONE |
 | B4 | Signature line "Unknown (Surveyor) - date - Role": default name from the profile, roles Surveyor / Inspector / Other | TODO |
 | B5 | Booking: override of double booking and of outside working hours | TODO |
 | B6 | Level 3: the three renamed headings on Level 2 as well, headings from the report tree (not the bundled Level 3 file) | TODO |

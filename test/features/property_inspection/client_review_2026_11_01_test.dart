@@ -61,12 +61,13 @@ void main() {
           'activity_outside_property_other_main_screen');
     });
 
-    test('Fireplaces (one word) with repairs under Repairs', () {
+    test('Fireplaces (one word); Blocked Fireplace, Removed CB and Boiler Flue are back under Fireplaces (client 15 Dec 2026), the other repairs stay under Repairs', () {
       expect(byId['group_fire_places_70']!['title'], 'Fireplaces');
       expect(landing('group_f5_fireplaces_and_chimneys_69'), ['Fireplaces', 'Repairs']);
       expect(header('group_fire_places_70')['id'],
           'activity_inside_property_fireplaces_main_screen');
-      expect(landing('group_repairs_71'), containsAll(['Blocked Fireplace', 'Removed CB', 'Boiler Flue']));
+      expect(landing('group_fire_places_70'), containsAll(['Blocked Fireplace', 'Removed CB', 'Boiler Flue']));
+      expect(landing('group_repairs_71'), isNot(anyOf(contains('Blocked Fireplace'), contains('Removed CB'), contains('Boiler Flue'))));
       expect(nodes.where((n) => n['title'] == 'Fire Places'), isEmpty);
     });
 

@@ -7390,6 +7390,31 @@
         "{DRAIN_SVP_VISIBLE_IN}"
       ]
     },
+    "VB.activity_in_side_property_built_in_fittings.F6_EXTRACTOR_NONE": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_COND_NONE": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_in_side_property_built_in_fittings.F6_COND_YES": {
+      "screenId": "activity_in_side_property_built_in_fittings",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_CHAMBER_NOT_FOUND": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": []
+    },
+    "VB.activity_services_drainage.G6_SVP_NOT_INSPECTED": {
+      "screenId": "activity_services_drainage",
+      "text": "",
+      "allowedTokens": []
+    },
     "VB.activity_outside_property_stacks.E1L_NUMBER": {
       "screenId": "activity_outside_property_stacks",
       "text": "Number: The property has {CS_NUMBER} stacks(s).",
