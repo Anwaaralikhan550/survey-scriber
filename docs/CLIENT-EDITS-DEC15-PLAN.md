@@ -81,6 +81,17 @@ Release order, each step only on the owner's go:
 4. Push `dec15-edits`, merge to main, APK v29, one real phone test of: wood boring without a Location, a survey of more than 30 minutes (duration in the report), the create form "Other" box, Ceilings and Walls report words, a Valuation with Notes and Removed chimney or pots.
 Known edge: a phone with no cached live bank (first start, offline) uses the bundled Inspection bank, which is older than the client's live edits of 28 sentences; label words and bundled sentences can then read doubled for the Ceilings and Walls descriptions. Phones cache the live bank after the first synchronisation.
 
+### B9: Phase B gate and release notes (20 Dec 2026)
+Gate (script `gate_b9.ps1`, whole Flutter suite with `-j 1`, backend jest, portal): core 378 pass; phrase_audit 7 pass; features 6,333 pass and 4 fail: the three known Nearby Trees tests and one test of this work (Level 2 titles in `level3_workflow_test.dart`, now expects the three shared headings), fixed and passing; backend jest 778 pass (6 skipped as before); portal 43 pass. Migration checked on a real Postgres 16.
+Release order for everything of 20 Dec (Phase A and B), each step only on the owner's go:
+1. Backup the live database (as on 18 Dec), then backend: scp `prisma/schema.prisma` and the migration `20261220120000_booking_override`, `surveyscriber-deploy` (applies it), swap the compiled `dist` files, md5 compare, restart. The app part of the booking override needs this; the old app works with the new server.
+2. Inspection tree: fetch the live tree (v51 on 12 Dec, maybe newer), merge the client's portal edits since into the bundled tree, republish on base 18 (the Phase B fields and screens are in the bundled tree).
+3. Inspection bank: the new keys only (F8_FAN_NONE, F8_CONDENSATION_NONE / NOTED, F6_NO_EXTRACTOR_FAN, F6_CONDENSATION_NONE / NOTED, G6_CHAMBER_NOT_FOUND, G6_SVP_NOT_INSPECTED, F3_NO_CONDENSATION), nothing existing is overwritten.
+4. Valuation tree: base 14 republish if a published one exists; Valuation bank: the one new Removed pots key and five empty keys, new keys only.
+5. `completeness_prompts` bank v2 (the guide).
+6. Push `dec15-edits`, merge to main, APK v29. Phone test: booking outside working hours (Book anyway), signature name, a Level 2 report with the three headings, Kitchen and Bathroom No Fan Installed, Drainage and Condensation options, Fireplaces tiles, Ceilings and Walls words, wood boring without a Location, survey duration over 30 minutes, the reminder card with the guide text, a Valuation with Notes and Removed chimney or pots.
+Known edge: a first start with no internet uses the bundled banks (older than the client's live edits of 28 sentences).
+
 ### C7: Questions for the client
 One Word file (`docs/client-edits-dec15/SurveyScriber_Dec15_Done_and_Questions_20Dec2026.docx`, built by `tmp/docx-build/make_dec15_questions.js`, 7 pages: done list, 10 questions, Appendix of the 87 labels), short, from the "not clear" list of 20 Dec: Valuation "Add concrete to type" (which field), Internal alterations final wording, Garage (which of the two screens stays, where single/double goes), offline-open (which button), the unanswered lines of the Level 3 answers (Keep / "." / RICS review / sign-off), the three "Home Survey" sentences in a Level 3 report, cause wording of AI versus "no invented causes", the structured limitation record of the guide, the survey-duration rule of C2, the Valuation "Not inspected" wording, the legal-adviser sentence of C5d.
 
@@ -99,7 +110,7 @@ Same rules as Phase A. The Inspection tree changes in B1 to B3, so `InspectionRe
 | B6 | Level 3: the three renamed headings on Level 2 as well, headings from the report tree (not the bundled Level 3 file) | DONE (headings; Level 3 order question open) |
 | B7 | FBS guide as `completeness_prompts` content (bank data) | DONE (screens mapped by us) |
 | B8 | Open risers sentence: NOT built, question (below) | BLOCKED |
-| B9 | Gate, release notes | TODO |
+| B9 | Gate, release notes | DONE |
 
 Facts found (20 Dec): 
 - B1: Bathroom `actv_status` has Working extractor fan / Fan not working (rules f8_fan_ok, f8_fan_bad); Kitchen is `actv_extractor` Operating / Not operating on Built In Fittings (rule f6_extractor, sentence "The kitchen extractor fan was {EXTRACTOR_STATE}"), so the new option needs `unlessField` on that rule. The Built In Fittings rules also run in Valuation: each new rule needs a Valuation bank key (empty text = off; the Valuation form has no extractor).

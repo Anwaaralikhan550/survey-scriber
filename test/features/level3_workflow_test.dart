@@ -294,8 +294,8 @@ void main() {
       expect(phrasesOf(doc).join(' '), isNot(contains('Should never print.')));
       expect(doc.aiCommentaryIncluded, 0);
       expect(doc.aiCommentaryNeedsReview, 0);
-      // section order and headings are the tree's own
-      expect(doc.sections.map((s) => s.title), isNot(contains('Services and installations')));
+      // section order is the tree's own; the three headings of the Level 3 specification are the tree's titles at both levels (client 15 Dec 2026)
+      expect(doc.sections.map((s) => s.title), contains('Services and installations'));
     });
 
     test('a Level 2 survey made after the Level 3 one still has no level choice kept over', () async {
