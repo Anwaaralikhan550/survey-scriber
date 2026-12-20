@@ -50,7 +50,8 @@ void main() {
     });
     test('Chimney Stacks holds the two Condition fields after its own', () {
       final ids = [for (final f in nodes['activity_outside_property_stacks']!.fields) f.id];
-      expect(ids.sublist(ids.length - 3), ['actv_stack_number', 'android_material_design_spinner3', 'cb_e1l_norepair']);
+      expect(ids.sublist(ids.length - 4), ['android_material_design_spinner3', 'cb_e1l_norepair', 'et_screen_notes'].toList()..insert(0, 'e1l_rw_covered_over_with_roofing'),
+          reason: 'own fields, Removed chimney or pots (15 Dec), the two Condition fields, the Notes box');
       final condition = nodes['activity_outside_property_stacks']!.fields.firstWhere((f) => f.id == 'android_material_design_spinner3');
       expect(condition.label, 'Condition');
       expect(condition.options, ['Good', 'Reasonable', 'Fair', 'Poor', 'Very poor']);
@@ -277,6 +278,7 @@ void main() {
 
     test('every held screen: what a survey saved there shows and prints on the screen that holds it', () async {
       const saved = {
+        'activity_outside_property_chimney_removed_pots': {'cb_Removed_pots': 'true', 'e1l_rm_front': 'true', 'e1l_rw_removed': 'true'},
         'activity_outside_property_condition': {'android_material_design_spinner3': 'Good'},
         'val_dpc': {'actv_condition_dpc': 'Good'},
         'val_sub_floor_vents': {'actv_condition_sub_floor': 'Fair'},

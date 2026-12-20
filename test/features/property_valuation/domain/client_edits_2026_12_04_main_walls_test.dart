@@ -76,7 +76,7 @@ void main() {
       for (final gone in const ['label_wall_tie', 'cb_wall_tie_corrosion', 'et_general_remarks_wall_tie']) {
         expect(ids, isNot(contains(gone)), reason: gone);
       }
-      expect(ids.last, 'e4td_other_text', reason: 'Nearby Tree is the last sub now');
+      expect(ids.where((i) => i != 'et_screen_notes').last, 'e4td_other_text', reason: 'Nearby Tree is the last sub now (the Notes box of 15 Dec 2026 comes after it)');
       expect(phrases('val_wall_tie_corrosion', {'cb_wall_tie_corrosion': 'true'}), isNotEmpty);
     });
 

@@ -7,8 +7,12 @@ import '../../property_inspection/domain/option_labels.dart';
 /// one screen. The held screens are no longer nodes of the tree; their ids stay valid for the engine, for answers saved
 /// before the merge and for the golden baseline.
 const Map<String, List<String>> kValuationMergedScreens = {
-  // Chimney Stacks Condition is part of Chimney Stacks.
-  'activity_outside_property_stacks': ['activity_outside_property_stacks', 'activity_outside_property_condition'],
+  // Chimney Stacks Condition and Removed chimney or pots (client 15 Dec 2026) are part of Chimney Stacks.
+  'activity_outside_property_stacks': [
+    'activity_outside_property_stacks',
+    'activity_outside_property_chimney_removed_pots',
+    'activity_outside_property_condition',
+  ],
   // Floor: DPC and Sub Floor Vents are subs of it.
   'val_floor_ext': ['val_floor_ext', 'val_dpc', 'val_sub_floor_vents'],
   // Roof Structure: Wood Boring and Timber Decay are subs of it.

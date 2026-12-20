@@ -153,6 +153,7 @@ const List<_Case> _cases = [
   ('g6_svp', 'activity_services_drainage', {'cb_dr_svp': 'true'}, '', false),
   ('g6_svp_visible', 'activity_services_drainage', {'cb_dr_svp_visible': 'true'}, '', false),
   ('e1l_number', 'activity_outside_property_stacks', {'actv_stack_number': 'One'}, 'Number: The property has one stack.', false),
+  ('e1l_removed', 'activity_outside_property_chimney_removed_pots', {'cb_Removed_pots': 'true', 'e1l_rm_front': 'true', 'e1l_rm_rear': 'true', 'e1l_rw_removed': 'true', 'e1l_rw_altered': 'true'}, 'Removed chimney or pots: The chimney stacks or pots to the front and rear have been removed and altered.', false),
   ('e1l_condition', 'activity_outside_property_condition', {'android_material_design_spinner3': 'Good'}, 'Condition: Where visible, the chimney stack(s) appear in good condition, consistent with their age and construction.', false),
   ('e1l_norepair', 'activity_outside_property_condition', {'cb_e1l_norepair': 'true'}, '', false),
   ('e0_ground', 'activity_outside_property_limitation', {'cb_e0_ground': 'true'}, 'My inspection of the exterior was carried out from ground level and other reasonably accessible positions.', false),

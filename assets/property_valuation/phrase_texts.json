@@ -7397,6 +7397,14 @@
         "{CS_NUMBER}"
       ]
     },
+    "VB.activity_outside_property_chimney_removed_pots.E1L_REMOVED": {
+      "screenId": "activity_outside_property_chimney_removed_pots",
+      "text": "Removed chimney or pots: The chimney stack(s) or pots to the {CS_REMOVED_LOCATIONS} have been {CS_REMOVED_WHAT}.",
+      "allowedTokens": [
+        "{CS_REMOVED_LOCATIONS}",
+        "{CS_REMOVED_WHAT}"
+      ]
+    },
     "VB.activity_outside_property_condition.E1L_CONDITION": {
       "screenId": "activity_outside_property_condition",
       "text": "Condition: Where visible, the chimney stack(s) appear in {CS_STACK_CONDITION} condition, consistent with their age and construction.",

@@ -96,7 +96,7 @@ void main() {
       final ids = fieldIds(screen);
       expect(ids, isNot(contains('e0l_health_and_safety_considerations')));
       expect(ids, isNot(contains('cb_e0_binoculars')));
-      expect(ids.length, 11);
+      expect(ids.length, 12, reason: '11 fields and the Notes box of 15 Dec 2026');
       expect(ids, containsAll(['e0l_roof_configuration', 'cb_e0_restricted']));
       final labels = [for (final f in nodes[screen]!.fields) f.label];
       expect(labels, isNot(contains('health and safety considerations')));

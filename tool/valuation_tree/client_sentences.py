@@ -21,6 +21,8 @@ S = {
     'e1_stack_appearance': 'Some or all the stacks are {CS_STACK_APPEARANCE}.',
     # Client 7 Dec 2026: the Inspection sentence for the pots (its master is the chimney, so it is written here)
     'e1_stack_pots': 'Pots: The chimney stack(s) are fitted with {CS_STACK_POT_TYPES}.',
+    # Client 15 Dec 2026: "Add removed chimney or pots" (first sentence of the Inspection wording; the legal adviser sentence is not in her text)
+    'e1l_removed': 'Removed chimney or pots: The chimney stack(s) or pots to the {CS_REMOVED_LOCATIONS} have been {CS_REMOVED_WHAT}.',
     'e1l_condition': ('Condition: Where visible, the chimney stack(s) appear in {CS_STACK_CONDITION} condition, consistent with '
                       'their age and construction.'),
     'e2_desc_pitched': 'Description: The {RC_TYPE} roof covering to the {RC_LOCATION} is covered with {RC_MATERIAL}.',

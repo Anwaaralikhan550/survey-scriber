@@ -66,9 +66,18 @@ class ValuationPhraseEngine {
   // ─── public entry point ──────────────────────────────────────────────
 
   List<String> buildPhrases(String screenId, Map<String, String> answers) {
-    return _cleanupPhrases(
-      _buildPhrasesRaw(screenId, optionLabels.withWords(screenId, answers)),
-    );
+    final words = optionLabels.withWords(screenId, answers);
+    return _cleanupPhrases([..._buildPhrasesRaw(screenId, words), ..._screenNotes(words)]);
+  }
+
+  /// Answer id of the Notes box of a Property Inspection screen (client 15 Dec 2026: "Add Notes to all sections").
+  static const screenNotesField = 'et_screen_notes';
+
+  /// What the surveyor typed under Notes: their own words, capitalised and ended with a full stop, after the sentences
+  /// of the screen.
+  List<String> _screenNotes(Map<String, String> answers) {
+    final note = _val(answers, screenNotesField);
+    return note.isEmpty ? const [] : [_endWithStop(_capitalizeFirst(note))];
   }
 
   /// What [screenId] prints, by the screen whose rules print it: one group for a screen of its own, one for each screen a
@@ -77,14 +86,18 @@ class ValuationPhraseEngine {
   List<({String screen, List<String> phrases})> buildPhraseGroups(String screenId, Map<String, String> answers) {
     final words = optionLabels.withWords(screenId, answers);
     final held = kValuationMergedScreens[screenId];
-    if (held == null) return [(screen: screenId, phrases: _cleanupPhrases(_screenPhrases(screenId, words)))];
+    if (held == null) {
+      return [(screen: screenId, phrases: _cleanupPhrases([..._screenPhrases(screenId, words), ..._screenNotes(words)]))];
+    }
     final engine = ValuationPhraseEngine.catalog(
       _catalog,
       optionLabels: optionLabels.alsoFor(held, screenId, renamed: kValuationRenamedFields),
     );
+    final notes = _cleanupPhrases(_screenNotes(words));
     return [
       for (final id in valuationSourcesFor(screenId, answers))
         (screen: id, phrases: _cleanupPhrases(engine._screenPhrases(id, valuationAnswersFor(id, words)))),
+      if (notes.isNotEmpty) (screen: '${screenId}__notes', phrases: notes),
     ];
   }
 

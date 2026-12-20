@@ -24,7 +24,7 @@ void main() {
 
   // ---- the form
   group('the form of the Valuation (tree)', () {
-    test('bundled version 13', () => expect(ValuationRepository.bundledVersion, 13));
+    test('bundled version 14', () => expect(ValuationRepository.bundledVersion, 14));
 
     test('Windows: one condition, the glazing seals condition is gone', () {
       const s = 'activity_outside_property_windows_aboutwindow';
@@ -59,7 +59,7 @@ void main() {
     test('Built In Fittings ends with the condition: nothing from sink to the end', () {
       const s = 'activity_in_side_property_built_in_fittings';
       final all = nodes[s]!.fields.map((f) => f.id).toList();
-      expect(all.last, 'android_material_design_spinner3');
+      expect(all.where((i) => i != 'et_screen_notes').last, 'android_material_design_spinner3');
       expect(all.where((i) => i.startsWith('f6s') || i.startsWith('f6ap_') || i == 'actv_extractor' || i == 'actv_sink_condition'), isEmpty);
       expect(ids(s), isNot(contains('cb_general_maintenance')));
     });
@@ -80,7 +80,7 @@ void main() {
     test('Drainage ends with the chamber finding', () {
       const s = 'activity_services_drainage';
       final all = nodes[s]!.fields.map((f) => f.id).toList();
-      expect(all.last, 'g6cf_other_text');
+      expect(all.where((i) => i != 'et_screen_notes').last, 'g6cf_other_text');
       expect(ids(s).intersection({'cb_shared', 'cb_dr_svp', 'cb_dr_svp_visible', 'cb_dr_not_inspected'}), isEmpty);
       expect(ids(s), containsAll(['cb_dr_chamber', 'g6cf_blockage', 'g6cf_recent_blockage', 'g6cf_significant_defect']));
     });

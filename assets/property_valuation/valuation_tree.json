@@ -577,6 +577,11 @@
               "id": "cb_e0_restricted",
               "label": "No direct access to the rear",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -686,6 +691,56 @@
               ]
             },
             {
+              "id": "cb_Removed_pots",
+              "label": "Removed chimney or pots",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_cs_removed_locations",
+              "label": "Location",
+              "type": "label"
+            },
+            {
+              "id": "e1l_rm_front",
+              "label": "front",
+              "type": "checkbox"
+            },
+            {
+              "id": "e1l_rm_rear",
+              "label": "rear",
+              "type": "checkbox"
+            },
+            {
+              "id": "e1l_rm_side",
+              "label": "side",
+              "type": "checkbox"
+            },
+            {
+              "id": "e1l_rm_centre",
+              "label": "centre",
+              "type": "checkbox"
+            },
+            {
+              "id": "label_cs_removed_what",
+              "label": "Work carried out",
+              "type": "label"
+            },
+            {
+              "id": "e1l_rw_removed",
+              "label": "removed",
+              "type": "checkbox"
+            },
+            {
+              "id": "e1l_rw_altered",
+              "label": "altered",
+              "type": "checkbox"
+            },
+            {
+              "id": "e1l_rw_covered_over_with_roofing",
+              "label": "covered over with roofing",
+              "type": "checkbox"
+            },
+            {
               "id": "android_material_design_spinner3",
               "label": "Condition",
               "type": "dropdown",
@@ -701,6 +756,11 @@
               "id": "cb_e1l_norepair",
               "label": "No repair needed",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -925,6 +985,11 @@
               "id": "cb_old_roof_covering_flat",
               "label": "Old roof covering",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -999,6 +1064,11 @@
               "id": "cb_Shared",
               "label": "Shared",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -1743,6 +1813,11 @@
               "type": "text",
               "conditionalOn": "actv_trees=Tree defects noted&e4td_other",
               "conditionalMode": "show"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -1884,6 +1959,11 @@
                 "Poor",
                 "Very poor"
               ]
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2072,6 +2152,11 @@
               "id": "cb_f0_unsafe",
               "label": "Unsafe floor",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ],
           "reportDefaults": [
@@ -2089,6 +2174,11 @@
               "id": "cb_loft_converted",
               "label": "Loft converted",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2231,6 +2321,11 @@
               "conditionalOn": "f1r_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2343,6 +2438,11 @@
               "id": "cb_general_maintenance",
               "label": "General maintenance",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2571,6 +2671,11 @@
               "id": "cb_general_maintenance",
               "label": "General maintenance",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2744,6 +2849,11 @@
                 "Poor",
                 "Very poor"
               ]
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2864,6 +2974,11 @@
               "id": "cb_general_maintenance",
               "label": "General maintenance",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -2957,6 +3072,11 @@
               "id": "cb_dated_gas",
               "label": "Dated or old",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -3032,6 +3152,11 @@
               "id": "cb_old_tank",
               "label": "Old tank",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -3111,6 +3236,11 @@
               "id": "cb_lead_rising",
               "label": "Lead rising",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -3274,6 +3404,11 @@
               "id": "cb_ground_source_heat_pump",
               "label": "Ground source heat pump",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -3452,6 +3587,11 @@
               "id": "cb_wh_point_of_use",
               "label": "Point-of-use",
               "type": "checkbox"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         },
@@ -3519,6 +3659,11 @@
               "conditionalOn": "g6cf_other",
               "conditionalValue": "true",
               "conditionalMode": "show"
+            },
+            {
+              "id": "et_screen_notes",
+              "label": "Notes",
+              "type": "text"
             }
           ]
         }

@@ -6,6 +6,7 @@
 const Set<String> kValuationInspectionScreens = {
   'activity_outside_property_limitation',
   'activity_outside_property_stacks',
+  'activity_outside_property_chimney_removed_pots',
   'activity_outside_property_condition',
   'outside_property_about_roof_layout',
   'outside_property_about_roof_layout__mansard',

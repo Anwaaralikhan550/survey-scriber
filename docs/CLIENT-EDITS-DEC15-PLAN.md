@@ -32,7 +32,7 @@ Status values: TODO, DOING, DONE, BLOCKED (reason).
 | C2 | Survey duration counted and saved correctly (R3) | DONE |
 | C3 | Create-survey form: Property Type "Other" text box (R4) | DONE |
 | C4 | Ticked-box words follow the portal labels (R1): Ceilings and Walls now, the rest per the client's answer | DONE |
-| C5 | Valuation: Notes, Not inspected, Main Walls multiple entry, Removed chimney or pots (R5) | TODO |
+| C5 | Valuation: Notes (DONE), Removed chimney or pots (DONE), Not inspected (BLOCKED: no wording), Main Walls multiple entry (TODO) (R5) | DOING |
 | C6 | Gate, release notes (release itself waits for the owner's go) | TODO |
 | C7 | Questions for the client as a Word file | TODO |
 
@@ -68,6 +68,8 @@ Files: `assets/property_valuation/valuation_tree.json` (bundledVersion bump), `a
 - C5c Main Walls: construction type becomes multiple entry (checkboxes, "Other" with text), `et_thickness` removed; old saved single answers still print; sentence joins several types with "and".
 - C5d Chimney Stacks: "Removed chimney or pots" with locations (front / rear / side / centre) and work (removed / altered / covered over with roofing), as the Inspection screen has it; wording of the first sentence from the client; the legal-adviser sentence only if the client says so (question).
 Done when: per sub-step a test that fails before and passes after; old saved Valuation answers still print as before (golden of the valuation phrase tests green); real PDF of a Valuation survey with the new fields looked at page by page.
+
+**C5 progress (20 Dec).** C5a Notes: `tool/valuation_tree/dec15_edits.py` adds one Notes box (`et_screen_notes`) to the 19 Property Inspection screens that had none (22 of 22 now have one); `ValuationPhraseEngine` prints it after the screen's sentences (the surveyor's own words, capital letter, full stop; a screen that holds others prints it once, last). C5d: the three fields of the Inspection "Removed pots" screen are on Chimney Stacks, held screen `activity_outside_property_chimney_removed_pots`, bank key `VB.activity_outside_property_chimney_removed_pots.E1L_REMOVED` with the client's first sentence only (no legal-adviser sentence: she did not write one). Valuation tree `bundledVersion` 13 -> 14 (before release: check the server for a published Valuation tree and republish it on base 14). Tests: `client_edits_2026_12_15_valuation_test.dart`, six older tests adapted (Notes is now the last field; Limitations has 12 fields; held-screen table has the new screen), all 557 valuation tests pass; real PDF looked at (`tmp/client-edits-2026-12-20/val_report/proof_notes_and_removed_pots.png`). C5b Not inspected: BLOCKED, the Valuation bank has no generic Not inspected sentence and the client gave none; question in C7. C5c: next.
 
 ### C6: Gate and release notes
 Full gate (phrase_audit, property_inspection, property_valuation, report_export, tool, portal tests, backend untouched in Phase A); release notes in this file. Release (push, bank publish, APK v29) only on the owner's go, with a bank dump first.

@@ -65,7 +65,7 @@ void main() {
       ]) {
         expect(ids, isNot(contains(gone)), reason: gone);
       }
-      expect(ids.last, 'cb_old_roof_covering_flat', reason: 'the Flat Roof sub is the last now');
+      expect(ids.where((i) => i != 'et_screen_notes').last, 'cb_old_roof_covering_flat', reason: 'the Flat Roof sub is the last now (the Notes box of 15 Dec 2026 comes after it)');
       expect(phrases('val_flashings', {'cb_lead_fl': 'true', 'actv_condition_flashings': 'Good'}), isNotEmpty);
     });
   });

@@ -1,0 +1,15 @@
+TITLE: 12 Example Avenue, Anytown, AN1 2YT
+
+=== SECTION E: Outside Property ===
+--- Chimney Stacks (activity_outside_property_stacks) ---
+Description: The chimney stack(s) are constructed of brick and some or all the stacks are original.
+Removed chimney or pots: The chimney stacks or pots to the front and rear have been removed and covered over with roofing.
+The rear stack was not visible from the ground.
+--- Rainwater Goods (activity_outside_property_rwg_about) ---
+Gutter to the rear is being replaced.
+
+=== SECTION G: G Services ===
+--- Drainage (activity_services_drainage) ---
+Inspection chamber is inspected: The inspection chamber cover(s) were lifted where possible. No blockage was noted. The chambers should be inspected periodically to ensure they remain free flowing.
+Cover could not be lifted.
+=== ACCOMMODATION ===
