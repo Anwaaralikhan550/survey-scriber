@@ -586,6 +586,9 @@ model Booking {
   client         Client?                @relation(fields: [clientId], references: [id], onDelete: SetNull)
   changeRequests BookingChangeRequest[]
 
+  /// True when the booking was made over a double booking or outside working hours after the user confirmed it.
+  overridden Boolean @default(false)
+
   // Prevent double-booking: same surveyor cannot have two live bookings starting at the same time.
   // This is a database-level safety net for the application-level overlap check. It leaves out
   // cancelled bookings, which Prisma cannot express: see migration 20261105090000.

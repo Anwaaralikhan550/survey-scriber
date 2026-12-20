@@ -95,7 +95,7 @@ Same rules as Phase A. The Inspection tree changes in B1 to B3, so `InspectionRe
 | B2 | Drainage "Inspection chamber not found" (before Not inspected), Soil and vent pipe "S/V not inspected", Walls and Partitions "No condensation found" | DONE |
 | B3 | Fireplaces: Blocked Fireplace, Removed CB, Boiler Flue back under the Fireplaces group | DONE |
 | B4 | Signature line "Unknown (Surveyor) - date - Role": default name from the profile, roles Surveyor / Inspector / Other | DONE |
-| B5 | Booking: override of double booking and of outside working hours | TODO |
+| B5 | Booking: override of double booking and of outside working hours | DONE |
 | B6 | Level 3: the three renamed headings on Level 2 as well, headings from the report tree (not the bundled Level 3 file) | TODO |
 | B7 | FBS guide as `completeness_prompts` content (bank data) | TODO |
 | B8 | Open risers sentence: NOT built, question (below) | BLOCKED |
@@ -108,6 +108,7 @@ Facts found (20 Dec):
 - B4: the line is the signature block of the report (`report_data_service.dart:293` prints `Unknown` when the signer has no name); the role list today is Surveyor, Client, Witness, Inspector, Property Owner, Tenant, Contractor.
 - B4 done: the signature page starts with the logged-in user's name (profile) and role Surveyor; the role list is Surveyor, Inspector, Other, then Client, Witness, Property Owner, Tenant, Contractor (the others stay: the client wrote only the first three). Older signatures with no name still print `Unknown`.
 - B5: `scheduling.service.ts:640-690` throws 400 for working hours and for overlap; the database has a partial unique index on (surveyor, date, start time) for live bookings (migration 20260108000000 and 20261105090000).
+- B5 done (20 Dec): the server still refuses a booking outside working hours or over another booking, now with `error: BOOKING_OVERRIDABLE` and the reasons (`details.reasons` WORKING_HOURS, OVERLAP) in one message; the same booking sent with `allowOverride: true` is made and marked `bookings.overridden`. Migration `20261220120000_booking_override` (column + the partial unique index now leaves marked bookings out); verified on a real Postgres 16: a normal second booking at the same start is rejected, marked ones are allowed. The day marked not available, a past date and an end before the start stay refused. Update (moving a booking onto another one) has the same override. App: `ValidationException.code` carries the server's `error`; the booking form asks "Book anyway?" (Change the time / Book anyway). Mixed fleet: old app + new server shows the same message as before; new app + old server gets no code, so no question. DEPLOY: backend + migration (needs the owner's go); the app part alone does nothing until then.
 - B8: the open risers sentence already exists: screen "Open Threads" (`cb_open_threads`, "Open risers (no handrails)") sits beside "Rocking Handrails" under Woodwork, with the sentence the client pasted (bundled bank; her live bank has her later rewording "Open Risers: The staircase incorporates open risers..."). It is unclear what she asks us to add, so nothing is built; question for her.
 
 ## Not ours

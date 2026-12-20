@@ -639,11 +639,12 @@ export class SchedulingService {
 
     // Check if booking time falls within working hours
     // Uses minute-based comparison to avoid string comparison issues
+    // Outside working hours and an overlapping booking are the two reasons the user may confirm (allowOverride, client
+    // 15 Dec 2026); both are collected before the booking is refused so the user is told once.
+    let hoursReason: string | null = null;
     if (workStart && workEnd) {
       if (!this.isWithinWorkingHours(dto.startTime, dto.endTime, workStart, workEnd)) {
-        throw new BadRequestException(
-          `Booking must be within working hours (${workStart} - ${workEnd})`,
-        );
+        hoursReason = `Booking must be within working hours (${workStart} - ${workEnd})`;
       }
     }
 
@@ -662,6 +663,7 @@ export class SchedulingService {
             },
           });
 
+          let overlapReason: string | null = null;
           for (const existing of existingBookings) {
             if (
               this.timesOverlap(
@@ -671,10 +673,16 @@ export class SchedulingService {
                 existing.endTime,
               )
             ) {
-              throw new BadRequestException(
-                `Time slot overlaps with existing booking (${existing.startTime} - ${existing.endTime})`,
-              );
+              overlapReason = `Time slot overlaps with existing booking (${existing.startTime} - ${existing.endTime})`;
+              break;
             }
+          }
+          const reasons = [
+            ...(hoursReason ? [{ code: 'WORKING_HOURS', message: hoursReason }] : []),
+            ...(overlapReason ? [{ code: 'OVERLAP', message: overlapReason }] : []),
+          ];
+          if (reasons.length > 0 && !dto.allowOverride) {
+            throw this.overridableError(reasons);
           }
 
           // Create booking INSIDE same transaction, with its inspection
@@ -696,6 +704,7 @@ export class SchedulingService {
               startTime: dto.startTime,
               endTime: dto.endTime,
               status: BookingStatus.PENDING,
+              overridden: reasons.length > 0,
               clientName: dto.clientName,
               clientPhone: dto.clientPhone,
               clientEmail: dto.clientEmail,
@@ -856,6 +865,7 @@ export class SchedulingService {
     try {
       updated = await this.prisma.$transaction(
         async (tx) => {
+          let slotOverridden = false;
           if (slotChanged) {
             const existingBookings = await tx.booking.findMany({
               where: {
@@ -875,16 +885,23 @@ export class SchedulingService {
                   existing.endTime,
                 )
               ) {
-                throw new BadRequestException(
-                  `Time slot overlaps with existing booking (${existing.startTime} - ${existing.endTime})`,
-                );
+                if (!dto.allowOverride) {
+                  throw this.overridableError([
+                    {
+                      code: 'OVERLAP',
+                      message: `Time slot overlaps with existing booking (${existing.startTime} - ${existing.endTime})`,
+                    },
+                  ]);
+                }
+                slotOverridden = true;
+                break;
               }
             }
           }
 
           const saved = await tx.booking.update({
             where: { id },
-            data: fields,
+            data: slotChanged ? { ...fields, overridden: slotOverridden } : fields,
             include: {
               surveyor: {
                 select: { id: true, firstName: true, lastName: true, email: true },
@@ -1268,6 +1285,18 @@ export class SchedulingService {
   /**
    * Map booking entity to response DTO
    */
+  /**
+   * 400 the app can recognise: the booking is refused for reasons the user may confirm. The app shows them, and on a
+   * yes sends the same booking again with allowOverride true.
+   */
+  private overridableError(reasons: { code: string; message: string }[]): BadRequestException {
+    return new BadRequestException({
+      message: reasons.map((r) => r.message).join('. '),
+      error: 'BOOKING_OVERRIDABLE',
+      details: { reasons: reasons.map((r) => r.code) },
+    });
+  }
+
   private mapBookingToResponse(booking: any): BookingResponseDto {
     return {
       id: booking.id,
@@ -1282,6 +1311,7 @@ export class SchedulingService {
       clientEmail: booking.clientEmail ?? undefined,
       propertyAddress: booking.propertyAddress ?? undefined,
       notes: booking.notes ?? undefined,
+      overridden: booking.overridden ?? false,
       surveyType: booking.surveyType ?? undefined,
       jobRef: booking.jobRef ?? undefined,
       propertyType: booking.propertyType ?? undefined,

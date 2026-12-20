@@ -53,6 +53,7 @@ class _CapturingBookings extends StateNotifier<BookingsState>
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     captured = {
       'surveyType': surveyType,

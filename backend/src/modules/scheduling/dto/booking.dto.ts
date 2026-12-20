@@ -103,6 +103,14 @@ export class CreateBookingDto {
   @IsString()
   @MaxLength(2000)
   notes?: string;
+  @ApiPropertyOptional({
+    description:
+      'Book although the time is outside the working hours of the surveyor or overlaps another booking (the app asks first). The booking is marked overridden.',
+    default: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  allowOverride?: boolean;
 
   // ── Combined Create-Booking fields (App-Edit brief) ──
   @ApiPropertyOptional({ description: 'Survey type', example: 'home_survey' })
@@ -266,6 +274,14 @@ export class UpdateBookingDto {
   @IsString()
   @MaxLength(2000)
   notes?: string;
+  @ApiPropertyOptional({
+    description:
+      'Book although the time is outside the working hours of the surveyor or overlaps another booking (the app asks first). The booking is marked overridden.',
+    default: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  allowOverride?: boolean;
 
   @ApiPropertyOptional({ enum: ['home_survey', 'building_survey', 'valuation'] })
   @IsOptional()
@@ -479,6 +495,9 @@ export class BookingResponseDto {
 
   @ApiPropertyOptional({ example: 'Please park in the driveway' })
   notes?: string;
+
+  @ApiPropertyOptional({ description: 'Made over a double booking or outside working hours after the user confirmed it' })
+  overridden?: boolean;
 
   // ── Combined Create-Booking fields (App-Edit brief) ──
   @ApiPropertyOptional({ example: 'home_survey' })

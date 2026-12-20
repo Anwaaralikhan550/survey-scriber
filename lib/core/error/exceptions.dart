@@ -28,10 +28,13 @@ class NetworkException implements Exception {
 }
 
 class ValidationException implements Exception {
-  const ValidationException({this.message, this.fieldErrors});
+  const ValidationException({this.message, this.fieldErrors, this.code});
 
   final String? message;
   final Map<String, String>? fieldErrors;
+
+  /// The `error` of the server's answer (for example `BOOKING_OVERRIDABLE`); null when it sent none.
+  final String? code;
 
   @override
   String toString() => 'ValidationException: $message';

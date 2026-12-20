@@ -201,6 +201,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     final model = await _remoteDataSource.createBooking(
       surveyorId: surveyorId,
@@ -226,6 +227,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
       estateAgentPhone: estateAgentPhone,
       estateAgentAddress: estateAgentAddress,
       estateAgentNotes: estateAgentNotes,
+      allowOverride: allowOverride,
     );
     return model.toEntity();
   }
@@ -255,6 +257,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     final model = await _remoteDataSource.updateBooking(
       id,
@@ -280,6 +283,7 @@ class SchedulingRepositoryImpl implements SchedulingRepository {
       estateAgentPhone: estateAgentPhone,
       estateAgentAddress: estateAgentAddress,
       estateAgentNotes: estateAgentNotes,
+      allowOverride: allowOverride,
     );
     return model.toEntity();
   }

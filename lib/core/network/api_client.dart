@@ -215,6 +215,7 @@ class ApiClient {
       case 400:
         return ValidationException(
           message: message ?? 'Bad request',
+          code: data is Map<String, dynamic> ? data['error']?.toString() : null,
           fieldErrors:
               data is Map<String, dynamic>
                   ? (data['errors'] as Map<String, dynamic>?)?.map(

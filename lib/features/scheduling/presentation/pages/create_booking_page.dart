@@ -41,6 +41,9 @@ class CreateBookingPage extends ConsumerStatefulWidget {
   ConsumerState<CreateBookingPage> createState() => _CreateBookingPageState();
 }
 
+/// `error` of the server's refusal that the user may confirm (outside working hours, double booking).
+const bookingOverridableCode = 'BOOKING_OVERRIDABLE';
+
 /// The server's reason for refusing, without the exception name.
 String? serverMessageOf(Object error) => switch (error) {
       ValidationException(:final message) => message,
@@ -251,7 +254,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
   String? _trim(TextEditingController c) =>
       c.text.trim().isEmpty ? null : c.text.trim();
 
-  Future<void> _submit() async {
+  Future<void> _submit({bool allowOverride = false}) async {
     if (!_formKey.currentState!.validate()) return;
 
     final user = ref.read(authNotifierProvider).user;
@@ -316,6 +319,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
           estateAgentPhone: agentPhone,
           estateAgentAddress: agentAddressValue,
           estateAgentNotes: agentNotes,
+          allowOverride: allowOverride,
         );
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -355,6 +359,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
         estateAgentPhone: agentPhone,
         estateAgentAddress: agentAddressValue,
         estateAgentNotes: agentNotes,
+        allowOverride: allowOverride,
       );
 
       if (mounted && booking != null) {
@@ -372,6 +377,13 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
         _leave();
       }
     } catch (e) {
+      // The server refuses a time outside the working hours or over another booking with a reason the user may confirm
+      // (client 15 Dec 2026): ask, and on a yes send the same booking again with allowOverride.
+      if (!allowOverride && mounted && e is ValidationException && e.code == bookingOverridableCode) {
+        final confirmed = await _confirmOverride(e.message ?? '');
+        if (confirmed == true && mounted) await _submit(allowOverride: true);
+        return;
+      }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(_bookingErrorMessage(e))),
@@ -381,6 +393,19 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
       if (mounted) setState(() => _isSubmitting = false);
     }
   }
+
+  /// Shows why the server refused and asks whether to book anyway.
+  Future<bool?> _confirmOverride(String reason) => showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Book anyway?'),
+          content: Text('$reason\n\nDo you want to book this time anyway?'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Change the time')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Book anyway')),
+          ],
+        ),
+      );
 
   void _leave() {
     if (context.canPop()) {

@@ -353,6 +353,7 @@ class BookingsNotifier extends StateNotifier<BookingsState>
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     state = state.copyWith(isLoading: true);
     try {
@@ -380,6 +381,7 @@ class BookingsNotifier extends StateNotifier<BookingsState>
         estateAgentPhone: estateAgentPhone,
         estateAgentAddress: estateAgentAddress,
         estateAgentNotes: estateAgentNotes,
+        allowOverride: allowOverride,
       );
       state = state.copyWith(
         bookings: [booking, ...state.bookings],
@@ -417,6 +419,7 @@ class BookingsNotifier extends StateNotifier<BookingsState>
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     state = state.copyWith(isLoading: true);
     try {
@@ -444,6 +447,7 @@ class BookingsNotifier extends StateNotifier<BookingsState>
         estateAgentPhone: estateAgentPhone,
         estateAgentAddress: estateAgentAddress,
         estateAgentNotes: estateAgentNotes,
+        allowOverride: allowOverride,
       );
       state = state.copyWith(
         bookings: state.bookings.map((b) => b.id == id ? updated : b).toList(),

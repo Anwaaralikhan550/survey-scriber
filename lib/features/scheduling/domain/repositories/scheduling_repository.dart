@@ -88,6 +88,7 @@ abstract class SchedulingRepository {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   });
   Future<Booking> updateBooking(
     String id, {
@@ -113,6 +114,7 @@ abstract class SchedulingRepository {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   });
   /// The booking's inspection, created now if it has none.
   Future<Booking> ensureBookingSurvey(String id);

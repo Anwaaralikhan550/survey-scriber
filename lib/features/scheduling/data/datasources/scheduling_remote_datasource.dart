@@ -267,6 +267,7 @@ class SchedulingRemoteDataSource {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     final response = await _apiClient.post<Map<String, dynamic>>(
       '$_basePath/bookings',
@@ -294,6 +295,7 @@ class SchedulingRemoteDataSource {
         if (estateAgentPhone != null) 'estateAgentPhone': estateAgentPhone,
         if (estateAgentAddress != null) 'estateAgentAddress': estateAgentAddress,
         if (estateAgentNotes != null) 'estateAgentNotes': estateAgentNotes,
+        if (allowOverride) 'allowOverride': true,
       },
     );
     return BookingModel.fromJson(response.data!);
@@ -323,6 +325,7 @@ class SchedulingRemoteDataSource {
     String? estateAgentPhone,
     String? estateAgentAddress,
     String? estateAgentNotes,
+    bool allowOverride = false,
   }) async {
     final response = await _apiClient.put<Map<String, dynamic>>(
       '$_basePath/bookings/$id',
@@ -350,6 +353,7 @@ class SchedulingRemoteDataSource {
         'estateAgentPhone': estateAgentPhone,
         'estateAgentAddress': estateAgentAddress,
         'estateAgentNotes': estateAgentNotes,
+        if (allowOverride) 'allowOverride': true,
       },
     );
     return BookingModel.fromJson(response.data!);
