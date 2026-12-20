@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 424,
+   "distinctEmitted": 435,
    "approvedLegacyBank": 0,
-   "approvedCurrentBankOnly": 419,
+   "approvedCurrentBankOnly": 411,
    "unapproved": 0
   }
  },
@@ -158,11 +158,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_limitation",
    "title": "Limitations",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 11,
+   "permutationCount": 13,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 3,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 2,
     "unapproved": 0
@@ -176,13 +176,13 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_stacks",
    "title": "Chimney Stacks",
-   "dataFieldCount": 16,
-   "permutationCount": 38,
+   "dataFieldCount": 25,
+   "permutationCount": 47,
    "severities": [],
    "phraseStats": {
-    "total": 26,
+    "total": 28,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 26,
+    "approvedCurrentBankOnly": 27,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -195,11 +195,11 @@
    "sectionKey": "property_inspection",
    "screenId": "outside_property_roof_covering",
    "title": "Roof Covering",
-   "dataFieldCount": 33,
-   "permutationCount": 57,
+   "dataFieldCount": 34,
+   "permutationCount": 58,
    "severities": [],
    "phraseStats": {
-    "total": 24,
+    "total": 25,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 24,
     "unapproved": 0
@@ -214,11 +214,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_rwg_about",
    "title": "Rainwater Goods",
-   "dataFieldCount": 10,
-   "permutationCount": 20,
+   "dataFieldCount": 11,
+   "permutationCount": 21,
    "severities": [],
    "phraseStats": {
-    "total": 12,
+    "total": 13,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 12,
     "unapproved": 0
@@ -237,9 +237,9 @@
    "permutationCount": 136,
    "severities": [],
    "phraseStats": {
-    "total": 56,
+    "total": 48,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 56,
+    "approvedCurrentBankOnly": 47,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -252,11 +252,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_outside_property_windows_aboutwindow",
    "title": "Windows",
-   "dataFieldCount": 21,
-   "permutationCount": 33,
+   "dataFieldCount": 22,
+   "permutationCount": 34,
    "severities": [],
    "phraseStats": {
-    "total": 22,
+    "total": 23,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 22,
     "unapproved": 0
@@ -309,11 +309,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_limitation",
    "title": "Limitations",
-   "dataFieldCount": 23,
-   "permutationCount": 25,
+   "dataFieldCount": 24,
+   "permutationCount": 26,
    "severities": [],
    "phraseStats": {
-    "total": 21,
+    "total": 22,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 21,
     "unapproved": 0
@@ -328,11 +328,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_loft_converted",
    "title": "Roof Structure - Loft Converted",
-   "dataFieldCount": 1,
-   "permutationCount": 3,
+   "dataFieldCount": 2,
+   "permutationCount": 4,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 2,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 1,
     "unapproved": 0
@@ -345,11 +345,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_inside_property_about_roof_structure",
    "title": "Roof Structure",
-   "dataFieldCount": 18,
-   "permutationCount": 30,
+   "dataFieldCount": 19,
+   "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 15,
+    "total": 16,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 15,
     "unapproved": 0
@@ -364,11 +364,11 @@
    "sectionKey": "property_inspection",
    "screenId": "inside_property_ceilings_about_ceilings",
    "title": "Ceilings",
-   "dataFieldCount": 16,
-   "permutationCount": 26,
+   "dataFieldCount": 17,
+   "permutationCount": 27,
    "severities": [],
    "phraseStats": {
-    "total": 6,
+    "total": 7,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 6,
     "unapproved": 0
@@ -402,11 +402,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_in_side_property_floors_about_floor",
    "title": "Floor Covering",
-   "dataFieldCount": 12,
-   "permutationCount": 22,
+   "dataFieldCount": 13,
+   "permutationCount": 23,
    "severities": [],
    "phraseStats": {
-    "total": 14,
+    "total": 15,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 14,
     "unapproved": 0
@@ -421,11 +421,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_in_side_property_built_in_fittings",
    "title": "Built In Fittings",
-   "dataFieldCount": 25,
-   "permutationCount": 35,
+   "dataFieldCount": 26,
+   "permutationCount": 36,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 8,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 7,
     "unapproved": 0
@@ -440,11 +440,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_service_about_electricity",
    "title": "Electricity",
-   "dataFieldCount": 19,
-   "permutationCount": 21,
+   "dataFieldCount": 20,
+   "permutationCount": 22,
    "severities": [],
    "phraseStats": {
-    "total": 16,
+    "total": 17,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 16,
     "unapproved": 0
@@ -459,11 +459,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_main_gas",
    "title": "Gas",
-   "dataFieldCount": 11,
-   "permutationCount": 15,
+   "dataFieldCount": 12,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 5,
+    "total": 6,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 5,
     "unapproved": 0
@@ -478,11 +478,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_oil",
    "title": "Oil",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 11,
+   "permutationCount": 13,
    "severities": [],
    "phraseStats": {
-    "total": 1,
+    "total": 2,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 1,
     "unapproved": 0
@@ -495,11 +495,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_water_main_water",
    "title": "Water",
-   "dataFieldCount": 9,
-   "permutationCount": 13,
+   "dataFieldCount": 10,
+   "permutationCount": 14,
    "severities": [],
    "phraseStats": {
-    "total": 3,
+    "total": 4,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 3,
     "unapproved": 0
@@ -514,11 +514,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_heating_about_heating",
    "title": "Heating",
-   "dataFieldCount": 26,
-   "permutationCount": 28,
+   "dataFieldCount": 27,
+   "permutationCount": 29,
    "severities": [],
    "phraseStats": {
-    "total": 12,
+    "total": 13,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 12,
     "unapproved": 0
@@ -533,11 +533,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_water_heating_gas_heating",
    "title": "Water Heating",
-   "dataFieldCount": 29,
-   "permutationCount": 31,
+   "dataFieldCount": 30,
+   "permutationCount": 32,
    "severities": [],
    "phraseStats": {
-    "total": 11,
+    "total": 12,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 11,
     "unapproved": 0
@@ -552,11 +552,11 @@
    "sectionKey": "property_inspection",
    "screenId": "activity_services_drainage",
    "title": "Drainage",
-   "dataFieldCount": 10,
-   "permutationCount": 12,
+   "dataFieldCount": 11,
+   "permutationCount": 13,
    "severities": [],
    "phraseStats": {
-    "total": 7,
+    "total": 8,
     "approvedLegacy": 0,
     "approvedCurrentBankOnly": 7,
     "unapproved": 0

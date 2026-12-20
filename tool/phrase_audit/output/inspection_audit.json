@@ -11,9 +11,9 @@
    "ENGINE_ERROR": 0
   },
   "phrases": {
-   "distinctEmitted": 2879,
+   "distinctEmitted": 2888,
    "approvedLegacyBank": 120,
-   "approvedCurrentBankOnly": 2732,
+   "approvedCurrentBankOnly": 2741,
    "unapproved": 0
   }
  },
@@ -1114,13 +1114,13 @@
    "sectionKey": "G",
    "screenId": "activity_services_drainage",
    "title": "Drainage",
-   "dataFieldCount": 27,
-   "permutationCount": 29,
+   "dataFieldCount": 29,
+   "permutationCount": 31,
    "severities": [],
    "phraseStats": {
-    "total": 13,
+    "total": 15,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 13,
+    "approvedCurrentBankOnly": 15,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1479,13 +1479,13 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_built_in_fittings",
    "title": "Built In Fittings",
-   "dataFieldCount": 49,
-   "permutationCount": 69,
+   "dataFieldCount": 50,
+   "permutationCount": 74,
    "severities": [],
    "phraseStats": {
-    "total": 25,
+    "total": 28,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 25,
+    "approvedCurrentBankOnly": 28,
     "unapproved": 0
    },
    "editedBankSamples": [
@@ -1650,18 +1650,19 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_bathroom_fittings_extractor_fan",
    "title": "Extractor Fan Installed",
-   "dataFieldCount": 7,
-   "permutationCount": 11,
+   "dataFieldCount": 8,
+   "permutationCount": 16,
    "severities": [],
    "phraseStats": {
-    "total": 2,
+    "total": 5,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 2,
+    "approvedCurrentBankOnly": 5,
     "unapproved": 0
    },
    "editedBankSamples": [
-    "Working extractor fan: The extractor fan(s) installed in the family bathroom(s), shower room(s), ensuite shower room(s), ensuite bathroom(s), separate toilet(s) and utility room were working at the time of inspection. The effectiveness of the fan(s) cannot be confirmed without the bathroom being in normal use. Where condensation or mould growth is evident, the fan should be cleaned regularly and set to continue operating after use, where this function is available, and window(s) opened regularly if one is available, to improve air circulation and ventilation.",
-    "Fan not working: The extractor fan(s) installed in the family bathroom(s), shower room(s), ensuite shower room(s), ensuite bathroom(s), separate toilet(s) and utility room were not working at the time of inspection. This can lead to poor ventilation, excessive condensation, mould growth, and deterioration of internal finishes. The defective fan(s) should be repaired or replaced as soon as practicable to ensure adequate ventilation and help prevent further moisture-related defects."
+    "No Fan Installed: No extractor fan is installed.",
+    "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+    "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
    ]
   },
   {
@@ -1986,19 +1987,19 @@
    "sectionKey": "F",
    "screenId": "activity_in_side_property_wap_repair_condensation",
    "title": "Condensation",
-   "dataFieldCount": 7,
-   "permutationCount": 19,
+   "dataFieldCount": 8,
+   "permutationCount": 20,
    "severities": [],
    "phraseStats": {
-    "total": 11,
+    "total": 12,
     "approvedLegacy": 0,
-    "approvedCurrentBankOnly": 11,
+    "approvedCurrentBankOnly": 12,
     "unapproved": 0
    },
    "editedBankSamples": [
+    "No condensation found: No evidence of condensation or associated mould growth was observed at the time of inspection. However, this does not necessarily mean that condensation is absent in concealed or inaccessible areas. Condensation is commonly associated with occupancy patterns, heating, insulation and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation.",
     "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the lounge. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
-    "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the bedrooms. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
-    "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the bathrooms. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+    "Condensation: Evidence of condensation and localised mould growth was observed on wall surfaces, ceilings or window reveals, in the bedrooms. Condensation is commonly associated with occupancy patterns, heating, insulation, and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
    ]
   },
   {
