@@ -86,17 +86,11 @@ void main() {
       }
     });
 
-    test('hold the reminders of the specification for the Roof Structure, as written there', () {
-      final lines = CompletenessPrompts.linesOf(asset['group_roof_structure_58'] as String);
-      expect(lines, [
-        'Visible condition of roof timbers.',
-        'Signs of distortion or structural movement.',
-        'Timber decay or insect activity.',
-        'Roof ventilation.',
-        'Insulation and underlay.',
-        'Alterations to structural members.',
-        'Access restrictions and concealed areas.',
-      ]);
+    test("hold the client's guide for the Roof Structure (the old example of the specification is replaced; see completeness_guide_bank_test.dart)", () {
+      final lines = CompletenessPrompts.linesOf(asset['group_f1_roof_structure_57@LEVEL_2'] as String);
+      expect(lines.first, 'Roof form (cut, trussed, engineered or mixed)');
+      expect(lines.last, 'A visual inspection cannot confirm concealed connections or adequacy by calculation.');
+      expect(asset.keys.any((k) => k.startsWith('group_roof_structure_58')), isFalse);
     });
   });
 
@@ -268,7 +262,7 @@ void main() {
     testWidgets('a screen of the Roof Structure group shows the reminders, and they add no answers', (t) async {
       final (before, _) = await open(t, 'activity_inside_property_about_roof_structure');
       expect(find.byKey(const ValueKey('completeness-card')), findsOneWidget);
-      expect(find.text('Visible condition of roof timbers.'), findsOneWidget);
+      expect(find.text('Roof form (cut, trussed, engineered or mixed)'), findsOneWidget);
       await t.tap(find.byKey(const ValueKey('completeness-dismiss')));
       await t.pump();
       expect(find.byKey(const ValueKey('completeness-card')), findsNothing);
