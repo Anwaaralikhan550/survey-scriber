@@ -84,17 +84,30 @@ Known edge: a phone with no cached live bank (first start, offline) uses the bun
 ### C7: Questions for the client
 One Word file (`docs/client-edits-dec15/SurveyScriber_Dec15_Done_and_Questions_20Dec2026.docx`, built by `tmp/docx-build/make_dec15_questions.js`, 7 pages: done list, 10 questions, Appendix of the 87 labels), short, from the "not clear" list of 20 Dec: Valuation "Add concrete to type" (which field), Internal alterations final wording, Garage (which of the two screens stays, where single/double goes), offline-open (which button), the unanswered lines of the Level 3 answers (Keep / "." / RICS review / sign-off), the three "Home Survey" sentences in a Level 3 report, cause wording of AI versus "no invented causes", the structured limitation record of the guide, the survey-duration rule of C2, the Valuation "Not inspected" wording, the legal-adviser sentence of C5d.
 
-## Phase B (clear, waits for the owner's go; not started)
+## Phase B (started 20 Dec 2026 on the owner's go: "phase B shuru karo")
 
-| Item | Note |
-|---|---|
-| Kitchen and Bathroom extractor fan: Working fan / Fan not working / No Fan Installed + two condensation sentences | Kitchen fan is `actv_extractor` on Built In Fittings (Operating / Not operating); Bathroom `actv_status` has two options. Client gave all wording. |
-| Woodwork open risers sentence; Soil and vent pipe "not found or inspected"; Drainage "Inspection chamber not found" (before Not inspected); Walls and Partitions "No condensation found" | Wording given. |
-| Fireplaces: Blocked Fireplace, Removed CB, Boiler flue back from Repairs to the Fireplaces screen | Tree move; check bank keys follow the screen id. |
-| Booking: override of double booking and outside working hours | Server hard-blocks today (`scheduling.service.ts:640-690`) and a database unique index on (surveyor, date, start time) exists: needs backend flag, audit, index decision, app dialog, backend deploy. |
-| "Unknown (Surveyor) - date - Role" default name from the profile | Not found in the app; probably the desktop editor reviewer name: find first. |
-| Level 3 answers: headings on both levels, headings from the report tree (not the bundled file), whole-survey related-defects summary, report-tree configuration | Needs the client's answers in C7 first for the open points. |
-| FBS guide as `completeness_prompts` content | Needs the guide letters mapped to our screens and the Level 2 / Level 3 rule (Level 3 adds to Level 2). |
+Same rules as Phase A. The Inspection tree changes in B1 to B3, so `InspectionRepository.bundledVersion` goes 17 -> 18 once (B1). Before release: fetch the live Inspection tree (v51 on 12 Dec, maybe newer), merge the client's portal edits since then into the bundled tree, republish on base 18 (a published tree on base 17 is ignored by app v29).
+
+| Step | What | Status |
+|---|---|---|
+| B0 | Phase B steps in this file, facts below | DONE |
+| B1 | Extractor fan, Kitchen and Bathroom: "No Fan Installed" option and sentence, Condensation noted / No condensation noted (client wording) | TODO |
+| B2 | Drainage "Inspection chamber not found" (before Not inspected), Soil and vent pipe "S/V not inspected", Walls and Partitions "No condensation found" | TODO |
+| B3 | Fireplaces: Blocked Fireplace, Removed CB, Boiler Flue back under the Fireplaces group | TODO |
+| B4 | Signature line "Unknown (Surveyor) - date - Role": default name from the profile, roles Surveyor / Inspector / Other | TODO |
+| B5 | Booking: override of double booking and of outside working hours | TODO |
+| B6 | Level 3: the three renamed headings on Level 2 as well, headings from the report tree (not the bundled Level 3 file) | TODO |
+| B7 | FBS guide as `completeness_prompts` content (bank data) | TODO |
+| B8 | Open risers sentence: NOT built, question (below) | BLOCKED |
+| B9 | Gate, release notes | TODO |
+
+Facts found (20 Dec): 
+- B1: Bathroom `actv_status` has Working extractor fan / Fan not working (rules f8_fan_ok, f8_fan_bad); Kitchen is `actv_extractor` Operating / Not operating on Built In Fittings (rule f6_extractor, sentence "The kitchen extractor fan was {EXTRACTOR_STATE}"), so the new option needs `unlessField` on that rule. The Built In Fittings rules also run in Valuation: each new rule needs a Valuation bank key (empty text = off; the Valuation form has no extractor).
+- B2: Drainage `activity_services_drainage` has `cb_dr_not_inspected` (sentence "Inspection chamber not inspected: ...") and `cb_dr_svp` with its location and type fields; Condensation `activity_in_side_property_wap_repair_condensation` has rooms and a priority dropdown only.
+- B3: in the 25 Oct tree the three screens sat directly under F5; since 20 Nov under the Repairs group (`group_repairs_71`). Tree only (parentId): bank keys follow the screen ids.
+- B4: the line is the signature block of the report (`report_data_service.dart:293` prints `Unknown` when the signer has no name); the role list today is Surveyor, Client, Witness, Inspector, Property Owner, Tenant, Contractor.
+- B5: `scheduling.service.ts:640-690` throws 400 for working hours and for overlap; the database has a partial unique index on (surveyor, date, start time) for live bookings (migration 20260108000000 and 20261105090000).
+- B8: the open risers sentence already exists: screen "Open Threads" (`cb_open_threads`, "Open risers (no handrails)") sits beside "Rocking Handrails" under Woodwork, with the sentence the client pasted (bundled bank; her live bank has her later rewording "Open Risers: The staircase incorporates open risers..."). It is unclear what she asks us to add, so nothing is built; question for her.
 
 ## Not ours
 
