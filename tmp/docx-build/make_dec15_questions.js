@@ -29,6 +29,7 @@ const p = (t, o = {}) => new Paragraph({ spacing: { after: 120 }, children: [run
 const bullet = (t) => new Paragraph({ numbering: { reference: 'bul', level: 0 }, spacing: { after: 50 }, children: [run(t, { size: 21 })] });
 
 const rows = JSON.parse(fs.readFileSync('E:/survey-scriber/tmp/docx-build/dec15_rows.json', 'utf8'));
+const mapping = JSON.parse(fs.readFileSync('E:/survey-scriber/tmp/docx-build/dec15_mapping.json', 'utf8'));
 const tidy = (s) => s.split(' > ').filter((x, i, a) => i === 0 || x !== a[i - 1]).join(' > ');
 
 const done = [
@@ -39,6 +40,13 @@ const done = [
   'Valuation, Property Inspection: a Notes box on every screen that had none (19 screens, so all 22 have one). What is typed is printed after the sentences of that screen, in your words, with a capital letter and a full stop.',
   'Valuation, Chimney Stacks: "Removed chimney or pots" with the locations (front, rear, side, centre) and the work (removed, altered, covered over with roofing). It reads: "Removed chimney or pots: The chimney stack(s) or pots to the front and rear have been removed and altered."',
   'Valuation, Main Walls: the Thickness box is removed. The description reads without it; a survey that already has a thickness typed still prints it.',
+  'Extractor fan, Kitchen (Built In Fittings) and Bathroom: the option "No Fan Installed" with "No extractor fan is installed.", and a Condensation choice on each with your two sentences (No condensation noted / Condensation noted).',
+  'Drainage: "Inspection chamber not found" (before Not inspected) and "S/V not inspected" (before the soil and vent pipe details), each with your sentence. Walls and Partitions > Condensation: "No condensation found" with your sentence.',
+  'Fireplaces: Blocked Fireplace, Removed CB and Boiler Flue are back under the Fireplaces group (they were under Repairs).',
+  'Signature: the name box starts with the name of the logged-in user and the role with Surveyor, so it is not typed each time. The roles are Surveyor, Inspector, Other first, then the others.',
+  'Booking: when the time is outside the working hours or over another booking, the app tells you why and asks "Book anyway?". Yes makes the booking and marks it. A day the surveyor is marked not available, a past date and an end before the start stay refused. This needs the server to be updated as well.',
+  'Report headings: "Services and installations", "External grounds and structures" and "Legal and documentary enquiries" are now the titles in the report tree, so Level 2 and Level 3 print the same words; you can change them in the web admin.',
+  'Inspection considerations: your guide is in the bank for 34 groups and screens, with a Level 2 and a Level 3 version (Level 3 holds the Level 2 reminders and adds yours). Which guide section sits on which screens is our choice: see the mapping list we send with this file; please correct it.',
 ];
 
 const questions = [
@@ -61,6 +69,14 @@ const questions = [
     'The inspection tree and the phrase bank are kept on the phone and should open offline; a survey made from a booking may not be on the phone until the first synchronisation. We need to see which case this is.'],
   ['10', 'Level 3, from your answers of 15 December:\n(a) "Keep - Select Survey Type": do you want the Level 2 / Level 3 choice on the create form kept as built?\n(b) The lines "Keep" and "." stand alone: which questions do they answer?\n(c) RICS review of the sample report (question 6 of the report) and the final sign-off (question 10): who and when?\n(d) Three sentences name the Level 2 survey ("cannot be fully inspected during a Home Survey", "The Home Survey is a visual inspection only", "outside the scope of a Level 2 Home Survey"). In a Level 3 report should they stay or be changed?\n(e) The guide asks Level 3 to explain probable causes; your answer says the AI must not invent causes. May the AI name a probable cause only where the surveyor\'s Notes give it?\n(f) The guide (section 5) describes a limitation record: element, location, reason, extent, next step. Do you want it now or later?',
     'Each one changes what we build next for Level 3.'],
+  ['11', 'Woodwork, "Add next to Rocking handrail: No handrail". The staircase open risers sentence you pasted is already in the app: the screen "Open Threads" (tick "Open risers (no handrails)") sits beside "Rocking Handrails" under Woodwork. In your own live bank it now reads "Open Risers: The staircase incorporates open risers ...". What should we add: a tick named "No handrail" with that sentence, a different label, or something else?',
+    'We did not want to guess and add a second sentence for the same finding.'],
+  ['12', 'Extractor fan options. Bathroom reads "Working extractor fan / Fan not working / No Fan Installed" and Kitchen "Operating / Not operating / No Fan Installed" (the new option is the last one). You wrote "Working fan / Fan not working / No Fan Installed" for both. Should we rename the first two on both screens? The Kitchen sentence reads "The kitchen extractor fan was operating ...".',
+    'A new name changes the words the existing sentences print.'],
+  ['13', 'Level 3 section order. Level 3 keeps its own order of sections (About Inspection, About Property, Outside, Grounds, Inside, Services, Rooms, Legal, Risks ...). Your answer says both levels keep the same report structure. Should Level 3 use the Level 2 order?',
+    'Only the three headings are shared today.'],
+  ['14', 'Inspection considerations. (a) Please check the list of which guide section is on which screens. (b) Sections 4 (cross-element prompts), 5 (limitation record) and 6 (Level 3 reporting depth) of the guide are not about one element. Where should they appear: on the overview, on each Limitations screen, or only as a final check list?',
+    'The card shows per screen; these three have no screen of their own.'],
 ];
 
 const doc = new Document({
@@ -90,11 +106,9 @@ const doc = new Document({
       h('3. Questions'),
       table([500, 5100, 3426], ['#', 'Question', 'Why we ask'], questions),
 
-      h('4. Still to come, with your wording (not started)'),
-      bullet('Extractor fan (kitchen and bathroom): Working fan / Fan not working / No Fan Installed, with the two condensation sentences.'),
-      bullet('Woodwork open risers sentence, Soil and vent pipe "not found or inspected", Drainage "Inspection chamber not found", Walls and Partitions "No condensation found".'),
-      bullet('Fireplaces: Blocked Fireplace, Removed CB and Boiler flue back on the Fireplaces screen.'),
-      bullet('Booking: allow booking over a double booking or outside working hours (this needs a change on the server as well).'),
+      h('4. Still to come'),
+      bullet('The whole-survey summary of related defects at Level 3 (causes, extent, repair, priority). It is a new AI feature and depends on your answer to question 10(e).'),
+      bullet('Valuation: Not inspected and Main Walls multiple entry, after your answers to questions 5 and 6.'),
       p('We also owe you the "Singular and plural" sheet (45 sentences): you could not find it because we did not attach it. We will send it as a clean Word sheet.'),
 
       new Paragraph({ pageBreakBefore: true, children: [] }),
@@ -102,6 +116,10 @@ const doc = new Document({
       p('"Follows label?" says whether the report prints your label today. Please write Yes or No in the last column for the rows that say No.'),
       table([2900, 1700, 1900, 1100, 1426], ['Where', 'Printed today', 'Your label', 'Follows label?', 'Should it? (Yes / No)'],
         rows.map((r) => [tidy(r.where), r.printed, r.label, r.follows ? 'Yes' : 'No', ''])),
+      new Paragraph({ pageBreakBefore: true, children: [] }),
+      h('Appendix B: where the Inspection considerations show (question 14a)'),
+      p('A group stands for every screen under it. Please correct any row.'),
+      table([3300, 5726], ['Guide section', 'Shown on'], mapping.map((m) => [m.section, m.shown])),
     ],
   }],
 });

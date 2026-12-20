@@ -1,0 +1,118 @@
+[
+ {
+  "section": "A. Property, context and general construction",
+  "shown": "About Property > Construction"
+ },
+ {
+  "section": "B. Site, location and external context",
+  "shown": "About Property > Ground"
+ },
+ {
+  "section": "C. Limitations and inspection access",
+  "shown": "Outside Property > Limitations\nF Inside Property > Limitations\nExternal grounds and structures > Limitations"
+ },
+ {
+  "section": "D1. Chimney stacks and flues",
+  "shown": "Outside Property > Chimney"
+ },
+ {
+  "section": "D2. Roof coverings",
+  "shown": "Outside Property > Roof Covering"
+ },
+ {
+  "section": "D3. Rainwater goods",
+  "shown": "Outside Property > Rain Water Goods"
+ },
+ {
+  "section": "D4. Main walls and external envelope",
+  "shown": "Outside Property > Main Walls"
+ },
+ {
+  "section": "D5. Windows",
+  "shown": "Outside Property > Windows"
+ },
+ {
+  "section": "D6. External doors",
+  "shown": "Outside Property > Outside Doors"
+ },
+ {
+  "section": "D7. Porches, conservatories and other external structures",
+  "shown": "Outside Property > Conservatory and Porches"
+ },
+ {
+  "section": "D8. External joinery, finishes and decorations",
+  "shown": "Outside Property > E8 Other Joinery and Finishes"
+ },
+ {
+  "section": "E1. Roof structure / roof space",
+  "shown": "F Inside Property > F1 Roof Structure"
+ },
+ {
+  "section": "E2. Ceilings",
+  "shown": "F Inside Property > F2 Ceilings"
+ },
+ {
+  "section": "E3. Internal walls and partitions",
+  "shown": "F Inside Property > F3 Walls and Partitions"
+ },
+ {
+  "section": "E4. Floors",
+  "shown": "F Inside Property > F4 Floors"
+ },
+ {
+  "section": "E5. Fireplaces, chimneys and flues internally",
+  "shown": "F Inside Property > F5 Fireplaces and Chimneys"
+ },
+ {
+  "section": "E6. Built-in fittings and kitchen",
+  "shown": "F Inside Property > F6 Built In Fittings"
+ },
+ {
+  "section": "E7. Internal joinery and staircases",
+  "shown": "F Inside Property > F7 Woodwork"
+ },
+ {
+  "section": "E8. Bathrooms and sanitary fittings",
+  "shown": "F Inside Property > F8 Bathroom Fittings"
+ },
+ {
+  "section": "F. Dampness, moisture and timber defects (cross-cutting)",
+  "shown": "J Risks > J1 Risk To Building"
+ },
+ {
+  "section": "G1. Electricity",
+  "shown": "Services and installations > G1 Electricity"
+ },
+ {
+  "section": "G2. Gas and other fuel",
+  "shown": "Services and installations > G2 Gas and Oil"
+ },
+ {
+  "section": "G3. Water",
+  "shown": "Services and installations > G3 Water"
+ },
+ {
+  "section": "G4. Heating",
+  "shown": "Services and installations > G4 Heating"
+ },
+ {
+  "section": "G5. Hot water",
+  "shown": "Services and installations > G5 Water Heating"
+ },
+ {
+  "section": "G6. Drainage",
+  "shown": "Services and installations > G6 Drainage"
+ },
+ {
+  "section": "H. Grounds, boundaries and external features",
+  "shown": "External grounds and structures > H2 Other"
+ },
+ {
+  "section": "I. Garages, outbuildings and ancillary structures",
+  "shown": "External grounds and structures > H1 Garage\nExternal grounds and structures > H2 Other > Other > Large Outbuilding"
+ },
+ {
+  "section": "J. Flats, maisonettes and common parts",
+  "shown": "F Inside Property > F9 Other > Other > Communal Area\nOutside Property > E9 Other Outside Property > Other Area > Communal Area\nServices and installations > G7 Common Services"
+ }
+]
