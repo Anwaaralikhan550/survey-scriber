@@ -1,0 +1,91 @@
+# Client edits of 15 December 2026: plan and progress
+
+Source: three client files in `C:\Users\DELL\Downloads\`: `Surveyscriber Edit 15 Dec.docx` (Level 2, Valuation and Web Admin list, 3 screenshots), `Surveyscriber L3 Edit 15 Dec.docx` (answers to the Level 3 progress report), `FBS_Level_2_3_Inspection_Completeness_Guide.docx` (reminder content).
+Started 20 December 2026. Branch `dec15-edits` (from `main` 616601c). Live now: bank Inspection v650 / Valuation v35 plus the 18 Dec Level 3 backend; APK v28 built, not yet on a phone.
+
+## Rules (locked)
+
+1. Only what the client wrote. No wording of our own: a sentence the client did not give stays BLOCKED until she gives it.
+2. Level 2 reports must not change by accident. Every step that touches shared code keeps the phrase_audit and property_inspection golden tests green; where the output is meant to change, the changed sentences are listed in the step's result.
+3. A step is DONE only when every item of "Done when" is checked and the result looked at (not "tests green" alone). No weaker check taken silently. Commit after each step (trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`), progress table updated.
+4. Tests: the step's own tests per step, one full gate before release. No push, deploy or APK without the owner's go. Live bank edits are never overwritten (publish only unedited keys).
+5. Auto-continue to the next step after a commit. Client-facing claims need a real flow run, not phrase checks alone.
+
+## Root causes found (20 Dec 2026, checked in code and in the live 12 Dec tree v51 / 14 Dec bank dump)
+
+| # | Client line | Cause |
+|---|---|---|
+| R1 | Garage "a detached." / Ceilings "missing lath" / F3 "paint, plaster and paper lining" / "many instances" | A ticked box prints the word from a fixed map in `inspection_verbatim_spec.dart` (`VerbatimToken.options`), not the label the client sees and edits in the portal. Ceilings: portal labels plasterboard / lath and plaster / concrete sit on ids the code prints as plaster / plasterboard / lath and plaster. Garage: live bank text is "incorporates a {H1_GARAGE_TYPE}." and the code word is "a detached". Dropdown words already follow the portal (`OptionLabels`); checkbox words do not. |
+| R2 | Wood boring "no sentence generated" | Rule `f7_wb` needs all four blanks including the typed Location (`et_wb_location`); an empty blank drops the whole sentence. The client's sentence has no location clause. |
+| R3 | Survey duration 22m for 2.5 h | `SurveyDurationTimer` saves its seconds only when the app pauses or the page goes away; export reads that saved value (`export_service.dart:379`), so it is stale while the page is alive. Also stops on every `inactive` event. |
+| R4 | Booking "Property Type / Other" has no text box | Booking page has it since 7 Dec; the create-survey form (`create_survey_page.dart:480`) does not. |
+| R5 | Valuation items under the "Valuation" heading | Valuation has its own tree and bank: its own "Property Inspection" section (42 screens, 28 without a Note field), Main Walls type is a single dropdown plus `et_thickness`, Chimney Stacks has no "Removed chimney or pots". |
+
+## Steps (Phase A: approved 20 Dec)
+
+Status values: TODO, DOING, DONE, BLOCKED (reason).
+
+| Step | What | Status |
+|---|---|---|
+| C0 | Plan file, branch, memory entry | DONE |
+| C1 | Wood boring sentence prints without a Location (R2) | TODO |
+| C2 | Survey duration counted and saved correctly (R3) | TODO |
+| C3 | Create-survey form: Property Type "Other" text box (R4) | TODO |
+| C4 | Ticked-box words follow the portal labels (R1) | TODO |
+| C5 | Valuation: Notes, Not inspected, Main Walls multiple entry, Removed chimney or pots (R5) | TODO |
+| C6 | Gate, release notes (release itself waits for the owner's go) | TODO |
+| C7 | Questions for the client as a Word file | TODO |
+
+### C1: Wood boring without a Location
+Files: `lib/features/property_inspection/domain/inspection_verbatim_spec.dart` (`VerbatimToken`, rule `f7_wb` ~8027, engine `_verbatimPhrases` ~14940), a test under `test/features/property_inspection/domain/`.
+Change: a token can carry the words that belong to it (`before: ' in the '`); when the token is optional and empty, those words go too. `{WB_LOCATION}` becomes optional with `before: ' in the '`. Works on the live bank text as it is (no bank edit, so the client's edits are untouched).
+Done when: severity + activity + parts ticked and no Location prints "...in parts of the staircase." with the rest of the sentence; with a Location it prints "...in parts of the staircase in the loft."; nothing ticked prints nothing; the existing f7 / verbatim / phrase_audit tests are green; the result sentence looked at.
+
+### C2: Survey duration
+Files: `lib/shared/presentation/widgets/survey_duration_timer.dart`, `export_service.dart:379` (read side), a widget test.
+Rule (stated to the client): counts the time the survey is open on the phone with the app in front; a short `inactive` (camera, permission, notification shade) still counts; `paused` (locked, other app) does not. Saved every 30 s so an export reads a value at most 30 s old. Valuation uses the same widget.
+Done when: fakeAsync test: 10 minutes of ticks leave a saved value within 30 s of 600 s without any pause event; an `inactive` then `resumed` does not lose time; `paused` stops counting; export reads the live value; looked at the number in the report meta.
+
+### C3: Create-survey "Other"
+Files: `lib/features/surveys/presentation/pages/create_survey_page.dart:466-485`, `create_survey_provider.dart`.
+Change: same behaviour as the booking page (`create_booking_page.dart:537-545`, `_propertyTypeToSave`): "Other" shows a text box, the typed words are saved as the property type; empty text keeps "Other".
+Done when: widget test: choose Other, box appears, typed text reaches the saved survey, switching away hides the box; booking page tests still green.
+
+### C4: Ticked-box words follow the portal labels
+Principle: what the client types as a label in the portal is what the report prints. Dropdowns already do this. Checkbox words come from `token.options`; the tree label wins when it says something different.
+Sub-steps:
+- C4a Audit (test `test/tool/option_label_audit_test.dart`, writes `docs/option-label-audit-2026-12-20.md`): every rule token option id, code word, tree label (bundled tree), "same after ignoring case, trailing "(s)" and punctuation" yes/no. Result decides C4b details; the count is written here.
+- C4b Mechanism: `FieldLabels` read from the sections (like `OptionLabels.fromSections`); `InspectionPhraseEngine.withLabelsFrom` passes it; `_verbatimTokenItems` uses the label for an option id when it differs from the code word after normalising; Valuation `labelOverrides` still win; "Other" boxes untouched. Without labels (tests that build the engine bare) nothing changes.
+- C4c Wire it where the app builds the engine for reports, desktop editing and Live Preview.
+- C4d List of every sentence whose output changed (from the audit) for the client to approve; goldens updated only from a diff looked at.
+Done when: Ceilings with "plasterboard" + "lath and plaster" ticked prints those words; Garage "a detached garage" label prints it; F3 "painted, rendered" print; a label equal to the code word prints as before; the audit list is in the repo; golden diff of Level 2 sentences looked at and every change is a label the client typed.
+
+### C5: Valuation (own tree and bank)
+Files: `assets/property_valuation/valuation_tree.json` (bundledVersion bump), `assets/property_valuation/phrase_texts.json`, `valuation_phrase_engine.dart`, tree script under `tool/valuation_tree/`, tests under `test/features/property_valuation/`.
+- C5a Notes: a Note field on every Property Inspection screen that has none (28 of 42), same field as the screens that have one.
+- C5b "Not inspected" on every Property Inspection screen: look first at how the screens that already have it print; if the client has given no sentence for the rest, the checkbox is built to print the existing Not inspected wording of that kind or the step is BLOCKED and the question goes to the client (no invented sentence).
+- C5c Main Walls: construction type becomes multiple entry (checkboxes, "Other" with text), `et_thickness` removed; old saved single answers still print; sentence joins several types with "and".
+- C5d Chimney Stacks: "Removed chimney or pots" with locations (front / rear / side / centre) and work (removed / altered / covered over with roofing), as the Inspection screen has it; wording of the first sentence from the client; the legal-adviser sentence only if the client says so (question).
+Done when: per sub-step a test that fails before and passes after; old saved Valuation answers still print as before (golden of the valuation phrase tests green); real PDF of a Valuation survey with the new fields looked at page by page.
+
+### C6: Gate and release notes
+Full gate (phrase_audit, property_inspection, property_valuation, report_export, tool, portal tests, backend untouched in Phase A); release notes in this file. Release (push, bank publish, APK v29) only on the owner's go, with a bank dump first.
+
+### C7: Questions for the client
+One Word file, short, from the "not clear" list of 20 Dec: Valuation "Add concrete to type" (which field), Internal alterations final wording, Garage (which of the two screens stays, where single/double goes), offline-open (which button), the unanswered lines of the Level 3 answers (Keep / "." / RICS review / sign-off), the three "Home Survey" sentences in a Level 3 report, cause wording of AI versus "no invented causes", the structured limitation record of the guide, the survey-duration rule of C2, the Valuation "Not inspected" wording, the legal-adviser sentence of C5d.
+
+## Phase B (clear, waits for the owner's go; not started)
+
+| Item | Note |
+|---|---|
+| Kitchen and Bathroom extractor fan: Working fan / Fan not working / No Fan Installed + two condensation sentences | Kitchen fan is `actv_extractor` on Built In Fittings (Operating / Not operating); Bathroom `actv_status` has two options. Client gave all wording. |
+| Woodwork open risers sentence; Soil and vent pipe "not found or inspected"; Drainage "Inspection chamber not found" (before Not inspected); Walls and Partitions "No condensation found" | Wording given. |
+| Fireplaces: Blocked Fireplace, Removed CB, Boiler flue back from Repairs to the Fireplaces screen | Tree move; check bank keys follow the screen id. |
+| Booking: override of double booking and outside working hours | Server hard-blocks today (`scheduling.service.ts:640-690`) and a database unique index on (surveyor, date, start time) exists: needs backend flag, audit, index decision, app dialog, backend deploy. |
+| "Unknown (Surveyor) - date - Role" default name from the profile | Not found in the app; probably the desktop editor reviewer name: find first. |
+| Level 3 answers: headings on both levels, headings from the report tree (not the bundled file), whole-survey related-defects summary, report-tree configuration | Needs the client's answers in C7 first for the open points. |
+| FBS guide as `completeness_prompts` content | Needs the guide letters mapped to our screens and the Level 2 / Level 3 rule (Level 3 adds to Level 2). |
+
+## Not ours
+
+Gemini key on the server is refused by Google (403): the desktop editor "Suggest wording" and every AI feature stay off until the owner puts a working key in the server `.env` and restarts.
