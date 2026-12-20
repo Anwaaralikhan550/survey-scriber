@@ -2,6 +2,8 @@
 Idempotent, can be run again. From the repo root:  python tool/valuation_tree/dec15_edits.py
   Notes          "Add 'Notes' to all sections in Property Inspection that do not currently have one": a Notes box
                  (id et_screen_notes) at the end of every Property Inspection screen that has no Notes box.
+  Main Walls     "Remove wall thickness": the Thickness (mm) box goes (the sentence drops the thickness when none is typed; a survey
+                 that has one typed still prints it).
   Chimney Stacks "Add removed chimney or pots": the Removed chimney or pots tick, its locations and the work carried out,
                  the same fields as the Inspection screen (ids unchanged, so the same rule words them).
 Tree only: the engine prints the Notes (ValuationPhraseEngine.screenNotesField) and the removed-pots sentence (bank key
@@ -12,7 +14,9 @@ import re
 import sys
 
 sys.path.insert(0, 'tool/inspection_tree')
+sys.path.insert(0, 'tool/valuation_tree')
 from treeedit import Tree  # noqa: E402
+from dec7_edits import drop  # noqa: E402
 
 INSP = 'assets/property_inspection/inspection_tree.json'
 VAL = 'assets/property_valuation/valuation_tree.json'
@@ -20,6 +24,7 @@ SECTION = 'property_inspection'
 STACKS = 'activity_outside_property_stacks'
 REMOVED_POTS_SCREEN = 'activity_outside_property_chimney_removed_pots'
 NOTES_ID = 'et_screen_notes'
+MAIN_WALLS = 'activity_outside_property_main_walls'
 
 
 def screen_fields(t, screen):
@@ -97,8 +102,13 @@ def e2_removed_pots(t):
         after = f['id']
 
 
+def e3_wall_thickness(t):
+    drop(t, MAIN_WALLS, ['et_thickness'])
+
+
 def main():
     t = Tree(VAL)
+    e3_wall_thickness(t)
     e2_removed_pots(t)
     e1_notes(t)
     t.save()

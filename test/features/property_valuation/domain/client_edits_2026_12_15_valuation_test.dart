@@ -73,4 +73,21 @@ void main() {
       expect(engine.buildPhrases(stacks, {'cb_Removed_pots': 'true'}).join(' '), isNot(contains('Removed chimney')));
     });
   });
+
+  group('Main Walls: no wall thickness', () {
+    const walls = 'activity_outside_property_main_walls';
+
+    test('the Thickness box is gone from the form', () {
+      final ids = screens.firstWhere((s) => s.id == walls).fields.map((f) => f.id);
+      expect(ids, isNot(contains('et_thickness')));
+      expect(ids, contains('actv_wall_type'));
+    });
+
+    test('the description reads without a thickness; a survey that has one typed still prints it', () {
+      final without = engine.buildPhrases(walls, {'actv_wall_type': 'Cavity brick'}).join(' ');
+      expect(without, contains('The external walls of the building are constructed of cavity brick walls.'));
+      final saved = engine.buildPhrases(walls, {'actv_wall_type': 'Cavity brick', 'et_thickness': '300'}).join(' ');
+      expect(saved, contains('300 mm'));
+    });
+  });
 }

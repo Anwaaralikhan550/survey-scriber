@@ -1136,11 +1136,6 @@
               "conditionalMode": "show"
             },
             {
-              "id": "et_thickness",
-              "label": "Thickness (mm)",
-              "type": "text"
-            },
-            {
               "id": "label_wall_finished",
               "label": "Wall finished",
               "type": "label"
