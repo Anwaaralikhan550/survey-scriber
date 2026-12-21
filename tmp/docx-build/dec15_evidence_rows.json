@@ -1,0 +1,72 @@
+[
+ {
+  "id": "kitchen_no_fan",
+  "hers": "No Fan Installed: No extractor fan is installed.",
+  "printed": "No Fan Installed: No extractor fan is installed.",
+  "identical": true
+ },
+ {
+  "id": "kitchen_cond_none",
+  "hers": "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "printed": "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "identical": true
+ },
+ {
+  "id": "kitchen_cond_yes",
+  "hers": "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "printed": "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "identical": true
+ },
+ {
+  "id": "bath_no_fan",
+  "hers": "No Fan Installed: No extractor fan is installed.",
+  "printed": "No Fan Installed: No extractor fan is installed.",
+  "identical": true
+ },
+ {
+  "id": "bath_cond_none",
+  "hers": "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "printed": "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "identical": true
+ },
+ {
+  "id": "bath_cond_yes",
+  "hers": "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "printed": "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly.",
+  "identical": true
+ },
+ {
+  "id": "open_risers",
+  "hers": "No handrail: The staircase has open risers (open treads), which present a safety hazard, particularly to young children, due to the risk of falling through or becoming trapped between the treads. Although open-riser staircases may have been acceptable when installed, they do not provide the same level of safety as modern enclosed staircases. A suitably qualified contractor should assess the staircase and install appropriate infill panels or other suitable guarding to improve safety. This work should be carried out without delay where young children are likely to occupy or visit the property.",
+  "printed": "No handrails: The staircase has open risers (open treads), which present a safety hazard, particularly to young children, due to the risk of falling through or becoming trapped between the treads. Although open-riser staircases may have been acceptable when installed, they do not provide the same level of safety as modern enclosed staircases. A suitably qualified contractor should assess the staircase and install appropriate infill panels or other suitable guarding to improve safety. This work should be carried out without delay where young children are likely to occupy or visit the property.",
+  "identical": false,
+  "identical_after_label": true,
+  "label_hers": "No handrail",
+  "label_app": "No handrails"
+ },
+ {
+  "id": "svp_not_inspected",
+  "hers": "S/V not inspected: The soil and vent pipe was not found or inspected at the time of the survey.",
+  "printed": "S/V not inspected: The soil and vent pipe was not found or inspected at the time of the survey.",
+  "identical": true
+ },
+ {
+  "id": "chamber_not_found",
+  "hers": "Inspection chamber not found: An inspection chamber was not located within the accessible areas of the property. It is therefore unclear whether one is installed. The condition of the underground drainage system could not be assessed. Further investigation by a suitably qualified drainage contractor is recommended if required.",
+  "printed": "Inspection chamber not found: An inspection chamber was not located within the accessible areas of the property. It is therefore unclear whether one is installed. The condition of the underground drainage system could not be assessed. Further investigation by a suitably qualified drainage contractor is recommended if required.",
+  "identical": true
+ },
+ {
+  "id": "walls_no_condensation",
+  "hers": "No condensation found: No evidence of condensation or associated mould growth was observed at the time of inspection. However, this does not necessarily mean that condensation is absent in concealed or inaccessible areas. Condensation is commonly associated with occupancy patterns, heating, insulation and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation.",
+  "printed": "No condensation found: No evidence of condensation or associated mould growth was observed at the time of inspection. However, this does not necessarily mean that condensation is absent in concealed or inaccessible areas. Condensation is commonly associated with occupancy patterns, heating, insulation and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation.",
+  "identical": true
+ },
+ {
+  "id": "wood_boring",
+  "hers": "I found minor, significant evidence of active/historic wood-boring insect activity in parts of the staircase/floorboards/skirting/under stairs/cupboards/other. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay.",
+  "printed": "Wood-Boring Insects: I found minor evidence of active wood-boring insect activity in parts of the staircase. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay.",
+  "identical": true,
+  "partial": "tail"
+ }
+]

@@ -1,0 +1,223 @@
+{
+  "inspection": [
+    {
+      "id": "kitchen_no_fan",
+      "screen": "activity_in_side_property_built_in_fittings",
+      "ticks": {
+        "actv_extractor": "No Fan Installed"
+      },
+      "printed": [
+        "No Fan Installed: No extractor fan is installed."
+      ]
+    },
+    {
+      "id": "kitchen_cond_none",
+      "screen": "activity_in_side_property_built_in_fittings",
+      "ticks": {
+        "actv_kitchen_condensation": "No condensation noted"
+      },
+      "printed": [
+        "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+      ]
+    },
+    {
+      "id": "kitchen_cond_yes",
+      "screen": "activity_in_side_property_built_in_fittings",
+      "ticks": {
+        "actv_kitchen_condensation": "Condensation noted"
+      },
+      "printed": [
+        "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+      ]
+    },
+    {
+      "id": "bath_no_fan",
+      "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+      "ticks": {
+        "actv_status": "No Fan Installed"
+      },
+      "printed": [
+        "No Fan Installed: No extractor fan is installed."
+      ]
+    },
+    {
+      "id": "bath_cond_none",
+      "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+      "ticks": {
+        "actv_fan_condensation": "No condensation noted"
+      },
+      "printed": [
+        "No condensation noted: No evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+      ]
+    },
+    {
+      "id": "bath_cond_yes",
+      "screen": "activity_in_side_property_bathroom_fittings_extractor_fan",
+      "ticks": {
+        "actv_fan_condensation": "Condensation noted"
+      },
+      "printed": [
+        "Condensation noted: Evidence of condensation was observed on either the wall surfaces or ceilings. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation. Extractor fans may be installed, and windows opened regularly."
+      ]
+    },
+    {
+      "id": "open_risers",
+      "screen": "activity_in_side_property_wood_work_open_threads",
+      "ticks": {
+        "cb_open_threads": "true"
+      },
+      "printed": [
+        "No handrails: The staircase has open risers (open treads), which present a safety hazard, particularly to young children, due to the risk of falling through or becoming trapped between the treads. Although open-riser staircases may have been acceptable when installed, they do not provide the same level of safety as modern enclosed staircases. A suitably qualified contractor should assess the staircase and install appropriate infill panels or other suitable guarding to improve safety. This work should be carried out without delay where young children are likely to occupy or visit the property."
+      ],
+      "note": "screen title \"Open Threads\", field label \"Open risers (no handrails)\", parent group_wood_work_75"
+    },
+    {
+      "id": "wood_boring_no_location",
+      "screen": "activity_in_side_property_wood_work_repair_infestation",
+      "ticks": {
+        "f7s_minor": "true",
+        "f7a_active": "true",
+        "f7p_staircase": "true"
+      },
+      "printed": [
+        "Wood-Boring Insects: I found minor evidence of active wood-boring insect activity in parts of the staircase. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay."
+      ]
+    },
+    {
+      "id": "wood_boring_with_location",
+      "screen": "activity_in_side_property_wood_work_repair_infestation",
+      "ticks": {
+        "f7s_minor": "true",
+        "f7a_active": "true",
+        "f7p_staircase": "true",
+        "et_wb_location": "loft"
+      },
+      "printed": [
+        "Wood-Boring Insects: I found minor evidence of active wood-boring insect activity in parts of the staircase in the loft. The extent of any concealed damage could not be determined during this visual inspection. Where activity is historic, no treatment may be necessary if the timber is dry and the infestation is inactive. Where active infestation is suspected, or significant timber deterioration is present, a suitably qualified timber specialist should inspect the affected areas, confirm the extent of the infestation, and carry out any necessary treatment and repairs without delay."
+      ]
+    },
+    {
+      "id": "svp_not_inspected",
+      "screen": "activity_services_drainage",
+      "ticks": {
+        "cb_dr_svp_not_inspected": "true"
+      },
+      "printed": [
+        "S/V not inspected: The soil and vent pipe was not found or inspected at the time of the survey."
+      ]
+    },
+    {
+      "id": "chamber_not_found",
+      "screen": "activity_services_drainage",
+      "ticks": {
+        "cb_dr_chamber_not_found": "true"
+      },
+      "printed": [
+        "Inspection chamber not found: An inspection chamber was not located within the accessible areas of the property. It is therefore unclear whether one is installed. The condition of the underground drainage system could not be assessed. Further investigation by a suitably qualified drainage contractor is recommended if required."
+      ]
+    },
+    {
+      "id": "walls_no_condensation",
+      "screen": "activity_in_side_property_wap_repair_condensation",
+      "ticks": {
+        "cb_f3c_no_condensation": "true"
+      },
+      "printed": [
+        "No condensation found: No evidence of condensation or associated mould growth was observed at the time of inspection. However, this does not necessarily mean that condensation is absent in concealed or inaccessible areas. Condensation is commonly associated with occupancy patterns, heating, insulation and ventilation. Maintaining a suitable balance between heating and ventilation should assist in reducing condensation."
+      ]
+    },
+    {
+      "id": "ceilings_before",
+      "screen": "inside_property_ceilings_about_ceilings",
+      "ticks": {
+        "f2m_plaster": "true",
+        "f2m_plasterboard": "true",
+        "f2f_painted": "true",
+        "f2f_papered": "true"
+      },
+      "printed": [
+        "Description: The ceilings are formed of plaster and plasterboard with painted and papered finishes."
+      ],
+      "note": "before this work (words fixed in the code)"
+    },
+    {
+      "id": "ceilings_after",
+      "screen": "inside_property_ceilings_about_ceilings",
+      "ticks": {
+        "f2m_plaster": "true",
+        "f2m_plasterboard": "true",
+        "f2f_painted": "true",
+        "f2f_papered": "true"
+      },
+      "printed": [
+        "Description: The ceilings are formed of plasterboard and lath and plaster with painted and papered finishes."
+      ],
+      "note": "now (words follow the labels typed in the portal)"
+    },
+    {
+      "id": "walls_before",
+      "screen": "activity_inside_property_wap_walls",
+      "ticks": {
+        "f3m_solid_masonry": "true",
+        "f3m_timber_stud_partitions": "true",
+        "f3f_paint": "true",
+        "f3f_plaster": "true",
+        "f3f_tiling": "true"
+      },
+      "printed": [
+        "Description: The walls in the property are constructed of solid masonry and timber stud partitions walls with paint, plaster and tiling finishes."
+      ],
+      "note": "before this work"
+    },
+    {
+      "id": "walls_after",
+      "screen": "activity_inside_property_wap_walls",
+      "ticks": {
+        "f3m_solid_masonry": "true",
+        "f3m_timber_stud_partitions": "true",
+        "f3f_paint": "true",
+        "f3f_plaster": "true",
+        "f3f_tiling": "true"
+      },
+      "printed": [
+        "Description: The walls in the property are constructed of solid masonry and stud partition walls with painted, rendered and tiled finishes."
+      ],
+      "note": "now"
+    }
+  ],
+  "fireplaces": {
+    "activity_in_side_property_fire_places_repair_blocked_fireplace": {
+      "title": "Blocked Fireplace",
+      "parent": "group_fire_places_70"
+    },
+    "activity_in_side_property_fire_places_repair_removed_cb": {
+      "title": "Removed CB",
+      "parent": "group_fire_places_70"
+    },
+    "activity_in_side_property_fire_places_repair_boiler_flue": {
+      "title": "Boiler Flue",
+      "parent": "group_fire_places_70"
+    }
+  },
+  "valuation": {
+    "removed_pots": {
+      "ticks": {
+        "cb_Removed_pots": "true",
+        "e1l_rm_front": "true",
+        "e1l_rm_rear": "true",
+        "e1l_rw_removed": "true",
+        "e1l_rw_covered_over_with_roofing": "true"
+      },
+      "printed": [
+        "Removed chimney or pots: The chimney stacks or pots to the front and rear have been removed and covered over with roofing."
+      ]
+    },
+    "notes": {
+      "screen": "activity_outside_property_rwg_about",
+      "typed": "gutter to the rear is being replaced",
+      "printed": [
+        "Gutter to the rear is being replaced."
+      ]
+    }
+  }
+}
