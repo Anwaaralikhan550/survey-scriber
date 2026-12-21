@@ -17,6 +17,7 @@
     { key: 'tree', title: 'Survey Tree', roles: STAFF },
     { key: 'inspection', title: 'Home Survey phrases', roles: STAFF },
     { key: 'valuation', title: 'Valuation phrases', roles: STAFF },
+    { key: 'reminders', title: 'Inspection reminders', roles: STAFF },
     { key: 'email', title: 'Email Templates', roles: ADMIN_ONLY },
     { key: 'settings', title: 'Settings', roles: ADMIN_ONLY },
   ];

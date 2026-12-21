@@ -1871,7 +1871,7 @@
     },
     {
       "key": "H",
-      "title": "H Grounds",
+      "title": "External grounds and structures",
       "nodes": [
         {
           "id": "group_garage_104",
@@ -5678,7 +5678,7 @@
     },
     {
       "key": "G",
-      "title": "G Services",
+      "title": "Services and installations",
       "nodes": [
         {
           "id": "group_electricity_86",
@@ -6210,6 +6210,11 @@
               "conditionalMode": "show"
             },
             {
+              "id": "cb_dr_chamber_not_found",
+              "label": "Inspection chamber not found",
+              "type": "checkbox"
+            },
+            {
               "id": "cb_dr_not_inspected",
               "label": "Not inspected",
               "type": "checkbox"
@@ -6217,6 +6222,11 @@
             {
               "id": "cb_shared",
               "label": "Shared drainage",
+              "type": "checkbox"
+            },
+            {
+              "id": "cb_dr_svp_not_inspected",
+              "label": "S/V not inspected",
               "type": "checkbox"
             },
             {
@@ -8511,7 +8521,17 @@
               "type": "dropdown",
               "options": [
                 "Operating",
-                "Not operating"
+                "Not operating",
+                "No Fan Installed"
+              ]
+            },
+            {
+              "id": "actv_kitchen_condensation",
+              "label": "Condensation",
+              "type": "dropdown",
+              "options": [
+                "No condensation noted",
+                "Condensation noted"
               ]
             },
             {
@@ -9386,7 +9406,8 @@
               "type": "dropdown",
               "options": [
                 "Working extractor fan",
-                "Fan not working"
+                "Fan not working",
+                "No Fan Installed"
               ]
             },
             {
@@ -9437,6 +9458,15 @@
               "type": "checkbox",
               "conditionalOn": "actv_status=Working extractor fan|actv_status=Fan not working",
               "conditionalMode": "show"
+            },
+            {
+              "id": "actv_fan_condensation",
+              "label": "Condensation",
+              "type": "dropdown",
+              "options": [
+                "No condensation noted",
+                "Condensation noted"
+              ]
             }
           ]
         },
@@ -10517,6 +10547,11 @@
           "order": 4,
           "fields": [
             {
+              "id": "cb_f3c_no_condensation",
+              "label": "No condensation found",
+              "type": "checkbox"
+            },
+            {
               "id": "label_condensation_areas",
               "label": "Condensation and mould in",
               "type": "label"
@@ -10716,7 +10751,7 @@
           "id": "activity_in_side_property_fire_places_repair_blocked_fireplace",
           "title": "Blocked Fireplace",
           "type": "screen",
-          "parentId": "group_repairs_71",
+          "parentId": "group_fire_places_70",
           "order": 4,
           "fields": [
             {
@@ -11888,7 +11923,7 @@
           "id": "activity_in_side_property_fire_places_repair_removed_cb",
           "title": "Removed CB",
           "type": "screen",
-          "parentId": "group_repairs_71",
+          "parentId": "group_fire_places_70",
           "order": 6,
           "fields": [
             {
@@ -12767,7 +12802,7 @@
           "id": "activity_in_side_property_fire_places_repair_boiler_flue",
           "title": "Boiler Flue",
           "type": "screen",
-          "parentId": "group_repairs_71",
+          "parentId": "group_fire_places_70",
           "order": 8,
           "fields": [
             {
@@ -15118,7 +15153,7 @@
     },
     {
       "key": "I",
-      "title": "I Issues",
+      "title": "Legal and documentary enquiries",
       "nodes": [
         {
           "id": "activity_issues_regulation",

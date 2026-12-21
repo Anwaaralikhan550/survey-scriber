@@ -138,9 +138,23 @@
    ]
   },
   "activity_in_side_property_bathroom_fittings_extractor_fan": {
+   "actv_fan_condensation": [
+    "Condensation noted",
+    "No condensation noted"
+   ],
    "actv_status": [
     "Fan not working",
+    "No Fan Installed",
     "Working extractor fan"
+   ]
+  },
+  "activity_in_side_property_built_in_fittings": {
+   "actv_extractor": [
+    "No Fan Installed"
+   ],
+   "actv_kitchen_condensation": [
+    "Condensation noted",
+    "No condensation noted"
    ]
   },
   "activity_in_side_property_fire_places_repair_blocked_fireplace": {
@@ -823,6 +837,15 @@
     "Poor",
     "Reasonable",
     "Very poor"
+   ]
+  },
+  "activity_in_side_property_built_in_fittings": {
+   "actv_extractor": [
+    "No Fan Installed"
+   ],
+   "actv_kitchen_condensation": [
+    "Condensation noted",
+    "No condensation noted"
    ]
   },
   "activity_inside_property_about_roof_structure": {
