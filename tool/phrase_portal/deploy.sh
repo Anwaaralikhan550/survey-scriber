@@ -28,12 +28,14 @@ cp -r "$HERE/public/." "$DIST/"
 # Baseline banks: used only until a bank is published on the server (first save publishes the full bank).
 cp "$REPO/assets/property_inspection/phrase_texts.json" "$DIST/assets/banks/inspection.json"
 cp "$REPO/assets/property_valuation/phrase_texts.json" "$DIST/assets/banks/valuation.json"
+# The reminders built into the app (Inspection reminders page): used until that bank is published.
+cp "$REPO/assets/property_inspection/completeness_prompts.json" "$DIST/assets/banks/completeness_prompts.json"
 # The trees built into this app version, and which version that is.
 mkdir -p "$DIST/assets/trees"
 cp "$REPO/assets/property_inspection/inspection_tree.json" "$DIST/assets/trees/inspection.json"
 cp "$REPO/assets/property_valuation/valuation_tree.json" "$DIST/assets/trees/valuation.json"
 ( cd "$HERE" && node -e "console.log(JSON.stringify(require('./server.js').bundledVersions()))" ) > "$DIST/assets/trees/meta.json"
-( cd "$DIST/assets/banks" && node -e "JSON.parse(require('fs').readFileSync('inspection.json','utf8'));JSON.parse(require('fs').readFileSync('valuation.json','utf8'))" )
+( cd "$DIST/assets/banks" && node -e "JSON.parse(require('fs').readFileSync('inspection.json','utf8'));JSON.parse(require('fs').readFileSync('valuation.json','utf8'));JSON.parse(require('fs').readFileSync('completeness_prompts.json','utf8'))" )
 ( cd "$DIST" && git -C "$REPO" rev-parse --short HEAD > BUILD 2>/dev/null || date -u +%Y%m%dT%H%M%SZ > BUILD )
 ls -la "$DIST" "$DIST/assets/banks"
 

@@ -492,3 +492,307 @@ test('the real valuation bank: retired old sentences are hidden, bank-driven one
   assert.ok(shown.every((e) => !e.retired));
   assert.ok(all.every((e) => typeof e.value === 'string'));
 });
+
+// ── Inspection reminders (bank type completeness_prompts) ──────────────────────────────────────────────
+const RL = require('./public/reminders-logic.js');
+const SEED_FILE = path.join(REPO, 'assets', 'property_inspection', 'completeness_prompts.json');
+const seedText = () => fs.readFileSync(SEED_FILE, 'utf8');
+const seedBank = () => RL.parseBank(JSON.parse(seedText())).bank;
+const portalFile = (rel) => fs.readFileSync(path.join(__dirname, rel), 'utf8');
+
+test('reminders: the page is registered for staff, after Valuation, and the address bar opens it', () => {
+  const AL = require('./public/admin-logic.js');
+  const keys = AL.PAGES.map((p) => p.key);
+  assert.strictEqual(keys.indexOf('reminders'), keys.indexOf('valuation') + 1);
+  assert.strictEqual(AL.pageOf('reminders').title, 'Inspection reminders');
+  assert.deepStrictEqual(AL.pageOf('reminders').roles, AL.pageOf('valuation').roles, 'same roles as the phrase pages');
+  assert.ok(AL.canSee('reminders', 'ADMIN'));
+  assert.ok(AL.canSee('reminders', 'MANAGER'));
+  assert.ok(!AL.canSee('reminders', 'SURVEYOR'));
+  assert.ok(!AL.canSee('reminders', 'VIEWER'));
+  assert.strictEqual(AL.startPage('#/reminders', 'MANAGER'), 'reminders');
+  assert.strictEqual(AL.startPage('#/reminders', 'SURVEYOR'), 'dash');
+});
+
+test('reminders: nav button sits in the Phrase banks group, and both scripts are in index.html in load order', () => {
+  const html = portalFile('public/index.html');
+  const at = (s) => html.indexOf(s);
+  assert.ok(at('data-view="reminders"') > at('data-view="valuation"'));
+  assert.ok(at('data-view="reminders"') < at('nav-label admin-only'), 'before the System group');
+  assert.ok(at('data-view="reminders"') > at('>Phrase banks<'));
+  assert.ok(at('<span>Inspection reminders</span>') > at('data-view="reminders"'));
+  const logic = at('<script src="reminders-logic.js"></script>');
+  const page = at('<script src="pages/reminders.js"></script>');
+  assert.ok(logic > at('bank-logic.js') && logic < at('src="ui.js"'), 'logic loads before the pages');
+  assert.ok(page > at('pages/tree-data.js') && page > at('src="ui.js"') && page < at('src="app.js"'), 'page loads after ui and tree data, before app.js');
+  assert.strictEqual(html.split('pages/reminders.js').length, 2, 'once');
+});
+
+test('reminders: the page file registers itself and publishes the whole bank through the upload route', () => {
+  const code = portalFile('public/pages/reminders.js');
+  assert.match(code, /window\.SSPages\.reminders\s*=/);
+  assert.match(code, /render\(box\)/);
+  assert.match(code, /unsaved:\s*\(\)\s*=>/);
+  assert.match(code, /'\/admin\/config\/phrase-bank\/upload'/);
+  assert.match(code, /RL\.buildUpload\(view\.draft\)/);
+  assert.match(code, /'\/config\/phrase-bank\/'\s*\+\s*RL\.API_TYPE/);
+  assert.match(code, /assets\/banks\/completeness_prompts\.json/);
+});
+
+test('reminders: the bank type is the one the backend accepts', () => {
+  assert.strictEqual(RL.API_TYPE, 'completeness_prompts');
+  const dto = fs.readFileSync(path.join(REPO, 'backend', 'src', 'modules', 'config', 'dto', 'phrase-bank.dto.ts'), 'utf8');
+  assert.match(dto, /PHRASE_BANK_TYPES = \[[^\]]*'completeness_prompts'/);
+});
+
+test('reminders: key names, with and without a level', () => {
+  assert.deepStrictEqual(RL.splitKey('group_roof_structure_58'), { id: 'group_roof_structure_58', level: 'plain' });
+  assert.deepStrictEqual(RL.splitKey('group_roof_structure_58@LEVEL_2'), { id: 'group_roof_structure_58', level: 'L2' });
+  assert.deepStrictEqual(RL.splitKey('group_roof_structure_58@LEVEL_3'), { id: 'group_roof_structure_58', level: 'L3' });
+  assert.deepStrictEqual(RL.splitKey('x@LEVEL_4'), { id: 'x@LEVEL_4', level: 'plain' }, 'only the two levels of the app');
+  for (const level of ['plain', 'L2', 'L3']) assert.deepStrictEqual(RL.splitKey(RL.keyOf('a_b', level)), { id: 'a_b', level });
+  assert.deepStrictEqual(RL.LEVELS.map((l) => l.label), ['All levels', 'Level 2', 'Level 3']);
+});
+
+test('reminders: lines are split and joined the way the app reads them', () => {
+  assert.deepStrictEqual(RL.splitLines('a\r\n- b\n\n  * c  \n• d\n   \n'), ['a', 'b', 'c', 'd']);
+  assert.deepStrictEqual(RL.splitLines(''), []);
+  assert.deepStrictEqual(RL.splitLines(undefined), []);
+  assert.strictEqual(RL.joinLines(['a', ' ', '- b', ' c ']), 'a\nb\nc');
+  assert.strictEqual(RL.joinLines([]), '');
+  assert.strictEqual(RL.cleanLine('-  Roof ventilation. '), 'Roof ventilation.');
+  assert.strictEqual(RL.cleanLine('Keep - inside'), 'Keep - inside');
+});
+
+test('reminders: the bundled seed parses to its entries and round-trips byte for byte', () => {
+  const raw = seedText();
+  const { bank, skipped } = RL.parseBank(JSON.parse(raw));
+  assert.deepStrictEqual(skipped, []);
+  assert.strictEqual(Object.keys(bank).length, 68);
+  assert.strictEqual(JSON.stringify(bank, null, 2) + '\n', raw);
+  const entries = RL.entriesOf(bank);
+  assert.strictEqual(entries.length, 68);
+  assert.ok(entries.every((e) => e.state === 'lines' && e.lines.length >= 2 && (e.level === 'L2' || e.level === 'L3')));
+  assert.strictEqual(RL.idsOf(bank).length, 34);
+  assert.deepStrictEqual(Object.keys(RL.textsOf(bank, 'group_construction_2')), ['plain', 'L2', 'L3']);
+  assert.strictEqual(RL.textsOf(bank, 'group_construction_2').plain, undefined);
+});
+
+test('reminders: committing every entry of the seed unchanged changes nothing', () => {
+  const bank = seedBank();
+  const draft = RL.clone(bank);
+  for (const e of RL.entriesOf(bank)) RL.applyEdit(draft, e.id, e.level, e.lines);
+  assert.deepStrictEqual(draft, bank);
+  assert.strictEqual(JSON.stringify(draft, null, 2) + '\n', seedText());
+  assert.deepStrictEqual(RL.changesOf(bank, draft), []);
+});
+
+test('reminders: one edited line changes that entry only, and nothing else moves', () => {
+  const bank = seedBank();
+  const draft = RL.clone(bank);
+  const key = 'group_construction_2@LEVEL_2';
+  const lines = RL.splitLines(bank[key]);
+  lines[1] = 'Approximate age of the building';
+  assert.strictEqual(RL.applyEdit(draft, 'group_construction_2', 'L2', lines), 'lines');
+  assert.deepStrictEqual(RL.changesOf(bank, draft), [{ key, id: 'group_construction_2', level: 'L2', kind: 'edited', off: false }]);
+  assert.strictEqual(draft[key].split('\n')[1], 'Approximate age of the building');
+  assert.strictEqual(draft[key].split('\n').length, bank[key].split('\n').length);
+  assert.deepStrictEqual(Object.keys(draft), Object.keys(bank), 'same keys in the same order');
+  for (const k of Object.keys(bank)) if (k !== key) assert.strictEqual(draft[k], bank[k], k);
+  // Typing and then undoing is no change at all.
+  lines[1] = RL.splitLines(bank[key])[1];
+  RL.applyEdit(draft, 'group_construction_2', 'L2', lines);
+  assert.deepStrictEqual(RL.changesOf(bank, draft), []);
+});
+
+test('reminders: an empty level entry is kept as empty text, never dropped, and means off', () => {
+  const bank = seedBank();
+  const draft = RL.clone(bank);
+  RL.switchOff(draft, 'group_ground_3', 'L3');
+  assert.strictEqual(draft['group_ground_3@LEVEL_3'], '');
+  assert.ok('group_ground_3@LEVEL_3' in draft);
+  assert.strictEqual(RL.stateOf(draft['group_ground_3@LEVEL_3']), 'off');
+  assert.strictEqual(RL.stateOf(undefined), 'none');
+  assert.strictEqual(RL.stateOf('  \n '), 'off');
+  assert.deepStrictEqual(RL.changesOf(bank, draft), [{ key: 'group_ground_3@LEVEL_3', id: 'group_ground_3', level: 'L3', kind: 'edited', off: true }]);
+  // through the upload body and back
+  const body = JSON.parse(JSON.stringify(RL.buildUpload(draft)));
+  assert.strictEqual(body.bank['group_ground_3@LEVEL_3'], '');
+  assert.strictEqual(Object.keys(body.bank).length, 68);
+  assert.strictEqual(RL.parseBank(body.bank).bank['group_ground_3@LEVEL_3'], '');
+  // a new empty entry is added as '' too
+  RL.switchOff(draft, 'group_h1_garage_50', 'plain');
+  assert.strictEqual(draft.group_h1_garage_50, '');
+  assert.deepStrictEqual(RL.changesOf(bank, draft).map((c) => c.kind + ':' + c.key + ':' + c.off),
+    ['edited:group_ground_3@LEVEL_3:true', 'added:group_h1_garage_50:true']);
+});
+
+test('reminders: clearing every line of an entry switches it off; a blank row not typed in yet changes nothing', () => {
+  const bank = seedBank();
+  const draft = RL.clone(bank);
+  assert.strictEqual(RL.applyEdit(draft, 'group_ground_3', 'L2', ['', ' ']), 'off');
+  assert.strictEqual(draft['group_ground_3@LEVEL_2'], '');
+  // an entry that does not exist yet stays absent while its row is blank
+  assert.strictEqual(RL.applyEdit(draft, 'group_ground_3', 'plain', ['']), 'none');
+  assert.ok(!('group_ground_3' in draft));
+  // an entry that is off stays off while a blank row waits to be typed in
+  assert.strictEqual(RL.applyEdit(draft, 'group_ground_3', 'L2', ['']), 'off');
+  assert.strictEqual(draft['group_ground_3@LEVEL_2'], '');
+  // typing makes it reminders again
+  assert.strictEqual(RL.applyEdit(draft, 'group_ground_3', 'L2', ['Check the falls']), 'lines');
+  assert.strictEqual(draft['group_ground_3@LEVEL_2'], 'Check the falls');
+  // removing the entry drops the key, so the app looks further up
+  RL.removeEntry(draft, 'group_ground_3', 'L2');
+  assert.ok(!('group_ground_3@LEVEL_2' in draft));
+  assert.deepStrictEqual(RL.changesOf(bank, draft).map((c) => c.kind), ['removed']);
+});
+
+test('reminders: lines are added, deleted and reordered', () => {
+  const bank = { a: 'one\ntwo\nthree' };
+  const rows = RL.splitLines(bank.a);
+  assert.deepStrictEqual(RL.moveLine(rows, 0, 1), ['two', 'one', 'three']);
+  assert.deepStrictEqual(RL.moveLine(rows, 2, -1), ['one', 'three', 'two']);
+  assert.deepStrictEqual(RL.moveLine(rows, 0, -1), rows, 'cannot go above the first');
+  assert.deepStrictEqual(RL.moveLine(rows, 2, 1), rows, 'cannot go below the last');
+  assert.notStrictEqual(RL.moveLine(rows, 0, -1), rows, 'a new list each time');
+  RL.applyEdit(bank, 'a', 'plain', RL.moveLine(rows, 0, 1));
+  assert.strictEqual(bank.a, 'two\none\nthree');
+  RL.applyEdit(bank, 'a', 'plain', [...RL.splitLines(bank.a), 'four']);
+  assert.strictEqual(bank.a, 'two\none\nthree\nfour');
+  const left = RL.splitLines(bank.a);
+  left.splice(1, 1);
+  RL.applyEdit(bank, 'a', 'plain', left);
+  assert.strictEqual(bank.a, 'two\nthree\nfour');
+});
+
+test('reminders: entries the editor did not touch, including unknown keys, are published as they were', () => {
+  const live = { 'screen_x@LEVEL_2': 'x2', screen_x: 'x', 'odd key': 'kept', 'y@LEVEL_4': 'unknown level', meta_note: '  - keep my bullet and spaces  ' };
+  const { bank } = RL.parseBank(live);
+  const draft = RL.clone(bank);
+  RL.applyEdit(draft, 'screen_x', 'L2', ['x2 edited']);
+  const body = RL.buildUpload(draft);
+  assert.strictEqual(body.bank['screen_x@LEVEL_2'], 'x2 edited');
+  for (const k of ['screen_x', 'odd key', 'y@LEVEL_4', 'meta_note']) assert.strictEqual(body.bank[k], live[k], k);
+  assert.deepStrictEqual(Object.keys(body.bank), Object.keys(live));
+});
+
+test('reminders: a live entry that is not text is reported and left out, never sent', () => {
+  const { bank, skipped } = RL.parseBank({ a: 'ok', b: ['list'], c: null, d: 5, e: '' });
+  assert.deepStrictEqual(Object.keys(bank), ['a', 'e']);
+  assert.deepStrictEqual(skipped, ['b', 'c', 'd']);
+  assert.deepStrictEqual(RL.parseBank(null), { bank: {}, skipped: [] });
+  assert.deepStrictEqual(RL.parseBank(['a']), { bank: {}, skipped: [] });
+  assert.ok(RL.validate({ a: 1 }).some((e) => /not text/.test(e)));
+});
+
+test('reminders: validation follows the server (not empty, text only, 8 MB, never below half of what is live)', () => {
+  assert.deepStrictEqual(RL.validate({ a: 'x' }), []);
+  assert.deepStrictEqual(RL.validate({ a: '' }), [], 'an empty entry is allowed');
+  assert.ok(RL.validate({}).some((e) => /no reminders at all/.test(e)));
+  assert.ok(RL.validate({ a: 'x'.repeat(RL.MAX_BYTES) }).some((e) => /8 MB/.test(e)));
+  assert.deepStrictEqual(RL.validate({ a: 'x'.repeat(RL.MAX_BYTES - 100) }), [], 'just under the cap');
+  const bank = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['k' + i, 'v']));
+  assert.deepStrictEqual(RL.validate(bank(5), { publishedCount: 10 }), [], 'exactly half is allowed (server: after < before * 0.5)');
+  assert.ok(RL.validate(bank(4), { publishedCount: 10 }).some((e) => /less than half/.test(e)));
+  assert.deepStrictEqual(RL.validate(bank(1), { publishedCount: 0 }), [], 'no guard when nothing is live');
+  assert.deepStrictEqual(RL.validate(bank(1)), []);
+  // multi-byte text counts in bytes, like the server
+  assert.ok(RL.validate({ a: '€'.repeat(Math.ceil(RL.MAX_BYTES / 3)) }).some((e) => /8 MB/.test(e)));
+});
+
+test('reminders: a bank where every entry is off is warned about (the app would use its built-in set)', () => {
+  assert.strictEqual(RL.warningsOf({ a: '', 'b@LEVEL_2': ' ' }).length, 1);
+  assert.deepStrictEqual(RL.warningsOf({ a: '', b: 'x' }), []);
+  assert.deepStrictEqual(RL.warningsOf({}), []);
+});
+
+test('reminders: the upload body is the whole bank for the right type, and a copy', () => {
+  const bank = seedBank();
+  const body = RL.buildUpload(bank);
+  assert.deepStrictEqual(Object.keys(body).sort(), ['bank', 'bankType']);
+  assert.strictEqual(body.bankType, 'completeness_prompts');
+  assert.deepStrictEqual(body.bank, bank);
+  assert.notStrictEqual(body.bank, bank);
+  body.bank.extra = 'x';
+  assert.ok(!('extra' in bank));
+  assert.ok(Object.values(body.bank).every((v) => typeof v === 'string'));
+});
+
+test('reminders: a publish by someone else since the page opened is noticed', () => {
+  assert.ok(!RL.publishedChanged(5, 5));
+  assert.ok(RL.publishedChanged(5, 6));
+  assert.ok(RL.publishedChanged(null, 1), 'started from the built-in set, then someone published');
+  assert.ok(!RL.publishedChanged(null, 0), 'nothing published then, nothing now');
+  assert.ok(!RL.publishedChanged(undefined, undefined));
+});
+
+test('reminders: the built-in set fills only what the live bank lacks, and never touches a live entry', () => {
+  const builtIn = { a: 'built a', b: 'built b', 'c@LEVEL_3': 'built c' };
+  const live = { a: 'client wording', b: '' };
+  assert.deepStrictEqual(RL.missingBuiltIn(live, builtIn), ['c@LEVEL_3']);
+  const draft = RL.clone(live);
+  assert.strictEqual(RL.addBuiltIn(draft, builtIn), 1);
+  assert.deepStrictEqual(draft, { a: 'client wording', b: '', 'c@LEVEL_3': 'built c' });
+  assert.strictEqual(RL.addBuiltIn(draft, builtIn), 0);
+  assert.deepStrictEqual(RL.missingBuiltIn(live, null), []);
+});
+
+test('reminders: every id of the seed is named from the real Home Survey tree', () => {
+  const tree = load('assets/property_inspection/inspection_tree.json');
+  const index = RL.nodeIndex(tree);
+  assert.strictEqual(index.size, TL.nodesOf(tree).length, 'every node once');
+  for (const id of RL.idsOf(seedBank())) {
+    const n = RL.nameOf(index, id);
+    assert.ok(n.known, id + ' is in the tree');
+    assert.ok(n.title && n.title !== id, id + ' has a title');
+    assert.ok(n.kind === 'group' || n.kind === 'screen');
+    assert.ok(n.path.length > 0, id + ' says where it sits');
+  }
+  assert.strictEqual(RL.nameOf(index, 'group_construction_2').title, 'Construction');
+  assert.strictEqual(RL.nameOf(index, 'group_construction_2').kind, 'group');
+  assert.deepStrictEqual(RL.nameOf(index, 'not_a_node'), { known: false, id: 'not_a_node', kind: '', title: 'not_a_node', path: '' });
+  assert.strictEqual(RL.nameOf(new Map(), 'x').known, false);
+});
+
+test('reminders: names, paths and order follow the tree', () => {
+  const index = RL.nodeIndex(sampleTree());
+  assert.deepStrictEqual(RL.nameOf(index, 'g'), { known: true, id: 'g', kind: 'group', title: 'Chimney', path: 'Outside Property' });
+  assert.deepStrictEqual(RL.nameOf(index, 's'), { known: true, id: 's', kind: 'screen', title: 'Repairs', path: 'Outside Property > Chimney' });
+  assert.deepStrictEqual(RL.orderIds(['zzz', 's', 'aaa', 'g'], index), ['g', 's', 'aaa', 'zzz'], 'tree order, then the ids the tree lacks');
+  assert.strictEqual(RL.nodeIndex(null).size, 0);
+});
+
+test('reminders: the picker and the list search find by name, where it sits, id or reminder text', () => {
+  const index = RL.nodeIndex(sampleTree());
+  assert.deepStrictEqual(RL.searchNodes(index, 'repairs').items.map((n) => n.id), ['s']);
+  assert.deepStrictEqual(RL.searchNodes(index, 'outside chimney').items.map((n) => n.id), ['g', 's'], 'every word, anywhere');
+  assert.deepStrictEqual(RL.searchNodes(index, '').items.map((n) => n.id), ['g'], 'no search: the groups');
+  assert.deepStrictEqual(RL.searchNodes(index, 'zebra'), { items: [], total: 0 });
+  const real = RL.nodeIndex(load('assets/property_inspection/inspection_tree.json'));
+  const all = RL.searchNodes(real, 'a', 10);
+  assert.strictEqual(all.items.length, 10);
+  assert.ok(all.total > 10);
+  const info = RL.nameOf(index, 's');
+  assert.ok(RL.matchesQuery('REPAIRS', 's', info, []));
+  assert.ok(RL.matchesQuery('flue liner', 's', info, ['Check the flue', 'Check the liner']), 'found in a reminder');
+  assert.ok(!RL.matchesQuery('zebra', 's', info, ['Check the flue']));
+  assert.ok(RL.matchesQuery('', 's', info, []));
+});
+
+test('reminders: the dev server and the build serve the built-in set to the page', () => {
+  assert.strictEqual(BASELINE['/assets/banks/completeness_prompts.json'], SEED_FILE);
+  assert.ok(fs.existsSync(SEED_FILE));
+  const deploy = portalFile('deploy.sh');
+  assert.match(deploy, /completeness_prompts\.json" "\$DIST\/assets\/banks\/completeness_prompts\.json"/);
+  assert.match(deploy, /readFileSync\('completeness_prompts\.json'/);
+  assert.match(deploy, /"\$DIST"\/\*\.js/, 'the logic file travels with the other root scripts');
+  assert.match(deploy, /"\$DIST"\/pages\/\*\.js/);
+  assert.match(deploy, /"\$DIST"\/assets\/banks\/\*\.json/);
+});
+
+test('reminders: the README describes the page', () => {
+  const readme = portalFile('README.md');
+  assert.match(readme, /Inspection reminders/);
+  assert.match(readme, /reminders-logic\.js/);
+  assert.match(readme, /completeness_prompts/);
+});

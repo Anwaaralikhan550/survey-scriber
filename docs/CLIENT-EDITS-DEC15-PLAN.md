@@ -124,6 +124,22 @@ Facts found (20 Dec):
 - B7 done (20 Dec): `tool/completeness/build_prompts.py` builds `assets/property_inspection/completeness_prompts.json` from the client's guide: 34 tree ids x Level 2 and Level 3 (68 keys), her words only split (one reminder per item or sentence); Level 3 holds the Level 2 reminders plus the additional depth (the bank replaces, not adds, per level). The old example of the specification (Roof Structure) is replaced by the guide's E1. The map guide section -> tree group or screen is OUR choice (`docs/completeness-prompts-mapping.md`): A Construction, B Ground, C the three Limitations screens, D1-D8 Outside groups E1-E8, E1-E8 Inside groups F1-F8, F -> J1 Risk To Building, G1-G6 Services groups, H -> H2 Other, I -> H1 Garage and the Large Outbuilding group, J -> the two Communal Area screens and G7 Common Services. Not mapped: guide sections 4 (cross-element prompts), 5 (limitation record) and 6 (Level 3 depth prompts): they are not per element. RELEASE: publish the new bank as completeness_prompts v2 (the live v1 is the old example; there is no portal tab, so nothing of hers is overwritten).
 - B8: the open risers sentence already exists: screen "Open Threads" (`cb_open_threads`, "Open risers (no handrails)") sits beside "Rocking Handrails" under Woodwork, with the sentence the client pasted (bundled bank; her live bank has her later rewording "Open Risers: The staircase incorporates open risers..."). It is unclear what she asks us to add, so nothing is built; question for her.
 
+## Phase C (21 Dec 2026, owner: "do everything that needs no client answer, and make an evidence document")
+
+Rule: only items where the client has already given the instruction or the work needs no wording of ours. Everything else stays a question in the client document.
+
+| Step | What | Status |
+|---|---|---|
+| E0 | Sort every line of the three files: done / already existed / built now / needs her answer | DONE (table in the evidence document) |
+| E1 | Level 3 report uses the Level 2 section order (her words: "Both survey levels must retain the same report structure, report tree") | DONE: it already did (`_inspectionSectionOrder` of Level 2 and `level3_report_structure.json` are both A D E H F G R I J K O); now pinned by a test, so the earlier "order question" is closed |
+| E2 | Portal tab "Inspection reminders" (her answer: "YES, add to WebAdmin") | DONE locally: page + logic + 24 new node tests (67 pass); DOM run only against a fake DOM, not in a browser; deploy.sh copies the seed; not deployed |
+| E3 | Offline queue for the Level 3 AI commentary (her answer: "YES - build an offline queue") | DONE locally: queue kept on the phone, sent when the connection returns, result waits for review; 17 new tests + 2 card tests |
+| E4 | Open risers: show that the sentence already exists beside Rocking Handrails (evidence from the engine, nothing built) | TODO |
+| E5 | Evidence document (Word): done now / done before / what we understood / what she did not explain | TODO |
+| E6 | Own tests per step, then one full gate | TODO |
+
+Not buildable without her: the 45 plural sentences (wording is ours until she approves), the 31 with no count (she said "in some of these"), Garage, Internal alterations, Valuation concrete / Not inspected, Main Walls multiple entry, Valuation hidden items, the guide's sections 4 to 6, the related-defects AI summary (needs her causes answer). The create form's Property Type is not stored anywhere (the survey has no such field and the database has no column): adding one is a schema change and a product decision, so it is a question.
+
 ## Not ours
 
 Gemini key on the server is refused by Google (403): the desktop editor "Suggest wording" and every AI feature stay off until the owner puts a working key in the server `.env` and restarts.

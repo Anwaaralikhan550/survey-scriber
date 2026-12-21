@@ -27,6 +27,29 @@ No app update, no file editing, no Node process on the server.
 
 Without logging in the portal is read-only (it shows the published bank).
 
+## Inspection reminders (page `reminders`, nav "Phrase banks")
+
+The short reminders the app shows on the optional "Inspection considerations" card. They are the bank type
+`completeness_prompts`: a flat map from a screen or group id to the reminders, one per line, published whole like the
+phrase banks (`POST /admin/config/phrase-bank/upload`; a sub admin may publish too, as on the phrase pages).
+
+1. Open **Inspection reminders**. The list shows every screen or group that has reminders, with its name from the Home
+   Survey tree (the id when the tree does not know it). Search by name, place in the tree, id or reminder text.
+2. Pick one. The **All levels**, **Level 2** and **Level 3** entries each have one editable line per reminder, with
+   add, delete and up/down. **Switch off** leaves the entry empty; **Remove entry** deletes the key.
+3. **Add reminders for another screen or group** picks from the survey tree, never a typed id.
+4. Rules the page repeats at the top: the nearest entry up the groups wins; a level entry replaces the All levels
+   entry (it does not add to it); an empty level entry switches that level off for that screen or group.
+5. **Publish** lists what changed, then sends the whole bank and shows the new version. Entries you did not touch are
+   sent exactly as loaded, unknown keys included. Leaving the page with unpublished changes asks first.
+
+Starting point: the published bank; with none published, the set built into the app
+(`assets/property_inspection/completeness_prompts.json`, copied to `dist/assets/banks/` by `deploy.sh`). Phones use
+the published bank **instead of** the built-in set, not on top of it, so when the published bank lacks entries the
+built-in set has, the page offers **Add the N built-in entries that are missing** (nothing is live until Publish).
+The server refuses an empty bank, a value that is not text, more than 8 MB, and a bank with less than half of the live
+entries; the page checks the same before enabling Publish. Logic and tests: `public/reminders-logic.js`, `test.js`.
+
 ## Link, DNS and HTTPS (one-time setup)
 
 - The VPS already serves the portal: nginx vhost `portal.surveyscriber.com` ->

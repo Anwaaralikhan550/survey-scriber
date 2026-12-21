@@ -24,6 +24,7 @@ const API_ORIGIN = (process.env.SS_API_ORIGIN || 'http://158.69.1.183:3000').rep
 const BASELINE = {
   '/assets/banks/inspection.json': path.join(REPO, 'assets', 'property_inspection', 'phrase_texts.json'),
   '/assets/banks/valuation.json': path.join(REPO, 'assets', 'property_valuation', 'phrase_texts.json'),
+  '/assets/banks/completeness_prompts.json': path.join(REPO, 'assets', 'property_inspection', 'completeness_prompts.json'),
   '/assets/trees/inspection.json': path.join(REPO, 'assets', 'property_inspection', 'inspection_tree.json'),
   '/assets/trees/valuation.json': path.join(REPO, 'assets', 'property_valuation', 'valuation_tree.json'),
 };
