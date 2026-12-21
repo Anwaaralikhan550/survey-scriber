@@ -185,6 +185,13 @@ void main() {
       expect([for (final s in level3.sections) s.displayOrder], List.generate(level3.sections.length, (i) => i));
     });
 
+    test('Level 3 and Level 2 list the sections in the same order (client 15 Dec 2026: both levels keep the same report structure)', () {
+      final level2 = build(SurveyLevel.level2, ReportBuilder(level3Structure: structure));
+      final level3 = build(SurveyLevel.level3, ReportBuilder(level3Structure: structure));
+      expect(_keys(level3.sections), _keys(level2.sections));
+      expect(_keys(level3.sections), ['A', 'D', 'E', 'H', 'F', 'G', 'I', 'J']);
+    });
+
     test('a Level 3 survey with no structure loaded keeps the tree\'s order and headings', () {
       final level3 = build(SurveyLevel.level3, ReportBuilder());
       final level2 = build(SurveyLevel.level2, ReportBuilder());

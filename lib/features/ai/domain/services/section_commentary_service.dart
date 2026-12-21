@@ -1,4 +1,5 @@
 import '../../../../core/ai/pii_redactor.dart';
+import '../../../../core/error/exceptions.dart';
 import '../../../../core/feature_flags/feature_flags.dart';
 import '../../../../core/utils/logger.dart';
 import '../../../../shared/domain/entities/section_ai_enhancement.dart';
@@ -38,9 +39,15 @@ class CommentaryRefused extends CommentaryOutcome {
 
 /// No commentary could be had now (offline, switched off, a server error).
 class CommentaryUnavailable extends CommentaryOutcome {
-  const CommentaryUnavailable(this.reason);
+  const CommentaryUnavailable(this.reason, {this.offline = false, this.switchedOff = false});
 
   final String reason;
+
+  /// The phone had no connection (or the request timed out): the request can wait in the queue and be sent later.
+  final bool offline;
+
+  /// The surveyor turned the AI commentary off in the settings: there is nothing to wait for.
+  final bool switchedOff;
 }
 
 /// Asks the AI for the commentary of a screen and records the surveyor's decision on it.
@@ -76,7 +83,7 @@ class SectionCommentaryService {
     bool skipCache = false,
   }) async {
     if (!_flags.isEnabled(AiFeature.level3Commentary)) {
-      return const CommentaryUnavailable('AI commentary is switched off in the settings.');
+      return const CommentaryUnavailable('AI commentary is switched off in the settings.', switchedOff: true);
     }
     try {
       // One redaction over all the texts, so the tokens are numbered once and cannot repeat between items.
@@ -109,6 +116,9 @@ class SectionCommentaryService {
       return CommentarySuggested(enhancement, disclaimer: response.disclaimer);
     } catch (e) {
       AppLogger.w(_tag, 'Commentary not available: $e');
+      if (e is NetworkException) {
+        return const CommentaryUnavailable('There is no internet connection right now.', offline: true);
+      }
       return const CommentaryUnavailable('AI commentary is not available right now. Your inspection is saved; try again later.');
     }
   }

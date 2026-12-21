@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/ai/presentation/providers/section_commentary_providers.dart';
 import '../../features/auth/presentation/providers/auth_notifier.dart';
 import '../../features/auth/presentation/providers/auth_state.dart';
 import '../../features/dashboard/presentation/providers/dashboard_provider.dart';
@@ -33,6 +34,8 @@ class MainShell extends ConsumerWidget {
     // Brings the latest published survey tree to the phone.
     ref.watch(inspectionTreeRefreshProvider);
     ref.watch(valuationTreeRefreshProvider);
+    // Sends the Level 3 commentary asked for while the phone had no connection.
+    ref.watch(pendingCommentarySenderProvider);
 
     // F8 FIX: Check if auth is still resolving (initial or loading state)
     // Show loading overlay to prevent dashboard flash before auth is confirmed

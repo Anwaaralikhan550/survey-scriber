@@ -116,6 +116,23 @@ void main() {
       expect(find.text('Develop commentary'), findsOneWidget);
     });
 
+    testWidgets('asked with no internet: it says queued, explains, and the button is off', (t) async {
+      await pump(t, const SectionCommentaryState(ready: true, currentHash: 'h1', queued: true));
+      expect(find.text('Queued: waiting for internet'), findsOneWidget);
+      expect(find.byKey(const ValueKey('section-commentary-queued')), findsOneWidget);
+      expect(find.textContaining('sent when it is online again'), findsOneWidget);
+      expect(find.byKey(const ValueKey('section-commentary-message')), findsNothing, reason: 'waiting is not an error');
+      expect(find.text('Queued'), findsOneWidget);
+      expect(t.widget<FilledButton>(find.byWidgetPredicate((w) => w is FilledButton)).onPressed, isNull);
+    });
+
+    testWidgets('a commentary already waiting for review stays reviewable while a new request is queued', (t) async {
+      await pump(t, SectionCommentaryState(ready: true, currentHash: 'h1', queued: true, enhancement: _e()));
+      expect(find.text('Waiting for your review'), findsOneWidget);
+      expect(find.text('Review'), findsOneWidget);
+      expect(t.widget<FilledButton>(find.byWidgetPredicate((w) => w is FilledButton)).onPressed, isNotNull);
+    });
+
     testWidgets('while it works the button is off', (t) async {
       await pump(t, const SectionCommentaryState(ready: true, currentHash: 'h1', busy: true));
       expect(find.text('Working...'), findsOneWidget);

@@ -26,6 +26,7 @@ class SectionCommentaryCard extends ConsumerWidget {
     final e = state.enhancement;
 
     final (String label, Color color, IconData icon) status = switch (e?.status) {
+      null when state.queued => ('Queued: waiting for internet', theme.colorScheme.tertiary, Icons.cloud_queue_rounded),
       null => ('No commentary yet', theme.colorScheme.outline, Icons.edit_note_rounded),
       AiEnhancementStatus.suggested => ('Waiting for your review', theme.colorScheme.tertiary, Icons.hourglass_top_rounded),
       AiEnhancementStatus.approved when state.isStale => ('Observation changed: review again', theme.colorScheme.error, Icons.warning_amber_rounded),
@@ -35,7 +36,11 @@ class SectionCommentaryCard extends ConsumerWidget {
 
     final String buttonLabel;
     final VoidCallback? onPressed;
-    if (e == null) {
+    if (state.queued && (e == null || e.status == AiEnhancementStatus.rejected)) {
+      // Asked for with no connection: nothing more to press until it is written.
+      buttonLabel = 'Queued';
+      onPressed = null;
+    } else if (e == null) {
       buttonLabel = 'Develop commentary';
       onPressed = state.busy || !state.hasRecord
           ? null
@@ -85,6 +90,20 @@ class SectionCommentaryCard extends ConsumerWidget {
                     ? 'Develops analytical commentary from what you recorded on this screen. You review and accept it before it goes in the report.'
                     : 'Record something on this screen first: the commentary is written from it.',
                 style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ],
+            if (state.queued) ...[
+              const SizedBox(height: 8),
+              Container(
+                key: const ValueKey('section-commentary-queued'),
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(8)),
+                child: Text(
+                  'There is no internet connection. The request is saved on this phone and is sent when it is online again. '
+                  'The commentary then waits here for your review. Keep working: nothing you recorded is affected.',
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSecondaryContainer),
+                ),
               ),
             ],
             if (state.message != null) ...[
